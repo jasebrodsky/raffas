@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Pt } from './ui'
+import { useI18n, format } from './i18n'
 import {
   accessoryGroups,
   embroideryPresets,
@@ -22,11 +22,7 @@ import PhotoCustomizer from './customizer/PhotoCustomizer'
 
 const STORAGE_KEY = 'raffas.design.v4'
 
-const STEPS = [
-  { id: 'piece', pt: 'Peça', en: 'Piece' },
-  { id: 'pattern', pt: 'Estampa', en: 'Pattern' },
-  { id: 'accessories', pt: 'Acessórios', en: 'Accessories' },
-]
+const STEP_IDS = ['piece', 'pattern', 'accessories']
 
 const defaultAccessories = (pieceId) => {
   const groups = accessoryGroups[pieceId] || []
@@ -49,13 +45,6 @@ const empty = () => ({
   sizingInterest: false,
   requested: false,
 })
-
-const STEP_IDS = STEPS.map((s) => s.id)
-
-function receiveLabel(id) {
-  const o = receiveOptions.find((x) => x.id === id) || receiveOptions[0]
-  return `${o.pt} · ${o.en}`
-}
 
 // Deep links from the homepage, read from the hash query:
 //   #/design?piece=bikini        -> piece preselected, stay on the piece step
@@ -98,7 +87,7 @@ function loadDraft() {
 
   if (!pieces.some((x) => x.id === draft.piece)) draft.piece = null
   if (!prints.some((x) => x.id === draft.print)) draft.print = base.print
-  draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(STEPS.length - 1, draft.step)) : 0
+  draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(STEP_IDS.length - 1, draft.step)) : 0
   draft.details = { ...defaultAccessories(draft.piece || 'bikini'), ...(saved?.details || {}) }
   draft.requested = false
 
@@ -126,6 +115,8 @@ function loadDraft() {
 }
 
 export default function Stepper() {
+  const { t } = useI18n()
+  const s = t.stepper
   const [d, setD] = useState(loadDraft)
   const [arrival] = useState(readUrlIntent)
   const [resumeStep, setResumeStep] = useState(() => {
@@ -147,11 +138,8 @@ export default function Stepper() {
   }, [d])
 
   useEffect(() => {
-    document.title = "Desenhe o seu · Raffa's"
-    return () => {
-      document.title = "Raffa's — A custom beachwear experience with a local Rio designer"
-    }
-  }, [])
+    document.title = t.meta.designTitle
+  }, [t.meta.designTitle])
 
   useEffect(() => {
     if (firstRender.current) {
@@ -165,7 +153,7 @@ export default function Stepper() {
 
   // Reset zoom focus cleanly when entering the Accessories step
   useEffect(() => {
-    if (STEPS[d.step]?.id === 'accessories') {
+    if (STEP_IDS[d.step] === 'accessories') {
       setFullView(false)
       setFocusGroup(null)
     }
@@ -176,7 +164,7 @@ export default function Stepper() {
     setD((prev) => ({ ...prev, ...(typeof patch === 'function' ? patch(prev) : patch) }))
   }
 
-  const step = STEPS[d.step]?.id || 'piece'
+  const step = STEP_IDS[d.step] || 'piece'
   const piece = d.piece
   const previewPiece = piece || 'bikini'
   const isCanga = previewPiece === 'canga'
@@ -184,13 +172,13 @@ export default function Stepper() {
 
   const problem = useMemo(() => {
     if (step === 'piece' && !piece) {
-      return 'Choose a piece to continue. · Escolha uma peça para continuar.'
+      return s.errors.choosePiece
     }
     if (step === 'pattern' && !d.print) {
-      return 'Choose a Rio pattern to continue. · Escolha uma estampa do Rio para continuar.'
+      return s.errors.choosePattern
     }
     return ''
-  }, [step, piece, d.print])
+  }, [step, piece, d.print, s.errors])
 
   const choosePiece = (id) => {
     set((prev) => {
@@ -218,7 +206,7 @@ export default function Stepper() {
     setD((prev) => ({
       ...prev,
       // Never assume a piece: later steps need one, so stay on the piece step without it.
-      step: n > 0 && !prev.piece ? 0 : Math.max(0, Math.min(STEPS.length - 1, n)),
+      step: n > 0 && !prev.piece ? 0 : Math.max(0, Math.min(STEP_IDS.length - 1, n)),
       requested: false,
     }))
   }
@@ -244,7 +232,7 @@ export default function Stepper() {
   const submit = (e) => {
     e.preventDefault()
     if (!isCanga && !d.size) {
-      setMissing('Pick a standard size (PP–GG) to finish your preview. · Escolha um tamanho padrão (PP–GG) para finalizar.')
+      setMissing(s.errors.chooseSize)
       return
     }
     set({ requested: true })
@@ -265,10 +253,17 @@ export default function Stepper() {
   const activePrint = find(prints, d.print) || prints[0]
   const activePieceObj = find(pieces, previewPiece) || pieces[0]
   const activeThread = find(embroideryThreads, d.embroideryThread) || embroideryThreads[0]
-  const accRows = accessorySummary({ ...d, piece: previewPiece })
+  const accRows = accessorySummary({ ...d, piece: previewPiece }, t)
+  const embText = embroiderySummary(d, t)
+  const receiveText = s.receive.options[d.receive] || s.receive.options.pickup
 
   const isAccessories = step === 'accessories'
   const isZoomed = isAccessories && !fullView && !d.requested
+
+  const chartColumns =
+    previewPiece === 'bikini'
+      ? [s.size.columns.bust, s.size.columns.waist, s.size.columns.hip]
+      : [s.size.columns.waist, s.size.columns.hip]
 
   // Immersive mood intensity: subtle on Step 1, richest on Step 2, gracefully persistent on Step 3.
   const moodIntensity = step === 'piece' ? 'soft' : step === 'pattern' ? 'full' : 'carry'
@@ -278,8 +273,14 @@ export default function Stepper() {
     '--mood-accent': mood.accent,
   }
 
+  const formatSizeChip = (sizeId) => {
+    const sz = find(standardSizes, sizeId)
+    if (!sz) return sizeId
+    return s.size.primaryIsBr ? sz.pt : sz.en
+  }
+
   return (
-    <div className={`stepper stepper-mood-${moodIntensity}`} style={stepperStyle}>
+    <div id="design-stepper" className={`stepper stepper-mood-${moodIntensity}`} style={stepperStyle}>
       {/* Immersive atmospheric backdrop that shifts smoothly with the chosen Rio pattern */}
       <div className="stepper-backdrop" aria-hidden="true">
         <div className="stepper-backdrop-wash" />
@@ -294,7 +295,7 @@ export default function Stepper() {
         <div className="stepper-top">
           <div className="stepper-heading">
             <div className="stepper-eyebrow-row">
-              <span className="eyebrow">Desenhe o seu · Design yours</span>
+              <span className="eyebrow">{s.eyebrow}</span>
               {step !== 'piece' && (
                 <span className="mood-pill">
                   <span className="mood-pill-dot" style={{ background: mood.accent }} aria-hidden="true" />
@@ -302,21 +303,18 @@ export default function Stepper() {
                 </span>
               )}
             </div>
-            <p className="stepper-concept">
-              Concept preview — requests aren&apos;t sent yet.{' '}
-              <Pt>Prévia conceito: os pedidos ainda não são enviados.</Pt>
-            </p>
+            <p className="stepper-concept">{s.conceptNotice}</p>
           </div>
 
-          <nav className="progress-wrap" aria-label="Design steps">
+          <nav className="progress-wrap" aria-label={s.stepsAria}>
             <ol className="progress progress-3">
-              {STEPS.map((s, i) => {
+              {STEP_IDS.map((stepId, i) => {
                 const done = i < d.step
                 const current = i === d.step
                 const canJump = i <= d.step || (i === 1 && !!piece) || (i === 2 && !!piece && !!d.print)
                 return (
                   <li
-                    key={s.id}
+                    key={stepId}
                     className={`progress-item${current ? ' is-current' : ''}${done ? ' is-done' : ''}`}
                   >
                     <button
@@ -329,8 +327,7 @@ export default function Stepper() {
                         {done ? '✓' : i + 1}
                       </span>
                       <span className="progress-label">
-                        <span lang="pt-BR">{s.pt}</span>
-                        <span className="progress-en">{s.en}</span>
+                        <span>{s.steps[stepId]}</span>
                       </span>
                     </button>
                   </li>
@@ -339,16 +336,14 @@ export default function Stepper() {
             </ol>
 
             <div className="progress-bar" aria-hidden="true">
-              <span style={{ width: `${(d.step / (STEPS.length - 1)) * 100}%` }} />
+              <span style={{ width: `${(d.step / (STEP_IDS.length - 1)) * 100}%` }} />
             </div>
 
             <div className="progress-mobile" aria-live="polite">
               <span className="progress-mobile-count">
-                {d.step + 1} / {STEPS.length}
+                {d.step + 1} / {STEP_IDS.length}
               </span>
-              <span className="progress-mobile-name">
-                <Pt>{STEPS[d.step].pt}</Pt> · {STEPS[d.step].en}
-              </span>
+              <span className="progress-mobile-name">{s.steps[step]}</span>
             </div>
           </nav>
         </div>
@@ -360,43 +355,47 @@ export default function Stepper() {
               <section className="step">
                 <header className="step-head">
                   <h1 ref={headingRef} tabIndex={-1}>
-                    <Pt>Qual peça você quer criar?</Pt>
-                    <span className="step-en">Which piece are you designing?</span>
+                    {s.pieceStep.title}
                   </h1>
-                  <p className="step-lede">
-                    Three quick steps: pick your signature Rio piece, choose your Rio pattern, then
-                    customize the accessories live.
-                  </p>
+                  <p className="step-lede">{s.pieceStep.lede}</p>
                   {arrival.print && (
                     <p className="arrival-note" role="status">
-                      <span className="arrival-note-dot" style={{ background: (find(prints, arrival.print) || prints[0]).accent }} aria-hidden="true" />
+                      <span
+                        className="arrival-note-dot"
+                        style={{ background: (find(prints, arrival.print) || prints[0]).accent }}
+                        aria-hidden="true"
+                      />
                       <span>
-                        <Pt>Estampa escolhida:</Pt> <strong lang="pt-BR">{(find(prints, arrival.print) || prints[0]).pt}</strong>.
-                        {' '}Agora escolha a peça. · Print kept. Now choose your piece.
+                        {format(s.pieceStep.arrivalPrint, {
+                          print: (find(prints, arrival.print) || prints[0]).pt,
+                        })}
                       </span>
                     </p>
                   )}
                   {!arrival.print && arrival.piece && piece === arrival.piece && (
                     <p className="arrival-note" role="status">
                       <span>
-                        <Pt>Peça escolhida:</Pt> <strong lang="pt-BR">{(find(pieces, arrival.piece) || pieces[0]).pt}</strong>.
-                        {' '}Continue para a estampa, ou troque a peça. · Piece selected. Continue to the pattern, or change the piece.
+                        {format(s.pieceStep.arrivalPiece, {
+                          piece: (find(pieces, arrival.piece) || pieces[0]).pt,
+                        })}
                       </span>
                     </p>
                   )}
                   {arrival.step && arrival.step !== 'piece' && !piece && (
                     <p className="arrival-note" role="status">
                       <span>
-                        <Pt>Primeiro, escolha a peça.</Pt> Depois seguimos para {arrival.step === 'pattern' ? 'a estampa' : 'os acessórios'}.
-                        {' '}· First, choose your piece. Then we continue to the {arrival.step === 'pattern' ? 'pattern' : 'accessories'}.
+                        {format(s.pieceStep.arrivalStep, {
+                          target: s.pieceStep.stepNames[arrival.step] || arrival.step,
+                        })}
                       </span>
                     </p>
                   )}
                 </header>
 
-                <div className="piece-grid" role="radiogroup" aria-label="Piece">
+                <div className="piece-grid" role="radiogroup" aria-label={s.pieceStep.radiogroupAria}>
                   {pieces.map((p) => {
                     const selected = piece === p.id
+                    const copy = s.pieceStep.pieces[p.id]
                     return (
                       <button
                         key={p.id}
@@ -407,7 +406,7 @@ export default function Stepper() {
                         onClick={() => choosePiece(p.id)}
                       >
                         <div className="piece-card-media">
-                          <img src={p.thumb} alt={p.en} loading="eager" />
+                          <img src={p.thumb} alt={p.pt} loading="eager" />
                           {selected && (
                             <span className="card-check" aria-hidden="true">
                               ✓
@@ -415,13 +414,12 @@ export default function Stepper() {
                           )}
                         </div>
                         <div className="piece-card-body">
-                          <span className="piece-card-who">{p.who}</span>
+                          <span className="piece-card-who">{copy.who}</span>
                           <div className="piece-card-titles">
                             <strong lang="pt-BR">{p.pt}</strong>
-                            <span className="piece-card-en">{p.en}</span>
                           </div>
-                          <p>{p.text}</p>
-                          <span className="piece-card-cut">{p.cutNoteEn}</span>
+                          <p>{copy.text}</p>
+                          <span className="piece-card-cut">{copy.cutNote}</span>
                         </div>
                       </button>
                     )
@@ -435,18 +433,17 @@ export default function Stepper() {
               <section className="step">
                 <header className="step-head">
                   <h1 ref={headingRef} tabIndex={-1}>
-                    <Pt>Escolha sua estampa do Rio</Pt>
-                    <span className="step-en">Pick your Rio pattern</span>
+                    {s.patternStep.title}
                   </h1>
                   <p className="step-lede">
-                    Each original Rio print is produced in its signature palette and scale — tap any
-                    pattern to see it live on your {activePieceObj.en.toLowerCase()}.
+                    {format(s.patternStep.lede, { piece: activePieceObj.pt })}
                   </p>
                 </header>
 
-                <div className="rio-vibe-grid" role="radiogroup" aria-label="Rio pattern">
+                <div className="rio-vibe-grid" role="radiogroup" aria-label={s.patternStep.radiogroupAria}>
                   {prints.map((p) => {
                     const selected = d.print === p.id
+                    const meta = t.home.prints.printMeta[p.id]
                     return (
                       <button
                         key={p.id}
@@ -457,7 +454,7 @@ export default function Stepper() {
                         onClick={() => set({ print: p.id })}
                       >
                         <div className="rio-vibe-art">
-                          <img src={p.image} alt={`${p.pt} — ${p.en}`} loading="eager" />
+                          <img src={p.image} alt={`${p.pt} — ${meta.subtitle}`} loading="eager" />
                           {selected && (
                             <span className="card-check" aria-hidden="true">
                               ✓
@@ -467,9 +464,9 @@ export default function Stepper() {
                         <div className="rio-vibe-copy">
                           <div className="rio-vibe-titles">
                             <strong lang="pt-BR">{p.pt}</strong>
-                            <span className="rio-vibe-en">{p.en}</span>
+                            <span className="rio-vibe-en">{meta.subtitle}</span>
                           </div>
-                          <p className="rio-vibe-story">{p.story}</p>
+                          <p className="rio-vibe-story">{meta.story}</p>
                         </div>
                       </button>
                     )
@@ -483,33 +480,24 @@ export default function Stepper() {
               <section className="step">
                 <header className="step-head">
                   <h1 ref={headingRef} tabIndex={-1}>
-                    <Pt>Acessórios &amp; acabamento</Pt>
-                    <span className="step-en">Accessories &amp; finishing</span>
+                    {s.accessoriesStep.title}
                   </h1>
-                  <p className="step-lede">
-                    Watch the zoomed preview update in real time as you pick your accessories, optional
-                    embroidery, and standard size.
-                  </p>
+                  <p className="step-lede">{s.accessoriesStep.lede}</p>
                 </header>
 
                 {d.requested ? (
                   <div className="requested-box" role="status">
-                    <span className="eyebrow">Prévia conceito · Concept preview</span>
-                    <h2>
-                      <Pt>Desenho pronto para enviar</Pt> · Your design is ready
-                    </h2>
-                    <p>
-                      This is a concept preview, so no request was sent and nothing was charged. Your
-                      choices stay saved in this browser if you want to keep tweaking.
-                    </p>
+                    <span className="eyebrow">{s.confirmed.eyebrow}</span>
+                    <h2>{s.confirmed.title}</h2>
+                    <p>{s.confirmed.body}</p>
                     <dl className="finish-summary-dl is-confirmed">
                       <div>
-                        <dt>Peça · Piece</dt>
-                        <dd>{pieceName(previewPiece)}</dd>
+                        <dt>{s.summary.labels.piece}</dt>
+                        <dd lang="pt-BR">{pieceName(previewPiece)}</dd>
                       </div>
                       <div>
-                        <dt>Estampa · Pattern</dt>
-                        <dd>{activePrint.pt} · {activePrint.en}</dd>
+                        <dt>{s.summary.labels.pattern}</dt>
+                        <dd lang="pt-BR">{activePrint.pt}</dd>
                       </div>
                       {accRows.map((r) => (
                         <div key={r.key}>
@@ -517,34 +505,26 @@ export default function Stepper() {
                           <dd>{r.value}</dd>
                         </div>
                       ))}
-                      {embroiderySummary(d) && (
+                      {embText && (
                         <div>
-                          <dt>Bordado · Embroidery</dt>
-                          <dd>{embroiderySummary(d)}</dd>
+                          <dt>{s.summary.labels.embroidery}</dt>
+                          <dd>{embText}</dd>
                         </div>
                       )}
                       <div>
-                        <dt>Tamanho · Size</dt>
-                        <dd>{sizeSummary({ ...d, piece: previewPiece })}</dd>
+                        <dt>{s.summary.labels.size}</dt>
+                        <dd>{sizeSummary({ ...d, piece: previewPiece }, t)}</dd>
                       </div>
                       <div>
-                        <dt>Receber · Receive</dt>
-                        <dd>{receiveLabel(d.receive)}</dd>
+                        <dt>{s.summary.labels.receive}</dt>
+                        <dd>{receiveText}</dd>
                       </div>
                     </dl>
                     <div className="finish-next">
-                      <p className="eyebrow"><Pt>O próximo passo</Pt> · What comes next</p>
+                      <p className="eyebrow">{s.confirmed.nextEyebrow}</p>
                       <p>
-                        Your piece can be picked up in Ipanema, dropped at a Rio hotel, or shipped home.
-                        {d.sizingInterest
-                          ? ' You noted interest in a fitting with Raffa in Ipanema, for the best custom fit.'
-                          : ' An optional fitting with Raffa in Ipanema is available if you would like it.'}
-                      </p>
-                      <p lang="pt-BR">
-                        Sua peça pode ser retirada em Ipanema, entregue em um hotel no Rio ou enviada para casa.
-                        {d.sizingInterest
-                          ? ' Você marcou interesse em uma prova com a Raffa em Ipanema, para o melhor caimento sob medida.'
-                          : ' Uma prova opcional com a Raffa em Ipanema está disponível, se você quiser.'}
+                        {s.confirmed.nextBase}{' '}
+                        {d.sizingInterest ? s.confirmed.nextFittingYes : s.confirmed.nextFittingNo}
                       </p>
                     </div>
                     <div className="requested-actions">
@@ -553,62 +533,59 @@ export default function Stepper() {
                         className="btn btn-outline"
                         onClick={() => set({ requested: false })}
                       >
-                        Alterar escolhas · Edit design
+                        {s.confirmed.editBtn}
                       </button>
                       <button type="button" className="btn btn-terracotta" onClick={reset}>
-                        Criar outra peça · Start another piece
+                        {s.confirmed.startAnotherBtn}
                       </button>
                     </div>
                   </div>
                 ) : (
                   <form className="step-stack" onSubmit={submit}>
-                    {(accessoryGroups[previewPiece] || []).map((g) => (
-                      <div className="opt-group" key={g.key}>
-                        <div className="opt-group-head">
-                          <h2>
-                            <Pt>{g.pt}</Pt>
-                            <span className="h2-en">{g.en}</span>
-                          </h2>
-                          {g.hint && <p className="opt-group-hint">{g.hint}</p>}
+                    {(accessoryGroups[previewPiece] || []).map((g) => {
+                      const groupCopy = s.accessoriesStep.groups[`${previewPiece}_${g.key}`]
+                      return (
+                        <div className="opt-group" key={g.key}>
+                          <div className="opt-group-head">
+                            <h2>{groupCopy ? groupCopy.title : g.en}</h2>
+                            {groupCopy?.hint && <p className="opt-group-hint">{groupCopy.hint}</p>}
+                          </div>
+                          <div
+                            className={`opt-grid ${g.options.length === 2 ? 'opt-grid-2' : 'opt-grid-3'}`}
+                            role="radiogroup"
+                            aria-label={groupCopy ? groupCopy.title : g.en}
+                          >
+                            {g.options.map((o) => {
+                              const selected = d.details?.[g.key] === o.id
+                              return (
+                                <button
+                                  key={o.id}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={selected}
+                                  className={`opt-btn${selected ? ' is-selected' : ''}`}
+                                  onClick={() => chooseAccessory(g.key, o.id)}
+                                >
+                                  <strong>{s.accessoriesStep.options[o.id] || o.en}</strong>
+                                </button>
+                              )
+                            })}
+                          </div>
                         </div>
-                        <div
-                          className={`opt-grid ${g.options.length === 2 ? 'opt-grid-2' : 'opt-grid-3'}`}
-                          role="radiogroup"
-                          aria-label={g.en}
-                        >
-                          {g.options.map((o) => {
-                            const selected = d.details?.[g.key] === o.id
-                            return (
-                              <button
-                                key={o.id}
-                                type="button"
-                                role="radio"
-                                aria-checked={selected}
-                                className={`opt-btn${selected ? ' is-selected' : ''}`}
-                                onClick={() => chooseAccessory(g.key, o.id)}
-                              >
-                                <strong lang="pt-BR">{o.pt}</strong>
-                                <span>{o.en}</span>
-                              </button>
-                            )
-                          })}
-                        </div>
-                      </div>
-                    ))}
+                      )
+                    })}
 
                     {/* Optional Custom Embroidery (renders live on preview) */}
                     <div className="embroidery-card">
                       <div className="opt-group-head">
                         <h2>
-                          <Pt>Bordado personalizado</Pt>
-                          <span className="h2-en">Custom embroidery · Optional</span>
+                          {s.embroidery.title}
+                          <span className="h2-en">{s.embroidery.subtitle}</span>
                         </h2>
-                        <p className="opt-group-hint">
-                          Discreetly stitched on your piece — initials, a name, a date, or &ldquo;Made in Rio&rdquo;.
-                        </p>
+                        <p className="opt-group-hint">{s.embroidery.hint}</p>
                       </div>
 
-                      <div className="preset-row" aria-label="Quick embroidery ideas">
+                      <div className="preset-row" aria-label={s.embroidery.presetsAria}>
                         {embroideryPresets.map((p) => {
                           const active = d.embroidery.trim().toLowerCase() === p.text.toLowerCase()
                           return (
@@ -634,21 +611,19 @@ export default function Stepper() {
                             className="preset-chip is-clear"
                             onClick={() => set({ embroidery: '' })}
                           >
-                            Limpar · Clear
+                            {s.embroidery.clear}
                           </button>
                         )}
                       </div>
 
                       <div className="embroidery-input-row">
                         <label className="field">
-                          <span className="field-label">
-                            <Pt>Texto do bordado</Pt> · Embroidery text (up to 18 characters)
-                          </span>
+                          <span className="field-label">{s.embroidery.inputLabel}</span>
                           <input
                             type="text"
                             maxLength={18}
                             value={d.embroidery}
-                            placeholder="e.g. Made in Rio, RS, Ana, 12.28.26"
+                            placeholder={s.embroidery.inputPlaceholder}
                             onFocus={() => {
                               if (d.embroidery.trim()) {
                                 setFocusGroup('embroidery')
@@ -666,8 +641,8 @@ export default function Stepper() {
                         </label>
 
                         {d.embroidery.trim() && (
-                          <div className="embroidery-preview" aria-label="Embroidery preview">
-                            <span className="embroidery-preview-eyebrow">Prévia · Stitch preview</span>
+                          <div className="embroidery-preview" aria-label={s.embroidery.previewAria}>
+                            <span className="embroidery-preview-eyebrow">{s.embroidery.previewLabel}</span>
                             <span
                               className="embroidery-stitch"
                               style={{
@@ -684,31 +659,29 @@ export default function Stepper() {
 
                       {d.embroidery.trim() && (
                         <div className="thread-row">
-                          <span className="field-label">
-                            <Pt>Cor da linha</Pt> · Thread color
-                          </span>
-                          <div className="thread-pills" role="radiogroup" aria-label="Thread color">
-                            {embroideryThreads.map((t) => {
-                              const selected = d.embroideryThread === t.id
+                          <span className="field-label">{s.embroidery.threadLabel}</span>
+                          <div className="thread-pills" role="radiogroup" aria-label={s.embroidery.threadAria}>
+                            {embroideryThreads.map((th) => {
+                              const selected = d.embroideryThread === th.id
                               return (
                                 <button
-                                  key={t.id}
+                                  key={th.id}
                                   type="button"
                                   role="radio"
                                   aria-checked={selected}
                                   className={`thread-pill${selected ? ' is-selected' : ''}`}
                                   onClick={() => {
-                                    set({ embroideryThread: t.id })
+                                    set({ embroideryThread: th.id })
                                     setFocusGroup('embroidery')
                                     setFullView(false)
                                   }}
                                 >
                                   <span
                                     className="thread-dot"
-                                    style={{ background: t.hex }}
+                                    style={{ background: th.hex }}
                                     aria-hidden="true"
                                   />
-                                  <span>{t.name}</span>
+                                  <span>{s.embroidery.threads[th.id] || th.name}</span>
                                 </button>
                               )
                             })}
@@ -722,26 +695,24 @@ export default function Stepper() {
                       <div className="finish-card-section">
                         <div className="opt-group-head">
                           <h2>
-                            <Pt>{isCanga ? 'Tamanho único' : 'Tamanho padrão'}</Pt>
+                            {isCanga ? s.size.oneSizeTitle : s.size.standardTitle}
                             <span className="h2-en">
-                              {isCanga ? 'One size · 1.15 × 1.75 m' : 'Standard size · PP–GG'}
+                              {isCanga ? s.size.oneSizeSubtitle : s.size.standardSubtitle}
                             </span>
                           </h2>
                           {!isCanga && (
-                            <p className="opt-group-hint">
-                              Choose a standard size with the online size guide.
-                            </p>
+                            <p className="opt-group-hint">{s.size.standardHint}</p>
                           )}
                         </div>
 
                         {isCanga ? (
                           <div className="canga-size-inline">
-                            <span className="canga-size-badge">Tamanho único · One size</span>
-                            <span>1,15 × 1,75 m · Classic Rio beach wrap &amp; towel</span>
+                            <span className="canga-size-badge">{s.size.oneSizeBadge}</span>
+                            <span>{s.size.oneSizeDetail}</span>
                           </div>
                         ) : (
                           <>
-                            <div className="size-pills" role="radiogroup" aria-label="Standard size">
+                            <div className="size-pills" role="radiogroup" aria-label={s.size.radiogroupAria}>
                               {standardSizes.map((sz) => {
                                 const selected = d.size === sz.id
                                 return (
@@ -753,21 +724,21 @@ export default function Stepper() {
                                     className={`size-pill${selected ? ' is-selected' : ''}`}
                                     onClick={() => set({ size: sz.id })}
                                   >
-                                    <strong>{sz.pt}</strong>
-                                    <span>{sz.en}</span>
+                                    <strong>{s.size.primaryIsBr ? sz.pt : sz.en}</strong>
+                                    <span>{s.size.primaryIsBr ? sz.en : `BR ${sz.pt}`}</span>
                                   </button>
                                 )
                               })}
                             </div>
 
                             <details className="size-guide-disclosure">
-                              <summary>Guia de medidas · View size chart (PP–GG)</summary>
+                              <summary>{s.size.guideSummary}</summary>
                               <div className="size-table-wrap">
                                 <table className="size-table">
                                   <thead>
                                     <tr>
-                                      <th>Tam. · Size</th>
-                                      {chartFor(previewPiece).columns.map((c) => (
+                                      <th>{s.size.tableSizeCol}</th>
+                                      {chartColumns.map((c) => (
                                         <th key={c}>{c}</th>
                                       ))}
                                     </tr>
@@ -789,8 +760,8 @@ export default function Stepper() {
                                               onClick={() => set({ size: ptSize })}
                                               aria-pressed={selected}
                                             >
-                                              <strong>{ptSize}</strong>
-                                              <span>{enSize}</span>
+                                              <strong>{s.size.primaryIsBr ? ptSize : enSize}</strong>
+                                              <span>{s.size.primaryIsBr ? enSize : `BR ${ptSize}`}</span>
                                             </button>
                                           </td>
                                           {vals.map((v, idx) => (
@@ -809,15 +780,10 @@ export default function Stepper() {
 
                       <div className="finish-card-section">
                         <div className="opt-group-head">
-                          <h2>
-                            <Pt>Como prefere receber?</Pt>
-                            <span className="h2-en">Delivery or pickup</span>
-                          </h2>
+                          <h2>{s.receive.title}</h2>
                         </div>
-                        <p className="opt-group-hint receive-hint">
-                          How your finished piece reaches you. This is separate from an optional fitting with Raffa.
-                        </p>
-                        <div className="opt-grid opt-grid-3" role="radiogroup" aria-label="Receive option">
+                        <p className="opt-group-hint receive-hint">{s.receive.hint}</p>
+                        <div className="opt-grid opt-grid-3" role="radiogroup" aria-label={s.receive.radiogroupAria}>
                           {receiveOptions.map((o) => (
                             <button
                               key={o.id}
@@ -827,8 +793,7 @@ export default function Stepper() {
                               className={`opt-btn${d.receive === o.id ? ' is-selected' : ''}`}
                               onClick={() => set({ receive: o.id })}
                             >
-                              <strong lang="pt-BR">{o.pt}</strong>
-                              <span>{o.en}</span>
+                              <strong>{s.receive.options[o.id]}</strong>
                             </button>
                           ))}
                         </div>
@@ -837,14 +802,10 @@ export default function Stepper() {
                       <div className="finish-card-section optional-sizing">
                         <div className="opt-group-head">
                           <h2>
-                            <Pt>Prova com a Raffa</Pt>
-                            <span className="h2-en">Optional fitting · For the best custom fit</span>
+                            {s.fitting.title}
+                            <span className="h2-en">{s.fitting.subtitle}</span>
                           </h2>
-                          <p className="opt-group-hint">
-                            Come in for a fitting for the best custom fit. If you are not in Rio, use our
-                            online tool to help with the fitting. Optional, and never required.
-                            <span lang="pt-BR"> Se estiver no Rio, venha para uma prova e tenha o melhor caimento sob medida. Se você não estiver no Rio, use nossa ferramenta online para ajudar na prova. A prova é opcional, e nunca obrigatória.</span>
-                          </p>
+                          <p className="opt-group-hint">{s.fitting.hint}</p>
                         </div>
                         <label className="optional-sizing-toggle">
                           <input
@@ -852,33 +813,31 @@ export default function Stepper() {
                             checked={!!d.sizingInterest}
                             onChange={(e) => set({ sizingInterest: e.target.checked })}
                           />
-                          <span>
-                            <Pt>Tenho interesse na prova com a Raffa</Pt> · I&#8217;m interested in a fitting with Raffa
-                          </span>
+                          <span>{s.fitting.checkboxLabel}</span>
                         </label>
                       </div>
 
                       <div className="finish-card-section finish-summary">
                         <div className="finish-summary-head">
-                          <span className="eyebrow">Resumo da sua peça · Your design</span>
+                          <span className="eyebrow">{s.summary.eyebrow}</span>
                           <div className="finish-edit-links">
                             <button type="button" className="review-edit" onClick={() => go(0)}>
-                              Peça
+                              {s.summary.editPiece}
                             </button>
                             <button type="button" className="review-edit" onClick={() => go(1)}>
-                              Estampa
+                              {s.summary.editPattern}
                             </button>
                           </div>
                         </div>
 
                         <dl className="finish-summary-dl">
                           <div>
-                            <dt>Peça</dt>
-                            <dd>{pieceName(previewPiece)}</dd>
+                            <dt>{s.summary.labels.piece}</dt>
+                            <dd lang="pt-BR">{pieceName(previewPiece)}</dd>
                           </div>
                           <div>
-                            <dt>Estampa</dt>
-                            <dd>{activePrint.pt} · {activePrint.en}</dd>
+                            <dt>{s.summary.labels.pattern}</dt>
+                            <dd lang="pt-BR">{activePrint.pt}</dd>
                           </div>
                           {accRows.map((r) => (
                             <div key={r.key}>
@@ -886,17 +845,19 @@ export default function Stepper() {
                               <dd>{r.value}</dd>
                             </div>
                           ))}
-                          {embroiderySummary(d) && (
+                          {embText && (
                             <div>
-                              <dt>Bordado</dt>
-                              <dd>{embroiderySummary(d)}</dd>
+                              <dt>{s.summary.labels.embroidery}</dt>
+                              <dd>{embText}</dd>
                             </div>
                           )}
                           <div>
-                            <dt>Tamanho</dt>
-                            <dd>{sizeSummary({ ...d, piece: previewPiece })}</dd>
+                            <dt>{s.summary.labels.size}</dt>
+                            <dd>{sizeSummary({ ...d, piece: previewPiece }, t)}</dd>
                           </div>
                         </dl>
+
+                        <p className="finish-made-in-rio">{s.summary.madeInRioNote}</p>
 
                         {missing && (
                           <p className="step-error" role="alert">
@@ -904,17 +865,14 @@ export default function Stepper() {
                           </p>
                         )}
 
-                        <p className="review-disclaimer">
-                          Concept preview — no payment or message is sent yet.{' '}
-                          <Pt>Prévia conceito — nenhum pagamento ou pedido é enviado ainda.</Pt>
-                        </p>
+                        <p className="review-disclaimer">{s.summary.disclaimer}</p>
 
                         <div className="step-actions finish-actions">
                           <button type="button" className="btn btn-outline" onClick={back}>
-                            ← Voltar · Back
+                            {s.summary.back}
                           </button>
                           <button type="submit" className="btn btn-terracotta">
-                            Finalizar prévia · Finish preview →
+                            {s.summary.finish}
                           </button>
                         </div>
                       </div>
@@ -934,26 +892,28 @@ export default function Stepper() {
               <div className="step-actions">
                 {d.step > 0 ? (
                   <button type="button" className="btn btn-outline" onClick={back}>
-                    ← Voltar · Back
+                    {s.summary.back}
                   </button>
                 ) : (
                   <span className="step-actions-spacer" aria-hidden="true" />
                 )}
                 <button type="button" className="btn btn-terracotta" onClick={next}>
-                  Continuar · Continue →
+                  {s.summary.continue}
                 </button>
               </div>
             )}
           </div>
 
           {/* LIVE PHOTO PREVIEW SIDEBAR (sticky desktop / in-flow mobile card) */}
-          <aside className="stepper-preview" aria-label="Live piece preview">
+          <aside className="stepper-preview" aria-label={s.preview.asideAria}>
             <div className="preview-card">
               <div className="preview-card-head">
                 <span className="eyebrow">
-                  {isZoomed ? 'Detalhe ao vivo · Zoomed preview' : 'Sua peça ao vivo · Live preview'}
+                  {isZoomed ? s.preview.zoomedEyebrow : s.preview.liveEyebrow}
                 </span>
-                <span className="preview-piece-tag">{piece ? activePieceObj.pt : 'Escolha a peça'}</span>
+                <span className="preview-piece-tag">
+                  {piece ? activePieceObj.pt : s.preview.choosePieceTag}
+                </span>
               </div>
 
               <PhotoCustomizer
@@ -968,13 +928,13 @@ export default function Stepper() {
                 <ul className="design-chips">
                   {piece && (
                     <li className="design-chip">
-                      <span className="chip-label">Peça</span>
-                      <span className="chip-value">{activePieceObj.pt}</span>
+                      <span className="chip-label">{s.preview.chips.piece}</span>
+                      <span className="chip-value" lang="pt-BR">{activePieceObj.pt}</span>
                     </li>
                   )}
                   <li className="design-chip">
-                    <span className="chip-label">Estampa</span>
-                    <span className="chip-value">{activePrint.pt}</span>
+                    <span className="chip-label">{s.preview.chips.pattern}</span>
+                    <span className="chip-value" lang="pt-BR">{activePrint.pt}</span>
                   </li>
                   {accRows.map((r) => (
                     <li className="design-chip" key={r.key}>
@@ -984,20 +944,20 @@ export default function Stepper() {
                   ))}
                   {d.embroidery.trim() && (
                     <li className="design-chip">
-                      <span className="chip-label">Bordado</span>
+                      <span className="chip-label">{s.preview.chips.embroidery}</span>
                       <span className="chip-value">&ldquo;{d.embroidery.trim()}&rdquo;</span>
                     </li>
                   )}
                   {!isCanga && d.size && (
                     <li className="design-chip">
-                      <span className="chip-label">Tam.</span>
-                      <span className="chip-value">{d.size}</span>
+                      <span className="chip-label">{s.preview.chips.size}</span>
+                      <span className="chip-value">{formatSizeChip(d.size)}</span>
                     </li>
                   )}
                   {isCanga && (
                     <li className="design-chip">
-                      <span className="chip-label">Tam.</span>
-                      <span className="chip-value">Único</span>
+                      <span className="chip-label">{s.preview.chips.size}</span>
+                      <span className="chip-value">{s.preview.chips.oneSize}</span>
                     </li>
                   )}
                 </ul>

@@ -1,57 +1,26 @@
 export const navLinks = [
-  { href: '#design', label: 'Peças', lang: 'pt-BR' },
-  { href: '#como-funciona', label: 'Como funciona', lang: 'pt-BR' },
-  { href: '#estampas', label: 'Estampas', lang: 'pt-BR' },
-  { href: '#designer', label: 'A Designer', lang: 'pt-BR' },
-  { href: '#visite', label: 'Prova com a Raffa', lang: 'pt-BR' },
+  { href: '#design', key: 'pieces' },
+  { href: '#como-funciona', key: 'howItWorks' },
+  { href: '#estampas', key: 'prints' },
+  { href: '#designer', key: 'designer' },
+  { href: '#visite', key: 'fitting' },
 ]
 
-export const steps = [
-  {
-    n: '01',
-    pt: 'A peça',
-    en: 'Pick your piece',
-    accent: '#2F7F95',
-    text: 'Start with our signature Rio cut: bikini, sunga, swim shorts, or a generous beach canga.',
-    href: '#/design?step=piece',
-    cta: 'Abrir: a peça · Open the piece step →',
-  },
-  {
-    n: '02',
-    pt: 'A estampa',
-    en: 'Pick your Rio pattern',
-    accent: '#B86F55',
-    text: 'Choose from seven original Rio prints in their authentic artwork palette and signature scale.',
-    href: '#/design?step=pattern',
-    cta: 'Abrir: a estampa · Open the pattern step →',
-  },
-  {
-    n: '03',
-    pt: 'Os acessórios',
-    en: 'Accessories & finishing',
-    accent: '#265C42',
-    text: 'Customize hardware, tie ends, pocket detail or canga trim live on a zoomed preview — plus optional embroidery and your standard size (PP–GG).',
-    href: '#/design?step=accessories',
-    cta: 'Abrir: os acessórios · Open the accessories step →',
-  },
-]
-
-export const attributes = [
-  { pt: 'A estampa', en: 'Rio Prints', text: 'Seven original Rio prints — Calçadão, Praia, Floresta, Tucano, Samba, Caipirinha & Arpoador — in their signature artwork palette.' },
-  { pt: 'Os acessórios', en: 'Accessories', text: 'Gold, silver or metal-free hardware, coastal bead tie ends, hidden zip pockets, or cotton canga fringe & pom-poms.' },
-  { pt: 'O bordado', en: 'Custom Embroidery', text: 'Personalize with your initials, name, trip date, or a signature "Made in Rio" stitch.' },
-  { pt: 'O tamanho', en: 'Standard Sizes', text: 'Five common standard sizes (PP–GG / XS–XL), with an online size guide to help you choose.' },
+export const stepLinks = [
+  { n: '01', accent: '#2F7F95', href: '#/design?step=piece' },
+  { n: '02', accent: '#B86F55', href: '#/design?step=pattern' },
+  { n: '03', accent: '#265C42', href: '#/design?step=accessories' },
 ]
 
 export const colorways = [
-  { name: 'Oceano', en: 'Ocean', hex: '#2F7F95' },
-  { name: 'Terracota', en: 'Terracotta', hex: '#B86F55' },
-  { name: 'Mata Atlântica', en: 'Jungle', hex: '#265C42' },
-  { name: 'Limão', en: 'Lime', hex: '#5FA648' },
-  { name: 'Pôr do Sol', en: 'Sunset', hex: '#D96B52' },
-  { name: 'Areia', en: 'Sand', hex: '#DECBA8' },
-  { name: 'Calçadão Preto', en: 'Charcoal', hex: '#2B2320' },
-  { name: 'Off-white', en: 'Off-white', hex: '#F4EFE6' },
+  { id: 'ocean', hex: '#2F7F95' },
+  { id: 'terracotta', hex: '#B86F55' },
+  { id: 'jungle', hex: '#265C42' },
+  { id: 'lime', hex: '#5FA648' },
+  { id: 'sunset', hex: '#D96B52' },
+  { id: 'sand', hex: '#DECBA8' },
+  { id: 'charcoal', hex: '#2B2320' },
+  { id: 'offwhite', hex: '#F4EFE6' },
 ]
 
 export const rioImages = [
@@ -69,7 +38,7 @@ export const rioImages = [
   },
   {
     image: 'rio-wave',
-    caption: 'A onda',
+    captionKey: 'waveCaption',
     alt: 'A turquoise wave breaking under a clear blue sky, with Ipanema and Dois Irmãos in the distance.',
     shape: 'tall',
   },

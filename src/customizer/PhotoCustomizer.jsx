@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Application, Assets, Container, DisplacementFilter, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { embroideryThreads, pieces, prints } from '../stepperData'
+import { useI18n } from '../i18n'
 
 const STAGE_W = 900
 const STAGE_H = 1200
@@ -762,8 +763,13 @@ export default function PhotoCustomizer({
   const pieceObj = pieces.find((p) => p.id === piece) || pieces[0]
   const printObj = prints.find((p) => p.id === printId) || prints[0]
 
+  const { t } = useI18n()
+  const pv = t.stepper.preview
   const pieceZooms = ZOOM_TARGETS[piece] || ZOOM_TARGETS.bikini
-  const activeZoom = (focusGroup && pieceZooms[focusGroup]) || pieceZooms.default
+  const activeZoomKey = focusGroup && pieceZooms[focusGroup] ? focusGroup : 'default'
+  const activeZoom = pieceZooms[activeZoomKey]
+  const activeZoomLabel = pv.zoomLabels[`${piece}_${activeZoomKey}`] || activeZoom.label
+  const printSubtitle = t.home.prints.printMeta[printObj.id]?.subtitle || printObj.en
 
   // Track the stage aspect so image-space frames stay correct on square mobile stages
   useEffect(() => {
@@ -957,7 +963,7 @@ export default function PhotoCustomizer({
     <div
       className={`photo-customizer${compact ? ' is-compact' : ''}${zoomed ? ' is-zoomed' : ''}`}
       role="img"
-      aria-label={`Prévia: ${caption}`}
+      aria-label={`${pv.ariaPrefix}: ${caption}`}
     >
       <div className="photo-customizer-stage" ref={stageRef}>
         <div className="photo-customizer-zoom-layer" style={zoomLayerStyle}>
@@ -992,7 +998,7 @@ export default function PhotoCustomizer({
             {zoomed && (
               <span className="photo-customizer-zoom-badge">
                 <span className="zoom-dot" aria-hidden="true" />
-                {activeZoom.label}
+                {activeZoomLabel}
               </span>
             )}
             {onToggleZoom && (
@@ -1001,7 +1007,7 @@ export default function PhotoCustomizer({
                 className="photo-customizer-zoom-toggle"
                 onClick={onToggleZoom}
               >
-                {zoomed ? 'Peça inteira · Full view' : 'Ampliar detalhe · Zoom in'}
+                {zoomed ? pv.zoomFullView : pv.zoomIn}
               </button>
             )}
           </div>
@@ -1012,10 +1018,10 @@ export default function PhotoCustomizer({
         <div className="photo-customizer-meta">
           <span className="photo-customizer-vibe">
             <span lang="pt-BR">{printObj.pt}</span>
-            <span className="photo-customizer-tag"> · {printObj.en}</span>
+            <span className="photo-customizer-tag"> · {printSubtitle}</span>
           </span>
           <span className="photo-customizer-finish">
-            {zoomed ? 'Zoom nos acessórios' : 'Estampa original Rio'}
+            {zoomed ? pv.metaZoomed : pv.metaOriginal}
           </span>
         </div>
       )}

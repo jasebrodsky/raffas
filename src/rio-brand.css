@@ -975,3 +975,217 @@ a.design-card-link:focus-visible {
     font-size: clamp(2.8rem, 5.4vw, 4.4rem);
   }
 }
+
+
+/* ---------- Language picker & single-language polish ---------- */
+@media (min-width: 860px) {
+  .nav-desktop {
+    gap: clamp(0.95rem, 1.55vw, 1.65rem);
+  }
+
+  .nav-desktop a {
+    white-space: nowrap;
+  }
+}
+
+.lang-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.68rem;
+  border: 1px solid rgba(48, 35, 31, 0.2);
+  border-radius: 999px;
+  background: rgba(250, 246, 239, 0.85);
+  color: var(--espresso);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.lang-picker-btn:hover,
+.lang-picker-btn:focus-visible,
+.lang-picker-btn.is-open {
+  border-color: var(--terracotta);
+  background: var(--cream-soft);
+  color: var(--terracotta);
+  outline: none;
+}
+
+.lang-picker-icon {
+  flex: none;
+  opacity: 0.78;
+}
+
+.lang-picker-caret {
+  font-size: 0.62rem;
+  opacity: 0.72;
+  transition: transform 0.2s var(--ease);
+}
+
+.lang-picker-btn.is-open .lang-picker-caret {
+  transform: rotate(180deg);
+}
+
+.lang-picker-menu {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  min-width: 11.25rem;
+  padding: 0.38rem;
+  margin: 0;
+  list-style: none;
+  background: var(--cream-soft);
+  border: 1px solid rgba(48, 35, 31, 0.14);
+  border-radius: 0.75rem;
+  box-shadow: 0 16px 38px rgba(48, 35, 31, 0.14);
+  z-index: 60;
+}
+
+.lang-picker-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--espresso);
+  text-align: left;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.lang-picker-option:hover,
+.lang-picker-option:focus-visible {
+  background: rgba(184, 111, 85, 0.12);
+  color: var(--espresso);
+  outline: none;
+}
+
+.lang-picker-option.is-active {
+  background: rgba(47, 127, 149, 0.12);
+  color: var(--ocean);
+  font-weight: 700;
+}
+
+.lang-option-code {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  min-width: 1.5rem;
+}
+
+.lang-picker-option.is-active .lang-option-code {
+  opacity: 1;
+}
+
+.lang-option-name {
+  flex: 1;
+}
+
+.lang-option-check {
+  font-size: 0.78rem;
+  color: var(--ocean);
+}
+
+/* Mobile menu language picker */
+.mobile-lang-picker {
+  margin-top: 0.85rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(48, 35, 31, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mobile-lang-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.mobile-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.mobile-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 0.75rem;
+  border: 1px solid rgba(48, 35, 31, 0.16);
+  border-radius: 0.5rem;
+  background: var(--cream-soft);
+  color: var(--espresso);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.mobile-lang-btn.is-active {
+  border-color: var(--ocean);
+  background: rgba(47, 127, 149, 0.12);
+  color: var(--ocean);
+  font-weight: 700;
+}
+
+.mobile-lang-code {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.mobile-lang-btn.is-active .mobile-lang-code {
+  opacity: 1;
+}
+
+/* Made in Rio brand accents */
+.hero-made-in-rio {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.45;
+  color: rgba(48, 35, 31, 0.86);
+  max-width: 38ch;
+}
+
+.founder-made-in-rio {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--espresso);
+  margin-top: 0.25rem;
+}
+
+.finish-made-in-rio {
+  margin: 0.85rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--espresso);
+}
