@@ -177,7 +177,7 @@ function fabricBumpTexture(fabric) {
   ctx.putImageData(img, 0, 0)
   const tex = new THREE.CanvasTexture(c)
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping
-  tex.repeat.set(fabric === 'matte' ? 5 : 4, fabric === 'matte' ? 5 : 4)
+  tex.repeat.set(fabric === 'matte' ? 12 : 9, fabric === 'matte' ? 12 : 9)
   tex.anisotropy = 8
   return tex
 }
@@ -190,16 +190,15 @@ export function fabricMaterial(color, print, fabric = 'matte') {
 
   const m = new THREE.MeshPhysicalMaterial({
     color: patterned ? '#ffffff' : color,
-    roughness: fabric === 'matte' ? 0.50 : fabric === 'knit' ? 0.72 : fabric === 'ribbed' ? 0.54 : 0.58,
+    roughness: fabric === 'matte' ? 0.74 : fabric === 'knit' ? 0.86 : fabric === 'ribbed' ? 0.70 : 0.78,
     metalness: 0.0,
-    sheen: fabric === 'matte' ? 0.88 : fabric === 'knit' ? 0.92 : 0.88,
-    sheenRoughness: fabric === 'knit' ? 0.58 : 0.36,
+    sheen: fabric === 'matte' ? 0.94 : fabric === 'knit' ? 0.96 : 0.92,
+    sheenRoughness: fabric === 'knit' ? 0.68 : 0.50,
     sheenColor: sheenCol,
-    clearcoat: fabric === 'matte' ? 0.14 : 0.05,
-    clearcoatRoughness: 0.44,
+    clearcoat: 0.0,
     bumpMap: bump,
-    bumpScale: fabric === 'matte' ? 0.0032 : fabric === 'ribbed' ? 0.015 : fabric === 'knit' ? 0.014 : 0.011,
-    envMapIntensity: 0.56,
+    bumpScale: fabric === 'matte' ? 0.0075 : fabric === 'ribbed' ? 0.020 : fabric === 'knit' ? 0.019 : 0.017,
+    envMapIntensity: 0.38,
     side: THREE.DoubleSide,
   })
 
@@ -243,25 +242,25 @@ if (uHasPrint > 0.5) {
 }
 
 export function liningMaterial(color) {
-  const c = new THREE.Color(color).lerp(new THREE.Color('#d9cbb8'), 0.16).multiplyScalar(0.68)
+  const c = new THREE.Color(color).multiplyScalar(0.40)
   return new THREE.MeshPhysicalMaterial({
     color: c,
-    roughness: 0.86,
-    sheen: 0.35,
-    sheenRoughness: 0.70,
-    envMapIntensity: 0.24,
+    roughness: 0.92,
+    sheen: 0.25,
+    sheenRoughness: 0.80,
+    envMapIntensity: 0.14,
     side: THREE.DoubleSide,
   })
 }
 
 export function shadowLinerMaterial(color) {
-  const c = new THREE.Color(color).lerp(new THREE.Color('#d9cbb8'), 0.16).multiplyScalar(0.54)
+  const c = new THREE.Color(color).multiplyScalar(0.30)
   return new THREE.MeshPhysicalMaterial({
     color: c,
-    roughness: 0.90,
-    sheen: 0.28,
-    sheenRoughness: 0.78,
-    envMapIntensity: 0.18,
+    roughness: 0.96,
+    sheen: 0.18,
+    sheenRoughness: 0.86,
+    envMapIntensity: 0.10,
     side: THREE.DoubleSide,
   })
 }

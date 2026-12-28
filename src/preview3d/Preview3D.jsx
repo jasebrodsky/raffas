@@ -107,15 +107,15 @@ export default function Preview3D({ d }) {
         scene.add(blob)
 
         const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100)
-        camera.position.set(3.3, 0.55, 5.8)
+        camera.position.set(1.65, 0.24, 6.2)
 
         const controls = new OrbitControls(camera, renderer.domElement)
         controls.enablePan = false
         controls.enableZoom = false
         controls.enableDamping = true
         controls.dampingFactor = 0.08
-        controls.minPolarAngle = Math.PI * 0.28
-        controls.maxPolarAngle = Math.PI * 0.62
+        controls.minPolarAngle = Math.PI * 0.36
+        controls.maxPolarAngle = Math.PI * 0.58
         controls.target.set(0, 0, 0)
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
         controls.autoRotate = !reduce.matches

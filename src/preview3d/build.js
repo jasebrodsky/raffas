@@ -4,6 +4,19 @@ import { buildBriefMesh } from './brief'
 import { buildBikiniTop } from './tops'
 import { buildBow, buildLoftedTwoLeg, tubeCurve } from './cloth'
 
+function addBriefSeams(group, brief, seamMat, bindingMat) {
+  if (!brief.seamPaths) return
+  for (const pts of brief.seamPaths.legBindings || []) {
+    group.add(tubeCurve(pts, 0.0095, bindingMat, 26, 7))
+  }
+  for (const pts of brief.seamPaths.waistSeams || []) {
+    group.add(tubeCurve(pts, 0.0055, seamMat, 38, 6))
+  }
+  for (const pts of brief.seamPaths.sideSeams || []) {
+    group.add(tubeCurve(pts, 0.0055, seamMat, 12, 6))
+  }
+}
+
 function addMesh(group, geo, mat) {
   const m = new THREE.Mesh(geo, mat)
   m.castShadow = true
@@ -70,8 +83,14 @@ export function buildGarment(d, { mobile = false } = {}) {
     sheen: 0.4,
   })
   const seamMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(d.print === 'calcadao' ? '#2B2724' : color).multiplyScalar(0.84),
-    roughness: 0.78,
+    color: new THREE.Color(d.print === 'calcadao' ? '#2B2724' : color).multiplyScalar(0.76),
+    roughness: 0.84,
+    sheen: 0.5,
+  })
+  const bindingMat = d.print && d.print !== 'solid' ? mat : new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(color).multiplyScalar(0.92),
+    roughness: 0.76,
+    sheen: 0.85,
   })
 
   let floorY = -1.2
@@ -238,6 +257,7 @@ export function buildGarment(d, { mobile = false } = {}) {
       const brief = buildBriefMesh('sunga', cut, details, { nu: mobile ? 32 : 42, nv: mobile ? 42 : 54 })
       addMesh(group, brief.outerGeo, mat)
       addMesh(group, brief.innerGeo, lineMat)
+      addBriefSeams(group, brief, seamMat, bindingMat)
       if (brief.shadowLinerGeo) {
         const sl = new THREE.Mesh(brief.shadowLinerGeo, shadowLineMat)
         sl.receiveShadow = true
@@ -275,6 +295,7 @@ export function buildGarment(d, { mobile = false } = {}) {
     bGroup.position.y = -0.58
     addMesh(bGroup, brief.outerGeo, mat)
     addMesh(bGroup, brief.innerGeo, lineMat)
+    addBriefSeams(bGroup, brief, seamMat, bindingMat)
     if (brief.shadowLinerGeo) {
       const sl = new THREE.Mesh(brief.shadowLinerGeo, shadowLineMat)
       sl.receiveShadow = true

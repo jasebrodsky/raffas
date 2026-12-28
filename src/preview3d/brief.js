@@ -2,154 +2,155 @@ import * as THREE from 'three'
 import { buildThickSurface, lerp, smoothstep } from './cloth'
 
 /**
- * Ghost-mannequin 3D fitted brief builder for men's Brazilian sungas and women's bikini bottoms.
+ * Tailored ghost-mannequin 3D fitted brief builder for men's Brazilian sungas and women's bikini bottoms.
  *
- * Approach:
- * 1. Define an invisible 3D anatomical pelvis / hip / buttock body form with realistic
- *    front-to-back depth (~68-74% of hip width), sculpted rounded glutes, gentle lower-belly/pelvis
- *    curve, and a smooth rounded U-saddle crotch.
- * 2. Drape the swimwear fabric smoothly over that body form with C-smooth leg-arch curves
- *    (zero kink at the hip/leg transition, zero dangling crotch tab, zero folded-panel artifacts).
- * 3. Add realistic swimwear construction: doubled waistband channel, tucked elastic leg-opening
- *    binding hugging the invisible thigh, and subtle organic Lycra tension folds.
+ * v5 realism pass:
+ * - Taut, tailored swimwear proportions (no inflated balloon depth): realistic ~52-56% front-to-back
+ *   depth ratio, taller hip side panels so the side view shows mostly the hip panel with a compact,
+ *   natural low-set leg arch rather than a gaping hole.
+ * - Realistic swimwear construction: subtle micro-gathered elastic tension folds near the waistband
+ *   and leg edges, plus explicit 3D seam/binding paths (leg elastic binding, waistband topstitch,
+ *   side hip seams) rendered cleanly flush against the garment.
+ * - Recessed mid-sagittal deeply shadowed interior lining curtain so the side view has zero hole
+ *   and zero pale flap.
  */
 export function buildBriefMesh(kind, cut = {}, details = {}, opts = {}) {
   const isSunga = kind === 'sunga'
   const nu = opts.nu ?? 56
   const nv = opts.nv ?? 68
 
-  // Default anatomical body & cut parameters
-  let yTopFront = 0.30
-  let yTopBack = 0.35
-  let yCrotch = -0.56
-  let rxWaist = 0.69
-  let rxHip = 0.80
-  let rzFront = 0.44
-  let rzBack = 0.56
-  let pouchBoost = 0.032
-  let seatBoost = 0.13
-  let backCleft = 0.022
-  let sideFrac = 0.22
-  let wCrotch = 0.18
-  let frontCutPow = 1.45
-  let backCutPow = 1.15
+  let yTopFront = 0.31
+  let yTopBack = 0.36
+  let yCrotch = -0.55
+  let rxWaist = 0.70
+  let rxHip = 0.78
+  let rzFront = 0.34
+  let rzBack = 0.43
+  let pouchBoost = 0.026
+  let seatBoost = 0.095
+  let backCleft = 0.020
+  let sideFrac = 0.30
+  let wCrotch = 0.17
+  let frontCutPow = 1.48
+  let backCutPow = 1.12
   let sideRiseDip = 0.0
-  let centerFrontDip = 0.048
-  let waistBandDepth = 0.085
-  let waistBandPuff = 0.014
+  let centerFrontDip = 0.046
+  let waistBandDepth = 0.088
+  let waistBandPuff = 0.012
 
   if (isSunga) {
     const rise = cut.rise || 'mid'
-    const riseShift = rise === 'high' ? 0.13 : rise === 'low' ? -0.10 : 0.0
+    const riseShift = rise === 'high' ? 0.12 : rise === 'low' ? -0.10 : 0.0
     yTopFront = 0.44 + riseShift
     yTopBack = 0.48 + riseShift
     yCrotch = -0.56
     rxWaist = 0.74
     rxHip = 0.77
-    rzFront = 0.48
-    rzBack = 0.53
-    pouchBoost = 0.082 // natural athletic men's front volume
-    seatBoost = 0.105  // full rounded athletic seat
-    backCleft = 0.015
-    sideFrac = rise === 'high' ? 0.50 : rise === 'low' ? 0.35 : 0.44
-    wCrotch = 0.25
-    frontCutPow = 1.42
-    backCutPow = 0.98
-    centerFrontDip = 0.015
+    rzFront = 0.36
+    rzBack = 0.42
+    pouchBoost = 0.068 // tailored athletic men's front contour (taut, not ballooned)
+    seatBoost = 0.082  // clean rounded athletic seat
+    backCleft = 0.014
+    // Classic Rio sunga: tall, clean hip side panels so side view shows mostly the hip panel
+    sideFrac = rise === 'high' ? 0.60 : rise === 'low' ? 0.44 : 0.54
+    wCrotch = 0.24
+    frontCutPow = 1.44
+    backCutPow = 1.00
+    centerFrontDip = 0.014
     waistBandDepth = 0.115
-    waistBandPuff = 0.018
+    waistBandPuff = 0.015
   } else {
     const style = cut.bottom || 'classic'
     if (style === 'tie') {
-      yTopFront = 0.26
-      yTopBack = 0.31
+      yTopFront = 0.27
+      yTopBack = 0.32
       yCrotch = -0.54
       rxWaist = 0.71
-      rxHip = 0.79
-      rzFront = 0.43
-      rzBack = 0.55
-      pouchBoost = 0.030
-      seatBoost = 0.128
-      backCleft = 0.022
-      sideFrac = 0.12
-      wCrotch = 0.165
-      frontCutPow = 1.62
-      backCutPow = 1.30
-      centerFrontDip = 0.062
-      waistBandDepth = 0.065
-      waistBandPuff = 0.011
+      rxHip = 0.78
+      rzFront = 0.33
+      rzBack = 0.42
+      pouchBoost = 0.024
+      seatBoost = 0.092
+      backCleft = 0.020
+      sideFrac = 0.18
+      wCrotch = 0.16
+      frontCutPow = 1.65
+      backCutPow = 1.28
+      centerFrontDip = 0.056
+      waistBandDepth = 0.068
+      waistBandPuff = 0.010
     } else if (style === 'highcut') {
-      yTopFront = 0.27
-      yTopBack = 0.33
+      yTopFront = 0.28
+      yTopBack = 0.34
       yCrotch = -0.55
       rxWaist = 0.69
-      rxHip = 0.79
-      rzFront = 0.44
-      rzBack = 0.56
-      pouchBoost = 0.032
-      seatBoost = 0.132
-      backCleft = 0.024
-      sideFrac = 0.16
-      wCrotch = 0.165
-      frontCutPow = 1.85
-      backCutPow = 1.42
-      sideRiseDip = 0.155
-      centerFrontDip = 0.062
-      waistBandDepth = 0.072
-      waistBandPuff = 0.012
+      rxHip = 0.78
+      rzFront = 0.34
+      rzBack = 0.43
+      pouchBoost = 0.026
+      seatBoost = 0.096
+      backCleft = 0.022
+      sideFrac = 0.22
+      wCrotch = 0.16
+      frontCutPow = 1.88
+      backCutPow = 1.40
+      sideRiseDip = 0.15
+      centerFrontDip = 0.058
+      waistBandDepth = 0.074
+      waistBandPuff = 0.011
     } else if (style === 'cheeky') {
-      yTopFront = 0.28
-      yTopBack = 0.33
+      yTopFront = 0.29
+      yTopBack = 0.34
       yCrotch = -0.54
       rxWaist = 0.70
-      rxHip = 0.79
-      rzFront = 0.43
-      rzBack = 0.56
-      pouchBoost = 0.030
-      seatBoost = 0.138
-      backCleft = 0.030
-      sideFrac = 0.17
-      wCrotch = 0.155
-      frontCutPow = 1.55
-      backCutPow = 1.95
-      centerFrontDip = 0.052
-      waistBandDepth = 0.075
+      rxHip = 0.78
+      rzFront = 0.33
+      rzBack = 0.43
+      pouchBoost = 0.024
+      seatBoost = 0.102
+      backCleft = 0.028
+      sideFrac = 0.24
+      wCrotch = 0.15
+      frontCutPow = 1.56
+      backCutPow = 1.92
+      centerFrontDip = 0.048
+      waistBandDepth = 0.076
     } else if (style === 'full') {
       yTopFront = 0.42
       yTopBack = 0.47
       yCrotch = -0.56
       rxWaist = 0.69
-      rxHip = 0.81
-      rzFront = 0.46
-      rzBack = 0.58
-      pouchBoost = 0.036
-      seatBoost = 0.135
-      backCleft = 0.018
-      sideFrac = 0.36
-      wCrotch = 0.20
-      frontCutPow = 1.22
+      rxHip = 0.80
+      rzFront = 0.36
+      rzBack = 0.45
+      pouchBoost = 0.028
+      seatBoost = 0.10
+      backCleft = 0.016
+      sideFrac = 0.42
+      wCrotch = 0.195
+      frontCutPow = 1.24
       backCutPow = 0.88
-      centerFrontDip = 0.026
+      centerFrontDip = 0.024
       waistBandDepth = 0.095
-      waistBandPuff = 0.015
+      waistBandPuff = 0.014
     } else {
       // classic
       yTopFront = 0.31
       yTopBack = 0.36
       yCrotch = -0.55
       rxWaist = 0.70
-      rxHip = 0.80
-      rzFront = 0.44
-      rzBack = 0.56
-      pouchBoost = 0.032
-      seatBoost = 0.132
-      backCleft = 0.022
-      sideFrac = 0.23
-      wCrotch = 0.175
-      frontCutPow = 1.46
-      backCutPow = 1.14
-      centerFrontDip = 0.050
-      waistBandDepth = 0.082
+      rxHip = 0.78
+      rzFront = 0.34
+      rzBack = 0.43
+      pouchBoost = 0.026
+      seatBoost = 0.095
+      backCleft = 0.020
+      sideFrac = 0.30
+      wCrotch = 0.17
+      frontCutPow = 1.48
+      backCutPow = 1.12
+      centerFrontDip = 0.046
+      waistBandDepth = 0.084
     }
   }
 
@@ -165,15 +166,11 @@ export function buildBriefMesh(kind, cut = {}, details = {}, opts = {}) {
   const sLeg = 1 - sideFrac
   const ySideTop = (yTopFront + yTopBack) * 0.5 + sideRiseDip
 
-  // Smooth vertical progression along the body's U-saddle from crotch (s=0) to waist (s=1)
-  // Derivative is 0 at s=0 so the crotch bottom is a full, soft, rounded curve — never a V-point.
   const hCenterFn = (s) => {
     const uCurve = 1 - Math.cos(s * Math.PI * 0.5)
-    const linCurve = Math.pow(s, 1.06)
-    return lerp(uCurve, linCurve, smoothstep(0.0, 0.42, s))
+    const linCurve = Math.pow(s, 1.08)
+    return lerp(uCurve, linCurve, smoothstep(0.0, 0.40, s))
   }
-
-  // Height of the leg-opening apex on the outer hip
   const hLegTop = hCenterFn(sLeg)
 
   const evalPoint = (u01, v01) => {
@@ -184,80 +181,76 @@ export function buildBriefMesh(kind, cut = {}, details = {}, opts = {}) {
     const isFront = v >= 0
     const sign = isFront ? 1 : -1
 
-    // 1. Vertical height h in [0, 1] along the invisible body form
+    // 1. Vertical height h in [0, 1] along the tailored body form
     const hC = hCenterFn(s)
     const tLeg = Math.min(1, s / Math.max(0.001, sLeg))
-    // Smooth leg-arch edge height from crotch (0.025) up to hLegTop, then continuing up the hip side seam
     const hSideEdge = s >= sLeg
       ? lerp(hLegTop, 1.0, (s - sLeg) / Math.max(0.001, 1 - sLeg))
-      : lerp(0.025, hLegTop, smoothstep(0, 1, Math.pow(tLeg, 0.78)))
+      : lerp(0.025, hLegTop, smoothstep(0, 1, Math.pow(tLeg, 0.76)))
     const h = lerp(hC, hSideEdge, Math.pow(absU, 1.65))
 
-    // Waistline contour (subtle sweetheart dip at center front, optional high-cut hip lift)
     const yTopBase = isFront ? yTopFront : yTopBack
-    const waistDip = isFront ? -centerFrontDip * (1 - u * u) : -0.015 * (1 - u * u)
+    const waistDip = isFront ? -centerFrontDip * (1 - u * u) : -0.014 * (1 - u * u)
     const yTopAtU = lerp(yTopBase + waistDip, ySideTop, Math.pow(absU, 2.0))
     const y = lerp(yCrotch, yTopAtU, h)
 
-    // 2. Invisible 3D anatomical pelvis / hip / buttock cross-section at height h
-    // Lateral half-width rx(h): full rounded hips around h = 0.45..0.68, gently tapered at waist
-    const hipSwell = Math.sin(smoothstep(0.10, 1.0, h) * Math.PI) * (isSunga ? 0.018 : 0.048)
+    // 2. Tailored athletic body cross-section (taut stretch fit, never inflated balloon)
+    const hipSwell = Math.sin(smoothstep(0.12, 1.0, h) * Math.PI) * (isSunga ? 0.014 : 0.036)
     const rxBody = lerp(rxHip, rxWaist, smoothstep(0.55, 1.0, h)) + hipSwell
 
-    // Smooth U-saddle front/back depth profile along h:
-    // Full rounded anatomical depth through mid-pelvis & glutes, curving smoothly under to crotch
-    const depthArch = Math.pow(Math.sin(Math.min(1, h) * Math.PI * 0.5), 0.56)
-    // Gentle inward lumbar / lower-abdomen taper right near top waist
-    const waistTaperF = 1 - 0.08 * smoothstep(0.75, 1.0, h)
-    const waistTaperB = 1 - 0.13 * smoothstep(0.72, 1.0, h)
+    // Taut vertical depth arch (0.72 power instead of 0.56 bulging balloon)
+    const depthArch = Math.pow(Math.sin(Math.min(1, h) * Math.PI * 0.5), 0.72)
+    const waistTaperF = 1 - 0.10 * smoothstep(0.72, 1.0, h)
+    const waistTaperB = 1 - 0.14 * smoothstep(0.70, 1.0, h)
 
-    // 3. Smooth wrap angle phi(u, s) around the body form (C-smooth at s = sLeg, zero kink!)
+    // 3. Smooth wrap angle phi(u, s)
     const cutPow = isFront ? frontCutPow : backCutPow
     const legOpenT = smoothstep(0, 1, Math.pow(tLeg, cutPow))
     const phiCrotch = Math.asin(Math.min(0.85, wCrotch / Math.max(0.25, rxBody)))
     const phiSpan = lerp(phiCrotch, Math.PI * 0.5, legOpenT)
     const localPhi = u * phiSpan
 
-    // Soft superellipse rounding (p ~ 1.88) so hips look organic & body-shaped, not boxy or pointy
     const sinP = Math.sin(localPhi)
     const cosP = Math.cos(localPhi)
-    const superBoost = 1 + 0.055 * Math.pow(Math.sin(2 * Math.abs(localPhi)), 2)
+    const superBoost = 1 + 0.035 * Math.pow(Math.sin(2 * Math.abs(localPhi)), 2)
 
-    // Anatomical front contour (rounded lower pelvis + men's front volume)
     const frontContour = pouchBoost
-      * Math.sin(Math.pow(h, 0.78) * Math.PI)
-      * Math.exp(-Math.pow(localPhi / 0.62, 2))
+      * Math.sin(Math.pow(h, 0.80) * Math.PI)
+      * Math.exp(-Math.pow(localPhi / 0.56, 2))
 
-    // Anatomical back contour (full rounded twin-cheek glutes + subtle center-back cleft)
-    const gluteBell = Math.sin(Math.pow(Math.min(1, h * 1.06), 0.76) * Math.PI)
-    const cheekShape = 0.58 + 0.42 * Math.cos(localPhi * 1.15)
+    const gluteBell = Math.sin(Math.pow(Math.min(1, h * 1.05), 0.80) * Math.PI)
+    const cheekShape = 0.60 + 0.40 * Math.cos(localPhi * 1.15)
     const backContour = seatBoost * gluteBell * cheekShape
     const cleftDip = -backCleft
       * Math.exp(-Math.pow(localPhi / 0.20, 2))
       * Math.sin(h * Math.PI)
 
-    // 4. Swimwear fabric details: doubled waistband, tucked elastic leg binding, subtle Lycra tension folds
+    // 4. Realistic swimwear fabric details: waistband channel, elastic leg binding, micro-tension folds
     const distFromTop = 1 - s
     const bandPuff = distFromTop < waistBandDepth
       ? waistBandPuff * Math.sin((distFromTop / waistBandDepth) * Math.PI)
       : 0
-    const bandGroove = -0.0055 * Math.exp(-Math.pow((distFromTop - waistBandDepth) / 0.016, 2))
+    const bandGroove = -0.0075 * Math.exp(-Math.pow((distFromTop - waistBandDepth) / 0.015, 2))
 
-    // Elastic leg-opening binding: slight bead + gentle inward hug toward the invisible thigh
     const inLegZone = 1 - smoothstep(sLeg * 0.94, Math.min(1, sLeg * 1.06), s)
-    const edgeProx = Math.exp(-Math.pow((1 - absU) / 0.065, 2))
-    const legRimPuff = inLegZone * 0.006 * edgeProx * smoothstep(0.04, 0.22, s)
-    const thighHug = -inLegZone * 0.014 * Math.pow(absU, 4.0) * Math.sin(tLeg * Math.PI)
+    const edgeProx = Math.exp(-Math.pow((1 - absU) / 0.07, 2))
+    const legRimPuff = inLegZone * 0.008 * edgeProx * smoothstep(0.04, 0.20, s)
+    const legGroove = -inLegZone * 0.0055 * Math.exp(-Math.pow((1 - absU - 0.06) / 0.022, 2)) * smoothstep(0.05, 0.22, s)
+    const thighHug = -inLegZone * 0.016 * Math.pow(absU, 4.0) * Math.sin(tLeg * Math.PI)
 
-    // Subtle organic Lycra stretch folds radiating softly from hips & side seams
-    const tensionFold = (
-      0.0042 * Math.sin(h * Math.PI * 6.5 + absU * 1.8) +
-      0.0024 * Math.cos(localPhi * 4.0 + h * 3.0)
-    ) * Math.sin(h * Math.PI) * (0.3 + 0.7 * absU)
+    // Subtle organic Lycra tension folds radiating from elastic leg openings and waistband
+    const legTensionRipple = inLegZone * 0.0052
+      * Math.sin(tLeg * Math.PI * 11.0 + (isFront ? 0.4 : 1.7))
+      * Math.exp(-Math.pow((1 - absU) / 0.22, 2))
+      * Math.sin(tLeg * Math.PI)
+    const waistTensionRipple = 0.0038
+      * Math.sin(localPhi * 9.0 + h * 4.0)
+      * Math.exp(-Math.pow(distFromTop / 0.20, 2))
+    const bodyDrape = 0.0045 * Math.sin(h * Math.PI * 5.5 + absU * 2.1) * Math.sin(h * Math.PI) * (0.35 + 0.65 * absU)
 
-    const radialDetail = bandPuff + bandGroove + legRimPuff + thighHug + tensionFold
+    const radialDetail = bandPuff + bandGroove + legRimPuff + legGroove + thighHug
+      + legTensionRipple + waistTensionRipple + bodyDrape
 
-    // Smoothly blend crotch width at s=0 into full body rxBody
     const xBody = (rxBody * superBoost + radialDetail * 0.65) * sinP
     const xCrotchFlat = u * wCrotch
     const x = lerp(xCrotchFlat, xBody, smoothstep(0.0, 0.22, s))
@@ -271,30 +264,24 @@ export function buildBriefMesh(kind, cut = {}, details = {}, opts = {}) {
   }
 
   const surf = buildThickSurface(nu, nv, evalPoint, {
-    thickness: isSunga ? 0.022 : 0.018,
+    thickness: isSunga ? 0.020 : 0.017,
     closedU: false,
     closedV: false,
     flipNormals: false,
     openEdges: { u0: true, u1: true, v0: true, v1: true },
   })
 
-  // Recessed mid-sagittal interior lining curtain (strictly on the center x=0 plane inside the lower cavity):
-  // Completely invisible from front, 3/4, and back, while giving the dead-on 90-degree side view
-  // a natural softly shaded interior fabric lining instead of a see-through background hole.
+  // Recessed mid-sagittal shadowed interior lining curtain (x=0, strictly inside lower cavity)
   const sepSegs = 28
   const sepPos = []
   const sepIdx = []
-  // Center reference point inside the lower cavity
-  // Fan center sits at the top of the leg arch (strictly below the waist opening so never visible from top/front)
-  const yApex = lerp(yCrotch, ySideTop, Math.min(0.92, hLegTop + 0.08))
+  const yApex = lerp(yCrotch, ySideTop, Math.min(0.78, hLegTop + 0.02))
   sepPos.push(0, yApex, 0)
-  const spanV = Math.min(0.47, sLeg * 0.5 + 0.14)
+  const spanV = Math.min(0.44, sLeg * 0.5 + 0.08)
   for (let k = 0; k <= sepSegs; k++) {
-    // Trace the full inner center-sagittal profile from upper back -> seat -> crotch -> front pelvis -> upper front
     const v01 = lerp(0.5 - spanV, 0.5 + spanV, k / sepSegs)
     const pt = evalPoint(0.5, v01)
-    // Inset slightly inside the outer shell so it never pokes through any surface
-    sepPos.push(0, Math.min(yApex, lerp(yApex, pt[1], 0.94)), pt[2] * 0.94)
+    sepPos.push(0, Math.min(yApex, lerp(yApex, pt[1], 0.90)), pt[2] * 0.84)
   }
   for (let k = 1; k <= sepSegs; k++) {
     sepIdx.push(0, k, k + 1)
@@ -304,7 +291,47 @@ export function buildBriefMesh(kind, cut = {}, details = {}, opts = {}) {
   shadowLinerGeo.setIndex(sepIdx)
   shadowLinerGeo.computeVertexNormals()
 
-  // Anchor points for drawcord, hip ties, and initials
+  // Explicit 3D swimwear construction seam & elastic-binding paths (flush with outer surface)
+  const sampleOut = (u01, v01, outBump = 0.004) => {
+    const p = evalPoint(u01, v01)
+    const len = Math.hypot(p[0], p[2]) || 1
+    return [p[0] + (p[0] / len) * outBump, p[1], p[2] + (p[2] / len) * outBump]
+  }
+
+  // 1. Left & right leg-opening elastic binding trim
+  const legBindings = []
+  for (const uEdge of [0.006, 0.994]) {
+    const pts = []
+    const steps = 28
+    for (let k = 0; k <= steps; k++) {
+      const v01 = lerp(0.5 - sLeg * 0.5, 0.5 + sLeg * 0.5, k / steps)
+      pts.push(sampleOut(uEdge, v01, 0.005))
+    }
+    legBindings.push(pts)
+  }
+
+  // 2. Waistband topstitch seam (360-degree front + back)
+  const waistSeams = []
+  const vBandF = 0.5 + (1 - waistBandDepth) * 0.5
+  const vBandB = 0.5 - (1 - waistBandDepth) * 0.5
+  const bandPts = []
+  for (let k = 0; k <= 24; k++) bandPts.push(sampleOut(k / 24, vBandF, 0.004))
+  for (let k = 24; k >= 0; k--) bandPts.push(sampleOut(k / 24, vBandB, 0.004))
+  waistSeams.push(bandPts)
+
+  // 3. Side hip vertical seams (along solid hip panel)
+  const sideSeams = []
+  if (sideFrac > 0.16) {
+    for (const uSide of [0.0, 1.0]) {
+      const pts = []
+      for (let k = 0; k <= 10; k++) {
+        const sVal = lerp(sLeg, 0.995, k / 10)
+        pts.push(sampleOut(uSide, 0.5 + sVal * 0.5, 0.004))
+      }
+      sideSeams.push(pts)
+    }
+  }
+
   const hipRight = evalPoint(1, 1 - sideFrac * 0.42)
   const hipLeft = evalPoint(0, 1 - sideFrac * 0.42)
   const frontCenterWaist = evalPoint(0.5, 0.945)
@@ -314,6 +341,11 @@ export function buildBriefMesh(kind, cut = {}, details = {}, opts = {}) {
     outerGeo: surf.outerGeo,
     innerGeo: surf.innerGeo,
     shadowLinerGeo,
+    seamPaths: {
+      legBindings,
+      waistSeams,
+      sideSeams,
+    },
     anchors: {
       hipLeft,
       hipRight,
