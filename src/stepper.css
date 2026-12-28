@@ -2133,7 +2133,6 @@
 
 .stepper.is-neutral-backdrop .stepper-backdrop-pattern {
   opacity: 0;
-  background-image: none !important;
 }
 
 /* Once chosen: the selected pattern is clearly visible on every later step. */
@@ -2164,5 +2163,75 @@
   .stepper.has-chosen-pattern .stepper-backdrop-pattern.has-pattern {
     opacity: 0.3;
     background-size: 320px auto;
+  }
+}
+
+/* ---------- Crossfade when the wizard backdrop pattern appears, changes, or clears ---------- */
+/* The group carries the settled strength and multiply blend; each layer fades 0 <-> 1 inside it,
+   so an outgoing pattern dissolves into the incoming one (or into cream) without darkening. */
+@keyframes stepper-backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stepper-backdrop-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.stepper-backdrop-patterns {
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern {
+  opacity: 0;
+  mix-blend-mode: normal;
+  background-size: 460px auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-in {
+  animation: stepper-backdrop-fade-in 650ms var(--ease) both;
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-settled {
+  opacity: 1;
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-out {
+  animation: stepper-backdrop-fade-out 650ms var(--ease) both;
+}
+
+@media (max-width: 760px) {
+  .stepper-backdrop-patterns {
+    opacity: 0.3;
+  }
+
+  .stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern {
+    background-size: 320px auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-in,
+  .stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-out {
+    animation: none;
+  }
+
+  .stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-in {
+    opacity: 1;
   }
 }

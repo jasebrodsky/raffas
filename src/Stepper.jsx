@@ -124,6 +124,68 @@ function loadDraft() {
   return draft
 }
 
+const BACKDROP_FADE_MS = 650
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Crossfading pattern layers for the wizard backdrop.
+// `image` is the chosen pattern's image, or null while no pattern is chosen (plain cream).
+// When it changes, the outgoing layer fades out while the incoming one fades in.
+// The fades are CSS animations that start as soon as a layer is inserted or marked leaving,
+// so both run together even if the main thread is busy.
+// Layers live inside .stepper-backdrop-patterns, which carries the settled opacity and
+// multiply blend, so the two patterns dissolve into each other instead of stacking darker.
+function PatternBackdrop({ image }) {
+  const idRef = useRef(0)
+  const [layers, setLayers] = useState(() =>
+    image ? [{ id: 0, image, phase: prefersReducedMotion() ? 'settled' : 'in' }] : [],
+  )
+  const currentRef = useRef(image)
+
+  useEffect(() => {
+    if (currentRef.current === image) return
+    currentRef.current = image
+    const reduce = prefersReducedMotion()
+    setLayers((prev) => {
+      const outgoing = reduce
+        ? []
+        : prev.filter((l) => l.phase !== 'out').map((l) => ({ ...l, phase: 'out' }))
+      if (!image) return outgoing
+      idRef.current += 1
+      return [...outgoing, { id: idRef.current, image, phase: reduce ? 'settled' : 'in' }]
+    })
+  }, [image])
+
+  // Once a fade-in ends, settle the layer; once a fade-out ends, drop the layer.
+  const animating = layers.some((l) => l.phase === 'in' || l.phase === 'out')
+  useEffect(() => {
+    if (!animating) return
+    const t = setTimeout(() => {
+      setLayers((prev) =>
+        prev
+          .filter((l) => l.phase !== 'out')
+          .map((l) => (l.phase === 'in' ? { ...l, phase: 'settled' } : l)),
+      )
+    }, BACKDROP_FADE_MS + 80)
+    return () => clearTimeout(t)
+  }, [animating, layers])
+
+  return (
+    <div className={`stepper-backdrop-patterns${layers.length ? ' is-visible' : ''}`}>
+      {layers.map((l) => (
+        <div
+          key={l.id}
+          className={`stepper-backdrop-pattern has-pattern is-${l.phase}`}
+          style={{ backgroundImage: `url(${l.image})` }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function Stepper() {
   const { t, lang } = useI18n()
   const s = t.stepper
@@ -305,10 +367,7 @@ export default function Stepper() {
       {/* Immersive atmospheric backdrop that shifts smoothly with the chosen Rio pattern */}
       <div className="stepper-backdrop" aria-hidden="true">
         <div className="stepper-backdrop-wash" />
-        <div
-          className={`stepper-backdrop-pattern${d.printChosen && mood.patternImage ? ' has-pattern' : ''}`}
-          style={d.printChosen && mood.patternImage ? { backgroundImage: `url(${mood.patternImage})` } : undefined}
-        />
+        <PatternBackdrop image={d.printChosen && mood.patternImage ? mood.patternImage : null} />
         <div className="stepper-backdrop-vignette" />
       </div>
 
