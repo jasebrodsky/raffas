@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { stepLinks, colorways, rioImages } from './data'
+import { piecePrices, beachSets } from './pricing'
 import { prints } from './stepperData'
-import { useI18n } from './i18n'
+import { useI18n, format } from './i18n'
 import { Photo, Reveal, Pt } from './ui'
 
 const rioPrints = prints.filter((p) => p.image)
@@ -113,6 +114,10 @@ export default function Home() {
                   <dd>{h.pieces.cards.bikini.customize}</dd>
                 </div>
               </dl>
+              <p className="design-card-price">
+                <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
+                <span className="design-card-price-value">{piecePrices.bikini}</span>
+              </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
           </Reveal>
@@ -147,6 +152,10 @@ export default function Home() {
                   <dd>{h.pieces.cards.sunga.customize}</dd>
                 </div>
               </dl>
+              <p className="design-card-price">
+                <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
+                <span className="design-card-price-value">{piecePrices.sunga}</span>
+              </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
           </Reveal>
@@ -173,6 +182,10 @@ export default function Home() {
                   <dd>{h.pieces.cards.shorts.customize}</dd>
                 </div>
               </dl>
+              <p className="design-card-price">
+                <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
+                <span className="design-card-price-value">{piecePrices.shorts}</span>
+              </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
           </Reveal>
@@ -205,6 +218,10 @@ export default function Home() {
                   <dd>{h.pieces.cards.canga.customize}</dd>
                 </div>
               </dl>
+              <p className="design-card-price">
+                <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
+                <span className="design-card-price-value">{piecePrices.canga}</span>
+              </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
           </Reveal>
@@ -234,6 +251,45 @@ export default function Home() {
             {h.pieces.designNote}
           </Reveal>
         </div>
+      </section>
+
+
+      {/* Beach sets — concept pricing */}
+      <section className="beach-sets" id="conjuntos" aria-labelledby="beach-sets-title">
+        <div className="section-intro">
+          <Reveal as="p" className="eyebrow">
+            {h.packages.eyebrow}
+          </Reveal>
+          <Reveal as="h2" className="headline-pair" delay={80} id="beach-sets-title">
+            {h.packages.titleLine1}
+            <em>{h.packages.titleLine2}</em>
+          </Reveal>
+          <Reveal as="p" className="beach-sets-lede" delay={120}>
+            {h.packages.lede}
+          </Reveal>
+        </div>
+        <ul className="beach-sets-grid">
+          {beachSets.map((set, i) => (
+            <Reveal as="li" className="beach-set" delay={i * 60} key={set.id}>
+              <h3 lang="pt-BR">{set.pieces.join(' + ')}</h3>
+              <dl className="beach-set-prices">
+                <div className="beach-set-separate">
+                  <dt>{h.packages.separately}</dt>
+                  <dd><s>{set.separate}</s></dd>
+                </div>
+                <div className="beach-set-price">
+                  <dt>{h.packages.setPrice}</dt>
+                  <dd>{set.set}</dd>
+                </div>
+              </dl>
+              <p className="beach-set-save">{format(h.packages.save, { amount: set.save })}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal className="beach-sets-foot">
+          <p className="beach-sets-note">{h.packages.note}</p>
+          <a className="btn btn-primary" href="#/design">{h.packages.cta}</a>
+        </Reveal>
       </section>
 
       {/* Arpoador sunset pattern band */}
@@ -499,7 +555,10 @@ export default function Home() {
               </div>
               <div>
                 <dt>{h.visit.facts.priceLabel}</dt>
-                <dd>{h.visit.facts.priceValue}</dd>
+                <dd>
+                  {h.visit.facts.priceValue}{' '}
+                  <a className="visit-price-link" href="#conjuntos">{h.visit.facts.priceLink}</a>
+                </dd>
               </div>
             </Reveal>
 

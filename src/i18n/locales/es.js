@@ -1,6 +1,6 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — Una experiencia de moda playa a medida con una diseñadora de Río",
+    homeTitle: "Raffa's — Una experiencia de moda de playa a medida con una diseñadora de Río",
     designTitle: "Diseña el tuyo · Raffa's",
   },
   header: {
@@ -40,9 +40,9 @@ export default {
       ariaLabel: 'Introducción',
       badge: 'Vista previa concepto',
       eyebrow: "Raffa’s · Made in Rio · Río de Janeiro",
-      titleLine1: 'Una experiencia de moda playa',
+      titleLine1: 'Una experiencia de moda de playa',
       titleLine2: 'a tu medida.',
-      lede: 'Una experiencia de moda playa a medida con una diseñadora local de Río y una prueba personalizada para el mejor calce. Diseñar online es la forma más fácil de empezar: elige un Biquíni, Sunga, Shorts de banho o Canga, escoge un estampado original de Río y termina los accesorios en vivo.',
+      lede: 'Una experiencia de moda de playa a medida con una diseñadora local de Río y una prueba personalizada para el mejor calce. Diseñar online es la forma más fácil de empezar: elige un Biquíni, Sunga, Shorts de banho o Canga, escoge un estampado original de Río y termina los accesorios en vivo.',
       madeInRioLine: 'Cada pieza es Feito no Rio — diseñada y terminada en Río, nunca sacada de un perchero genérico.',
       ctaDesign: 'Diseña el tuyo online',
       ctaPieces: 'Elige tu pieza',
@@ -69,6 +69,7 @@ export default {
       oneSizeLabel: 'Talla única',
       customizeLabel: 'Personaliza',
       cardCta: 'Diseñar esta pieza →',
+      conceptPriceLabel: 'Precio concepto',
       cards: {
         bikini: {
           cut: 'Top triángulo clásico de Río con parte inferior brasileña de lazos.',
@@ -204,7 +205,7 @@ export default {
       role: 'Diseñadora de moda carioca',
       bio1: 'Raffaela “Raffa” Sanches es diseñadora de moda de Recreio dos Bandeirantes, Río de Janeiro.',
       bio2: 'Se formó en Diseño de Moda en SENAI CETIQT, en Río. Su proyecto de graduación, Dominando Formas, exploró los estampados localizados.',
-      bio3: 'Como diseñadora de la marca carioca Peepou, trabaja en colecciones, estampados y prendas. También cocreó JOMO, una línea de moda playa.',
+      bio3: 'Como diseñadora de la marca carioca Peepou, trabaja en colecciones, estampados y prendas. También cocreó JOMO, una línea de moda de playa.',
       madeInRioNote: 'Made in Rio empieza aquí — de la mano de una diseñadora local que vive la playa y la ciudad cada día.',
     },
     rio: {
@@ -232,12 +233,24 @@ export default {
         takeHomeLabel: 'Te llevas',
         takeHomeValue: 'Biquíni, Sunga, Shorts de banho o Canga — Feito no Rio con tu estampado y bordado',
         priceLabel: 'Precio',
-        priceValue: 'Se anunciará antes de abrir el servicio',
+        priceValue: 'Precios concepto: Canga R$240 · Sunga R$340 · Shorts de banho R$380 · Biquíni R$420. Conjuntos de playa desde R$520.',
+        priceLink: 'Ver conjuntos de playa →',
       },
       ctaDesign: 'Diseña el tuyo online',
       ctaFittingSoon: 'Prueba con Raffa pronto',
       conceptNote: 'Sitio concepto. Todavía no es posible reservar ni finalizar pedidos aquí.',
       mediaCaption: 'Ipanema, un día de sol.',
+    },
+    packages: {
+      eyebrow: 'Conjuntos de playa',
+      titleLine1: 'Todo el día de playa,',
+      titleLine2: 'en conjunto.',
+      lede: 'Combina una pieza con una Canga, o arma un conjunto para dos. Los conjuntos de playa cuestan menos que las piezas compradas por separado.',
+      separately: 'Compradas por separado',
+      setPrice: 'Precio del conjunto',
+      save: 'Ahorra {amount}',
+      note: 'Precios concepto en reales brasileños. Esta es una vista previa del concepto y el pago aún no está abierto.',
+      cta: 'Diseña el tuyo →',
     },
   },
   stepper: {
@@ -408,6 +421,7 @@ export default {
         embroidery: 'Bordado',
         size: 'Talla',
         receive: 'Entrega',
+        conceptPrice: 'Precio concepto',
       },
       madeInRioNote: 'Feito no Rio — terminado en Río según tus elecciones.',
       disclaimer: 'Vista previa concepto — todavía no se envía ningún pago ni mensaje.',

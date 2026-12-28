@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
+import { piecePrices } from './pricing'
 import {
   accessoryGroups,
   embroideryPresets,
@@ -515,6 +516,12 @@ export default function Stepper() {
                         <dt>{s.summary.labels.size}</dt>
                         <dd>{sizeSummary({ ...d, piece: previewPiece }, t)}</dd>
                       </div>
+                      {piece && piecePrices[piece] && (
+                        <div className="finish-summary-price">
+                          <dt>{s.summary.labels.conceptPrice}</dt>
+                          <dd>{piecePrices[piece]}</dd>
+                        </div>
+                      )}
                       <div>
                         <dt>{s.summary.labels.receive}</dt>
                         <dd>{receiveText}</dd>
@@ -855,6 +862,12 @@ export default function Stepper() {
                             <dt>{s.summary.labels.size}</dt>
                             <dd>{sizeSummary({ ...d, piece: previewPiece }, t)}</dd>
                           </div>
+                          {piece && piecePrices[piece] && (
+                            <div className="finish-summary-price">
+                              <dt>{s.summary.labels.conceptPrice}</dt>
+                              <dd>{piecePrices[piece]}</dd>
+                            </div>
+                          )}
                         </dl>
 
                         <p className="finish-made-in-rio">{s.summary.madeInRioNote}</p>

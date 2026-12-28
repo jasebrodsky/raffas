@@ -1,6 +1,6 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — Ein maßgeschneidertes Beachwear-Erlebnis mit einer Designerin aus Rio",
+    homeTitle: "Raffa's — Ein Beachwear-Erlebnis nach Maß mit einer Designerin aus Rio",
     designTitle: "Gestalte deins · Raffa's",
   },
   header: {
@@ -40,9 +40,9 @@ export default {
       ariaLabel: 'Einleitung',
       badge: 'Konzeptvorschau',
       eyebrow: "Raffa’s · Made in Rio · Rio de Janeiro",
-      titleLine1: 'Ein maßgeschneidertes',
-      titleLine2: 'Beachwear-Erlebnis.',
-      lede: 'Ein maßgeschneidertes Beachwear-Erlebnis mit einer lokalen Designerin aus Rio und einer persönlichen Anprobe für die beste Passform. Online zu gestalten ist der einfache Einstieg: Wähle Biquíni, Sunga, Shorts de banho oder Canga, suche dir ein originales Rio-Muster aus und veredle die Accessoires live.',
+      titleLine1: 'Ein Beachwear-Erlebnis',
+      titleLine2: 'nach Maß.',
+      lede: 'Ein Beachwear-Erlebnis nach Maß mit einer lokalen Designerin aus Rio und einer persönlichen Anprobe für die beste Passform. Online zu gestalten ist der einfache Einstieg: Wähle Biquíni, Sunga, Shorts de banho oder Canga, suche dir ein originales Rio-Muster aus und veredle die Accessoires live.',
       madeInRioLine: 'Jedes Stück ist Feito no Rio — in Rio entworfen und vollendet, nie von der Stange.',
       ctaDesign: 'Online gestalten',
       ctaPieces: 'Stück wählen',
@@ -69,6 +69,7 @@ export default {
       oneSizeLabel: 'Einheitsgröße',
       customizeLabel: 'Gestalten',
       cardCta: 'Dieses Stück gestalten →',
+      conceptPriceLabel: 'Konzeptpreis',
       cards: {
         bikini: {
           cut: 'Klassisches Rio-Triangel-Top mit brasilianischem Schnür-Slip.',
@@ -232,12 +233,24 @@ export default {
         takeHomeLabel: 'Du nimmst mit',
         takeHomeValue: 'Biquíni, Sunga, Shorts de banho oder Canga — Feito no Rio mit deinem Muster & Stickerei',
         priceLabel: 'Preis',
-        priceValue: 'Wird vor dem Start bekannt gegeben',
+        priceValue: 'Konzeptpreise: Canga R$240 · Sunga R$340 · Shorts de banho R$380 · Biquíni R$420. Strand-Sets ab R$520.',
+        priceLink: 'Strand-Sets ansehen →',
       },
       ctaDesign: 'Online gestalten',
       ctaFittingSoon: 'Anprobe mit Raffa bald',
       conceptNote: 'Konzeptseite. Buchungen und Bestellungen sind hier noch nicht möglich.',
       mediaCaption: 'Ipanema an einem sonnigen Tag.',
+    },
+    packages: {
+      eyebrow: 'Strand-Sets',
+      titleLine1: 'Der ganze Strandtag,',
+      titleLine2: 'als Set.',
+      lede: 'Kombiniere ein Stück mit einer Canga oder stelle ein Set für zwei zusammen. Strand-Sets kosten weniger als die einzeln gekauften Stücke.',
+      separately: 'Einzeln gekauft',
+      setPrice: 'Setpreis',
+      save: 'Spare {amount}',
+      note: 'Konzeptpreise in brasilianischen Real. Dies ist eine Konzeptvorschau, und der Checkout ist noch nicht geöffnet.',
+      cta: 'Gestalte deins →',
     },
   },
   stepper: {
@@ -408,6 +421,7 @@ export default {
         embroidery: 'Stickerei',
         size: 'Größe',
         receive: 'Übergabe',
+        conceptPrice: 'Konzeptpreis',
       },
       madeInRioNote: 'Feito no Rio — nach deinen Wünschen in Rio vollendet.',
       disclaimer: 'Konzeptvorschau — es wird noch keine Zahlung oder Nachricht gesendet.',
