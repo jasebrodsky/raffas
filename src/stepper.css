@@ -1581,6 +1581,13 @@
   display: block;
 }
 
+/* The Pixi canvas sits inside the host div; object-fit must be on the canvas itself
+   so it is cropped (not stretched) like the SVG accessory overlay on square stages. */
+.photo-customizer-canvas canvas {
+  object-fit: cover;
+  object-position: center;
+}
+
 .photo-customizer-meta {
   display: flex;
   flex-wrap: wrap;

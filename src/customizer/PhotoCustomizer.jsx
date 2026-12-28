@@ -20,18 +20,26 @@ const DISP_SCALE = {
   canga: 16,
 }
 
-// Zoom targets on the Accessories step (origin in %, scale factor)
+// Zoom targets on the Accessories step.
+// Single-garment pieces use origin (% of the stage) + scale.
+// The bikini is photographed as two separate pieces with a gap between them, so its
+// targets are frames in image coordinates (0–1 of the 900×1200 photo). Each frame is
+// fitted to the stage aspect so the close-up never slices the other piece.
 const ZOOM_TARGETS = {
   bikini: {
-    default: { origin: '50% 57%', scale: 1.58, label: 'Metal & amarrações · Hardware & ties' },
-    hardware: { origin: '50% 52%', scale: 1.62, label: 'Metal · Hardware' },
-    tieAccent: { origin: '14% 68%', scale: 2.15, label: 'Pontas · Tie ends' },
-    embroidery: { origin: '34% 63%', scale: 2.0, label: 'Bordado · Embroidery' },
+    // Left hip: tie bow, slider ring and tie ends — all on the bottom piece
+    default: { frame: { x0: 0.05, y0: 0.505, x1: 0.5, y1: 0.8 }, minY: 0.5, label: 'Amarrações · Hip ties' },
+    tieAccent: { frame: { x0: 0.05, y0: 0.505, x1: 0.5, y1: 0.8 }, minY: 0.5, label: 'Pontas · Tie ends' },
+    // Top piece: strap rings and center clasp
+    hardware: { frame: { x0: 0.25, y0: 0.12, x1: 0.75, y1: 0.5 }, maxY: 0.515, label: 'Metal · Hardware' },
+    // Waistband of the bottom, where the embroidery sits
+    embroidery: { frame: { x0: 0.1, y0: 0.505, x1: 0.64, y1: 0.8 }, minY: 0.5, label: 'Bordado · Embroidery' },
   },
   sunga: {
-    default: { origin: '50% 37%', scale: 1.92, label: 'Cintura & ponteiras · Waistband & tips' },
-    hardware: { origin: '50% 37%', scale: 1.92, label: 'Cordão & ponteiras · Drawcord & tips' },
-    embroidery: { origin: '70% 38%', scale: 2.05, label: 'Bordado · Embroidery' },
+    // Image-space frames, with headroom above the waistband so the drawcord sits below the zoom buttons
+    default: { frame: { x0: 0.24, y0: 0.15, x1: 0.76, y1: 0.66 }, label: 'Cintura & ponteiras · Waistband & tips' },
+    hardware: { frame: { x0: 0.24, y0: 0.15, x1: 0.76, y1: 0.66 }, label: 'Cordão & ponteiras · Drawcord & tips' },
+    embroidery: { frame: { x0: 0.42, y0: 0.15, x1: 0.92, y1: 0.62 }, label: 'Bordado · Embroidery' },
   },
   shorts: {
     default: { origin: '53% 34%', scale: 1.95, label: 'Cordão & bolso · Drawstring & pocket' },
@@ -44,6 +52,111 @@ const ZOOM_TARGETS = {
     edge: { origin: '50% 91%', scale: 1.85, label: 'Acabamento da borda · Edge trim' },
     embroidery: { origin: '68% 85%', scale: 2.0, label: 'Bordado · Embroidery' },
   },
+}
+
+const IMAGE_ASPECT = STAGE_W / STAGE_H
+
+// Map an image-space frame onto the zoom layer.
+// The canvas/overlay fill the layer with object-fit: cover, so a stage whose aspect
+// differs from the photo crops the photo symmetrically before any zoom is applied.
+function frameTransform(frame, stageAspect, activeBounds) {
+  const A = stageAspect || IMAGE_ASPECT
+  let cropX = 0
+  let cropY = 0
+  let visW = 1
+  let visH = 1
+  if (A > IMAGE_ASPECT) {
+    visH = IMAGE_ASPECT / A
+    cropY = (1 - visH) / 2
+  } else if (A < IMAGE_ASPECT) {
+    visW = A / IMAGE_ASPECT
+    cropX = (1 - visW) / 2
+  }
+
+  // Frame → layer coordinates
+  let lx0 = (frame.x0 - cropX) / visW
+  let lx1 = (frame.x1 - cropX) / visW
+  let ly0 = (frame.y0 - cropY) / visH
+  let ly1 = (frame.y1 - cropY) / visH
+
+  // Expand the frame (never shrink it) so it matches the layer's own aspect ratio
+  let w = lx1 - lx0
+  let h = ly1 - ly0
+  if (w > h) {
+    const grow = (w - h) / 2
+    ly0 -= grow
+    ly1 += grow
+    h = w
+  } else if (h > w) {
+    const grow = (h - w) / 2
+    lx0 -= grow
+    lx1 += grow
+    w = h
+  }
+
+  // Never zoom out past the full layer
+  if (w > 1) {
+    const c = (lx0 + lx1) / 2
+    lx0 = c - 0.5
+    lx1 = c + 0.5
+    w = 1
+  }
+  if (h > 1) {
+    const c = (ly0 + ly1) / 2
+    ly0 = c - 0.5
+    ly1 = c + 0.5
+  }
+
+  // Keep the window inside the layer so no empty edges appear
+  if (lx0 < 0) {
+    lx1 -= lx0
+    lx0 = 0
+  }
+  if (lx1 > 1) {
+    lx0 -= lx1 - 1
+    lx1 = 1
+  }
+  if (ly0 < 0) {
+    ly1 -= ly0
+    ly0 = 0
+  }
+  if (ly1 > 1) {
+    ly0 -= ly1 - 1
+    ly1 = 1
+  }
+  lx0 = Math.max(0, lx0)
+  ly0 = Math.max(0, ly0)
+
+  // Keep the window on one bikini piece: shift it back inside the allowed image band
+  if (activeBounds) {
+    const toLayerY = (iy) => (iy - cropY) / visH
+    if (activeBounds.minY != null) {
+      const minL = toLayerY(activeBounds.minY)
+      if (ly0 < minL) {
+        const d = minL - ly0
+        ly0 += d
+        ly1 += d
+      }
+    }
+    if (activeBounds.maxY != null) {
+      const maxL = toLayerY(activeBounds.maxY)
+      if (ly1 > maxL) {
+        const d = ly1 - maxL
+        ly0 -= d
+        ly1 -= d
+      }
+    }
+    if (ly0 < 0) {
+      ly1 -= ly0
+      ly0 = 0
+    }
+  }
+
+  const scale = 1 / Math.max(0.05, lx1 - lx0)
+  return {
+    transformOrigin: '0 0',
+    transform: 'translate(' + (-lx0 * scale * 100).toFixed(3) + '%, ' + (-ly0 * scale * 100).toFixed(3) + '%) scale(' + scale.toFixed(4) + ')',
+  }
 }
 
 const textureCache = new Map()
@@ -635,6 +748,8 @@ export default function PhotoCustomizer({
   onToggleZoom,
 }) {
   const hostRef = useRef(null)
+  const stageRef = useRef(null)
+  const [stageAspect, setStageAspect] = useState(IMAGE_ASPECT)
   const appRef = useRef(null)
   const renderSeq = useRef(0)
   const uid = useId().replace(/:/g, '')
@@ -649,6 +764,20 @@ export default function PhotoCustomizer({
 
   const pieceZooms = ZOOM_TARGETS[piece] || ZOOM_TARGETS.bikini
   const activeZoom = (focusGroup && pieceZooms[focusGroup]) || pieceZooms.default
+
+  // Track the stage aspect so image-space frames stay correct on square mobile stages
+  useEffect(() => {
+    const el = stageRef.current
+    if (!el) return
+    const update = () => {
+      const r = el.getBoundingClientRect()
+      if (r.width > 0 && r.height > 0) setStageAspect(r.width / r.height)
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   // Initialize PixiJS Application once
   useEffect(() => {
@@ -810,15 +939,17 @@ export default function PhotoCustomizer({
     })
   }, [ready, piece, printId, printObj])
 
-  const zoomLayerStyle = zoomed
-    ? {
-        transformOrigin: activeZoom.origin,
-        transform: `scale(${activeZoom.scale})`,
-      }
-    : {
-        transformOrigin: activeZoom.origin,
-        transform: 'scale(1)',
-      }
+  let zoomLayerStyle
+  if (activeZoom.frame) {
+    zoomLayerStyle = zoomed
+      ? frameTransform(activeZoom.frame, stageAspect, activeZoom)
+      : { transformOrigin: '0 0', transform: 'translate(0%, 0%) scale(1)' }
+  } else {
+    zoomLayerStyle = {
+      transformOrigin: activeZoom.origin,
+      transform: 'scale(' + (zoomed ? activeZoom.scale : 1) + ')',
+    }
+  }
 
   const caption = `${pieceObj.pt} · ${printObj.pt}`
 
@@ -828,7 +959,7 @@ export default function PhotoCustomizer({
       role="img"
       aria-label={`Prévia: ${caption}`}
     >
-      <div className="photo-customizer-stage">
+      <div className="photo-customizer-stage" ref={stageRef}>
         <div className="photo-customizer-zoom-layer" style={zoomLayerStyle}>
           {fallback ? (
             <img
