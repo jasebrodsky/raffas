@@ -1,60 +1,67 @@
 export const navLinks = [
+  { href: '#estampas', label: 'Estampas', lang: 'pt-BR' },
   { href: '#como-funciona', label: 'Como funciona', lang: 'pt-BR' },
   { href: '#design', label: 'O que você desenha', lang: 'pt-BR' },
   { href: '#designer', label: 'A Designer', lang: 'pt-BR' },
-  { href: '#rio', label: 'Rio' },
   { href: '#visite', label: 'Visite', lang: 'pt-BR' },
 ]
 
 export const steps = [
   {
     n: '01',
-    pt: 'A chegada',
-    en: 'Arrive',
-    text: 'Book a session or walk in on Ipanema. You meet the designer, settle in, and see the fabric library.',
+    pt: 'A peça',
+    en: 'Pick your piece',
+    accent: '#2F7F95',
+    text: 'Start with our signature Rio cut: bikini, sunga, swim shorts, or a generous beach canga.',
   },
   {
     n: '02',
-    pt: 'A conversa',
-    en: 'Talk it through',
-    text: 'How you wear swimwear, where the trip is taking you, what you love. Measurements are taken with your consent.',
+    pt: 'A estampa & cor',
+    en: 'Rio print & fabric',
+    accent: '#B86F55',
+    text: 'Choose from seven iconic Rio prints or a coastal solid, then pick your color tint and fabric finish.',
   },
   {
     n: '03',
-    pt: 'A escolha',
-    en: 'Choose',
-    text: 'Pick from a curated set of fabrics, prints and colors, then a silhouette and coverage for your bikini or sunga.',
+    pt: 'Os detalhes',
+    en: 'Accessories & embroidery',
+    accent: '#265C42',
+    text: 'Select salt-resistant hardware, cord tips or fringe, and add optional embroidery — initials, a date, or "Made in Rio".',
   },
   {
     n: '04',
-    pt: 'A prova',
-    en: 'Fit',
-    text: 'Try a fit sample in your silhouette and adjust it: straps, ties, coverage, rise. You approve the design before anything is cut.',
+    pt: 'O tamanho',
+    en: 'Standard size',
+    accent: '#D96B52',
+    text: 'Pick your standard size (PP–GG / XS–XL) from our chart, or stop by our Ipanema studio to try sizes in person.',
   },
   {
     n: '05',
     pt: 'A entrega',
-    en: 'Collect',
-    text: 'Your piece is cut and sewn to your design. Collect it, with a final fit check, before you fly home.',
+    en: 'Collect in Rio',
+    accent: '#5FA648',
+    text: 'Pick up your finished piece in Ipanema, have it dropped at your Rio hotel, or shipped home after your trip.',
   },
 ]
 
 export const attributes = [
-  { pt: 'O tecido', en: 'Fabric', text: 'Smooth matte, textured or ribbed, or a soft knit.' },
-  { pt: 'A estampa', en: 'Print', text: 'Solid colors to start, with a few prints to follow.' },
-  { pt: 'A cor', en: 'Color', text: 'Cacau, Terracota, Areia and Oliva, plus a few seasonal brights.' },
-  { pt: 'A silhueta', en: 'Silhouette', text: 'The cut of the top, the bottom, or the sunga.' },
-  { pt: 'A cobertura', en: 'Coverage', text: 'Less, classic or more, chosen piece by piece.' },
-  { pt: 'As amarrações', en: 'Ties & hardware', text: 'Self-fabric ties, rings and sliders, with metal finish options.' },
+  { pt: 'A estampa', en: 'Rio Prints', text: 'Seven original Rio prints — Calçadão, Praia, Floresta, Tucano, Samba, Caipirinha & Arpoador — plus solids.' },
+  { pt: 'A cor', en: 'Coastal Color', text: 'Keep the artwork in its original palette or tint it in Oceano, Terracota, Mata Atlântica, Limão or Pôr do Sol.' },
+  { pt: 'O tecido', en: 'Fabric Finish', text: 'Smooth matte, textured or ribbed Brazilian swimwear knit — soft, quick-dry and sun-ready.' },
+  { pt: 'Os acessórios', en: 'Accessories', text: 'Gold, silver or metal-free hardware, coastal bead tie ends, hidden zip pockets, or cotton canga fringe.' },
+  { pt: 'O bordado', en: 'Custom Embroidery', text: 'Personalize with your initials, name, trip date, or a signature "Made in Rio" stitch.' },
+  { pt: 'O tamanho', en: 'Standard Sizes', text: 'Five common standard sizes (PP–GG / XS–XL) — easy to pick online or try on in Ipanema.' },
 ]
 
 export const colorways = [
-  { name: 'Cacau', hex: '#30231F' },
-  { name: 'Terracota', hex: '#B86F55' },
-  { name: 'Areia', hex: '#D8C8B4' },
-  { name: 'Oliva', hex: '#77765D' },
-  { name: 'Oceano', hex: '#2F7F95' },
-  { name: 'Céu', hex: '#6FB7C4' },
+  { name: 'Oceano', en: 'Ocean', hex: '#2F7F95' },
+  { name: 'Terracota', en: 'Terracotta', hex: '#B86F55' },
+  { name: 'Mata Atlântica', en: 'Jungle', hex: '#265C42' },
+  { name: 'Limão', en: 'Lime', hex: '#5FA648' },
+  { name: 'Pôr do Sol', en: 'Sunset', hex: '#D96B52' },
+  { name: 'Areia', en: 'Sand', hex: '#DECBA8' },
+  { name: 'Calçadão Preto', en: 'Charcoal', hex: '#2B2320' },
+  { name: 'Off-white', en: 'Off-white', hex: '#F4EFE6' },
 ]
 
 export const rioImages = [

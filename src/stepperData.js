@@ -1,4 +1,6 @@
-// Options for the digital design stepper (concept preview).
+// Options for the Raffa's digital design stepper (concept preview).
+// Simplified, scalable customization set: signature cut per piece, Rio print/color/fabric,
+// standard accessories, optional custom embroidery, and common standard sizes.
 
 export const pieces = [
   {
@@ -6,7 +8,9 @@ export const pieces = [
     pt: 'Biquíni',
     en: 'Bikini',
     who: 'Para ela · For her',
-    text: 'Top and bottom, chosen separately.',
+    cutNote: 'Corte assinatura · Triângulo + calcinha lacinho',
+    cutNoteEn: 'Signature cut · Triangle top & tie-side bottom',
+    text: 'Our classic Rio triangle bikini with tie-side Brazilian bottom.',
     thumb: './customizer/bikini-base.webp',
   },
   {
@@ -14,7 +18,9 @@ export const pieces = [
     pt: 'Sunga',
     en: 'Sunga',
     who: 'Para ele · For him',
-    text: 'The classic Brazilian swim brief.',
+    cutNote: 'Corte assinatura · Cintura média clássica',
+    cutNoteEn: 'Signature cut · Classic mid-rise Rio brief',
+    text: 'The iconic Brazilian swim brief in our signature tailored mid-rise cut.',
     thumb: './customizer/sunga-base.webp',
   },
   {
@@ -22,7 +28,9 @@ export const pieces = [
     pt: 'Shorts de banho',
     en: 'Swim shorts',
     who: 'Para ele · For him',
-    text: "Men's traditional tailored swim shorts.",
+    cutNote: 'Corte assinatura · Acima do joelho, cordão e forro',
+    cutNoteEn: 'Signature cut · Above-the-knee, drawstring & liner',
+    text: 'Tailored Rio beach shorts with quick-dry mesh liner and drawstring waist.',
     thumb: './customizer/shorts-base.webp',
   },
   {
@@ -30,12 +38,15 @@ export const pieces = [
     pt: 'Canga',
     en: 'Beach towel',
     who: 'Para a areia · For the sand',
-    text: 'Rio beach wrap & towel, made to carry the print.',
+    cutNote: 'Tamanho único · 1,15 × 1,75 m',
+    cutNoteEn: 'One size · 1.15 × 1.75 m',
+    text: 'Classic Rio beach wrap & towel, generously sized to carry the print.',
     thumb: './customizer/canga-base.webp',
   },
 ]
 
 // Iconic Rio de Janeiro vibes — big visual pattern cards in Step 2.
+// Each print includes a curated mood palette for the immersive background wash.
 export const prints = [
   {
     id: 'calcadao',
@@ -44,6 +55,12 @@ export const prints = [
     story: "Copacabana's iconic black-and-cream mosaic sidewalk waves.",
     image: './patterns/calcadao.webp',
     accent: '#2B2320',
+    mood: {
+      washA: '#D9CEBE',
+      washB: '#EAE2D5',
+      glow: '#3B302B',
+      badge: '#2B2320',
+    },
   },
   {
     id: 'praia',
@@ -52,6 +69,12 @@ export const prints = [
     story: 'Sun-drenched Ipanema beach stripes, turquoise tide, golden sand.',
     image: './patterns/praia.webp',
     accent: '#2F7F95',
+    mood: {
+      washA: '#B8DDE6',
+      washB: '#F2DFC0',
+      glow: '#2F7F95',
+      badge: '#1F6478',
+    },
   },
   {
     id: 'floresta',
@@ -60,6 +83,12 @@ export const prints = [
     story: 'Deep Atlantic rainforest palms, ferns, and monstera leaves.',
     image: './patterns/floresta.webp',
     accent: '#265C42',
+    mood: {
+      washA: '#BFD5C6',
+      washB: '#E2E8D8',
+      glow: '#265C42',
+      badge: '#265C42',
+    },
   },
   {
     id: 'tucano',
@@ -68,6 +97,12 @@ export const prints = [
     story: 'Vibrant Rio toucans, scarlet macaws, and botanical feathers.',
     image: './patterns/tucano.webp',
     accent: '#C95B42',
+    mood: {
+      washA: '#F1CCB9',
+      washB: '#C7DEC8',
+      glow: '#C95B42',
+      badge: '#B44B34',
+    },
   },
   {
     id: 'samba',
@@ -76,6 +111,12 @@ export const prints = [
     story: 'Warm rhythmic brass, pandeiros, and acoustic guitar motifs.',
     image: './patterns/samba.webp',
     accent: '#B86F55',
+    mood: {
+      washA: '#E9CCB7',
+      washB: '#F3DFBE',
+      glow: '#B86F55',
+      badge: '#9E583F',
+    },
   },
   {
     id: 'caipirinha',
@@ -84,6 +125,12 @@ export const prints = [
     story: 'Fresh Tahitian lime slices, ice crystals, and cane-sugar botanicals.',
     image: './patterns/caipirinha.webp',
     accent: '#5FA648',
+    mood: {
+      washA: '#CFE5BF',
+      washB: '#EFEFD5',
+      glow: '#5FA648',
+      badge: '#478434',
+    },
   },
   {
     id: 'arpoador',
@@ -92,6 +139,12 @@ export const prints = [
     story: "Festive beach umbrellas, sunset coral, and the warmth of Rio's people.",
     image: './patterns/arpoador.webp',
     accent: '#D96B52',
+    mood: {
+      washA: '#F3C8B6',
+      washB: '#C5E0E4',
+      glow: '#D96B52',
+      badge: '#C2553C',
+    },
   },
   {
     id: 'solid',
@@ -100,6 +153,12 @@ export const prints = [
     story: "Clean solid fabric in Rio's signature coastal colors.",
     image: null,
     accent: '#2F7F95',
+    mood: {
+      washA: '#C7DFE6',
+      washB: '#EFE5D6',
+      glow: '#2F7F95',
+      badge: '#2F7F95',
+    },
   },
 ]
 
@@ -126,124 +185,14 @@ export const fabrics = [
   { id: 'ribbed', pt: 'Canelado', en: 'Ribbed' },
 ]
 
-export const cutGroups = {
+// Scalable accessories & finishing per piece (no structural pattern changes).
+export const accessoryGroups = {
   bikini: [
-    {
-      key: 'top',
-      pt: 'Top',
-      en: 'Top style',
-      options: [
-        { id: 'triangle', pt: 'Triângulo', en: 'Triangle' },
-        { id: 'bandeau', pt: 'Tomara que caia', en: 'Bandeau' },
-        { id: 'halter', pt: 'Frente única', en: 'Halter' },
-        { id: 'structured', pt: 'Estruturado', en: 'Structured' },
-        { id: 'ruched', pt: 'Franzido', en: 'Ruched' },
-      ],
-    },
-    {
-      key: 'bottom',
-      pt: 'Calcinha',
-      en: 'Bottom style',
-      options: [
-        { id: 'tie', pt: 'Lacinho', en: 'Tie-side' },
-        { id: 'classic', pt: 'Clássica', en: 'Classic brief' },
-        { id: 'highcut', pt: 'Asa-delta', en: 'High-cut' },
-        { id: 'cheeky', pt: 'Cheeky', en: 'Cheeky' },
-        { id: 'full', pt: 'Mais cobertura', en: 'Fuller coverage' },
-      ],
-    },
-  ],
-  sunga: [
-    {
-      key: 'rise',
-      pt: 'Cintura',
-      en: 'Rise',
-      options: [
-        { id: 'low', pt: 'Baixa', en: 'Low rise' },
-        { id: 'mid', pt: 'Média', en: 'Mid rise' },
-        { id: 'high', pt: 'Alta', en: 'High rise' },
-      ],
-    },
-    {
-      key: 'leg',
-      pt: 'Perna',
-      en: 'Leg cut',
-      options: [
-        { id: 'brief', pt: 'Cavada', en: 'Brief' },
-        { id: 'square', pt: 'Quadrada', en: 'Square-cut' },
-        { id: 'trunk', pt: 'Shortinho', en: 'Shorter trunk' },
-      ],
-    },
-  ],
-  shorts: [
-    {
-      key: 'length',
-      pt: 'Comprimento',
-      en: 'Length',
-      options: [
-        { id: 'short', pt: 'Curto', en: 'Short · mid-thigh' },
-        { id: 'mid', pt: 'Médio', en: 'Classic · above the knee' },
-        { id: 'knee', pt: 'No joelho', en: 'Longer · at the knee' },
-      ],
-    },
-    {
-      key: 'waist',
-      pt: 'Cós',
-      en: 'Waistband',
-      options: [
-        { id: 'drawstring', pt: 'Cordão', en: 'Drawstring' },
-        { id: 'elastic', pt: 'Elástico', en: 'Elastic' },
-      ],
-    },
-    {
-      key: 'liner',
-      pt: 'Forro',
-      en: 'Liner',
-      options: [
-        { id: 'liner', pt: 'Com forro', en: 'With liner' },
-        { id: 'noliner', pt: 'Sem forro', en: 'No liner' },
-      ],
-    },
-  ],
-  canga: [
-    {
-      key: 'format',
-      pt: 'Formato',
-      en: 'Size & format',
-      options: [
-        { id: 'classic', pt: 'Clássica', en: 'Classic · 1.15 × 1.75 m' },
-        { id: 'couple', pt: 'Grande de casal', en: 'Oversized for two · 1.50 × 2.00 m' },
-        { id: 'terry', pt: 'Toalha atoalhada', en: 'Terry-lined beach towel' },
-      ],
-    },
-    {
-      key: 'weight',
-      pt: 'Caimento',
-      en: 'Drape',
-      options: [
-        { id: 'light', pt: 'Viscose leve', en: 'Light breezy wrap' },
-        { id: 'plush', pt: 'Algodão macio', en: 'Plush woven cotton' },
-      ],
-    },
-  ],
-}
-
-export const detailGroups = {
-  bikini: [
-    {
-      key: 'ties',
-      pt: 'Amarrações',
-      en: 'Ties',
-      options: [
-        { id: 'self', pt: 'Amarração no tecido', en: 'Self-fabric ties' },
-        { id: 'rings', pt: 'Argolas', en: 'Rings' },
-        { id: 'sliders', pt: 'Reguladores', en: 'Sliders' },
-      ],
-    },
     {
       key: 'hardware',
       pt: 'Metal',
       en: 'Hardware finish',
+      hint: 'Rings and tie sliders in salt-resistant finish.',
       options: [
         { id: 'gold', pt: 'Dourado', en: 'Gold' },
         { id: 'silver', pt: 'Prata', en: 'Silver' },
@@ -251,62 +200,36 @@ export const detailGroups = {
       ],
     },
     {
-      key: 'coverage',
-      pt: 'Cobertura',
-      en: 'Coverage',
+      key: 'tieAccent',
+      pt: 'Pontas das amarrações',
+      en: 'Tie ends',
+      hint: 'Small finishing accent on the tie-side cords.',
       options: [
-        { id: 'less', pt: 'Menos', en: 'Less' },
-        { id: 'classic', pt: 'Clássica', en: 'Classic' },
-        { id: 'more', pt: 'Mais', en: 'More' },
+        { id: 'tips', pt: 'Ponteira metálica', en: 'Metal cord tips' },
+        { id: 'beads', pt: 'Miçangas cariocas', en: 'Coastal beads' },
+        { id: 'clean', pt: 'Nó simples', en: 'Clean knot' },
       ],
     },
   ],
   sunga: [
     {
-      key: 'waistband',
-      pt: 'Cós',
-      en: 'Waistband',
-      options: [
-        { id: 'flat', pt: 'Cós liso', en: 'Flat waistband' },
-        { id: 'drawcord', pt: 'Cordão interno', en: 'Inner drawcord' },
-      ],
-    },
-    {
       key: 'hardware',
-      pt: 'Ponteiras',
-      en: 'Cord tips',
+      pt: 'Ponteiras do cordão',
+      en: 'Drawcord tips',
+      hint: 'Finished tips on the interior drawcord.',
       options: [
         { id: 'gold', pt: 'Dourado', en: 'Gold' },
         { id: 'silver', pt: 'Prata', en: 'Silver' },
         { id: 'none', pt: 'Sem metal', en: 'No metal' },
-      ],
-    },
-    {
-      key: 'coverage',
-      pt: 'Cobertura atrás',
-      en: 'Back coverage',
-      options: [
-        { id: 'less', pt: 'Menos', en: 'Less' },
-        { id: 'classic', pt: 'Clássica', en: 'Classic' },
-        { id: 'more', pt: 'Mais', en: 'More' },
       ],
     },
   ],
   shorts: [
     {
-      key: 'pockets',
-      pt: 'Bolsos',
-      en: 'Pockets',
-      options: [
-        { id: 'side', pt: 'Laterais', en: 'Side pockets' },
-        { id: 'back', pt: 'Lateral + traseiro', en: 'Side + back pocket' },
-        { id: 'none', pt: 'Sem bolsos', en: 'No pockets' },
-      ],
-    },
-    {
-      key: 'cord',
+      key: 'hardware',
       pt: 'Ponteiras do cordão',
-      en: 'Cord tips',
+      en: 'Drawstring tips',
+      hint: 'Salt-resistant finish on the waist drawstring.',
       options: [
         { id: 'gold', pt: 'Dourado', en: 'Gold' },
         { id: 'silver', pt: 'Prata', en: 'Silver' },
@@ -314,57 +237,67 @@ export const detailGroups = {
       ],
     },
     {
-      key: 'hem',
-      pt: 'Barra',
-      en: 'Hem',
+      key: 'pocketZip',
+      pt: 'Bolso traseiro',
+      en: 'Back pocket detail',
+      hint: 'Keep keys or cards secure on the beach.',
       options: [
-        { id: 'straight', pt: 'Reta', en: 'Straight' },
-        { id: 'curved', pt: 'Curva lateral', en: 'Curved side slit' },
+        { id: 'zip', pt: 'Com zíper discreto', en: 'Hidden zip' },
+        { id: 'eyelet', pt: 'Clássico com ilhós', en: 'Classic drain eyelet' },
       ],
     },
   ],
   canga: [
     {
       key: 'edge',
-      pt: 'Acabamento',
+      pt: 'Acabamento da borda',
       en: 'Edge trim',
+      hint: 'Framed along both short edges of the canga.',
       options: [
         { id: 'fringe', pt: 'Franjas de algodão', en: 'Cotton fringe' },
         { id: 'pompoms', pt: 'Pompons', en: 'Pom-pom trim' },
         { id: 'hem', pt: 'Barra simples', en: 'Clean rolled hem' },
       ],
     },
-    {
-      key: 'pocket',
-      pt: 'Bolso',
-      en: 'Corner pocket',
-      options: [
-        { id: 'hidden', pt: 'Bolso discreto', en: 'Hidden zip pocket for keys' },
-        { id: 'none', pt: 'Sem bolso', en: 'No pocket' },
-      ],
-    },
   ],
 }
 
+export const embroideryPresets = [
+  { id: 'made_in_rio', text: 'Made in Rio', label: 'Made in Rio' },
+  { id: 'rio_26', text: "Rio '26", label: "Rio '26" },
+  { id: 'ipanema', text: 'Ipanema', label: 'Ipanema' },
+  { id: 'carioca', text: 'Carioca', label: 'Carioca' },
+]
+
+export const embroideryThreads = [
+  { id: 'offwhite', name: 'Off-white', hex: '#F4EFE6' },
+  { id: 'gold', name: 'Dourado', hex: '#C79B4B' },
+  { id: 'terracota', name: 'Terracota', hex: '#B86F55' },
+  { id: 'espresso', name: 'Espresso', hex: '#30231F' },
+  { id: 'oceano', name: 'Oceano', hex: '#2F7F95' },
+]
+
+export const standardSizes = [
+  { id: 'PP', pt: 'PP', en: 'XS' },
+  { id: 'P', pt: 'P', en: 'S' },
+  { id: 'M', pt: 'M', en: 'M' },
+  { id: 'G', pt: 'G', en: 'L' },
+  { id: 'GG', pt: 'GG', en: 'XL' },
+]
+
 export const fitOptions = [
   {
-    id: 'fitting',
-    pt: 'Vir para a prova',
-    en: 'Come in for a fitting',
-    text: 'Book a time in Rio. Your online choices are saved, so the visit starts from your design.',
+    id: 'size',
+    pt: 'Escolher meu tamanho',
+    en: 'Pick my standard size',
+    text: 'Select from our common standard sizes (PP–GG / XS–XL) using the chart below.',
     recommended: true,
   },
   {
-    id: 'size',
-    pt: 'Usar meu tamanho',
-    en: 'Use my size',
-    text: 'Pick a size from the chart, in centimeters and inches.',
-  },
-  {
-    id: 'measurements',
-    pt: 'Enviar minhas medidas',
-    en: 'Send my measurements',
-    text: 'Enter a few measurements, with a short guide on how to take them.',
+    id: 'fitting',
+    pt: 'Provar em Ipanema',
+    en: 'Try sizes in Ipanema',
+    text: 'Not sure between two sizes? Stop by our Rio studio to try on standard sizes in person.',
   },
 ]
 
@@ -373,20 +306,20 @@ export const cangaFitOptions = [
     id: 'pickup_ipanema',
     pt: 'Retirar em Ipanema',
     en: 'Pick up in Ipanema',
-    text: 'One-size beach canga — no fitting needed. Stop by the studio in Ipanema to feel the fabric and pick it up.',
+    text: 'Stop by the studio in Ipanema to feel the fabric and pick up your finished canga.',
     recommended: true,
   },
   {
     id: 'hotel_rio',
     pt: 'Entregar no hotel no Rio',
     en: 'Hotel drop-off in Rio',
-    text: 'One-size — we send your finished canga directly to your hotel or Airbnb before you hit the beach.',
+    text: 'We deliver your canga directly to your hotel or Airbnb before you hit the beach.',
   },
   {
     id: 'ship_home',
-    pt: 'Enviar para o meu endereço',
+    pt: 'Enviar para casa',
     en: 'Ship home',
-    text: 'One-size — folded and shipped anywhere after your Rio trip.',
+    text: 'Folded and shipped anywhere after your Rio trip.',
   },
 ]
 
@@ -394,38 +327,23 @@ export const sizeCharts = {
   bikini: {
     columns: ['Busto · Bust', 'Cintura · Waist', 'Quadril · Hip'],
     rows: [
-      ['PP', '78–82 · 30.5–32', '60–64 · 23.5–25', '86–90 · 34–35.5'],
-      ['P', '83–87 · 32.5–34', '65–69 · 25.5–27', '91–95 · 36–37.5'],
-      ['M', '88–93 · 34.5–36.5', '70–75 · 27.5–29.5', '96–101 · 38–40'],
-      ['G', '94–99 · 37–39', '76–81 · 30–32', '102–107 · 40–42'],
-      ['GG', '100–106 · 39.5–41.5', '82–88 · 32.5–34.5', '108–114 · 42.5–45'],
+      ['PP', 'XS', '78–82 cm · 30.5–32"', '60–64 cm · 23.5–25"', '86–90 cm · 34–35.5"'],
+      ['P', 'S', '83–87 cm · 32.5–34"', '65–69 cm · 25.5–27"', '91–95 cm · 36–37.5"'],
+      ['M', 'M', '88–93 cm · 34.5–36.5"', '70–75 cm · 27.5–29.5"', '96–101 cm · 38–40"'],
+      ['G', 'L', '94–99 cm · 37–39"', '76–81 cm · 30–32"', '102–107 cm · 40–42"'],
+      ['GG', 'XL', '100–106 cm · 39.5–41.5"', '82–88 cm · 32.5–34.5"', '108–114 cm · 42.5–45"'],
     ],
   },
   men: {
     columns: ['Cintura · Waist', 'Quadril · Hip'],
     rows: [
-      ['PP', '72–76 · 28.5–30', '88–92 · 34.5–36'],
-      ['P', '77–82 · 30.5–32', '93–98 · 36.5–38.5'],
-      ['M', '83–88 · 32.5–34.5', '99–104 · 39–41'],
-      ['G', '89–95 · 35–37.5', '105–111 · 41.5–43.5'],
-      ['GG', '96–103 · 38–40.5', '112–119 · 44–47'],
+      ['PP', 'XS', '72–76 cm · 28.5–30"', '88–92 cm · 34.5–36"'],
+      ['P', 'S', '77–82 cm · 30.5–32"', '93–98 cm · 36.5–38.5"'],
+      ['M', 'M', '83–88 cm · 32.5–34.5"', '99–104 cm · 39–41"'],
+      ['G', 'L', '89–95 cm · 35–37.5"', '105–111 cm · 41.5–43.5"'],
+      ['GG', 'XL', '96–103 cm · 38–40.5"', '112–119 cm · 44–47"'],
     ],
   },
-}
-
-export const measurementFields = {
-  bikini: [
-    { key: 'bust', pt: 'Busto', en: 'Bust', guide: 'Around the fullest part of the bust, tape level.' },
-    { key: 'underbust', pt: 'Abaixo do busto', en: 'Underbust', guide: 'Snugly right under the bust.' },
-    { key: 'waist', pt: 'Cintura', en: 'Waist', guide: 'Around the natural narrowest part of the waist.' },
-    { key: 'hip', pt: 'Quadril', en: 'Hip', guide: 'Around the fullest part of the hips.' },
-    { key: 'torso', pt: 'Tronco (opcional)', en: 'Torso (optional)', guide: 'From shoulder, through the legs, back up to the shoulder.', optional: true },
-  ],
-  men: [
-    { key: 'waist', pt: 'Cintura', en: 'Waist', guide: 'Where the waistband sits, comfortably snug.' },
-    { key: 'hip', pt: 'Quadril', en: 'Hip', guide: 'Around the fullest part of the seat.' },
-    { key: 'outseam', pt: 'Comprimento lateral (opcional)', en: 'Outseam (optional)', guide: 'From the waistband down the outside of the leg.', optional: true },
-  ],
 }
 
 export const fittingSlots = [

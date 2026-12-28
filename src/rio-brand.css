@@ -1,0 +1,488 @@
+/* ---------- Rio Pattern & Color Brand Redesign (Homepage & Site-wide) ---------- */
+
+/* Subtle Calçadão mosaic texture layered gently into the marquee band */
+.marquee-calcadao {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(48, 35, 31, 0.14);
+  border-bottom: 1px solid rgba(48, 35, 31, 0.14);
+}
+
+.marquee-calcadao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/calcadao.webp');
+  background-size: 320px auto;
+  background-position: center;
+  opacity: 0.09;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.marquee-calcadao .marquee-track {
+  position: relative;
+  z-index: 1;
+}
+
+/* Architectural Rio Pattern Divider Ribbons */
+.rio-divider {
+  width: 100%;
+  height: 22px;
+  background-repeat: repeat-x;
+  background-position: center;
+  border-top: 1px solid rgba(48, 35, 31, 0.12);
+  border-bottom: 1px solid rgba(48, 35, 31, 0.12);
+  position: relative;
+}
+
+.rio-divider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 239, 230, 0.42);
+  pointer-events: none;
+}
+
+.rio-divider-calcadao {
+  background-image: url('/raffas/patterns/calcadao.webp');
+  background-size: 280px auto;
+}
+
+.rio-divider-praia {
+  background-image: url('/raffas/patterns/praia.webp');
+  background-size: 340px auto;
+}
+
+/* Rio Print Library Section (#estampas) */
+.rio-prints-band {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 7rem) var(--pad);
+  background:
+    radial-gradient(65% 55% at 92% 10%, rgba(47, 127, 149, 0.14) 0%, transparent 70%),
+    radial-gradient(58% 52% at 8% 90%, rgba(217, 107, 82, 0.13) 0%, transparent 72%),
+    linear-gradient(180deg, #f4efe6 0%, #efe6d7 50%, #f4efe6 100%);
+  overflow: hidden;
+}
+
+.rio-prints-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/arpoador.webp');
+  background-size: 560px auto;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rio-prints-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.rio-prints-lede {
+  margin-top: 1.1rem;
+  max-width: 40rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(48, 35, 31, 0.78);
+}
+
+.rio-print-showcase {
+  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 1.25rem;
+}
+
+.rio-print-tile {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: rgba(252, 249, 243, 0.92);
+  border: 1.5px solid rgba(48, 35, 31, 0.12);
+  box-shadow: 0 10px 26px rgba(48, 35, 31, 0.05);
+  transition: transform 0.3s var(--ease), border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.rio-print-tile:hover,
+.rio-print-tile:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--tile-accent, var(--espresso));
+  box-shadow: 0 18px 36px rgba(48, 35, 31, 0.11);
+}
+
+.rio-print-tile-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e8d9c4;
+}
+
+.rio-print-tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+
+.rio-print-tile:hover .rio-print-tile-art img {
+  transform: scale(1.06);
+}
+
+.rio-print-tile-cta {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(48, 35, 31, 0.84);
+  color: var(--cream);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  opacity: 0.92;
+  transition: background 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.rio-print-tile:hover .rio-print-tile-cta {
+  background: var(--terracotta);
+  transform: translateX(2px);
+}
+
+.rio-print-tile-body {
+  padding: 0.95rem 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.rio-print-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rio-print-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  flex: none;
+  border: 1px solid rgba(48, 35, 31, 0.18);
+}
+
+.rio-print-tile-head strong {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--espresso);
+}
+
+.rio-print-tile-en {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.rio-print-tile-body p {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: rgba(48, 35, 31, 0.74);
+}
+
+/* Rio Color Palette Strip inside Print Library */
+.rio-palette-strip {
+  margin-top: 2.2rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 1.25rem;
+  background: rgba(252, 249, 243, 0.88);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.rio-palette-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rio-palette-hint {
+  font-size: 0.82rem;
+  color: rgba(48, 35, 31, 0.7);
+}
+
+.rio-palette-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rio-palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.74rem;
+  border-radius: 999px;
+  background: #fffdf9;
+  border: 1px solid rgba(48, 35, 31, 0.13);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.rio-palette-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 35, 31, 0.2);
+}
+
+/* How It Works — soft Praia coastal atmosphere & Rio-accented step numbers */
+.steps-rio {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 90% 15%, rgba(47, 127, 149, 0.08) 0%, transparent 70%),
+    var(--cream);
+}
+
+.steps-rio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/praia.webp');
+  background-size: 560px auto;
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.steps-rio > * {
+  position: relative;
+  z-index: 1;
+}
+
+.steps-rio .step-n {
+  color: var(--step-accent, var(--terracotta));
+}
+
+/* What You Design — 4-piece balanced grid + Canga pattern-matted card + Rio studio banner */
+.design-rio {
+  position: relative;
+  background:
+    radial-gradient(58% 50% at 10% 14%, rgba(184, 111, 85, 0.09) 0%, transparent 70%),
+    radial-gradient(52% 48% at 92% 85%, rgba(38, 92, 66, 0.08) 0%, transparent 72%),
+    var(--cream);
+}
+
+@media (min-width: 860px) {
+  .design-cards-four {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2.2rem !important;
+  }
+
+  .design-cards-four .design-card:nth-child(2),
+  .design-cards-four .design-card:nth-child(3) {
+    margin-top: 0 !important;
+  }
+}
+
+.design-media-canga {
+  position: relative;
+  overflow: hidden;
+  background: #efe6d7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.canga-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.95);
+}
+
+.canga-card-fg {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 86%;
+  object-fit: contain !important;
+  border-radius: 0.85rem;
+  box-shadow: 0 16px 34px rgba(48, 35, 31, 0.16);
+}
+
+.design-online-rio {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  border: 1.5px solid rgba(48, 35, 31, 0.14);
+  background:
+    linear-gradient(120deg, rgba(252, 249, 243, 0.94) 0%, rgba(244, 234, 218, 0.9) 65%, rgba(226, 238, 241, 0.88) 100%);
+  padding: 1.75rem 1.9rem;
+  box-shadow: 0 14px 34px rgba(48, 35, 31, 0.06);
+}
+
+.design-online-rio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/calcadao.webp');
+  background-size: 420px auto;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.design-online-rio > * {
+  position: relative;
+  z-index: 1;
+}
+
+.design-online-eyebrow {
+  margin-bottom: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ocean);
+}
+
+/* Designer section — framed botanical & samba textile card behind Raffa wordmark */
+.founder-mark-rio {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  padding: 1.35rem;
+  background:
+    linear-gradient(135deg, rgba(38, 92, 66, 0.22), rgba(184, 111, 85, 0.22)),
+    url('/raffas/patterns/floresta.webp') center / 340px repeat;
+  border: 1px solid rgba(48, 35, 31, 0.14);
+}
+
+.founder-mark-inner {
+  width: 100%;
+  height: 100%;
+  min-height: 18rem;
+  border-radius: 1.05rem;
+  background: rgba(244, 239, 230, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(48, 35, 31, 0.1);
+}
+
+.founder-mark-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+/* Rio Mosaic section — subtle Atlantic rainforest wash */
+.rio-textured {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(65% 55% at 15% 20%, rgba(38, 92, 66, 0.08) 0%, transparent 72%),
+    radial-gradient(58% 50% at 88% 82%, rgba(47, 127, 149, 0.09) 0%, transparent 72%),
+    var(--cream);
+}
+
+/* Visit section — warm Arpoador sunset wash */
+.visit-rio {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(64% 58% at 88% 18%, rgba(217, 107, 82, 0.12) 0%, transparent 72%),
+    radial-gradient(52% 48% at 10% 86%, rgba(47, 127, 149, 0.09) 0%, transparent 72%),
+    var(--cream);
+}
+
+.visit-rio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/samba.webp');
+  background-size: 520px auto;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.visit-rio > * {
+  position: relative;
+  z-index: 1;
+}
+
+.visit-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Footer Rio Color Palette Ribbon */
+.rio-footer-ribbon {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 6px;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .rio-print-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .rio-print-tile-body {
+    padding: 0.7rem 0.75rem 0.85rem;
+  }
+
+  .rio-print-tile-head strong {
+    font-size: 1.15rem;
+  }
+
+  .rio-print-tile-body p {
+    font-size: 0.74rem;
+  }
+
+  .rio-print-tile-cta {
+    display: none;
+  }
+
+  .design-online-rio {
+    padding: 1.25rem 1.15rem;
+  }
+}
