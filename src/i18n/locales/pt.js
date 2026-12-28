@@ -19,8 +19,8 @@ export default {
     designCta: 'Desenhe o seu',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
-    languageLabel: 'Idioma',
-    chooseLanguage: 'Escolher idioma',
+    languageLabel: 'Idioma e moeda',
+    chooseLanguage: 'Escolher idioma e moeda',
   },
   footer: {
     tagline: 'Feito no Rio, com uma carioca.',
@@ -161,30 +161,37 @@ export default {
         calcadao: {
           subtitle: 'Ondas de Copacabana',
           story: 'As ondas icônicas em preto e creme do calçadão de Copacabana.',
+          inspiration: 'Inspirado nas ondas do calçadão de Copacabana, entre a praia e o mar',
         },
         praia: {
           subtitle: 'Maré de Ipanema',
           story: 'Listras ensolaradas de Ipanema, mar turquesa e areia dourada.',
+          inspiration: 'Inspirado em Ipanema no Posto 9, maré turquesa e areia dourada',
         },
         floresta: {
           subtitle: 'Mata Atlântica',
           story: 'Palmeiras, samambaias e folhas de costela-de-adão da floresta carioca.',
+          inspiration: 'Inspirado na mata atlântica da Floresta da Tijuca',
         },
         tucano: {
           subtitle: 'Aves Tropicais',
           story: 'Tucanos vibrantes do Rio, araras-vermelhas e penas botânicas.',
+          inspiration: 'Inspirado em um tucano e uma arara-vermelha no verde do Rio',
         },
         samba: {
           subtitle: 'Ritmo do Rio',
           story: 'Metais quentes, pandeiros e violões inspirados nas rodas cariocas.',
+          inspiration: 'Inspirado em uma noite de samba, uma roda com pandeiro e violão',
         },
         caipirinha: {
           subtitle: 'Limão & Gelo',
           story: 'Rodelas frescas de limão-taiti, cristais de gelo e botânicos da cana.',
+          inspiration: 'Inspirado em caipirinhas na praia',
         },
         arpoador: {
           subtitle: 'Pôr do Sol & Guarda-sóis',
           story: 'Guarda-sóis festivos, coral de fim de tarde e o calor da gente do Rio.',
+          inspiration: 'Inspirado no Arpoador ao pôr do sol com guarda-sóis',
         },
       },
     },
@@ -233,7 +240,7 @@ export default {
         takeHomeLabel: 'Você leva',
         takeHomeValue: 'Biquíni, Sunga, Shorts de banho ou Canga — Feito no Rio com sua estampa e bordado',
         priceLabel: 'Valor',
-        priceValue: 'Preços conceito: Canga R$240 · Sunga R$340 · Shorts de banho R$380 · Biquíni R$420. Conjuntos de praia a partir de R$520.',
+        priceValue: 'Preços conceito: Canga {canga} · Sunga {sunga} · Shorts de banho {shorts} · Biquíni {bikini}. Conjuntos de praia a partir de {from}.',
         priceLink: 'Ver conjuntos de praia →',
       },
       ctaDesign: 'Desenhe o seu online',
@@ -474,5 +481,12 @@ export default {
         canga_embroidery: 'Bordado',
       },
     },
+  },
+  inspiration: {
+    see: 'Ver a inspiração',
+    close: 'Fechar',
+    modalEyebrow: 'Inspiração do Rio',
+    patternLabel: 'A estampa',
+    sceneLabel: 'A cena do Rio',
   },
 }

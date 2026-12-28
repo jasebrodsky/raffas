@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
-import { piecePrices } from './pricing'
+import { piecePrices, formatPrice } from './pricing'
+import RioIcon from './RioIcons'
 import {
   accessoryGroups,
   embroideryPresets,
@@ -20,6 +21,7 @@ import {
   sizeSummary,
 } from './stepperShared'
 import PhotoCustomizer from './customizer/PhotoCustomizer'
+import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
 
 const STORAGE_KEY = 'raffas.design.v4'
 
@@ -38,6 +40,9 @@ const empty = () => ({
   step: 0,
   piece: null,
   print: 'calcadao',
+  // True only after the user picks a pattern (or arrives from a print link).
+  // The garment preview still falls back to Calçadão; the backdrop stays neutral until then.
+  printChosen: false,
   details: defaultAccessories('bikini'),
   embroidery: '',
   embroideryThread: 'offwhite',
@@ -99,7 +104,11 @@ function loadDraft() {
     }
     draft.piece = intent.piece
   }
-  if (intent.print) draft.print = intent.print
+  draft.printChosen = saved?.printChosen === true && prints.some((x) => x.id === draft.print)
+  if (intent.print) {
+    draft.print = intent.print
+    draft.printChosen = true
+  }
 
   if (intent.step) {
     draft.step = STEP_IDS.indexOf(intent.step)
@@ -116,7 +125,7 @@ function loadDraft() {
 }
 
 export default function Stepper() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const s = t.stepper
   const [d, setD] = useState(loadDraft)
   const [arrival] = useState(readUrlIntent)
@@ -127,6 +136,13 @@ export default function Stepper() {
   const [missing, setMissing] = useState('')
   const [fullView, setFullView] = useState(false)
   const [focusGroup, setFocusGroup] = useState(null)
+  const [inspirationId, setInspirationId] = useState(null)
+  const inspirationReturnRef = useRef(null)
+  const openInspiration = useCallback((id, trigger) => {
+    inspirationReturnRef.current = trigger
+    setInspirationId(id)
+  }, [])
+  const closeInspiration = useCallback(() => setInspirationId(null), [])
   const headingRef = useRef(null)
   const firstRender = useRef(true)
 
@@ -281,13 +297,17 @@ export default function Stepper() {
   }
 
   return (
-    <div id="design-stepper" className={`stepper stepper-mood-${moodIntensity}`} style={stepperStyle}>
+    <div
+      id="design-stepper"
+      className={`stepper stepper-mood-${moodIntensity}${d.printChosen ? ' has-chosen-pattern' : ' is-neutral-backdrop'}`}
+      style={stepperStyle}
+    >
       {/* Immersive atmospheric backdrop that shifts smoothly with the chosen Rio pattern */}
       <div className="stepper-backdrop" aria-hidden="true">
         <div className="stepper-backdrop-wash" />
         <div
-          className={`stepper-backdrop-pattern${mood.patternImage ? ' has-pattern' : ''}`}
-          style={mood.patternImage ? { backgroundImage: `url(${mood.patternImage})` } : undefined}
+          className={`stepper-backdrop-pattern${d.printChosen && mood.patternImage ? ' has-pattern' : ''}`}
+          style={d.printChosen && mood.patternImage ? { backgroundImage: `url(${mood.patternImage})` } : undefined}
         />
         <div className="stepper-backdrop-vignette" />
       </div>
@@ -327,6 +347,7 @@ export default function Stepper() {
                       <span className="progress-n" aria-hidden="true">
                         {done ? '✓' : i + 1}
                       </span>
+                      <RioIcon name={{ piece: 'canga', pattern: 'calcadao', accessories: 'umbrella' }[stepId]} className="rio-icon-progress" />
                       <span className="progress-label">
                         <span>{s.steps[stepId]}</span>
                       </span>
@@ -446,16 +467,24 @@ export default function Stepper() {
                     const selected = d.print === p.id
                     const meta = t.home.prints.printMeta[p.id]
                     return (
-                      <button
+                      <div
                         key={p.id}
-                        type="button"
                         role="radio"
+                        tabIndex={0}
                         aria-checked={selected}
                         className={`rio-vibe-card${selected ? ' is-selected' : ''}`}
-                        onClick={() => set({ print: p.id })}
+                        onClick={() => set({ print: p.id, printChosen: true })}
+                        onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return
+                          if (e.key === ' ' || e.key === 'Enter') {
+                            e.preventDefault()
+                            set({ print: p.id, printChosen: true })
+                          }
+                        }}
                       >
                         <div className="rio-vibe-art">
                           <img src={p.image} alt={`${p.pt} — ${meta.subtitle}`} loading="eager" />
+                          <InspirationCorner printId={p.id} />
                           {selected && (
                             <span className="card-check" aria-hidden="true">
                               ✓
@@ -468,8 +497,9 @@ export default function Stepper() {
                             <span className="rio-vibe-en">{meta.subtitle}</span>
                           </div>
                           <p className="rio-vibe-story">{meta.story}</p>
+                          <InspirationButton printId={p.id} onOpen={openInspiration} />
                         </div>
-                      </button>
+                      </div>
                     )
                   })}
                 </div>
@@ -519,7 +549,7 @@ export default function Stepper() {
                       {piece && piecePrices[piece] && (
                         <div className="finish-summary-price">
                           <dt>{s.summary.labels.conceptPrice}</dt>
-                          <dd>{piecePrices[piece]}</dd>
+                          <dd>{formatPrice(piecePrices[piece], lang)}</dd>
                         </div>
                       )}
                       <div>
@@ -865,7 +895,7 @@ export default function Stepper() {
                           {piece && piecePrices[piece] && (
                             <div className="finish-summary-price">
                               <dt>{s.summary.labels.conceptPrice}</dt>
-                              <dd>{piecePrices[piece]}</dd>
+                              <dd>{formatPrice(piecePrices[piece], lang)}</dd>
                             </div>
                           )}
                         </dl>
@@ -979,6 +1009,7 @@ export default function Stepper() {
           </aside>
         </div>
       </div>
+      <InspirationModal printId={inspirationId} onClose={closeInspiration} returnFocusRef={inspirationReturnRef} />
     </div>
   )
 }

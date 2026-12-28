@@ -1,14 +1,26 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { stepLinks, colorways, rioImages } from './data'
-import { piecePrices, beachSets } from './pricing'
+import { piecePrices, beachSets, formatPrice } from './pricing'
 import { prints } from './stepperData'
 import { useI18n, format } from './i18n'
 import { Photo, Reveal, Pt } from './ui'
+import RioIcon from './RioIcons'
+import { useHomepageParallax } from './parallax'
+import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
 
 const rioPrints = prints.filter((p) => p.image)
 
 export default function Home() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
+  const price = (v) => formatPrice(v, lang)
+  useHomepageParallax()
+  const [inspirationId, setInspirationId] = useState(null)
+  const inspirationReturnRef = useRef(null)
+  const openInspiration = useCallback((id, trigger) => {
+    inspirationReturnRef.current = trigger
+    setInspirationId(id)
+  }, [])
+  const closeInspiration = useCallback(() => setInspirationId(null), [])
   const h = t.home
 
   useEffect(() => {
@@ -36,7 +48,7 @@ export default function Home() {
         </div>
         <div className="hero-content">
           <div className="hero-copy">
-            <p className="eyebrow">{h.hero.eyebrow}</p>
+            <p className="eyebrow"><RioIcon name="calcadao" className="rio-icon-eyebrow" />{h.hero.eyebrow}</p>
             <h1>
               {h.hero.titleLine1}
               <span>{h.hero.titleLine2}</span>
@@ -77,6 +89,7 @@ export default function Home() {
       <section className="design design-rio" id="design">
         <div className="section-intro">
           <Reveal as="p" className="eyebrow">
+            <RioIcon name="canga" className="rio-icon-eyebrow" />
             {h.pieces.eyebrow}
           </Reveal>
           <Reveal as="h2" className="headline-pair" delay={80}>
@@ -102,7 +115,7 @@ export default function Home() {
               />
             </div>
             <div className="design-card-body">
-              <p className="design-kicker">{h.pieces.forHer}</p>
+              <p className="design-kicker"><RioIcon name="sea" className="rio-icon-kicker" />{h.pieces.forHer}</p>
               <h3><Pt>Biquíni</Pt></h3>
               <dl className="design-specs">
                 <div>
@@ -116,7 +129,7 @@ export default function Home() {
               </dl>
               <p className="design-card-price">
                 <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
-                <span className="design-card-price-value">{piecePrices.bikini}</span>
+                <span className="design-card-price-value">{price(piecePrices.bikini)}</span>
               </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
@@ -140,7 +153,7 @@ export default function Home() {
               />
             </div>
             <div className="design-card-body">
-              <p className="design-kicker">{h.pieces.forHim}</p>
+              <p className="design-kicker"><RioIcon name="doisirmaos" className="rio-icon-kicker" />{h.pieces.forHim}</p>
               <h3><Pt>Sunga</Pt></h3>
               <dl className="design-specs">
                 <div>
@@ -154,7 +167,7 @@ export default function Home() {
               </dl>
               <p className="design-card-price">
                 <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
-                <span className="design-card-price-value">{piecePrices.sunga}</span>
+                <span className="design-card-price-value">{price(piecePrices.sunga)}</span>
               </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
@@ -170,7 +183,7 @@ export default function Home() {
               />
             </div>
             <div className="design-card-body">
-              <p className="design-kicker">{h.pieces.forHim}</p>
+              <p className="design-kicker"><RioIcon name="palm" className="rio-icon-kicker" />{h.pieces.forHim}</p>
               <h3><Pt>Shorts de banho</Pt></h3>
               <dl className="design-specs">
                 <div>
@@ -184,7 +197,7 @@ export default function Home() {
               </dl>
               <p className="design-card-price">
                 <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
-                <span className="design-card-price-value">{piecePrices.shorts}</span>
+                <span className="design-card-price-value">{price(piecePrices.shorts)}</span>
               </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
@@ -206,7 +219,7 @@ export default function Home() {
               />
             </div>
             <div className="design-card-body">
-              <p className="design-kicker">{h.pieces.forSand}</p>
+              <p className="design-kicker"><RioIcon name="canga" className="rio-icon-kicker" />{h.pieces.forSand}</p>
               <h3><Pt>Canga</Pt></h3>
               <dl className="design-specs">
                 <div>
@@ -220,7 +233,7 @@ export default function Home() {
               </dl>
               <p className="design-card-price">
                 <span className="design-card-price-label">{h.pieces.conceptPriceLabel}</span>
-                <span className="design-card-price-value">{piecePrices.canga}</span>
+                <span className="design-card-price-value">{price(piecePrices.canga)}</span>
               </p>
               <span className="design-card-cta">{h.pieces.cardCta}</span>
             </div>
@@ -258,6 +271,7 @@ export default function Home() {
       <section className="beach-sets" id="conjuntos" aria-labelledby="beach-sets-title">
         <div className="section-intro">
           <Reveal as="p" className="eyebrow">
+            <RioIcon name="umbrella" className="rio-icon-eyebrow" />
             {h.packages.eyebrow}
           </Reveal>
           <Reveal as="h2" className="headline-pair" delay={80} id="beach-sets-title">
@@ -271,18 +285,19 @@ export default function Home() {
         <ul className="beach-sets-grid">
           {beachSets.map((set, i) => (
             <Reveal as="li" className="beach-set" delay={i * 60} key={set.id}>
+              <RioIcon name="umbrella" className="rio-icon-set" />
               <h3 lang="pt-BR">{set.pieces.join(' + ')}</h3>
               <dl className="beach-set-prices">
                 <div className="beach-set-separate">
                   <dt>{h.packages.separately}</dt>
-                  <dd><s>{set.separate}</s></dd>
+                  <dd><s>{price(set.separate)}</s></dd>
                 </div>
                 <div className="beach-set-price">
                   <dt>{h.packages.setPrice}</dt>
-                  <dd>{set.set}</dd>
+                  <dd>{price(set.set)}</dd>
                 </div>
               </dl>
-              <p className="beach-set-save">{format(h.packages.save, { amount: set.save })}</p>
+              <p className="beach-set-save">{format(h.packages.save, { amount: price(set.save) })}</p>
             </Reveal>
           ))}
         </ul>
@@ -299,6 +314,7 @@ export default function Home() {
       <section className="steps steps-rio" id="como-funciona">
         <div className="section-intro">
           <Reveal as="p" className="eyebrow">
+            <RioIcon name="bondinho" className="rio-icon-eyebrow" />
             {h.steps.eyebrow}
           </Reveal>
           <Reveal as="h2" className="headline-pair" delay={80}>
@@ -318,7 +334,10 @@ export default function Home() {
                 style={{ '--step-accent': step.accent }}
               >
                 <a className="step-link" href={step.href}>
-                  <span className="step-n" aria-hidden="true">{step.n}</span>
+                  <span className="step-n" aria-hidden="true">
+                    {step.n}
+                    <RioIcon name={['canga', 'calcadao', 'umbrella'][i]} className="rio-icon-step" />
+                  </span>
                   <h3 className="step-title">{item.title}</h3>
                   <p className="step-text">{item.text}</p>
                   <span className="step-cta">{item.cta}</span>
@@ -340,6 +359,7 @@ export default function Home() {
         <div className="rio-prints-inner">
           <div className="section-intro rio-prints-intro">
             <Reveal as="p" className="eyebrow">
+              <RioIcon name="calcadao" className="rio-icon-eyebrow" />
               {h.prints.eyebrow}
             </Reveal>
             <Reveal as="h2" className="headline-pair" delay={60}>
@@ -356,15 +376,16 @@ export default function Home() {
               const meta = h.prints.printMeta[p.id]
               return (
                 <Reveal
-                  as="a"
-                  href={`#/design?print=${p.id}`}
+                  as="article"
                   className="rio-print-tile"
                   delay={i * 45}
                   key={p.id}
                   style={{ '--tile-accent': p.accent }}
                 >
+                  <a className="rio-print-tile-link" href={`#/design?print=${p.id}`} aria-label={`${p.pt} — ${meta.subtitle}`} />
                   <div className="rio-print-tile-art">
                     <img src={p.image} alt={`${p.pt} — ${meta.subtitle}`} loading="lazy" />
+                    <InspirationCorner printId={p.id} />
                     <span className="rio-print-tile-cta">{h.prints.tileCta}</span>
                   </div>
                   <div className="rio-print-tile-body">
@@ -374,6 +395,7 @@ export default function Home() {
                     </div>
                     <span className="rio-print-tile-en">{meta.subtitle}</span>
                     <p>{meta.story}</p>
+                    <InspirationButton printId={p.id} onOpen={openInspiration} />
                   </div>
                 </Reveal>
               )
@@ -401,6 +423,7 @@ export default function Home() {
       <section className="intro" id="experiencia">
         <div className="intro-grid">
           <Reveal as="p" className="eyebrow">
+            <RioIcon name="sea" className="rio-icon-eyebrow" />
             {h.experience.eyebrow}
           </Reveal>
           <div className="intro-body">
@@ -461,6 +484,7 @@ export default function Home() {
           </Reveal>
           <div className="founder-copy">
             <Reveal as="p" className="eyebrow">
+              <RioIcon name="palm" className="rio-icon-eyebrow" />
               {h.designer.eyebrow}
             </Reveal>
             <Reveal as="h2" className="headline-pair" delay={80}>
@@ -481,6 +505,7 @@ export default function Home() {
       <section className="rio rio-textured" id="rio">
         <div className="section-intro rio-intro">
           <Reveal as="p" className="eyebrow">
+            <RioIcon name="paodeacucar" className="rio-icon-eyebrow" />
             Rio de Janeiro
           </Reveal>
           <Reveal as="h2" className="headline-pair" delay={80}>
@@ -519,6 +544,7 @@ export default function Home() {
         <div className="visit-grid">
           <div className="visit-copy">
             <Reveal as="p" className="eyebrow">
+              <RioIcon name="doisirmaos" className="rio-icon-eyebrow" />
               {h.visit.eyebrow}
             </Reveal>
             <Reveal as="h2" className="headline-pair" delay={80}>
@@ -556,7 +582,7 @@ export default function Home() {
               <div>
                 <dt>{h.visit.facts.priceLabel}</dt>
                 <dd>
-                  {h.visit.facts.priceValue}{' '}
+                  {format(h.visit.facts.priceValue, { canga: price(piecePrices.canga), sunga: price(piecePrices.sunga), shorts: price(piecePrices.shorts), bikini: price(piecePrices.bikini), from: price(520) })}{' '}
                   <a className="visit-price-link" href="#conjuntos">{h.visit.facts.priceLink}</a>
                 </dd>
               </div>
@@ -597,6 +623,7 @@ export default function Home() {
         <span style={{ background: '#D96B52' }} />
         <span style={{ background: '#DECBA8' }} />
       </div>
+      <InspirationModal printId={inspirationId} onClose={closeInspiration} returnFocusRef={inspirationReturnRef} />
     </main>
   )
 }

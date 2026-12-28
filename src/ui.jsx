@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { credits, navLinks } from './data'
 import { useI18n } from './i18n'
+import MarketFlag from './Flags'
+import { currencyForLang } from './pricing'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
@@ -116,12 +118,9 @@ function LanguagePicker() {
         aria-label={`${t.header.chooseLanguage}: ${activeLanguage.label}`}
         onClick={() => setOpen((o) => !o)}
       >
-        <svg className="lang-picker-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <ellipse cx="8" cy="8" rx="3.1" ry="6.5" fill="none" stroke="currentColor" strokeWidth="1.1" />
-          <path d="M1.8 6h12.4M1.8 10h12.4" fill="none" stroke="currentColor" strokeWidth="1.1" />
-        </svg>
+        <MarketFlag lang={lang} />
         <span className="lang-picker-code">{activeLanguage.short}</span>
+        <span className="lang-picker-currency">{currencyForLang(lang)}</span>
         <span className="lang-picker-caret" aria-hidden="true">▾</span>
       </button>
       {open && (
@@ -139,8 +138,9 @@ function LanguagePicker() {
                     setOpen(false)
                   }}
                 >
-                  <span className="lang-option-code">{item.short}</span>
+                  <MarketFlag lang={item.code} />
                   <span className="lang-option-name">{item.label}</span>
+                  <span className="lang-option-currency">{currencyForLang(item.code)}</span>
                   {active && <span className="lang-option-check" aria-hidden="true">✓</span>}
                 </button>
               </li>
@@ -172,8 +172,9 @@ function MobileLanguagePicker({ onSelect }) {
                 onSelect?.()
               }}
             >
-              <span className="mobile-lang-code">{item.short}</span>
-              <span>{item.label}</span>
+              <MarketFlag lang={item.code} />
+              <span className="mobile-lang-name">{item.label}</span>
+              <span className="mobile-lang-currency">{currencyForLang(item.code)}</span>
             </button>
           )
         })}

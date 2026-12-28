@@ -2124,3 +2124,45 @@
     padding: 0.26rem 0.56rem;
   }
 }
+
+/* ---------- Wizard backdrop follows the chosen pattern ---------- */
+/* Before a pattern is chosen: neutral cream, no pattern and no tinted wash. */
+.stepper.is-neutral-backdrop .stepper-backdrop-wash {
+  opacity: 0;
+}
+
+.stepper.is-neutral-backdrop .stepper-backdrop-pattern {
+  opacity: 0;
+  background-image: none !important;
+}
+
+/* Once chosen: the selected pattern is clearly visible on every later step. */
+.stepper.has-chosen-pattern .stepper-backdrop-pattern.has-pattern {
+  opacity: 0.34;
+  mix-blend-mode: multiply;
+  background-size: 460px auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.stepper.has-chosen-pattern .stepper-backdrop-wash {
+  opacity: 0.35;
+}
+
+/* Light cream veil keeps text and cards readable while the pattern stays recognizable. */
+.stepper.has-chosen-pattern .stepper-backdrop-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 230, 0.5) 0%,
+    rgba(244, 239, 230, 0.3) 30%,
+    rgba(244, 239, 230, 0.3) 75%,
+    rgba(244, 239, 230, 0.55) 100%
+  );
+}
+
+@media (max-width: 760px) {
+  .stepper.has-chosen-pattern .stepper-backdrop-pattern.has-pattern {
+    opacity: 0.3;
+    background-size: 320px auto;
+  }
+}
