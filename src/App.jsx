@@ -39,7 +39,7 @@ export default function App() {
 
   return (
     <Layout page={onDesign ? 'design' : 'home'}>
-      {onDesign ? <Stepper /> : <Home />}
+      {onDesign ? <Stepper key={window.location.hash} /> : <Home />}
     </Layout>
   )
 }

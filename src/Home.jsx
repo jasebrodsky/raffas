@@ -27,28 +27,34 @@ export default function Home() {
         <div className="hero-content">
           <div className="hero-copy">
             <p className="eyebrow">
-              <Pt>Raffa&#8217;s</Pt> · <Pt>Uma experiência local de design</Pt> · Rio de Janeiro
+              <Pt>Raffa&#8217;s</Pt> · <Pt>Moda praia sob medida</Pt> · Rio de Janeiro
             </p>
             <h1>
-              Make it yours,
-              <span>with a local.</span>
+              A custom beachwear
+              <span>experience.</span>
             </h1>
-            <p className="hero-pt" lang="pt-BR">Faça o seu, com uma carioca.</p>
+            <p className="hero-pt" lang="pt-BR">Uma experiência de moda praia sob medida.</p>
           </div>
           <div className="hero-side">
             <p className="hero-lede">
-              Pick your bikini, sunga, swim shorts or canga, choose an iconic Rio print, and customize
-              your accessories and optional embroidery live — ready in standard sizes before you fly home.
+              A custom beachwear experience with a local Rio designer, and a custom fitting for the best swimwear.
+              Designing online is the easy way in: choose a bikini, sunga, swim shorts or canga, pick an
+              original Rio print, and finish the accessories live.
+              <span className="hero-lede-pt" lang="pt-BR">
+                Uma experiência de moda praia sob medida, com uma designer carioca e uma prova personalizada
+                para o melhor beachwear. Desenhar online é o jeito fácil de começar: escolha um biquíni,
+                sunga, shorts de banho ou canga, uma estampa original do Rio, e finalize os acessórios ao vivo.
+              </span>
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#/design">
                 <Pt>Desenhe o seu online</Pt> · Design yours online
               </a>
-              <a className="btn btn-outline" href="#visite">
-                <Pt>Visite no Rio</Pt> · Visit us in Rio
+              <a className="btn btn-outline" href="#design">
+                <Pt>Escolha sua peça</Pt> · Choose your piece
               </a>
-              <a className="discover" href="#estampas" lang="pt-BR">
-                Ver estampas do Rio
+              <a className="discover" href="#visite">
+                <Pt>Prova com a Raffa</Pt> · Optional fitting
                 <span className="discover-line" aria-hidden="true" />
               </a>
             </div>
@@ -62,7 +68,7 @@ export default function Home() {
             <p className="marquee-group" key={loop}>
               <span lang="pt-BR">Biquínis, sungas &amp; cangas</span>
               <span lang="pt-BR">Feito no Rio</span>
-              <span>Make it yours, with a local</span>
+              <span>Design yours online · Desenhe o seu online</span>
               <span lang="pt-BR">Estampas do Rio</span>
               <span lang="pt-BR">Não é souvenir. É origem.</span>
               <span>Custom embroidery · Made in Rio</span>
@@ -73,163 +79,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Intro */}
-      <section className="intro" id="experiencia">
-        <div className="intro-grid">
-          <Reveal as="p" className="eyebrow">
-            <Pt>A Experiência</Pt>
-          </Reveal>
-          <div className="intro-body">
-            <Reveal as="h2" className="headline-pair" delay={60}>
-              Not a souvenir.
-              <em>A piece of Rio, made for you.</em>
-              <span className="headline-pt" lang="pt-BR">Não é souvenir. É um pedaço do Rio, feito para você.</span>
-            </Reveal>
-            <Reveal as="p" className="intro-lede" delay={120}>
-              Most visitors buy swimwear off the rack, or pack one from home. At Raffa&#8217;s, every piece
-              starts from a signature <Pt>carioca</Pt> silhouette and comes alive through our original Rio
-              prints, signature accessories, and optional stitched embroidery.
-            </Reveal>
-          </div>
-        </div>
-        <div className="process-strip">
-          <Reveal as="figure" className="process-item">
-            <Photo
-              name="fabric-swatches"
-              alt="Fabric swatches in warm earth tones laid out on a table."
-              sizes="(min-width: 900px) 30vw, 80vw"
-              widths={[800, 1400]}
-            />
-            <figcaption><Pt>A escolha</Pt> · Prints &amp; fabric library</figcaption>
-          </Reveal>
-          <Reveal as="figure" className="process-item" delay={80}>
-            <Photo
-              name="fitting-hands"
-              alt="Hands holding black fabric beside gold scissors, a measuring tape and a dish of pins on a white table."
-              sizes="(min-width: 900px) 30vw, 80vw"
-              widths={[800, 1400]}
-              objectPos="center 40%"
-            />
-            <figcaption><Pt>Os detalhes</Pt> · Hardware &amp; embroidery</figcaption>
-          </Reveal>
-          <Reveal as="figure" className="process-item" delay={160}>
-            <Photo
-              name="sewing-hands"
-              alt="Hands guiding dark blue fabric under the needle of a sewing machine."
-              sizes="(min-width: 900px) 30vw, 80vw"
-              widths={[800, 1400]}
-              objectPos="center 45%"
-            />
-            <figcaption><Pt>Feito no Rio</Pt> · Finished in Rio</figcaption>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Calçadão mosaic architectural divider */}
-      <div className="rio-divider rio-divider-calcadao" aria-hidden="true" />
-
-      {/* Rio Print Library — brand centerpiece */}
-      <section className="rio-prints-band" id="estampas">
-        <div className="rio-prints-inner">
-          <div className="section-intro rio-prints-intro">
-            <Reveal as="p" className="eyebrow">
-              <Pt>As Estampas do Rio</Pt> · The Rio Print Library
-            </Reveal>
-            <Reveal as="h2" className="headline-pair" delay={60}>
-              Iconic Rio textures,
-              <em>woven into every piece.</em>
-              <span className="headline-pt" lang="pt-BR">
-                Texturas e cores do Rio, feitas para vestir.
-              </span>
-            </Reveal>
-            <Reveal as="p" className="rio-prints-lede" delay={120}>
-              From Copacabana&#8217;s mosaic waves to Tijuca&#8217;s Atlantic canopy and Arpoador&#8217;s
-              sunset umbrellas — tap any print to open it live in the customizer.
-            </Reveal>
-          </div>
-
-          <div className="rio-print-showcase">
-            {rioPrints.map((p, i) => (
-              <Reveal
-                as="a"
-                href={`#/design?print=${p.id}`}
-                className="rio-print-tile"
-                delay={i * 45}
-                key={p.id}
-                style={{ '--tile-accent': p.accent }}
-              >
-                <div className="rio-print-tile-art">
-                  <img src={p.image} alt={`${p.pt} — ${p.en}`} loading="lazy" />
-                  <span className="rio-print-tile-cta">Experimentar · Try on →</span>
-                </div>
-                <div className="rio-print-tile-body">
-                  <div className="rio-print-tile-head">
-                    <span className="rio-print-dot" style={{ background: p.accent }} aria-hidden="true" />
-                    <strong lang="pt-BR">{p.pt}</strong>
-                  </div>
-                  <span className="rio-print-tile-en">{p.en}</span>
-                  <p>{p.story}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="rio-palette-strip" delay={120}>
-            <div className="rio-palette-copy">
-              <p className="swatches-label"><Pt>Paleta Carioca</Pt> · Rio Color Palette</p>
-              <p className="rio-palette-hint">Wear any print in its original palette, tint it, or go pure solid.</p>
-            </div>
-            <ul className="rio-palette-chips">
-              {colorways.map((c) => (
-                <li key={c.name} className="rio-palette-chip">
-                  <span className="rio-palette-dot" style={{ background: c.hex }} aria-hidden="true" />
-                  <span lang="pt-BR">{c.name}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="steps steps-rio" id="como-funciona">
-        <div className="section-intro">
-          <Reveal as="p" className="eyebrow">
-            <Pt>Como funciona</Pt>
-          </Reveal>
-          <Reveal as="h2" className="headline-pair" delay={80}>
-            From first click
-            <em>to the flight home.</em>
-            <span className="headline-pt" lang="pt-BR">Do primeiro clique até o embarque.</span>
-          </Reveal>
-        </div>
-        <ol className="steps-list">
-          {steps.map((step, i) => (
-            <Reveal
-              as="li"
-              className="step"
-              delay={i * 70}
-              key={step.n}
-              style={{ '--step-accent': step.accent }}
-            >
-              <span className="step-n" aria-hidden="true">{step.n}</span>
-              <h3 className="step-title">
-                <Pt>{step.pt}</Pt>
-                <span className="step-en">{step.en}</span>
-              </h3>
-              <p className="step-text">{step.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-        <Reveal as="p" className="steps-note">
-          <Pt>Dica:</Pt> design yours early in your trip, so there is time to finish and embroider your piece before you leave.
-        </Reveal>
-      </section>
-
-      {/* Arpoador sunset pattern band */}
-      <div className="rio-divider rio-divider-arpoador" aria-hidden="true" />
-
-      {/* What you can design */}
+      {/* What you can design — first stop after the hero */}
       <section className="design design-rio" id="design">
         <div className="section-intro">
           <Reveal as="p" className="eyebrow">
@@ -243,7 +93,7 @@ export default function Home() {
         </div>
 
         <div className="design-cards design-cards-four">
-          <Reveal as="article" className="design-card">
+          <Reveal as="a" href="#/design?piece=bikini" className="design-card design-card-link">
             <div className="design-media design-media-pair">
               <Photo
                 name="product-copacabana"
@@ -271,10 +121,13 @@ export default function Home() {
                   <dd>Rio print, hardware, tie ends &amp; optional embroidery · Sizes PP–GG.</dd>
                 </div>
               </dl>
+              <span className="design-card-cta">
+                <Pt>Desenhar esta peça</Pt> · Design this piece →
+              </span>
             </div>
           </Reveal>
 
-          <Reveal as="article" className="design-card" delay={80}>
+          <Reveal as="a" href="#/design?piece=sunga" className="design-card design-card-link" delay={80}>
             <div className="design-media design-media-pair">
               <Photo
                 name="sunga-front-gen"
@@ -304,10 +157,13 @@ export default function Home() {
                   <dd>Rio print, drawcord &amp; tips, plus optional embroidery · Sizes PP–GG.</dd>
                 </div>
               </dl>
+              <span className="design-card-cta">
+                <Pt>Desenhar esta peça</Pt> · Design this piece →
+              </span>
             </div>
           </Reveal>
 
-          <Reveal as="article" className="design-card" delay={140}>
+          <Reveal as="a" href="#/design?piece=shorts" className="design-card design-card-link" delay={140}>
             <div className="design-media">
               <Photo
                 name="shorts-gen"
@@ -329,10 +185,13 @@ export default function Home() {
                   <dd>Rio print, drawstring tips, pocket detail &amp; optional embroidery · Sizes PP–GG.</dd>
                 </div>
               </dl>
+              <span className="design-card-cta">
+                <Pt>Desenhar esta peça</Pt> · Design this piece →
+              </span>
             </div>
           </Reveal>
 
-          <Reveal as="article" className="design-card" delay={200}>
+          <Reveal as="a" href="#/design?piece=canga" className="design-card design-card-link" delay={200}>
             <div className="design-media design-media-canga">
               <img
                 src="./patterns/arpoador.webp"
@@ -360,6 +219,9 @@ export default function Home() {
                   <dd>Any Rio print, cotton fringe, pom-poms or rolled hem &amp; optional embroidery.</dd>
                 </div>
               </dl>
+              <span className="design-card-cta">
+                <Pt>Desenhar esta peça</Pt> · Design this piece →
+              </span>
             </div>
           </Reveal>
         </div>
@@ -369,7 +231,7 @@ export default function Home() {
             <p className="design-online-eyebrow"><Pt>Estúdio online</Pt> · Interactive Studio</p>
             <p>
               Three quick steps: pick your piece, choose one of seven original Rio prints, and customize
-              accessories live on a zoomed-in preview — then choose your standard size.
+              accessories live on a zoomed-in preview — then choose your standard size and how to receive it.
             </p>
           </div>
           <a className="btn btn-primary" href="#/design"><Pt>Desenhe o seu</Pt> · Design yours →</a>
@@ -396,6 +258,166 @@ export default function Home() {
       </section>
 
       {/* Floresta da Tijuca botanical pattern band */}
+      <div className="rio-divider rio-divider-arpoador" aria-hidden="true" />
+
+      {/* What you can design */}
+      <section className="steps steps-rio" id="como-funciona">
+        <div className="section-intro">
+          <Reveal as="p" className="eyebrow">
+            <Pt>Como funciona</Pt>
+          </Reveal>
+          <Reveal as="h2" className="headline-pair" delay={80}>
+            From first click
+            <em>to the flight home.</em>
+            <span className="headline-pt" lang="pt-BR">Do primeiro clique até o embarque.</span>
+          </Reveal>
+        </div>
+        <ol className="steps-list">
+          {steps.map((step, i) => (
+            <Reveal
+              as="li"
+              className="step step-linked"
+              delay={i * 70}
+              key={step.n}
+              style={{ '--step-accent': step.accent }}
+            >
+              <a className="step-link" href={step.href}>
+                <span className="step-n" aria-hidden="true">{step.n}</span>
+                <h3 className="step-title">
+                  <Pt>{step.pt}</Pt>
+                  <span className="step-en">{step.en}</span>
+                </h3>
+                <p className="step-text">{step.text}</p>
+                <span className="step-cta">{step.cta}</span>
+              </a>
+            </Reveal>
+          ))}
+        </ol>
+        <Reveal as="p" className="steps-note">
+          <Pt>Dica:</Pt> design yours early in your trip, so there is time to finish and embroider your piece before you leave.
+          {' '}Afterwards, choose pickup in Ipanema, a Rio hotel drop-off, or shipping home.
+        </Reveal>
+      </section>
+
+      {/* Arpoador sunset pattern band */}
+      <div className="rio-divider rio-divider-calcadao" aria-hidden="true" />
+
+      {/* Rio Print Library — brand centerpiece */}
+      <section className="rio-prints-band" id="estampas">
+        <div className="rio-prints-inner">
+          <div className="section-intro rio-prints-intro">
+            <Reveal as="p" className="eyebrow">
+              <Pt>As Estampas do Rio</Pt> · The Rio Print Library
+            </Reveal>
+            <Reveal as="h2" className="headline-pair" delay={60}>
+              Iconic Rio textures,
+              <em>woven into every piece.</em>
+              <span className="headline-pt" lang="pt-BR">
+                Texturas e cores do Rio, feitas para vestir.
+              </span>
+            </Reveal>
+            <Reveal as="p" className="rio-prints-lede" delay={120}>
+              From Copacabana&#8217;s mosaic waves to Tijuca&#8217;s Atlantic canopy and Arpoador&#8217;s
+              sunset umbrellas — tap any print to keep it, then choose the piece you want it on.
+            </Reveal>
+          </div>
+
+          <div className="rio-print-showcase">
+            {rioPrints.map((p, i) => (
+              <Reveal
+                as="a"
+                href={`#/design?print=${p.id}`}
+                className="rio-print-tile"
+                delay={i * 45}
+                key={p.id}
+                style={{ '--tile-accent': p.accent }}
+              >
+                <div className="rio-print-tile-art">
+                  <img src={p.image} alt={`${p.pt} — ${p.en}`} loading="lazy" />
+                  <span className="rio-print-tile-cta">Usar esta estampa · Use this print →</span>
+                </div>
+                <div className="rio-print-tile-body">
+                  <div className="rio-print-tile-head">
+                    <span className="rio-print-dot" style={{ background: p.accent }} aria-hidden="true" />
+                    <strong lang="pt-BR">{p.pt}</strong>
+                  </div>
+                  <span className="rio-print-tile-en">{p.en}</span>
+                  <p>{p.story}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="rio-palette-strip" delay={120}>
+            <div className="rio-palette-copy">
+              <p className="swatches-label"><Pt>Paleta Carioca</Pt> · Rio Color Palette</p>
+              <p className="rio-palette-hint">Every Rio print is produced in its original palette and signature scale. <span lang="pt-BR">Cada estampa é produzida na sua paleta e escala originais.</span></p>
+            </div>
+            <ul className="rio-palette-chips">
+              {colorways.map((c) => (
+                <li key={c.name} className="rio-palette-chip">
+                  <span className="rio-palette-dot" style={{ background: c.hex }} aria-hidden="true" />
+                  <span lang="pt-BR">{c.name}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="intro" id="experiencia">
+        <div className="intro-grid">
+          <Reveal as="p" className="eyebrow">
+            <Pt>A Experiência</Pt>
+          </Reveal>
+          <div className="intro-body">
+            <Reveal as="h2" className="headline-pair" delay={60}>
+              Not a souvenir.
+              <em>A piece of Rio, made for you.</em>
+              <span className="headline-pt" lang="pt-BR">Não é souvenir. É um pedaço do Rio, feito para você.</span>
+            </Reveal>
+            <Reveal as="p" className="intro-lede" delay={120}>
+              Most visitors buy swimwear off the rack, or pack one from home. At Raffa&#8217;s, every piece
+              starts from a signature <Pt>carioca</Pt> silhouette and comes alive through our original Rio
+              prints, signature accessories, and optional stitched embroidery.
+            </Reveal>
+          </div>
+        </div>
+        <div className="process-strip">
+          <Reveal as="figure" className="process-item">
+            <Photo
+              name="fabric-swatches"
+              alt="Fabric swatches in warm earth tones laid out on a table."
+              sizes="(min-width: 900px) 30vw, 80vw"
+              widths={[800, 1400]}
+            />
+            <figcaption><Pt>A escolha</Pt> · The Rio print library</figcaption>
+          </Reveal>
+          <Reveal as="figure" className="process-item" delay={80}>
+            <Photo
+              name="fitting-hands"
+              alt="Hands holding black fabric beside gold scissors, a measuring tape and a dish of pins on a white table."
+              sizes="(min-width: 900px) 30vw, 80vw"
+              widths={[800, 1400]}
+              objectPos="center 40%"
+            />
+            <figcaption><Pt>Os detalhes</Pt> · Hardware &amp; embroidery</figcaption>
+          </Reveal>
+          <Reveal as="figure" className="process-item" delay={160}>
+            <Photo
+              name="sewing-hands"
+              alt="Hands guiding dark blue fabric under the needle of a sewing machine."
+              sizes="(min-width: 900px) 30vw, 80vw"
+              widths={[800, 1400]}
+              objectPos="center 45%"
+            />
+            <figcaption><Pt>Feito no Rio</Pt> · Finished in Rio</figcaption>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Calçadão mosaic architectural divider */}
       <div className="rio-divider rio-divider-floresta" aria-hidden="true" />
 
       {/* Designer */}
@@ -469,31 +491,37 @@ export default function Home() {
       {/* Calçadão mosaic divider before Visit */}
       <div className="rio-divider rio-divider-praia" aria-hidden="true" />
 
-      {/* Visit / booking concept */}
+      {/* Optional fitting with Raffa — the premium best-fit service, not a requirement */}
       <section className="visit visit-rio" id="visite">
         <div className="visit-grid">
           <div className="visit-copy">
             <Reveal as="p" className="eyebrow">
-              <Pt>Visite</Pt> · Visit
+              <Pt>Prova com a Raffa</Pt> · Optional fitting
             </Reveal>
             <Reveal as="h2" className="headline-pair" delay={80}>
-              Come design yours
-              <em>in Rio.</em>
-              <span className="headline-pt" lang="pt-BR">Venha desenhar o seu, no Rio.</span>
+              Come in for a fitting
+              <em>for the best custom fit.</em>
+              <span className="headline-pt" lang="pt-BR">Venha para uma prova, para o melhor caimento sob medida.</span>
             </Reveal>
             <Reveal as="p" className="visit-lede" delay={140}>
-              Start online to explore prints and colors, or walk into our Ipanema studio to feel the fabrics
-              and try our standard sizes in person.
+              Come in for a fitting for the best custom fit. If you are not in Rio, use our online tool to
+              help with the fitting. A personal fitting with Raffa is optional, and never required.
+              Designing online stays the easy way in.
+              <span className="visit-lede-pt" lang="pt-BR">
+                Venha para uma prova e tenha o melhor caimento sob medida. Se você não estiver no Rio, use
+                nossa ferramenta online para ajudar na prova. A prova pessoal com a Raffa é opcional, e
+                nunca obrigatória. Desenhar online continua sendo o jeito fácil de começar.
+              </span>
             </Reveal>
 
             <Reveal className="visit-ways" delay={180}>
               <div className="visit-way">
-                <p className="pillar-label"><Pt>Desenhe online</Pt> · Design online</p>
-                <p>Pick your print, color, fabric, accessories, embroidery and standard size in minutes.</p>
+                <p className="pillar-label"><Pt>Não está no Rio?</Pt> · Not in Rio?</p>
+                <p>The online tool and size guide help with the fitting. Then receive your piece by pickup in Ipanema, at a Rio hotel, or shipped home.</p>
               </div>
               <div className="visit-way">
-                <p className="pillar-label"><Pt>Passe em Ipanema</Pt> · Visit in Rio</p>
-                <p>Stop by the studio to feel the fabrics, try standard PP–GG sizes, or pick up your finished piece.</p>
+                <p className="pillar-label"><Pt>Prova com a Raffa</Pt> · In Rio</p>
+                <p>A personal fitting with Raffa in Ipanema. Optional, and separate from picking up your finished piece.</p>
               </div>
             </Reveal>
 
@@ -512,7 +540,7 @@ export default function Home() {
               </div>
               <div>
                 <dt><Pt>Valor</Pt> · Price</dt>
-                <dd>Announced when booking opens</dd>
+                <dd>Announced before the service opens</dd>
               </div>
             </Reveal>
 
@@ -522,7 +550,7 @@ export default function Home() {
                   <Pt>Desenhe o seu online</Pt> · Design yours
                 </a>
                 <span className="btn btn-disabled" role="link" aria-disabled="true">
-                  <Pt>Reservas em breve</Pt> · Booking soon
+                  <Pt>Prova com a Raffa em breve</Pt> · Fitting soon
                 </span>
               </div>
               <p className="visit-concept" lang="pt-BR">

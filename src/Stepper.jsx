@@ -46,66 +46,92 @@ const empty = () => ({
   embroideryThread: 'offwhite',
   size: null,
   receive: 'pickup',
+  sizingInterest: false,
   requested: false,
 })
 
-function readUrlPrint() {
+const STEP_IDS = STEPS.map((s) => s.id)
+
+function receiveLabel(id) {
+  const o = receiveOptions.find((x) => x.id === id) || receiveOptions[0]
+  return `${o.pt} · ${o.en}`
+}
+
+// Deep links from the homepage, read from the hash query:
+//   #/design?piece=bikini        -> piece preselected, stay on the piece step
+//   #/design?print=arpoador      -> print kept, land on the piece step (no piece assumed)
+//   #/design?step=pattern        -> that step, or the piece step if no piece is chosen yet
+export function readUrlIntent(hash = typeof window !== 'undefined' ? window.location.hash : '') {
+  const intent = { piece: null, print: null, step: null }
   try {
-    const hash = window.location.hash || ''
-    const qIndex = hash.indexOf('?')
-    if (qIndex === -1) return null
+    const qIndex = (hash || '').indexOf('?')
+    if (qIndex === -1) return intent
     const params = new URLSearchParams(hash.slice(qIndex + 1))
-    const p = params.get('print')
-    return p && prints.some((x) => x.id === p) ? p : null
+    const piece = params.get('piece')
+    const print = params.get('print')
+    const step = params.get('step')
+    if (piece && pieces.some((x) => x.id === piece)) intent.piece = piece
+    if (print && prints.some((x) => x.id === print)) intent.print = print
+    if (step && STEP_IDS.includes(step)) intent.step = step
+  } catch {
+    /* ignore malformed links */
+  }
+  return intent
+}
+
+function readSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' ? parsed : null
   } catch {
     return null
   }
 }
 
 function loadDraft() {
-  const urlPrint = readUrlPrint()
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    const base = empty()
-    if (!raw) {
-      return urlPrint
-        ? { ...base, piece: 'bikini', details: defaultAccessories('bikini'), print: urlPrint, step: 1 }
-        : base
+  const intent = readUrlIntent()
+  const base = empty()
+  const saved = readSaved()
+  const draft = { ...base, ...(saved || {}) }
+
+  if (!pieces.some((x) => x.id === draft.piece)) draft.piece = null
+  if (!prints.some((x) => x.id === draft.print)) draft.print = base.print
+  draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(STEPS.length - 1, draft.step)) : 0
+  draft.details = { ...defaultAccessories(draft.piece || 'bikini'), ...(saved?.details || {}) }
+  draft.requested = false
+
+  if (intent.piece) {
+    if (draft.piece !== intent.piece) {
+      draft.details = defaultAccessories(intent.piece)
+      if (intent.piece === 'canga') draft.size = null
     }
-    const parsed = JSON.parse(raw)
-    if (!parsed || typeof parsed !== 'object') return base
-    const validPrint = prints.some((x) => x.id === parsed.print) ? parsed.print : 'calcadao'
-    const step = Number.isInteger(parsed.step)
-      ? Math.max(0, Math.min(STEPS.length - 1, parsed.step))
-      : 0
-    if (urlPrint) {
-      const nextPiece = parsed.piece || 'bikini'
-      return {
-        ...base,
-        ...parsed,
-        piece: nextPiece,
-        details: { ...defaultAccessories(nextPiece), ...(parsed.details || {}) },
-        print: urlPrint,
-        step: 1,
-        requested: false,
-      }
-    }
-    return {
-      ...base,
-      ...parsed,
-      print: validPrint,
-      step,
-      requested: false,
-    }
-  } catch {
-    return urlPrint
-      ? { ...empty(), piece: 'bikini', details: defaultAccessories('bikini'), print: urlPrint, step: 1 }
-      : empty()
+    draft.piece = intent.piece
   }
+  if (intent.print) draft.print = intent.print
+
+  if (intent.step) {
+    draft.step = STEP_IDS.indexOf(intent.step)
+  } else if (intent.piece || intent.print) {
+    // Arriving from a piece card or a print tile starts at the piece step,
+    // with the choice carried over, so the piece is always chosen deliberately.
+    draft.step = 0
+  }
+
+  // Pattern and accessories need a piece. Without one, land on the piece step.
+  if (draft.step > 0 && !draft.piece) draft.step = 0
+
+  return draft
 }
 
 export default function Stepper() {
   const [d, setD] = useState(loadDraft)
+  const [arrival] = useState(readUrlIntent)
+  const [resumeStep, setResumeStep] = useState(() => {
+    const intent = readUrlIntent()
+    return intent.step && intent.step !== 'piece' ? intent.step : null
+  })
   const [missing, setMissing] = useState('')
   const [fullView, setFullView] = useState(false)
   const [focusGroup, setFocusGroup] = useState(null)
@@ -123,7 +149,7 @@ export default function Stepper() {
   useEffect(() => {
     document.title = "Desenhe o seu · Raffa's"
     return () => {
-      document.title = "Raffa's — Design your own bikini or sunga with a Rio local"
+      document.title = "Raffa's — A custom beachwear experience with a local Rio designer"
     }
   }, [])
 
@@ -191,9 +217,8 @@ export default function Stepper() {
     setMissing('')
     setD((prev) => ({
       ...prev,
-      piece: n > 0 && !prev.piece ? 'bikini' : prev.piece,
-      details: n > 0 && !prev.piece ? defaultAccessories('bikini') : prev.details,
-      step: Math.max(0, Math.min(STEPS.length - 1, n)),
+      // Never assume a piece: later steps need one, so stay on the piece step without it.
+      step: n > 0 && !prev.piece ? 0 : Math.max(0, Math.min(STEPS.length - 1, n)),
       requested: false,
     }))
   }
@@ -201,6 +226,14 @@ export default function Stepper() {
   const next = () => {
     if (problem) {
       setMissing(problem)
+      return
+    }
+    // Came from a "Como funciona" step before a piece was chosen: once the piece
+    // is picked, continue on to the step they asked for.
+    if (d.step === 0 && resumeStep && piece) {
+      const target = STEP_IDS.indexOf(resumeStep)
+      setResumeStep(null)
+      go(target)
       return
     }
     go(d.step + 1)
@@ -334,6 +367,31 @@ export default function Stepper() {
                     Three quick steps: pick your signature Rio piece, choose your Rio pattern, then
                     customize the accessories live.
                   </p>
+                  {arrival.print && (
+                    <p className="arrival-note" role="status">
+                      <span className="arrival-note-dot" style={{ background: (find(prints, arrival.print) || prints[0]).accent }} aria-hidden="true" />
+                      <span>
+                        <Pt>Estampa escolhida:</Pt> <strong lang="pt-BR">{(find(prints, arrival.print) || prints[0]).pt}</strong>.
+                        {' '}Agora escolha a peça. · Print kept. Now choose your piece.
+                      </span>
+                    </p>
+                  )}
+                  {!arrival.print && arrival.piece && piece === arrival.piece && (
+                    <p className="arrival-note" role="status">
+                      <span>
+                        <Pt>Peça escolhida:</Pt> <strong lang="pt-BR">{(find(pieces, arrival.piece) || pieces[0]).pt}</strong>.
+                        {' '}Continue para a estampa, ou troque a peça. · Piece selected. Continue to the pattern, or change the piece.
+                      </span>
+                    </p>
+                  )}
+                  {arrival.step && arrival.step !== 'piece' && !piece && (
+                    <p className="arrival-note" role="status">
+                      <span>
+                        <Pt>Primeiro, escolha a peça.</Pt> Depois seguimos para {arrival.step === 'pattern' ? 'a estampa' : 'os acessórios'}.
+                        {' '}· First, choose your piece. Then we continue to the {arrival.step === 'pattern' ? 'pattern' : 'accessories'}.
+                      </span>
+                    </p>
+                  )}
                 </header>
 
                 <div className="piece-grid" role="radiogroup" aria-label="Piece">
@@ -469,7 +527,26 @@ export default function Stepper() {
                         <dt>Tamanho · Size</dt>
                         <dd>{sizeSummary({ ...d, piece: previewPiece })}</dd>
                       </div>
+                      <div>
+                        <dt>Receber · Receive</dt>
+                        <dd>{receiveLabel(d.receive)}</dd>
+                      </div>
                     </dl>
+                    <div className="finish-next">
+                      <p className="eyebrow"><Pt>O próximo passo</Pt> · What comes next</p>
+                      <p>
+                        Your piece can be picked up in Ipanema, dropped at a Rio hotel, or shipped home.
+                        {d.sizingInterest
+                          ? ' You noted interest in a fitting with Raffa in Ipanema, for the best custom fit.'
+                          : ' An optional fitting with Raffa in Ipanema is available if you would like it.'}
+                      </p>
+                      <p lang="pt-BR">
+                        Sua peça pode ser retirada em Ipanema, entregue em um hotel no Rio ou enviada para casa.
+                        {d.sizingInterest
+                          ? ' Você marcou interesse em uma prova com a Raffa em Ipanema, para o melhor caimento sob medida.'
+                          : ' Uma prova opcional com a Raffa em Ipanema está disponível, se você quiser.'}
+                      </p>
+                    </div>
                     <div className="requested-actions">
                       <button
                         type="button"
@@ -652,7 +729,7 @@ export default function Stepper() {
                           </h2>
                           {!isCanga && (
                             <p className="opt-group-hint">
-                              Pick your standard size to finish — or try sizes in person at our Ipanema studio.
+                              Choose a standard size with the online size guide.
                             </p>
                           )}
                         </div>
@@ -737,6 +814,9 @@ export default function Stepper() {
                             <span className="h2-en">Delivery or pickup</span>
                           </h2>
                         </div>
+                        <p className="opt-group-hint receive-hint">
+                          How your finished piece reaches you. This is separate from an optional fitting with Raffa.
+                        </p>
                         <div className="opt-grid opt-grid-3" role="radiogroup" aria-label="Receive option">
                           {receiveOptions.map((o) => (
                             <button
@@ -752,6 +832,30 @@ export default function Stepper() {
                             </button>
                           ))}
                         </div>
+                      </div>
+
+                      <div className="finish-card-section optional-sizing">
+                        <div className="opt-group-head">
+                          <h2>
+                            <Pt>Prova com a Raffa</Pt>
+                            <span className="h2-en">Optional fitting · For the best custom fit</span>
+                          </h2>
+                          <p className="opt-group-hint">
+                            Come in for a fitting for the best custom fit. If you are not in Rio, use our
+                            online tool to help with the fitting. Optional, and never required.
+                            <span lang="pt-BR"> Se estiver no Rio, venha para uma prova e tenha o melhor caimento sob medida. Se você não estiver no Rio, use nossa ferramenta online para ajudar na prova. A prova é opcional, e nunca obrigatória.</span>
+                          </p>
+                        </div>
+                        <label className="optional-sizing-toggle">
+                          <input
+                            type="checkbox"
+                            checked={!!d.sizingInterest}
+                            onChange={(e) => set({ sizingInterest: e.target.checked })}
+                          />
+                          <span>
+                            <Pt>Tenho interesse na prova com a Raffa</Pt> · I&#8217;m interested in a fitting with Raffa
+                          </span>
+                        </label>
                       </div>
 
                       <div className="finish-card-section finish-summary">
@@ -849,7 +953,7 @@ export default function Stepper() {
                 <span className="eyebrow">
                   {isZoomed ? 'Detalhe ao vivo · Zoomed preview' : 'Sua peça ao vivo · Live preview'}
                 </span>
-                <span className="preview-piece-tag">{activePieceObj.pt}</span>
+                <span className="preview-piece-tag">{piece ? activePieceObj.pt : 'Escolha a peça'}</span>
               </div>
 
               <PhotoCustomizer

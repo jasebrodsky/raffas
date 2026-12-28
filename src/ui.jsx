@@ -134,11 +134,12 @@ export function Layout({ children, page = 'home' }) {
                 {link.label}
               </a>
             ))}
-            <a className={`nav-design${page === 'design' ? ' is-current' : ''}`} href="#/design" aria-current={page === 'design' ? 'page' : undefined}>
+            <a
+              className={`nav-cta nav-design-cta${page === 'design' ? ' is-current' : ''}`}
+              href="#/design"
+              aria-current={page === 'design' ? 'page' : undefined}
+            >
               <span lang="pt-BR">Desenhe o seu</span>
-            </a>
-            <a className="nav-cta" href={sectionHref('#visite')} lang="pt-BR">
-              Reserve
             </a>
           </nav>
           <button
@@ -160,7 +161,7 @@ export function Layout({ children, page = 'home' }) {
                 {link.label}
               </a>
             ))}
-            <a className="nav-mobile-design" href="#/design" onClick={closeMenu}>
+            <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
               <span lang="pt-BR">Desenhe o seu</span> · Design yours
             </a>
           </nav>

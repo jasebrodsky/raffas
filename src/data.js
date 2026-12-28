@@ -1,9 +1,9 @@
 export const navLinks = [
-  { href: '#estampas', label: 'Estampas', lang: 'pt-BR' },
+  { href: '#design', label: 'Peças', lang: 'pt-BR' },
   { href: '#como-funciona', label: 'Como funciona', lang: 'pt-BR' },
-  { href: '#design', label: 'O que você desenha', lang: 'pt-BR' },
+  { href: '#estampas', label: 'Estampas', lang: 'pt-BR' },
   { href: '#designer', label: 'A Designer', lang: 'pt-BR' },
-  { href: '#visite', label: 'Visite', lang: 'pt-BR' },
+  { href: '#visite', label: 'Prova com a Raffa', lang: 'pt-BR' },
 ]
 
 export const steps = [
@@ -13,6 +13,8 @@ export const steps = [
     en: 'Pick your piece',
     accent: '#2F7F95',
     text: 'Start with our signature Rio cut: bikini, sunga, swim shorts, or a generous beach canga.',
+    href: '#/design?step=piece',
+    cta: 'Abrir: a peça · Open the piece step →',
   },
   {
     n: '02',
@@ -20,6 +22,8 @@ export const steps = [
     en: 'Pick your Rio pattern',
     accent: '#B86F55',
     text: 'Choose from seven original Rio prints in their authentic artwork palette and signature scale.',
+    href: '#/design?step=pattern',
+    cta: 'Abrir: a estampa · Open the pattern step →',
   },
   {
     n: '03',
@@ -27,6 +31,8 @@ export const steps = [
     en: 'Accessories & finishing',
     accent: '#265C42',
     text: 'Customize hardware, tie ends, pocket detail or canga trim live on a zoomed preview — plus optional embroidery and your standard size (PP–GG).',
+    href: '#/design?step=accessories',
+    cta: 'Abrir: os acessórios · Open the accessories step →',
   },
 ]
 
@@ -34,7 +40,7 @@ export const attributes = [
   { pt: 'A estampa', en: 'Rio Prints', text: 'Seven original Rio prints — Calçadão, Praia, Floresta, Tucano, Samba, Caipirinha & Arpoador — in their signature artwork palette.' },
   { pt: 'Os acessórios', en: 'Accessories', text: 'Gold, silver or metal-free hardware, coastal bead tie ends, hidden zip pockets, or cotton canga fringe & pom-poms.' },
   { pt: 'O bordado', en: 'Custom Embroidery', text: 'Personalize with your initials, name, trip date, or a signature "Made in Rio" stitch.' },
-  { pt: 'O tamanho', en: 'Standard Sizes', text: 'Five common standard sizes (PP–GG / XS–XL) — easy to pick online or try on in Ipanema.' },
+  { pt: 'O tamanho', en: 'Standard Sizes', text: 'Five common standard sizes (PP–GG / XS–XL), with an online size guide to help you choose.' },
 ]
 
 export const colorways = [
