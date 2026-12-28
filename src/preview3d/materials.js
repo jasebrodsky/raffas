@@ -42,19 +42,19 @@ export function drawPrint(x, size, print, base) {
     }
   } else if (print === 'calcadao') {
     const dark = '#2B2724'
-    const bands = 4
+    const bands = 6
     const bh = size / bands
     for (let b = -2; b <= bands + 1; b++) {
       if (((b % 2) + 2) % 2) continue
       x.fillStyle = dark
       x.beginPath()
       for (let px = -8; px <= size + 8; px += 4) {
-        const py = b * bh + Math.sin((px / size) * Math.PI * 2) * bh * 0.46
+        const py = b * bh + Math.sin((px / size) * Math.PI * 4) * bh * 0.44
         if (px === -8) x.moveTo(px, py)
         else x.lineTo(px, py)
       }
       for (let px = size + 8; px >= -8; px -= 4) {
-        const py = (b + 1) * bh + Math.sin((px / size) * Math.PI * 2) * bh * 0.46
+        const py = (b + 1) * bh + Math.sin((px / size) * Math.PI * 4) * bh * 0.44
         x.lineTo(px, py)
       }
       x.closePath()
@@ -190,16 +190,16 @@ export function fabricMaterial(color, print, fabric = 'matte') {
 
   const m = new THREE.MeshPhysicalMaterial({
     color: patterned ? '#ffffff' : color,
-    roughness: fabric === 'matte' ? 0.60 : fabric === 'knit' ? 0.74 : fabric === 'ribbed' ? 0.58 : 0.62,
+    roughness: fabric === 'matte' ? 0.50 : fabric === 'knit' ? 0.72 : fabric === 'ribbed' ? 0.54 : 0.58,
     metalness: 0.0,
-    sheen: fabric === 'matte' ? 0.82 : fabric === 'knit' ? 0.92 : 0.88,
-    sheenRoughness: fabric === 'knit' ? 0.60 : 0.42,
+    sheen: fabric === 'matte' ? 0.88 : fabric === 'knit' ? 0.92 : 0.88,
+    sheenRoughness: fabric === 'knit' ? 0.58 : 0.36,
     sheenColor: sheenCol,
-    clearcoat: fabric === 'matte' ? 0.06 : 0.03,
-    clearcoatRoughness: 0.65,
+    clearcoat: fabric === 'matte' ? 0.14 : 0.05,
+    clearcoatRoughness: 0.44,
     bumpMap: bump,
-    bumpScale: fabric === 'matte' ? 0.0035 : fabric === 'ribbed' ? 0.016 : fabric === 'knit' ? 0.014 : 0.011,
-    envMapIntensity: 0.52,
+    bumpScale: fabric === 'matte' ? 0.0032 : fabric === 'ribbed' ? 0.015 : fabric === 'knit' ? 0.014 : 0.011,
+    envMapIntensity: 0.56,
     side: THREE.DoubleSide,
   })
 
@@ -209,7 +209,7 @@ export function fabricMaterial(color, print, fabric = 'matte') {
   m.userData.uniforms = {
     uPrint: { value: tex },
     uHasPrint: { value: tex ? 1 : 0 },
-    uScale: { value: 0.62 },
+    uScale: { value: 0.68 },
   }
 
   m.onBeforeCompile = (sh) => {
@@ -226,41 +226,42 @@ uniform float uHasPrint;
 uniform float uScale;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 if (uHasPrint > 0.5) {
-  vec3 n = abs(normalize(vObjNrm)); n = pow(n, vec3(4.0)); n /= (n.x+n.y+n.z);
-  vec3 q = vObjPos * uScale;
-  vec3 cx = texture2D(uPrint, q.zy).rgb;
-  vec3 cy = texture2D(uPrint, q.xz).rgb;
-  vec3 cz = texture2D(uPrint, q.xy).rgb;
-  vec3 pc = cx*n.x + cy*n.y + cz*n.z;
+  // Smooth 360-degree cylindrical wrap around Y so prints flow cleanly over curved 3D hips
+  // with zero triplanar ghosting or diagonal seam folds; blend gently to XZ on flat crotch floor.
+  vec3 n = abs(normalize(vObjNrm));
+  float ang = atan(vObjPos.x, vObjPos.z); // -PI..PI, seamless across front & hips
+  float rad = 0.72;
+  vec2 cylUv = vec2((ang * rad) * uScale, vObjPos.y * uScale);
+  vec2 flatUv = vObjPos.xz * uScale;
+  float flatW = smoothstep(0.68, 0.92, n.y);
+  vec3 pc = mix(texture2D(uPrint, cylUv).rgb, texture2D(uPrint, flatUv).rgb, flatW);
   diffuseColor.rgb = sRGBTransferEOTF( vec4( pc, 1.0 ) ).rgb;
 }`)
   }
-  m.customProgramCacheKey = () => 'raffas-fabric-v4'
+  m.customProgramCacheKey = () => 'raffas-fabric-v5'
   return m
 }
 
 export function liningMaterial(color) {
-  const c = new THREE.Color(color)
-  c.multiplyScalar(0.56)
+  const c = new THREE.Color(color).lerp(new THREE.Color('#d9cbb8'), 0.16).multiplyScalar(0.68)
   return new THREE.MeshPhysicalMaterial({
     color: c,
-    roughness: 0.90,
-    sheen: 0.30,
-    sheenRoughness: 0.75,
-    envMapIntensity: 0.22,
+    roughness: 0.86,
+    sheen: 0.35,
+    sheenRoughness: 0.70,
+    envMapIntensity: 0.24,
     side: THREE.DoubleSide,
   })
 }
 
 export function shadowLinerMaterial(color) {
-  const c = new THREE.Color(color)
-  c.multiplyScalar(0.32)
+  const c = new THREE.Color(color).lerp(new THREE.Color('#d9cbb8'), 0.16).multiplyScalar(0.54)
   return new THREE.MeshPhysicalMaterial({
     color: c,
-    roughness: 0.96,
-    sheen: 0.15,
-    sheenRoughness: 0.85,
-    envMapIntensity: 0.12,
+    roughness: 0.90,
+    sheen: 0.28,
+    sheenRoughness: 0.78,
+    envMapIntensity: 0.18,
     side: THREE.DoubleSide,
   })
 }
