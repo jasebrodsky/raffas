@@ -1,5 +1,6 @@
 import { steps, attributes, colorways, rioImages } from './data'
 import { Photo, Reveal, Pt } from './ui'
+import { ShortsIllustration } from './stepperShared'
 
 export default function Home() {
   return (
@@ -34,12 +35,15 @@ export default function Home() {
           </div>
           <div className="hero-side">
             <p className="hero-lede">
-              Design your own bikini or sunga with a Rio designer. Choose the fabric, the print and the cut,
+              Design your own bikini, sunga or swim shorts with a Rio designer. Start online, or come in. Choose the fabric, the print and the cut,
               get fitted in person, and take home a piece made for you before you fly home.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#visite">
-                <Pt>Reserve a experiência</Pt>
+              <a className="btn btn-primary" href="#/design">
+                <Pt>Desenhe o seu online</Pt> · Design yours online
+              </a>
+              <a className="btn btn-outline" href="#visite">
+                <Pt>Visite no Rio</Pt> · Visit us in Rio
               </a>
               <a className="discover" href="#como-funciona" lang="pt-BR">
                 Como funciona
@@ -155,9 +159,9 @@ export default function Home() {
             <Pt>O que você desenha</Pt>
           </Reveal>
           <Reveal as="h2" className="headline-pair" delay={80}>
-            Bikinis and sungas,
+            Bikinis, sungas and swim shorts,
             <em>made to your measure.</em>
-            <span className="headline-pt" lang="pt-BR">Biquínis e sungas, feitos sob medida.</span>
+            <span className="headline-pt" lang="pt-BR">Biquínis, sungas e shorts de banho, feitos sob medida.</span>
           </Reveal>
         </div>
 
@@ -225,7 +229,34 @@ export default function Home() {
               </dl>
             </div>
           </Reveal>
+
+          <Reveal as="article" className="design-card" delay={200}>
+            <div className="design-media design-media-art">
+              <ShortsIllustration />
+            </div>
+            <div className="design-card-body">
+              <p className="design-kicker"><Pt>Para ele</Pt> · For him</p>
+              <h3><Pt>Shorts de banho</Pt></h3>
+              <dl className="design-specs">
+                <div>
+                  <dt><Pt>Comprimento</Pt> · Length</dt>
+                  <dd>Short, classic above the knee, or longer at the knee.</dd>
+                </div>
+                <div>
+                  <dt><Pt>Cós e forro</Pt> · Waistband &amp; liner</dt>
+                  <dd>Drawstring or elastic waistband, with or without a liner.</dd>
+                </div>
+              </dl>
+            </div>
+          </Reveal>
         </div>
+
+        <Reveal className="design-online">
+          <p>
+            <Pt>Comece online</Pt> · Design yours online first, then come in for a fitting if you like, or choose your own size.
+          </p>
+          <a className="btn btn-primary" href="#/design"><Pt>Desenhe o seu</Pt> · Design yours</a>
+        </Reveal>
 
         <div className="attributes">
           <Reveal as="p" className="attributes-title">
@@ -361,7 +392,7 @@ export default function Home() {
               </div>
               <div>
                 <dt><Pt>Você leva</Pt> · You take home</dt>
-                <dd>One bikini set or one sunga, made for you</dd>
+                <dd>One bikini set, one sunga or one pair of swim shorts, made for you</dd>
               </div>
               <div>
                 <dt><Pt>Valor</Pt> · Price</dt>

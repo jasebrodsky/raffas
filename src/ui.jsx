@@ -83,20 +83,23 @@ export function Wordmark({ onClick, className = '', href = '#top' }) {
   )
 }
 
-export function Layout({ children }) {
+export function Layout({ children, page = 'home' }) {
   const [navSolid, setNavSolid] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const hero = document.getElementById('top')
-    if (!hero) return undefined
+    if (!hero) {
+      setNavSolid(true)
+      return undefined
+    }
     const io = new IntersectionObserver(
       ([entry]) => setNavSolid(!entry.isIntersecting),
       { threshold: 0, rootMargin: '-56px 0px 0px 0px' },
     )
     io.observe(hero)
     return () => io.disconnect()
-  }, [])
+  }, [page])
 
   useEffect(() => {
     const onKey = (e) => {
@@ -114,23 +117,27 @@ export function Layout({ children }) {
   }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
+  const sectionHref = (href) => (page === 'design' && href.startsWith('#') ? `#/design/${href.slice(1)}` : href)
 
   return (
     <>
-      <a className="skip-link" href="#como-funciona" lang="pt-BR">
+      <a className="skip-link" href={page === 'design' ? '#design-stepper' : '#como-funciona'} lang="pt-BR">
         Ir para como funciona
       </a>
 
       <header className={`site-header${navSolid || menuOpen ? ' is-solid' : ''}${menuOpen ? ' is-open' : ''}`}>
         <div className="header-inner">
-          <Wordmark onClick={closeMenu} />
+          <Wordmark onClick={closeMenu} href={sectionHref('#top')} />
           <nav className="nav-desktop" aria-label="Primary">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} lang={link.lang}>
+              <a key={link.label} href={sectionHref(link.href)} lang={link.lang}>
                 {link.label}
               </a>
             ))}
-            <a className="nav-cta" href="#visite" lang="pt-BR">
+            <a className={`nav-design${page === 'design' ? ' is-current' : ''}`} href="#/design" aria-current={page === 'design' ? 'page' : undefined}>
+              <span lang="pt-BR">Desenhe o seu</span>
+            </a>
+            <a className="nav-cta" href={sectionHref('#visite')} lang="pt-BR">
               Reserve
             </a>
           </nav>
@@ -149,10 +156,13 @@ export function Layout({ children }) {
         <div className="mobile-panel" id="mobile-menu" hidden={!menuOpen}>
           <nav className="nav-mobile" aria-label="Primary">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} onClick={closeMenu} lang={link.lang}>
+              <a key={link.label} href={sectionHref(link.href)} onClick={closeMenu} lang={link.lang}>
                 {link.label}
               </a>
             ))}
+            <a className="nav-mobile-design" href="#/design" onClick={closeMenu}>
+              <span lang="pt-BR">Desenhe o seu</span> · Design yours
+            </a>
           </nav>
         </div>
       </header>
