@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { cutGroups, detailGroups, fabrics, fitOptions, fittingSlots, measurementFields, pieces, prints, receiveOptions, stepperColors } from './stepperData'
 import { GarmentPreview, chartFor, cutSummary, detailSummary, fabricSummary, find, fitSummary, label, pieceName, reviewSummary } from './stepperShared'
 import { Pt } from './ui'
+import Preview3D from './preview3d/Preview3D'
+import { drawPrint } from './preview3d/materials'
 
 const STORAGE_KEY = 'raffas-design-v1'
 
@@ -190,8 +192,11 @@ export default function Stepper() {
                   disabled={i > d.step && !canJump(i)}
                   aria-current={i === d.step ? 'step' : undefined}
                 >
-                  <span className="progress-n" aria-hidden="true">{i < d.step ? '✓' : String(i + 1).padStart(2, '0')}</span>
-                  <span className="progress-label"><span lang="pt-BR">{s.pt}</span></span>
+                  <span className="progress-n" aria-hidden="true">{i < d.step ? '✓' : i + 1}</span>
+                  <span className="progress-label">
+                    <span lang="pt-BR">{s.pt}</span>
+                    <span className="progress-en">{s.en}</span>
+                  </span>
                 </button>
               </li>
             )
@@ -200,8 +205,10 @@ export default function Stepper() {
         <div className="progress-bar" aria-hidden="true">
           <span style={{ width: `${((d.step + 1) / STEPS.length) * 100}%` }} />
         </div>
-        <p className="progress-mobile" aria-hidden="true">
-          Step {d.step + 1} of {STEPS.length} · <span lang="pt-BR">{STEPS[d.step].pt}</span>
+        <p className="progress-mobile">
+          <span className="progress-mobile-step">Step {d.step + 1} of {STEPS.length}</span>
+          <span aria-hidden="true"> · </span>
+          <span lang="pt-BR">{STEPS[d.step].pt}</span> · {STEPS[d.step].en}
         </p>
       </div>
 
@@ -259,7 +266,7 @@ export default function Stepper() {
                   {prints.map((p) => (
                     <label key={p.id} className={`opt opt-print${d.print === p.id ? ' is-selected' : ''}`}>
                       <input type="radio" name="print" value={p.id} checked={d.print === p.id} onChange={() => set({ print: p.id })} />
-                      <span className={`print-chip print-${p.id}`} aria-hidden="true" />
+                      <PrintSwatch print={p.id} />
                       <span className="opt-pt" lang="pt-BR">{p.pt}</span>
                       <span className="opt-en">{p.en}</span>
                     </label>
@@ -275,6 +282,7 @@ export default function Stepper() {
                       <input type="radio" name="color" value={c.id} checked={d.color === c.id} onChange={() => set({ color: c.id })} />
                       <span className="color-dot" style={{ background: c.hex }} aria-hidden="true" />
                       <span lang="pt-BR">{c.name}</span>
+                      {c.en && c.en !== c.name && <span className="color-en">{c.en}</span>}
                     </label>
                   ))}
                 </div>
@@ -501,17 +509,17 @@ export default function Stepper() {
         </section>
 
         <aside className="stepper-side" aria-label="Your design so far">
-          <GarmentPreview d={d} />
+          <div className="side-stage">
+            <p className="side-step">
+              <span>Step {d.step + 1} of {STEPS.length}</span>
+              <span lang="pt-BR">{STEPS[d.step].pt}</span>
+              <span>{STEPS[d.step].en}</span>
+            </p>
+            <Preview3D d={d} />
+          </div>
           <div className="side-summary">
             <p className="side-title"><Pt>Seu desenho</Pt> · Your design</p>
-            <SummaryRows
-              rows={[
-                { title: 'Peça · Piece', value: pieceName(piece) },
-                ...(piece ? cutSummary(d).filter((r) => r.value !== '—') : []),
-                ...(d.color || d.fabric ? fabricSummary(d).filter((r) => r.value !== '—') : []),
-                ...(d.fit ? [{ title: 'Ajuste · Fit', value: fitSummary(d) }] : []),
-              ]}
-            />
+            <DesignChips d={d} piece={piece} />
           </div>
         </aside>
       </div>
@@ -544,6 +552,47 @@ export default function Stepper() {
   )
 }
 
+
+function DesignChips({ d, piece }) {
+  const chips = []
+  if (piece) chips.push({ k: 'piece', label: 'Peça', value: pieceName(piece).split(' · ')[0] })
+  if (piece) {
+    cutSummary(d).forEach((r, i) => {
+      if (r.value !== '—') chips.push({ k: 'cut' + i, label: r.title.split(' · ')[0], value: r.value.split(' · ')[0] })
+    })
+  }
+  if (d.fabric) chips.push({ k: 'fabric', label: 'Tecido', value: find(fabrics, d.fabric)?.pt })
+  if (d.print && d.print !== 'solid' || d.color) {
+    const pr = find(prints, d.print)
+    if (pr) chips.push({ k: 'print', label: 'Estampa', value: pr.pt })
+  }
+  if (d.color) {
+    const c = find(stepperColors, d.color)
+    chips.push({ k: 'color', label: 'Cor', value: c?.name, hex: c?.hex })
+  }
+  if (piece) {
+    detailSummary(d).forEach((r, i) => {
+      if (r.value !== '—') chips.push({ k: 'det' + i, label: r.title.split(' · ')[0], value: r.value.split(' · ')[0] })
+    })
+  }
+  if (d.initials) chips.push({ k: 'ini', label: 'Iniciais', value: d.initials })
+  if (d.fit) chips.push({ k: 'fit', label: 'Ajuste', value: fitSummary(d).split(' · ')[0] })
+  if (!chips.length) {
+    return <p className="chip-empty"><span lang="pt-BR">Escolha uma peça para começar.</span> · Choose a piece to begin.</p>
+  }
+  return (
+    <ul className="design-chips">
+      {chips.map((c) => (
+        <li key={c.k} className="design-chip">
+          {c.hex && <span className="chip-dot" style={{ background: c.hex }} aria-hidden="true" />}
+          <span className="chip-label" lang="pt-BR">{c.label}</span>
+          <span className="chip-value" lang="pt-BR">{c.value}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function ReviewBlock({ title, stepIndex, go, children }) {
   return (
     <section className="review-block">
@@ -556,4 +605,15 @@ function ReviewBlock({ title, stepIndex, go, children }) {
       {children}
     </section>
   )
+}
+
+function PrintSwatch({ print }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const c = ref.current
+    if (!c) return
+    const x = c.getContext('2d')
+    drawPrint(x, c.width, print, '#D8C8B4')
+  }, [print])
+  return <canvas ref={ref} className="print-chip" width="64" height="64" aria-hidden="true" />
 }

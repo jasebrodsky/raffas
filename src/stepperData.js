@@ -117,6 +117,9 @@ export const prints = [
   { id: 'stripes', pt: 'Listras', en: 'Stripes' },
   { id: 'waves', pt: 'Ondas', en: 'Waves' },
   { id: 'dots', pt: 'Poás', en: 'Dots' },
+  { id: 'calcadao', pt: 'Calçadão', en: 'Copacabana wave' },
+  { id: 'palmeiras', pt: 'Palmeiras', en: 'Palms & sun' },
+  { id: 'brasil', pt: 'Brasil', en: 'Brazilian waves' },
 ]
 
 export const stepperColors = [
@@ -128,6 +131,10 @@ export const stepperColors = [
   { id: 'ceu', name: 'Céu', hex: '#6FB7C4' },
   { id: 'offwhite', name: 'Off-white', hex: '#F3EBDD' },
   { id: 'sol', name: 'Sol', hex: '#E2B04A' },
+  { id: 'verde', name: 'Verde', en: 'Green', hex: '#2E8B57' },
+  { id: 'amarelo', name: 'Amarelo', en: 'Yellow', hex: '#F2C94C' },
+  { id: 'azul', name: 'Azul', en: 'Blue', hex: '#1F5FA8' },
+  { id: 'branco', name: 'Branco', en: 'White', hex: '#FFFFFF' },
 ]
 
 export const detailGroups = {
