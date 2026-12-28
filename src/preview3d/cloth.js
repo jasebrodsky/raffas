@@ -320,8 +320,12 @@ export function buildLoftedTwoLeg(params) {
     const gather = waistGather * Math.cos(theta * gatherCount) * (0.45 + 0.55 * bandZone) * (1 - 0.55 * bodyT)
     // Subtle waistband stitch groove
     const bandSeam = -0.008 * Math.exp(-Math.pow((t - tBandFrac) / 0.035, 2))
-    // Soft drape folds
-    const drape = drapeAmp * (Math.sin(theta * 6 + 0.5) * 0.6 + Math.cos(theta * 4 - 0.3) * 0.4) * smoothstep(tBandFrac, 1, t)
+    // Soft organic fabric drape folds radiating from gathered waistband
+    const drape = drapeAmp * (
+      Math.sin(theta * 7 + 0.4) * 0.45
+      + Math.cos(theta * 5 - 0.6) * 0.35
+      + Math.sin(theta * 11 + t * 1.4) * 0.20
+    ) * smoothstep(tBandFrac * 0.6, 1, t)
     // Subtle center front fly seam indentation
     const frontCenter = Math.exp(-Math.pow(c / 0.14, 2)) * (s > 0 ? 1 : 0)
     const flyGroove = -0.007 * frontCenter * smoothstep(tBandFrac, 0.85, t)
@@ -400,8 +404,13 @@ export function buildLoftedTwoLeg(params) {
     const rx = lerp(legRxTop, legRxHem, smoothstep(0, 1, v))
     const rz = lerp(legRzTop, legRzHem, smoothstep(0, 1, v))
 
-    // Soft fabric drape folds on the leg
-    const drape = drapeAmp * (Math.sin(phi * 3 + 0.8) * 0.55 + Math.cos(phi * 5 - 0.4) * 0.35) * smoothstep(0.1, 0.9, v)
+    // Soft fabric drape folds + subtle stitched hem band near bottom
+    const hemGroove = -0.005 * Math.exp(-Math.pow((v - 0.91) / 0.022, 2))
+    const drape = drapeAmp * (
+      Math.sin(phi * 3 + 0.8) * 0.48
+      + Math.cos(phi * 5 - 0.4) * 0.32
+      + Math.sin(phi * 8 + v * 1.8) * 0.16
+    ) * smoothstep(0.08, 0.95, v) + hemGroove
     const targetX = cx + (rx + drape) * c
     const targetZ = cz + (rz + drape) * s
 

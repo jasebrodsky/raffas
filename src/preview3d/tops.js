@@ -52,8 +52,9 @@ function buildTriangleCup(side, opts = {}) {
     const domeV = Math.sin(Math.pow(v, 0.78) * Math.PI)
     const dome = bustDepth * domeU * domeV
 
-    // Soft gathers along bottom channel where cup slides on underbust string
-    const gather = (ruched ? 0.016 : 0.011) * Math.sin(uu * Math.PI * 5) * Math.pow(1 - v, 1.5)
+    // Realistic soft fabric pleats/gathers radiating up from the underbust string channel
+    const gather = (ruched ? 0.018 : 0.013) * Math.sin(uu * Math.PI * 6) * Math.pow(1 - v, 1.35)
+      + 0.005 * Math.cos(uu * Math.PI * 3) * Math.sin(v * Math.PI)
     const z = baseZ + ribWrap + dome + gather
 
     return [x, y, z]

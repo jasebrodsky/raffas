@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { fabricMaterial, hardwareMaterial, liningMaterial, isLight } from './materials'
+import { fabricMaterial, hardwareMaterial, liningMaterial, shadowLinerMaterial, isLight } from './materials'
 import { buildBriefMesh } from './brief'
 import { buildBikiniTop } from './tops'
 import { buildBow, buildLoftedTwoLeg, tubeCurve } from './cloth'
@@ -49,6 +49,7 @@ function disposeGroup(g) {
   mats.forEach((m) => {
     if (m.map) m.map.dispose()
     if (m.userData?.texture) m.userData.texture.dispose()
+    if (m.userData?.bump) m.userData.bump.dispose()
     m.dispose()
   })
 }
@@ -61,6 +62,7 @@ export function buildGarment(d, { mobile = false } = {}) {
   const color = d.colorHex || '#D8C8B4'
   const mat = fabricMaterial(color, d.print || 'solid', d.fabric || 'matte')
   const lineMat = liningMaterial(d.print === 'calcadao' ? '#D8D0C2' : color)
+  const shadowLineMat = shadowLinerMaterial(d.print === 'calcadao' ? '#C4BCAE' : color)
   const hw = hardwareMaterial(details.hardware || details.cord || 'gold')
   const cordMat = new THREE.MeshPhysicalMaterial({
     color: isLight(color) && d.print !== 'calcadao' ? '#30231F' : '#F4EFE6',
@@ -112,6 +114,14 @@ export function buildGarment(d, { mobile = false } = {}) {
     shorts.outerGeos.forEach((g) => addMesh(group, g, mat))
     shorts.innerGeos.forEach((g) => addMesh(group, g, lineMat))
     floorY = shorts.anchors.bottomY - 0.04
+
+    // Subtle tailored mock-fly J-stitch at center front
+    group.add(tubeCurve([
+      [0.035, 0.56, 0.41],
+      [0.042, 0.38, 0.432],
+      [0.035, 0.22, 0.425],
+      [0.0, 0.14, 0.395],
+    ], 0.0055, seamMat, 14, 6))
 
     // Subtle slanted side-pocket seam welts (flush with fabric, never bulky blocks)
     const pk = details.pockets || 'side'
@@ -228,6 +238,11 @@ export function buildGarment(d, { mobile = false } = {}) {
       const brief = buildBriefMesh('sunga', cut, details, { nu: mobile ? 32 : 42, nv: mobile ? 42 : 54 })
       addMesh(group, brief.outerGeo, mat)
       addMesh(group, brief.innerGeo, lineMat)
+      if (brief.shadowLinerGeo) {
+        const sl = new THREE.Mesh(brief.shadowLinerGeo, shadowLineMat)
+        sl.receiveShadow = true
+        group.add(sl)
+      }
       floorY = brief.anchors.bottomY - 0.04
 
       if (details.waistband === 'drawcord') {
@@ -260,6 +275,11 @@ export function buildGarment(d, { mobile = false } = {}) {
     bGroup.position.y = -0.58
     addMesh(bGroup, brief.outerGeo, mat)
     addMesh(bGroup, brief.innerGeo, lineMat)
+    if (brief.shadowLinerGeo) {
+      const sl = new THREE.Mesh(brief.shadowLinerGeo, shadowLineMat)
+      sl.receiveShadow = true
+      bGroup.add(sl)
+    }
     floorY = brief.anchors.bottomY - 0.58 - 0.04
 
     // Tie-side bows attached directly to the exact hip corners

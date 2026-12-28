@@ -1434,13 +1434,13 @@ canvas.print-chip {
 
 @media (max-width: 899px) {
   .stepper-side {
-    grid-template-columns: minmax(10.2rem, 46%) 1fr;
+    grid-template-columns: minmax(11.4rem, 52%) 1fr;
   }
   .preview3d {
-    height: 11.2rem;
+    height: 12.6rem;
   }
   .side-summary .design-chips {
-    max-height: 10.2rem;
+    max-height: 11.4rem;
   }
 }
 

@@ -124,31 +124,94 @@ export function printTexture(print, base) {
   const t = new THREE.CanvasTexture(c)
   t.wrapS = t.wrapT = THREE.RepeatWrapping
   t.colorSpace = THREE.SRGBColorSpace
-  t.anisotropy = 4
+  t.anisotropy = 8
   return t
 }
 
-export function fabricMaterial(color, print, fabric) {
+/**
+ * Mipmapped seamless textile bump texture — gives realistic swimwear Lycra,
+ * vertical swim rib, crinkle piqué texture, or soft resort knit with zero moiré.
+ */
+function fabricBumpTexture(fabric) {
+  const size = 256
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const ctx = c.getContext('2d')
+  const img = ctx.createImageData(size, size)
+  const data = img.data
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = (x / size) * Math.PI * 2
+      const v = (y / size) * Math.PI * 2
+      let h = 0.5
+
+      if (fabric === 'ribbed') {
+        // Luxury vertical swim rib + fine cross-knit
+        h = 0.5 + 0.36 * Math.sin(u * 28) + 0.08 * Math.sin(v * 64)
+      } else if (fabric === 'textured') {
+        // Subtle piqué / crinkle swim texture
+        h = 0.5
+          + 0.22 * Math.sin(u * 18) * Math.sin(v * 18)
+          + 0.14 * Math.sin(u * 10 + Math.sin(v * 8) * 1.4)
+          + 0.08 * Math.cos(v * 26)
+      } else if (fabric === 'knit') {
+        // Soft resort knit chevron/loop weave
+        const row = Math.sin(v * 16)
+        h = 0.5 + 0.26 * Math.sin(u * 14 + row * 1.2) * Math.cos(v * 16) + 0.12 * row
+      } else {
+        // Silky smooth Italian Lycra micro-knit (very subtle, tactile, zero moiré)
+        const n = Math.sin(u * 48) * Math.cos(v * 48) * 0.12 + Math.sin(u * 24 + v * 24) * 0.06
+        h = 0.5 + n
+      }
+
+      const val = Math.max(0, Math.min(255, Math.round(h * 255)))
+      const idx = (y * size + x) * 4
+      data[idx] = val
+      data[idx + 1] = val
+      data[idx + 2] = val
+      data[idx + 3] = 255
+    }
+  }
+
+  ctx.putImageData(img, 0, 0)
+  const tex = new THREE.CanvasTexture(c)
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.repeat.set(fabric === 'matte' ? 5 : 4, fabric === 'matte' ? 5 : 4)
+  tex.anisotropy = 8
+  return tex
+}
+
+export function fabricMaterial(color, print, fabric = 'matte') {
   const patterned = print && print !== 'solid'
   const baseCol = new THREE.Color(color)
-  const sheenCol = baseCol.clone().lerp(new THREE.Color('#fff4e6'), 0.65)
+  const sheenCol = baseCol.clone().lerp(new THREE.Color('#fff6ea'), 0.62)
+  const bump = fabricBumpTexture(fabric)
+
   const m = new THREE.MeshPhysicalMaterial({
     color: patterned ? '#ffffff' : color,
-    roughness: fabric === 'matte' ? 0.72 : fabric === 'knit' ? 0.78 : fabric === 'ribbed' ? 0.64 : 0.62,
-    sheen: fabric === 'matte' ? 0.68 : fabric === 'knit' ? 0.88 : 0.82,
-    sheenRoughness: fabric === 'knit' ? 0.65 : 0.48,
+    roughness: fabric === 'matte' ? 0.60 : fabric === 'knit' ? 0.74 : fabric === 'ribbed' ? 0.58 : 0.62,
+    metalness: 0.0,
+    sheen: fabric === 'matte' ? 0.82 : fabric === 'knit' ? 0.92 : 0.88,
+    sheenRoughness: fabric === 'knit' ? 0.60 : 0.42,
     sheenColor: sheenCol,
-    envMapIntensity: 0.42,
+    clearcoat: fabric === 'matte' ? 0.06 : 0.03,
+    clearcoatRoughness: 0.65,
+    bumpMap: bump,
+    bumpScale: fabric === 'matte' ? 0.0035 : fabric === 'ribbed' ? 0.016 : fabric === 'knit' ? 0.014 : 0.011,
+    envMapIntensity: 0.52,
     side: THREE.DoubleSide,
   })
+
   const tex = patterned ? printTexture(print, color) : null
   m.userData.texture = tex
+  m.userData.bump = bump
   m.userData.uniforms = {
     uPrint: { value: tex },
     uHasPrint: { value: tex ? 1 : 0 },
     uScale: { value: 0.62 },
-    uFabric: { value: fabric === 'ribbed' ? 1 : fabric === 'textured' ? 2 : fabric === 'knit' ? 3 : 0 },
   }
+
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, m.userData.uniforms)
     sh.vertexShader = sh.vertexShader
@@ -160,14 +223,7 @@ varying vec3 vObjPos;
 varying vec3 vObjNrm;
 uniform sampler2D uPrint;
 uniform float uHasPrint;
-uniform float uScale;
-uniform float uFabric;
-float fabricH(vec3 p){
-  if (uFabric < 0.5) return 0.0;
-  if (uFabric < 1.5) return sin(p.x * 110.0) * 0.55;
-  if (uFabric < 2.5) return sin(p.x*65.0)*sin(p.y*65.0)*0.5 + sin(p.z*60.0+p.y*25.0)*0.3;
-  return sin(p.x*55.0 + sin(p.y*28.0)*1.3) * sin(p.y*55.0) * 0.55;
-}`)
+uniform float uScale;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 if (uHasPrint > 0.5) {
   vec3 n = abs(normalize(vObjNrm)); n = pow(n, vec3(4.0)); n /= (n.x+n.y+n.z);
@@ -178,37 +234,41 @@ if (uHasPrint > 0.5) {
   vec3 pc = cx*n.x + cy*n.y + cz*n.z;
   diffuseColor.rgb = sRGBTransferEOTF( vec4( pc, 1.0 ) ).rgb;
 }`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-if (uFabric > 0.5) {
-  float h = fabricH(vObjPos);
-  vec3 dx = dFdx(vViewPosition), dy = dFdy(vViewPosition);
-  vec3 r1 = cross(dy, normal), r2 = cross(normal, dx);
-  float det = dot(dx, r1);
-  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-  normal = normalize(abs(det) * normal - grad * 0.008);
-}`)
   }
-  m.customProgramCacheKey = () => 'raffas-fabric-v3'
+  m.customProgramCacheKey = () => 'raffas-fabric-v4'
   return m
 }
 
 export function liningMaterial(color) {
   const c = new THREE.Color(color)
-  c.multiplyScalar(0.68)
+  c.multiplyScalar(0.56)
   return new THREE.MeshPhysicalMaterial({
     color: c,
-    roughness: 0.88,
-    sheen: 0.35,
-    sheenRoughness: 0.7,
-    envMapIntensity: 0.25,
+    roughness: 0.90,
+    sheen: 0.30,
+    sheenRoughness: 0.75,
+    envMapIntensity: 0.22,
+    side: THREE.DoubleSide,
+  })
+}
+
+export function shadowLinerMaterial(color) {
+  const c = new THREE.Color(color)
+  c.multiplyScalar(0.32)
+  return new THREE.MeshPhysicalMaterial({
+    color: c,
+    roughness: 0.96,
+    sheen: 0.15,
+    sheenRoughness: 0.85,
+    envMapIntensity: 0.12,
     side: THREE.DoubleSide,
   })
 }
 
 export function hardwareMaterial(finish) {
-  if (finish === 'silver') return new THREE.MeshPhysicalMaterial({ color: '#d9dde0', metalness: 1, roughness: 0.22 })
-  if (finish === 'none') return new THREE.MeshPhysicalMaterial({ color: '#e9dfcf', roughness: 0.7 })
-  return new THREE.MeshPhysicalMaterial({ color: '#d4af62', metalness: 1, roughness: 0.25 })
+  if (finish === 'silver') return new THREE.MeshPhysicalMaterial({ color: '#d9dde0', metalness: 1, roughness: 0.20 })
+  if (finish === 'none') return new THREE.MeshPhysicalMaterial({ color: '#e9dfcf', roughness: 0.68 })
+  return new THREE.MeshPhysicalMaterial({ color: '#d4af62', metalness: 1, roughness: 0.22 })
 }
 
 export { isLight }

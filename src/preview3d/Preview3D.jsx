@@ -36,8 +36,8 @@ export default function Preview3D({ d }) {
         }
         const mobile = window.matchMedia('(max-width: 899px)').matches
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2))
-        renderer.toneMapping = THREE.NeutralToneMapping
-        renderer.toneMappingExposure = 1.0
+        renderer.toneMapping = THREE.ACESFilmicToneMapping
+        renderer.toneMappingExposure = 0.92
         renderer.shadowMap.enabled = true
         renderer.shadowMap.type = THREE.PCFShadowMap
         renderer.domElement.setAttribute('aria-hidden', 'true')
@@ -48,7 +48,7 @@ export default function Preview3D({ d }) {
         const pmrem = new THREE.PMREMGenerator(renderer)
         const env = pmrem.fromScene(new RoomEnvironment(), 0.04)
         scene.environment = env.texture
-        scene.environmentIntensity = 0.28
+        scene.environmentIntensity = 0.42
 
         const bg = document.createElement('canvas')
         bg.width = 8
@@ -64,20 +64,20 @@ export default function Preview3D({ d }) {
         bgTex.colorSpace = THREE.SRGBColorSpace
         scene.background = bgTex
 
-        scene.add(new THREE.HemisphereLight('#fff7ec', '#a89478', 0.32))
-        const key = new THREE.DirectionalLight('#fff4e6', 2.6)
+        scene.add(new THREE.HemisphereLight('#fff9f0', '#b8a288', 0.40))
+        const key = new THREE.DirectionalLight('#fff6eb', 2.0)
         key.position.set(-2.2, 5.5, 3.2)
         key.castShadow = true
         key.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024)
-        key.shadow.radius = 4
+        key.shadow.radius = 6
         key.shadow.camera.left = -3
         key.shadow.camera.right = 3
         key.shadow.camera.top = 3
         key.shadow.camera.bottom = -3
         key.shadow.bias = -0.0004
         scene.add(key)
-        const fill = new THREE.DirectionalLight('#e6f2f5', 0.35)
-        const rim = new THREE.DirectionalLight('#fff8ee', 0.9)
+        const fill = new THREE.DirectionalLight('#eef4f7', 0.62)
+        const rim = new THREE.DirectionalLight('#fff5e4', 1.15)
         rim.position.set(2.5, 3.0, -3.5)
         scene.add(rim)
         fill.position.set(3, 1, 2)
@@ -161,7 +161,7 @@ export default function Preview3D({ d }) {
           const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.2))
           const distY = (size.y / 2) / Math.tan(vFov / 2)
           const distX = (size.x / 2 + size.z * 0.28) / Math.tan(hFov / 2)
-          const dist = Math.max(distY, distX) * 1.18 + size.z * 0.35
+          const dist = Math.max(distY, distX) * (mobile ? 1.04 : 1.15) + size.z * (mobile ? 0.20 : 0.30)
           const dir = camera.position.clone().sub(controls.target)
           if (dir.lengthSq() < 1e-6) dir.set(0.22, 0.12, 1)
           dir.normalize()
