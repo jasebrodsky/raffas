@@ -226,6 +226,9 @@ export default function Home() {
         </Reveal>
       </section>
 
+      {/* Arpoador sunset pattern band */}
+      <div className="rio-divider rio-divider-arpoador" aria-hidden="true" />
+
       {/* What you can design */}
       <section className="design design-rio" id="design">
         <div className="section-intro">
@@ -391,6 +394,9 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* Floresta da Tijuca botanical pattern band */}
+      <div className="rio-divider rio-divider-floresta" aria-hidden="true" />
 
       {/* Designer */}
       <section className="founder founder-rio" id="designer">

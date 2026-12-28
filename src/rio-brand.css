@@ -1,23 +1,42 @@
 /* ---------- Rio Pattern & Color Brand Redesign (Homepage & Site-wide) ---------- */
 
-/* Subtle Calçadão mosaic texture layered gently into the marquee band */
+/* Ensure anchor navigation & scrollIntoView never sit under the sticky header */
+.site-header,
+.site-header.is-solid {
+  background: rgba(244, 239, 230, 0.96) !important;
+  backdrop-filter: blur(12px);
+}
+
+.home-rio section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+/* Bold Calçadão mosaic wave marquee band */
 .marquee-calcadao {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(48, 35, 31, 0.14);
-  border-bottom: 1px solid rgba(48, 35, 31, 0.14);
+  padding: 1.05rem 0;
+  background-color: #f4efe6;
+  background-image: url('/raffas/patterns/calcadao.webp');
+  background-size: 240px auto;
+  background-position: center;
+  border-top: 2px solid rgba(48, 35, 31, 0.24);
+  border-bottom: 2px solid rgba(48, 35, 31, 0.24);
+  color: var(--espresso);
 }
 
 .marquee-calcadao::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('/raffas/patterns/calcadao.webp');
-  background-size: 320px auto;
-  background-position: center;
-  opacity: 0.09;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 230, 0.38) 0%,
+    rgba(244, 239, 230, 0.78) 28%,
+    rgba(244, 239, 230, 0.78) 72%,
+    rgba(244, 239, 230, 0.38) 100%
+  );
   pointer-events: none;
-  mix-blend-mode: multiply;
 }
 
 .marquee-calcadao .marquee-track {
@@ -25,43 +44,69 @@
   z-index: 1;
 }
 
-/* Architectural Rio Pattern Divider Ribbons */
+.marquee-calcadao .marquee-group {
+  color: var(--espresso);
+  font-weight: 800;
+  text-shadow: 0 1px 6px rgba(252, 249, 243, 0.9);
+}
+
+/* Architectural Rio Pattern Bands — full-richness iconic textile dividers */
 .rio-divider {
   width: 100%;
-  height: 22px;
+  height: clamp(46px, 5.2vw, 62px);
   background-repeat: repeat-x;
   background-position: center;
-  border-top: 1px solid rgba(48, 35, 31, 0.12);
-  border-bottom: 1px solid rgba(48, 35, 31, 0.12);
+  border-top: 1.5px solid rgba(48, 35, 31, 0.22);
+  border-bottom: 1.5px solid rgba(48, 35, 31, 0.22);
   position: relative;
+  box-shadow: inset 0 6px 12px rgba(48, 35, 31, 0.08), inset 0 -6px 12px rgba(48, 35, 31, 0.08);
 }
 
 .rio-divider::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(244, 239, 230, 0.42);
+  background: rgba(244, 239, 230, 0.06);
   pointer-events: none;
 }
 
 .rio-divider-calcadao {
   background-image: url('/raffas/patterns/calcadao.webp');
-  background-size: 280px auto;
+  background-size: 240px auto;
 }
 
 .rio-divider-praia {
   background-image: url('/raffas/patterns/praia.webp');
-  background-size: 340px auto;
+  background-size: 300px auto;
 }
 
-/* Rio Print Library Section (#estampas) */
+.rio-divider-arpoador {
+  background-image: url('/raffas/patterns/arpoador.webp');
+  background-size: 300px auto;
+}
+
+.rio-divider-floresta {
+  background-image: url('/raffas/patterns/floresta.webp');
+  background-size: 280px auto;
+}
+
+/* Intro section — subtle coastal warm wash & Calçadão accent on process figures */
+.home-rio .intro {
+  position: relative;
+  background:
+    radial-gradient(58% 48% at 92% 16%, rgba(47, 127, 149, 0.1) 0%, transparent 72%),
+    radial-gradient(54% 48% at 8% 88%, rgba(217, 107, 82, 0.09) 0%, transparent 72%),
+    var(--cream);
+}
+
+/* Rio Print Library Section (#estampas) — unmistakable Arpoador sunset backdrop */
 .rio-prints-band {
   position: relative;
   padding: clamp(4.5rem, 8vw, 7rem) var(--pad);
   background:
-    radial-gradient(65% 55% at 92% 10%, rgba(47, 127, 149, 0.14) 0%, transparent 70%),
-    radial-gradient(58% 52% at 8% 90%, rgba(217, 107, 82, 0.13) 0%, transparent 72%),
-    linear-gradient(180deg, #f4efe6 0%, #efe6d7 50%, #f4efe6 100%);
+    radial-gradient(68% 58% at 92% 10%, rgba(47, 127, 149, 0.18) 0%, transparent 68%),
+    radial-gradient(60% 52% at 8% 90%, rgba(217, 107, 82, 0.17) 0%, transparent 70%),
+    linear-gradient(180deg, #f3ecdf 0%, #ece0cd 50%, #f3ecdf 100%);
   overflow: hidden;
 }
 
@@ -70,8 +115,8 @@
   position: absolute;
   inset: 0;
   background-image: url('/raffas/patterns/arpoador.webp');
-  background-size: 560px auto;
-  opacity: 0.035;
+  background-size: 420px auto;
+  opacity: 0.17;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -83,12 +128,23 @@
   margin: 0 auto;
 }
 
+.rio-prints-intro {
+  background: rgba(252, 249, 243, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-left: 5px solid var(--terracotta);
+  border-radius: 1.35rem;
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+  max-width: 52rem;
+  box-shadow: 0 12px 30px rgba(48, 35, 31, 0.06);
+}
+
 .rio-prints-lede {
   margin-top: 1.1rem;
   max-width: 40rem;
   font-size: 0.98rem;
   line-height: 1.6;
-  color: rgba(48, 35, 31, 0.78);
+  color: rgba(48, 35, 31, 0.82);
 }
 
 .rio-print-showcase {
@@ -103,9 +159,9 @@
   flex-direction: column;
   border-radius: 1.35rem;
   overflow: hidden;
-  background: rgba(252, 249, 243, 0.92);
-  border: 1.5px solid rgba(48, 35, 31, 0.12);
-  box-shadow: 0 10px 26px rgba(48, 35, 31, 0.05);
+  background: rgba(252, 249, 243, 0.96);
+  border: 1.5px solid rgba(48, 35, 31, 0.14);
+  box-shadow: 0 12px 28px rgba(48, 35, 31, 0.08);
   transition: transform 0.3s var(--ease), border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
 }
 
@@ -113,7 +169,7 @@
 .rio-print-tile:focus-visible {
   transform: translateY(-4px);
   border-color: var(--tile-accent, var(--espresso));
-  box-shadow: 0 18px 36px rgba(48, 35, 31, 0.11);
+  box-shadow: 0 18px 38px rgba(48, 35, 31, 0.14);
 }
 
 .rio-print-tile-art {
@@ -141,14 +197,14 @@
   bottom: 0.75rem;
   padding: 0.35rem 0.72rem;
   border-radius: 999px;
-  background: rgba(48, 35, 31, 0.84);
+  background: rgba(48, 35, 31, 0.86);
   color: var(--cream);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   backdrop-filter: blur(6px);
-  opacity: 0.92;
+  opacity: 0.94;
   transition: background 0.22s var(--ease), transform 0.22s var(--ease);
 }
 
@@ -198,21 +254,42 @@
   margin-top: 0.2rem;
   font-size: 0.82rem;
   line-height: 1.48;
-  color: rgba(48, 35, 31, 0.74);
+  color: rgba(48, 35, 31, 0.78);
 }
 
 /* Rio Color Palette Strip inside Print Library */
 .rio-palette-strip {
+  position: relative;
+  overflow: hidden;
   margin-top: 2.2rem;
-  padding: 1.25rem 1.4rem;
+  padding: 1.4rem 1.5rem 1.3rem;
   border-radius: 1.25rem;
-  background: rgba(252, 249, 243, 0.88);
-  border: 1px solid rgba(48, 35, 31, 0.12);
+  background: rgba(252, 249, 243, 0.95);
+  border: 1.5px solid rgba(48, 35, 31, 0.14);
+  box-shadow: 0 12px 26px rgba(48, 35, 31, 0.07);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
+}
+
+.rio-palette-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #2f7f95 0% 16.6%,
+    #b86f55 16.6% 33.3%,
+    #265c42 33.3% 50%,
+    #5fa648 50% 66.6%,
+    #d96b52 66.6% 83.3%,
+    #decba8 83.3% 100%
+  );
 }
 
 .rio-palette-copy {
@@ -223,7 +300,7 @@
 
 .rio-palette-hint {
   font-size: 0.82rem;
-  color: rgba(48, 35, 31, 0.7);
+  color: rgba(48, 35, 31, 0.74);
 }
 
 .rio-palette-chips {
@@ -242,7 +319,7 @@
   padding: 0.36rem 0.74rem;
   border-radius: 999px;
   background: #fffdf9;
-  border: 1px solid rgba(48, 35, 31, 0.13);
+  border: 1px solid rgba(48, 35, 31, 0.15);
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--espresso);
@@ -255,12 +332,13 @@
   border: 1px solid rgba(48, 35, 31, 0.2);
 }
 
-/* How It Works — soft Praia coastal atmosphere & Rio-accented step numbers */
+/* How It Works — visible Praia & Posto 9 coastal backdrop + crisp Rio-accented cards */
 .steps-rio {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(60% 50% at 90% 15%, rgba(47, 127, 149, 0.08) 0%, transparent 70%),
+    radial-gradient(62% 52% at 90% 15%, rgba(47, 127, 149, 0.16) 0%, transparent 70%),
+    radial-gradient(54% 48% at 10% 85%, rgba(222, 203, 168, 0.35) 0%, transparent 72%),
     var(--cream);
 }
 
@@ -269,8 +347,8 @@
   position: absolute;
   inset: 0;
   background-image: url('/raffas/patterns/praia.webp');
-  background-size: 560px auto;
-  opacity: 0.03;
+  background-size: 420px auto;
+  opacity: 0.15;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -280,17 +358,84 @@
   z-index: 1;
 }
 
+.steps-rio .section-intro {
+  background: rgba(252, 249, 243, 0.91);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 35, 31, 0.11);
+  border-left: 5px solid var(--ocean);
+  border-radius: 1.3rem;
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  max-width: 48rem;
+}
+
+.steps-rio .step {
+  background: rgba(252, 249, 243, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-top: 4px solid var(--step-accent, var(--terracotta));
+  border-radius: 1.15rem;
+  padding: 1.45rem 1.35rem 1.55rem;
+  box-shadow: 0 10px 26px rgba(48, 35, 31, 0.06);
+}
+
 .steps-rio .step-n {
   color: var(--step-accent, var(--terracotta));
 }
 
-/* What You Design — 4-piece balanced grid + Canga pattern-matted card + Rio studio banner */
+.steps-rio .steps-note {
+  display: inline-block;
+  background: rgba(252, 249, 243, 0.92);
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(48, 35, 31, 0.12);
+}
+
+/* What You Design — visible Calçadão mosaic backdrop + 4-piece elevated cards + pattern-framed CTA */
 .design-rio {
   position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(58% 50% at 10% 14%, rgba(184, 111, 85, 0.09) 0%, transparent 70%),
-    radial-gradient(52% 48% at 92% 85%, rgba(38, 92, 66, 0.08) 0%, transparent 72%),
-    var(--cream);
+    radial-gradient(58% 50% at 10% 14%, rgba(184, 111, 85, 0.14) 0%, transparent 70%),
+    radial-gradient(52% 48% at 92% 85%, rgba(38, 92, 66, 0.13) 0%, transparent 72%),
+    #f2ebe0;
+}
+
+.design-rio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/calcadao.webp');
+  background-size: 360px auto;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.design-rio > * {
+  position: relative;
+  z-index: 1;
+}
+
+.design-rio .section-intro {
+  background: rgba(252, 249, 243, 0.93);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-left: 5px solid var(--espresso);
+  border-radius: 1.3rem;
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  max-width: 48rem;
+}
+
+.design-rio .design-card {
+  background: rgba(252, 249, 243, 0.96);
+  border: 1.5px solid rgba(48, 35, 31, 0.13);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(48, 35, 31, 0.08);
+}
+
+.design-rio .design-card-body {
+  padding: 1.25rem 1.45rem 1.5rem;
 }
 
 @media (min-width: 860px) {
@@ -309,11 +454,11 @@
 .design-media-canga {
   position: relative;
   overflow: hidden;
-  background: #efe6d7;
+  background: #e9d9c0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: 1.35rem;
 }
 
 .canga-card-bg {
@@ -322,39 +467,42 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.22;
-  filter: saturate(0.95);
+  opacity: 0.68;
+  filter: saturate(1.04);
 }
 
 .canga-card-fg {
   position: relative;
   z-index: 1;
-  width: 78%;
-  height: 86%;
+  width: 74%;
+  height: 84%;
   object-fit: contain !important;
   border-radius: 0.85rem;
-  box-shadow: 0 16px 34px rgba(48, 35, 31, 0.16);
+  box-shadow: 0 18px 36px rgba(48, 35, 31, 0.24);
 }
 
+/* Interactive Studio Banner — framed with full-richness Rio Arpoador pattern */
 .design-online-rio {
   position: relative;
   overflow: hidden;
-  border-radius: 1.35rem;
-  border: 1.5px solid rgba(48, 35, 31, 0.14);
+  border-radius: 1.5rem;
+  border: 2px solid rgba(48, 35, 31, 0.2);
   background:
-    linear-gradient(120deg, rgba(252, 249, 243, 0.94) 0%, rgba(244, 234, 218, 0.9) 65%, rgba(226, 238, 241, 0.88) 100%);
-  padding: 1.75rem 1.9rem;
-  box-shadow: 0 14px 34px rgba(48, 35, 31, 0.06);
+    linear-gradient(120deg, rgba(252, 249, 243, 0.88) 0%, rgba(252, 249, 243, 0.84) 55%, rgba(252, 249, 243, 0.78) 100%),
+    url('/raffas/patterns/arpoador.webp') center / 340px repeat;
+  padding: 1.9rem 2.1rem;
+  box-shadow: 0 16px 36px rgba(48, 35, 31, 0.1);
 }
 
 .design-online-rio::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('/raffas/patterns/calcadao.webp');
-  background-size: 420px auto;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
+  border: 8px solid transparent;
+  background: url('/raffas/patterns/arpoador.webp') center / 300px repeat border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
   pointer-events: none;
 }
 
@@ -372,16 +520,59 @@
   color: var(--ocean);
 }
 
-/* Designer section — framed botanical & samba textile card behind Raffa wordmark */
+.design-rio .attributes {
+  background: rgba(252, 249, 243, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-radius: 1.35rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+/* Designer section — visible Floresta da Tijuca botanical textile wash & bold framed mark */
+.founder-rio {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 52% at 12% 20%, rgba(38, 92, 66, 0.14) 0%, transparent 72%),
+    radial-gradient(55% 48% at 88% 82%, rgba(184, 111, 85, 0.12) 0%, transparent 72%),
+    var(--cream);
+}
+
+.founder-rio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/floresta.webp');
+  background-size: 400px auto;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.founder-rio > * {
+  position: relative;
+  z-index: 1;
+}
+
+.founder-rio .founder-copy {
+  background: rgba(252, 249, 243, 0.93);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-radius: 1.4rem;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  box-shadow: 0 12px 28px rgba(48, 35, 31, 0.06);
+}
+
 .founder-mark-rio {
   position: relative;
   overflow: hidden;
-  border-radius: 1.5rem;
-  padding: 1.35rem;
+  border-radius: 1.55rem;
+  padding: 1.65rem;
   background:
-    linear-gradient(135deg, rgba(38, 92, 66, 0.22), rgba(184, 111, 85, 0.22)),
-    url('/raffas/patterns/floresta.webp') center / 340px repeat;
-  border: 1px solid rgba(48, 35, 31, 0.14);
+    linear-gradient(135deg, rgba(38, 92, 66, 0.15), rgba(184, 111, 85, 0.15)),
+    url('/raffas/patterns/floresta.webp') center / 320px repeat;
+  border: 1.5px solid rgba(48, 35, 31, 0.18);
+  box-shadow: 0 16px 34px rgba(48, 35, 31, 0.1);
 }
 
 .founder-mark-inner {
@@ -389,7 +580,7 @@
   height: 100%;
   min-height: 18rem;
   border-radius: 1.05rem;
-  background: rgba(244, 239, 230, 0.92);
+  background: rgba(252, 249, 243, 0.94);
   backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
@@ -398,7 +589,7 @@
   gap: 0.6rem;
   padding: 2rem 1.5rem;
   text-align: center;
-  border: 1px solid rgba(48, 35, 31, 0.1);
+  border: 1px solid rgba(48, 35, 31, 0.12);
 }
 
 .founder-mark-tag {
@@ -409,24 +600,50 @@
   color: var(--terracotta);
 }
 
-/* Rio Mosaic section — subtle Atlantic rainforest wash */
+/* Rio Mosaic section — visible Tucano & botanical coastal backdrop */
 .rio-textured {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(65% 55% at 15% 20%, rgba(38, 92, 66, 0.08) 0%, transparent 72%),
-    radial-gradient(58% 50% at 88% 82%, rgba(47, 127, 149, 0.09) 0%, transparent 72%),
+    radial-gradient(65% 55% at 15% 20%, rgba(38, 92, 66, 0.14) 0%, transparent 72%),
+    radial-gradient(58% 50% at 88% 82%, rgba(47, 127, 149, 0.15) 0%, transparent 72%),
     var(--cream);
 }
 
-/* Visit section — warm Arpoador sunset wash */
+.rio-textured::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raffas/patterns/caipirinha.webp');
+  background-size: 380px auto;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rio-textured > * {
+  position: relative;
+  z-index: 1;
+}
+
+.rio-textured .rio-intro {
+  background: rgba(252, 249, 243, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-left: 5px solid #265c42;
+  border-radius: 1.3rem;
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  max-width: 48rem;
+}
+
+/* Visit section — rich Roda de Samba backdrop + warm cream panel + Praia-matted photo */
 .visit-rio {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(64% 58% at 88% 18%, rgba(217, 107, 82, 0.12) 0%, transparent 72%),
-    radial-gradient(52% 48% at 10% 86%, rgba(47, 127, 149, 0.09) 0%, transparent 72%),
-    var(--cream);
+    radial-gradient(64% 58% at 88% 18%, rgba(217, 107, 82, 0.18) 0%, transparent 70%),
+    radial-gradient(52% 48% at 10% 86%, rgba(47, 127, 149, 0.15) 0%, transparent 72%),
+    #f2e9dc;
 }
 
 .visit-rio::before {
@@ -434,8 +651,8 @@
   position: absolute;
   inset: 0;
   background-image: url('/raffas/patterns/samba.webp');
-  background-size: 520px auto;
-  opacity: 0.028;
+  background-size: 360px auto;
+  opacity: 0.15;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -443,6 +660,38 @@
 .visit-rio > * {
   position: relative;
   z-index: 1;
+}
+
+.visit-rio .visit-copy {
+  background: rgba(252, 249, 243, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(48, 35, 31, 0.13);
+  border-radius: 1.45rem;
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  box-shadow: 0 14px 34px rgba(48, 35, 31, 0.08);
+}
+
+.visit-rio .visit-media {
+  background: url('/raffas/patterns/praia.webp') center / 320px repeat;
+  padding: 0.95rem 0.95rem 0.85rem;
+  border-radius: 1.45rem;
+  border: 1.5px solid rgba(48, 35, 31, 0.18);
+  box-shadow: 0 16px 34px rgba(48, 35, 31, 0.12);
+}
+
+.visit-rio .visit-media .story-image {
+  border-radius: 0.9rem;
+  overflow: hidden;
+  display: block;
+}
+
+.visit-rio .visit-media .media-caption {
+  margin-top: 0.65rem;
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(252, 249, 243, 0.92);
+  color: var(--espresso);
 }
 
 .visit-cta-row {
@@ -456,11 +705,15 @@
 .rio-footer-ribbon {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  height: 6px;
+  height: 10px;
   width: 100%;
 }
 
 @media (max-width: 640px) {
+  .rio-divider {
+    height: 38px;
+  }
+
   .rio-print-showcase {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
@@ -483,6 +736,15 @@
   }
 
   .design-online-rio {
-    padding: 1.25rem 1.15rem;
+    padding: 1.35rem 1.2rem;
+  }
+
+  .rio-prints-intro,
+  .steps-rio .section-intro,
+  .design-rio .section-intro,
+  .rio-textured .rio-intro,
+  .founder-rio .founder-copy,
+  .visit-rio .visit-copy {
+    padding: 1.25rem 1.1rem;
   }
 }
