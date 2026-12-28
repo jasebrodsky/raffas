@@ -177,7 +177,7 @@ function fabricBumpTexture(fabric) {
   ctx.putImageData(img, 0, 0)
   const tex = new THREE.CanvasTexture(c)
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping
-  tex.repeat.set(fabric === 'matte' ? 12 : 9, fabric === 'matte' ? 12 : 9)
+  tex.repeat.set(fabric === 'matte' ? 7 : 6, fabric === 'matte' ? 7 : 6)
   tex.anisotropy = 8
   return tex
 }
@@ -197,7 +197,7 @@ export function fabricMaterial(color, print, fabric = 'matte') {
     sheenColor: sheenCol,
     clearcoat: 0.0,
     bumpMap: bump,
-    bumpScale: fabric === 'matte' ? 0.0075 : fabric === 'ribbed' ? 0.020 : fabric === 'knit' ? 0.019 : 0.017,
+    bumpScale: fabric === 'matte' ? 0.012 : fabric === 'ribbed' ? 0.024 : fabric === 'knit' ? 0.023 : 0.020,
     envMapIntensity: 0.38,
     side: THREE.DoubleSide,
   })
@@ -235,9 +235,15 @@ if (uHasPrint > 0.5) {
   float flatW = smoothstep(0.68, 0.92, n.y);
   vec3 pc = mix(texture2D(uPrint, cylUv).rgb, texture2D(uPrint, flatUv).rgb, flatW);
   diffuseColor.rgb = sRGBTransferEOTF( vec4( pc, 1.0 ) ).rgb;
-}`)
+}
+// Fine swimwear Lycra micro-knit weave grain visible at preview size (eliminates smooth molded plastic look)
+float kAng = atan(vObjPos.x, vObjPos.z) * 0.72;
+float knitWale = sin(kAng * 145.0) * 0.55 + sin(vObjPos.y * 190.0 + sin(kAng * 72.0) * 1.4) * 0.45;
+float microWeave = sin((kAng + vObjPos.y) * 95.0) * cos((kAng - vObjPos.y) * 95.0);
+diffuseColor.rgb *= (1.0 + knitWale * 0.024 + microWeave * 0.016);
+`)
   }
-  m.customProgramCacheKey = () => 'raffas-fabric-v5'
+  m.customProgramCacheKey = () => 'raffas-fabric-v6'
   return m
 }
 

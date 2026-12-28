@@ -107,7 +107,7 @@ export default function Preview3D({ d }) {
         scene.add(blob)
 
         const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100)
-        camera.position.set(1.65, 0.24, 6.2)
+        camera.position.set(1.50, 0.06, 6.3)
 
         const controls = new OrbitControls(camera, renderer.domElement)
         controls.enablePan = false

@@ -309,14 +309,28 @@ export function buildGarment(d, { mobile = false } = {}) {
       const hasMetal = details.hardware && details.hardware !== 'none'
       const accentMat = hasMetal ? hw : mat
       for (const [side, anchor] of [[-1, brief.anchors.hipLeft], [1, brief.anchors.hipRight]]) {
+        // Prominent, realistic tied fabric hip bow + gracefully draped hanging tie ends
+        const ax = anchor[0] + side * 0.015
+        const ay = anchor[1] - 0.005
+        const az = anchor[2] + 0.02
         bGroup.add(buildBow(
-          [anchor[0] + side * 0.012, anchor[1] - 0.01, anchor[2]],
-          [side, 0, 0.15],
-          [0, 0, -side],
+          [ax, ay, az],
+          [side * 0.92, 0.12, 0.36],
+          [0, 0.25, -side],
           mat,
-          0.78,
-          0.011,
+          1.15,
+          0.014,
         ))
+        bGroup.add(tubeCurve([
+          [ax, ay, az],
+          [ax + side * 0.11, ay - 0.10, az + 0.05],
+          [ax + side * 0.15, ay - 0.28, az + 0.07],
+        ], 0.011, mat, 14, 7))
+        bGroup.add(tubeCurve([
+          [ax, ay, az],
+          [ax + side * 0.08, ay - 0.12, az - 0.05],
+          [ax + side * 0.10, ay - 0.26, az - 0.07],
+        ], 0.011, mat, 14, 7))
         if (ties === 'rings') {
           const rg = ring(0.036, 0.009, accentMat)
           rg.position.set(anchor[0], anchor[1], anchor[2])
