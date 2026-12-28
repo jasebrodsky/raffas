@@ -37,8 +37,8 @@ export default function Home() {
           </div>
           <div className="hero-side">
             <p className="hero-lede">
-              Customize your own bikini, sunga, swim shorts or canga in iconic Rio prints, coastal colors,
-              signature fabrics, hardware and custom embroidery — ready in standard sizes before you fly home.
+              Pick your bikini, sunga, swim shorts or canga, choose an iconic Rio print, and customize
+              your accessories and optional embroidery live — ready in standard sizes before you fly home.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#/design">
@@ -88,7 +88,7 @@ export default function Home() {
             <Reveal as="p" className="intro-lede" delay={120}>
               Most visitors buy swimwear off the rack, or pack one from home. At Raffa&#8217;s, every piece
               starts from a signature <Pt>carioca</Pt> silhouette and comes alive through our original Rio
-              prints, coastal colors, tactile fabrics, and optional stitched embroidery.
+              prints, signature accessories, and optional stitched embroidery.
             </Reveal>
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function Home() {
                 </div>
                 <div>
                   <dt><Pt>Personalize</Pt></dt>
-                  <dd>Rio print, color, fabric, hardware, beads &amp; embroidery · Sizes PP–GG.</dd>
+                  <dd>Rio print, hardware, tie ends &amp; optional embroidery · Sizes PP–GG.</dd>
                 </div>
               </dl>
             </div>
@@ -301,7 +301,7 @@ export default function Home() {
                 </div>
                 <div>
                   <dt><Pt>Personalize</Pt></dt>
-                  <dd>Rio print, color, fabric, drawcord tips &amp; embroidery · Sizes PP–GG.</dd>
+                  <dd>Rio print, drawcord &amp; tips, plus optional embroidery · Sizes PP–GG.</dd>
                 </div>
               </dl>
             </div>
@@ -326,7 +326,7 @@ export default function Home() {
                 </div>
                 <div>
                   <dt><Pt>Personalize</Pt></dt>
-                  <dd>Rio print, color, fabric, cord tips, zip pocket &amp; embroidery · Sizes PP–GG.</dd>
+                  <dd>Rio print, drawstring tips, pocket detail &amp; optional embroidery · Sizes PP–GG.</dd>
                 </div>
               </dl>
             </div>
@@ -357,7 +357,7 @@ export default function Home() {
                 </div>
                 <div>
                   <dt><Pt>Personalize</Pt></dt>
-                  <dd>Any Rio print, color tint, cotton fringe or pom-poms &amp; embroidery.</dd>
+                  <dd>Any Rio print, cotton fringe, pom-poms or rolled hem &amp; optional embroidery.</dd>
                 </div>
               </dl>
             </div>
@@ -368,8 +368,8 @@ export default function Home() {
           <div>
             <p className="design-online-eyebrow"><Pt>Estúdio online</Pt> · Interactive Studio</p>
             <p>
-              Preview all seven Rio prints, coastal colors, fabrics, accessories and custom embroidery live
-              on your piece — then pick your standard size or visit us in Ipanema.
+              Three quick steps: pick your piece, choose one of seven original Rio prints, and customize
+              accessories live on a zoomed-in preview — then choose your standard size.
             </p>
           </div>
           <a className="btn btn-primary" href="#/design"><Pt>Desenhe o seu</Pt> · Design yours →</a>

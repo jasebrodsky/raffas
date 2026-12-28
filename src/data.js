@@ -16,39 +16,23 @@ export const steps = [
   },
   {
     n: '02',
-    pt: 'A estampa & cor',
-    en: 'Rio print & fabric',
+    pt: 'A estampa',
+    en: 'Pick your Rio pattern',
     accent: '#B86F55',
-    text: 'Choose from seven iconic Rio prints or a coastal solid, then pick your color tint and fabric finish.',
+    text: 'Choose from seven original Rio prints in their authentic artwork palette and signature scale.',
   },
   {
     n: '03',
-    pt: 'Os detalhes',
-    en: 'Accessories & embroidery',
+    pt: 'Os acessórios',
+    en: 'Accessories & finishing',
     accent: '#265C42',
-    text: 'Select salt-resistant hardware, cord tips or fringe, and add optional embroidery — initials, a date, or "Made in Rio".',
-  },
-  {
-    n: '04',
-    pt: 'O tamanho',
-    en: 'Standard size',
-    accent: '#D96B52',
-    text: 'Pick your standard size (PP–GG / XS–XL) from our chart, or stop by our Ipanema studio to try sizes in person.',
-  },
-  {
-    n: '05',
-    pt: 'A entrega',
-    en: 'Collect in Rio',
-    accent: '#5FA648',
-    text: 'Pick up your finished piece in Ipanema, have it dropped at your Rio hotel, or shipped home after your trip.',
+    text: 'Customize hardware, tie ends, pocket detail or canga trim live on a zoomed preview — plus optional embroidery and your standard size (PP–GG).',
   },
 ]
 
 export const attributes = [
-  { pt: 'A estampa', en: 'Rio Prints', text: 'Seven original Rio prints — Calçadão, Praia, Floresta, Tucano, Samba, Caipirinha & Arpoador — plus solids.' },
-  { pt: 'A cor', en: 'Coastal Color', text: 'Keep the artwork in its original palette or tint it in Oceano, Terracota, Mata Atlântica, Limão or Pôr do Sol.' },
-  { pt: 'O tecido', en: 'Fabric Finish', text: 'Smooth matte, textured or ribbed Brazilian swimwear knit — soft, quick-dry and sun-ready.' },
-  { pt: 'Os acessórios', en: 'Accessories', text: 'Gold, silver or metal-free hardware, coastal bead tie ends, hidden zip pockets, or cotton canga fringe.' },
+  { pt: 'A estampa', en: 'Rio Prints', text: 'Seven original Rio prints — Calçadão, Praia, Floresta, Tucano, Samba, Caipirinha & Arpoador — in their signature artwork palette.' },
+  { pt: 'Os acessórios', en: 'Accessories', text: 'Gold, silver or metal-free hardware, coastal bead tie ends, hidden zip pockets, or cotton canga fringe & pom-poms.' },
   { pt: 'O bordado', en: 'Custom Embroidery', text: 'Personalize with your initials, name, trip date, or a signature "Made in Rio" stitch.' },
   { pt: 'O tamanho', en: 'Standard Sizes', text: 'Five common standard sizes (PP–GG / XS–XL) — easy to pick online or try on in Ipanema.' },
 ]

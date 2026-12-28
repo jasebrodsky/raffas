@@ -1,6 +1,6 @@
 // Options for the Raffa's digital design stepper (concept preview).
-// Simplified, scalable customization set: signature cut per piece, Rio print/color/fabric,
-// standard accessories, optional custom embroidery, and common standard sizes.
+// Streamlined 3-step flow: Piece -> Rio Pattern -> Accessories (+ optional embroidery & standard size).
+// Patterns are printed in their original Rio artwork palette and signature scale.
 
 export const pieces = [
   {
@@ -45,8 +45,7 @@ export const pieces = [
   },
 ]
 
-// Iconic Rio de Janeiro vibes — big visual pattern cards in Step 2.
-// Each print includes a curated mood palette for the immersive background wash.
+// Iconic Rio de Janeiro patterns — rendered in their authentic artwork palette & signature scale.
 export const prints = [
   {
     id: 'calcadao',
@@ -146,53 +145,16 @@ export const prints = [
       badge: '#C2553C',
     },
   },
-  {
-    id: 'solid',
-    pt: 'Liso · Solid Rio',
-    en: 'Signature Solid',
-    story: "Clean solid fabric in Rio's signature coastal colors.",
-    image: null,
-    accent: '#2F7F95',
-    mood: {
-      washA: '#C7DFE6',
-      washB: '#EFE5D6',
-      glow: '#2F7F95',
-      badge: '#2F7F95',
-    },
-  },
 ]
 
-export const stepperColors = [
-  { id: 'oceano', name: 'Oceano', en: 'Ocean', hex: '#2F7F95' },
-  { id: 'terracota', name: 'Terracota', en: 'Terracotta', hex: '#B86F55' },
-  { id: 'mata', name: 'Mata Atlântica', en: 'Jungle', hex: '#265C42' },
-  { id: 'limao', name: 'Limão', en: 'Lime', hex: '#5FA648' },
-  { id: 'pordosol', name: 'Pôr do Sol', en: 'Sunset', hex: '#D96B52' },
-  { id: 'areia', name: 'Areia', en: 'Sand', hex: '#DECBA8' },
-  { id: 'calcadao_preto', name: 'Calçadão Preto', en: 'Charcoal', hex: '#2B2320' },
-  { id: 'offwhite', name: 'Off-white', en: 'Off-white', hex: '#F4EFE6' },
-]
-
-export const patternScales = [
-  { id: 'subtle', pt: 'Sutil', en: 'Subtle' },
-  { id: 'classic', pt: 'Clássica', en: 'Classic' },
-  { id: 'bold', pt: 'Marcante', en: 'Bold' },
-]
-
-export const fabrics = [
-  { id: 'matte', pt: 'Liso fosco', en: 'Smooth matte' },
-  { id: 'textured', pt: 'Texturizado', en: 'Textured' },
-  { id: 'ribbed', pt: 'Canelado', en: 'Ribbed' },
-]
-
-// Scalable accessories & finishing per piece (no structural pattern changes).
+// Scalable accessories & finishing per piece (rendered live on the zoomed preview).
 export const accessoryGroups = {
   bikini: [
     {
       key: 'hardware',
       pt: 'Metal',
       en: 'Hardware finish',
-      hint: 'Rings and tie sliders in salt-resistant finish.',
+      hint: 'Center clasp and strap rings in salt-resistant finish.',
       options: [
         { id: 'gold', pt: 'Dourado', en: 'Gold' },
         { id: 'silver', pt: 'Prata', en: 'Silver' },
@@ -203,7 +165,7 @@ export const accessoryGroups = {
       key: 'tieAccent',
       pt: 'Pontas das amarrações',
       en: 'Tie ends',
-      hint: 'Small finishing accent on the tie-side cords.',
+      hint: 'Finishing detail on the tie-side cords.',
       options: [
         { id: 'tips', pt: 'Ponteira metálica', en: 'Metal cord tips' },
         { id: 'beads', pt: 'Miçangas cariocas', en: 'Coastal beads' },
@@ -214,9 +176,9 @@ export const accessoryGroups = {
   sunga: [
     {
       key: 'hardware',
-      pt: 'Ponteiras do cordão',
-      en: 'Drawcord tips',
-      hint: 'Finished tips on the interior drawcord.',
+      pt: 'Cordão & ponteiras',
+      en: 'Drawcord & tips',
+      hint: 'Salt-resistant eyelets, cord tips and hip bar.',
       options: [
         { id: 'gold', pt: 'Dourado', en: 'Gold' },
         { id: 'silver', pt: 'Prata', en: 'Silver' },
@@ -229,7 +191,7 @@ export const accessoryGroups = {
       key: 'hardware',
       pt: 'Ponteiras do cordão',
       en: 'Drawstring tips',
-      hint: 'Salt-resistant finish on the waist drawstring.',
+      hint: 'Salt-resistant eyelets & tips on the waist drawstring.',
       options: [
         { id: 'gold', pt: 'Dourado', en: 'Gold' },
         { id: 'silver', pt: 'Prata', en: 'Silver' },
@@ -238,8 +200,8 @@ export const accessoryGroups = {
     },
     {
       key: 'pocketZip',
-      pt: 'Bolso traseiro',
-      en: 'Back pocket detail',
+      pt: 'Detalhe do bolso',
+      en: 'Pocket detail',
       hint: 'Keep keys or cards secure on the beach.',
       options: [
         { id: 'zip', pt: 'Com zíper discreto', en: 'Hidden zip' },
@@ -285,44 +247,6 @@ export const standardSizes = [
   { id: 'GG', pt: 'GG', en: 'XL' },
 ]
 
-export const fitOptions = [
-  {
-    id: 'size',
-    pt: 'Escolher meu tamanho',
-    en: 'Pick my standard size',
-    text: 'Select from our common standard sizes (PP–GG / XS–XL) using the chart below.',
-    recommended: true,
-  },
-  {
-    id: 'fitting',
-    pt: 'Provar em Ipanema',
-    en: 'Try sizes in Ipanema',
-    text: 'Not sure between two sizes? Stop by our Rio studio to try on standard sizes in person.',
-  },
-]
-
-export const cangaFitOptions = [
-  {
-    id: 'pickup_ipanema',
-    pt: 'Retirar em Ipanema',
-    en: 'Pick up in Ipanema',
-    text: 'Stop by the studio in Ipanema to feel the fabric and pick up your finished canga.',
-    recommended: true,
-  },
-  {
-    id: 'hotel_rio',
-    pt: 'Entregar no hotel no Rio',
-    en: 'Hotel drop-off in Rio',
-    text: 'We deliver your canga directly to your hotel or Airbnb before you hit the beach.',
-  },
-  {
-    id: 'ship_home',
-    pt: 'Enviar para casa',
-    en: 'Ship home',
-    text: 'Folded and shipped anywhere after your Rio trip.',
-  },
-]
-
 export const sizeCharts = {
   bikini: {
     columns: ['Busto · Bust', 'Cintura · Waist', 'Quadril · Hip'],
@@ -346,14 +270,8 @@ export const sizeCharts = {
   },
 }
 
-export const fittingSlots = [
-  { id: 'morning', pt: 'Manhã', en: 'Morning' },
-  { id: 'afternoon', pt: 'Tarde', en: 'Afternoon' },
-  { id: 'late', pt: 'Final de tarde', en: 'Late afternoon' },
-]
-
 export const receiveOptions = [
   { id: 'pickup', pt: 'Retirar em Ipanema', en: 'Pick up in Ipanema' },
-  { id: 'hotel', pt: 'Entregar no hotel no Rio', en: 'Deliver to my hotel in Rio' },
+  { id: 'hotel', pt: 'Hotel no Rio', en: 'Rio hotel drop-off' },
   { id: 'ship', pt: 'Enviar para casa', en: 'Ship home' },
 ]
