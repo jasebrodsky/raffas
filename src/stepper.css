@@ -973,3 +973,10 @@ body:has(.stepper) .site-footer {
     color: var(--ocean);
   }
 }
+
+.design-cards .design-media:not(.design-media-pair) {
+  aspect-ratio: 5 / 4;
+}
+.design-cards .design-media:not(.design-media-pair) img {
+  object-position: center 50%;
+}

@@ -1,6 +1,5 @@
 import { steps, attributes, colorways, rioImages } from './data'
 import { Photo, Reveal, Pt } from './ui'
-import { ShortsIllustration } from './stepperShared'
 
 export default function Home() {
   return (
@@ -200,15 +199,15 @@ export default function Home() {
           <Reveal as="article" className="design-card" delay={100}>
             <div className="design-media design-media-pair">
               <Photo
-                name="sunga-front"
-                alt="A man in a dark sunga stands on a sunny Rio de Janeiro beach beside the sea."
+                name="sunga-front-gen"
+                alt="A man in a terracotta sunga sits on driftwood, seen from behind, looking out to a calm sea."
                 sizes="(min-width: 900px) 28vw, 60vw"
                 widths={[800, 1400]}
                 objectPos="center 40%"
               />
               <Photo
-                name="sunga-back"
-                alt="A man in a white sunga, seen from behind, looks out over the sea toward Dois Irmãos in Rio de Janeiro."
+                name="sunga-back-gen"
+                alt="A man in a sand-colored sunga walks toward the shoreline, with Rio mountains behind."
                 sizes="(min-width: 900px) 18vw, 40vw"
                 widths={[800, 1400]}
                 objectPos="center 45%"
@@ -231,8 +230,13 @@ export default function Home() {
           </Reveal>
 
           <Reveal as="article" className="design-card" delay={200}>
-            <div className="design-media design-media-art">
-              <ShortsIllustration />
+            <div className="design-media">
+              <Photo
+                name="shorts-gen"
+                alt="A man in terracotta swim shorts with a cream wave print stands on pale sand beside driftwood, the sea behind him."
+                sizes="(min-width: 900px) 30vw, 90vw"
+                widths={[800, 1400]}
+              />
             </div>
             <div className="design-card-body">
               <p className="design-kicker"><Pt>Para ele</Pt> · For him</p>

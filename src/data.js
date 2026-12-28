@@ -105,8 +105,6 @@ export const credits = [
   { name: 'Karolina Grabowska / Kaboompics', work: 'Bikini, seen from behind', url: 'https://www.pexels.com/photo/woman-in-brown-bikini-standing-on-beach-8363695/' },
   { name: 'Karolina Grabowska / Kaboompics', work: 'Bikini top detail', url: 'https://www.pexels.com/photo/woman-in-brown-bikini-standing-on-beach-8363695/' },
   { name: 'Mehmet Demir', work: 'High-cut bikini bottom', url: 'https://www.pexels.com/photo/a-woman-in-a-green-bikini-standing-on-the-beach-27239028/' },
-  { name: 'Daniel Olivier', work: 'Sunga, Rio de Janeiro', url: 'https://www.pexels.com/photo/topless-muscled-man-posing-on-beach-17747441/' },
-  { name: 'Daniel Olivier', work: 'Sunga, with Dois Irmãos behind', url: 'https://www.pexels.com/photo/back-view-of-man-in-underwear-on-sea-shore-17747445/' },
   { name: 'Willian Santos', work: 'Ipanema beach', url: 'https://www.pexels.com/photo/colorful-ipanema-beach-on-a-sunny-day-32166303/' },
   { name: 'Almir Reis', work: 'Ipanema shoreline', url: 'https://www.pexels.com/photo/scenic-ipanema-beach-with-dois-irmaos-peak-in-rio-29144470/' },
   { name: 'Victor Bezerra', work: 'Ipanema wave', url: 'https://www.pexels.com/photo/close-up-shot-of-crashing-ocean-waves-under-the-blue-sky-6346758/' },
