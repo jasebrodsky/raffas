@@ -12,6 +12,7 @@ import setsJson from './sets.json'
 import experiencesJson from './experiences.json'
 import printsJson from './prints.json'
 import beachDayJson from './beach-day.json'
+import rioNightsJson from './rio-nights.json'
 
 export const CONTENT_LANGS = ['en', 'pt', 'es', 'fr', 'it', 'de']
 
@@ -139,3 +140,11 @@ export const beachDayBundles = beachDayJson.bundles.map((b, i) => {
   return { id: b.id, packagePrice, beachPrice, separate, bundle: b.priceBrl, save: separate - b.priceBrl }
 })
 export const fairPriceGuide = beachDayJson.fairPriceGuide
+
+export const rioNights = rioNightsJson.nights.map((n) => ({
+  ...n,
+  tiers: n.tiers.map((t) => ({
+    ...t,
+    savingsBrl: Math.max(0, t.separateTotalBrl - t.packageBrl),
+  })),
+}))

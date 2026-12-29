@@ -1,0 +1,131 @@
+{
+  "nights": [
+    {
+      "id": "lapa",
+      "printId": "lapa",
+      "durationHours": 4,
+      "lifestyleImage": "rio-nights-lapa",
+      "capsuleImage": "rio-nights-lapa-capsule",
+      "capsule": [
+        {
+          "id": "lapa-dress",
+          "priceBrl": 680,
+          "audience": "women"
+        },
+        {
+          "id": "lapa-shirt",
+          "priceBrl": 480,
+          "audience": "men"
+        }
+      ],
+      "fairPrices": [
+        {
+          "id": "cover",
+          "lowBrl": 20,
+          "highBrl": 70
+        },
+        {
+          "id": "beer",
+          "lowBrl": 12,
+          "highBrl": 20
+        },
+        {
+          "id": "caipirinha",
+          "lowBrl": 20,
+          "highBrl": 35
+        },
+        {
+          "id": "petiscos",
+          "lowBrl": 35,
+          "highBrl": 65
+        }
+      ],
+      "tiers": [
+        {
+          "id": "one",
+          "nightBrl": 780,
+          "separateTotalBrl": 1820,
+          "packageBrl": 1640
+        },
+        {
+          "id": "couple",
+          "nightBrl": 1320,
+          "separateTotalBrl": 3030,
+          "packageBrl": 2730
+        },
+        {
+          "id": "friends",
+          "nightBrl": 2280,
+          "separateTotalBrl": 5480,
+          "packageBrl": 4930
+        }
+      ]
+    },
+    {
+      "id": "samba",
+      "printId": "samba",
+      "durationHours": 3.5,
+      "lifestyleImage": "rio-nights-samba",
+      "capsuleImage": "rio-nights-samba-capsule",
+      "capsule": [
+        {
+          "id": "samba-dress",
+          "priceBrl": 620,
+          "audience": "women"
+        },
+        {
+          "id": "samba-shirt",
+          "priceBrl": 480,
+          "audience": "men"
+        },
+        {
+          "id": "samba-shorts",
+          "priceBrl": 420,
+          "audience": "men"
+        }
+      ],
+      "fairPrices": [
+        {
+          "id": "entry",
+          "lowBrl": 0,
+          "highBrl": 0
+        },
+        {
+          "id": "beer",
+          "lowBrl": 6,
+          "highBrl": 15
+        },
+        {
+          "id": "caipirinha",
+          "lowBrl": 15,
+          "highBrl": 25
+        },
+        {
+          "id": "snacks",
+          "lowBrl": 10,
+          "highBrl": 20
+        }
+      ],
+      "tiers": [
+        {
+          "id": "one",
+          "nightBrl": 680,
+          "separateTotalBrl": 1800,
+          "packageBrl": 1620
+        },
+        {
+          "id": "couple",
+          "nightBrl": 1140,
+          "separateTotalBrl": 3210,
+          "packageBrl": 2890
+        },
+        {
+          "id": "friends",
+          "nightBrl": 1960,
+          "separateTotalBrl": 5880,
+          "packageBrl": 5290
+        }
+      ]
+    }
+  ]
+}

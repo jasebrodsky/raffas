@@ -16,6 +16,7 @@ export default {
       designer: 'La Diseñadora',
       fitting: 'Prueba con Raffa',
       beachDay: 'Día de playa',
+      rioNights: "Noches de Río",
     },
     designCta: 'Diseña el tuyo',
     openMenu: 'Abrir menú',
@@ -194,6 +195,11 @@ export default {
           story: 'Sombrillas festivas, coral de atardecer y la calidez de la gente de Río.',
           inspiration: 'Inspirado en Arpoador al atardecer con sombrillas de playa',
         },
+        lapa: {
+          subtitle: "Mosaico de Lapa",
+          story: "Los arcos coloniales del acueducto y los azulejos artesanales de la Escadaria Selarón.",
+          inspiration: "Inspirado en los Arcos da Lapa de 1750 y la Escadaria Selarón",
+        },
       },
     },
     experience: {
@@ -271,6 +277,131 @@ visit: {
       save: 'Ahorra {amount}',
       note: 'Precios concepto en euros, convertidos desde reales brasileños. Los precios convertidos son aproximados. Esta es una vista previa del concepto y el pago aún no está abierto.',
       cta: 'Diseña el tuyo →',
+    },
+    rioNights: {
+      "eyebrow": "NOCHES DE RÍO · HECHO LOCAL",
+      "title": "Viste el lugar.",
+      "titleEm": "Luego ve allí con un local.",
+      "lede": "Dos cápsulas nocturnas a medida en estampados de Río, combinadas con noches todo incluido guiadas por un local. Entradas, bebidas y comida se pagan a precios reales locales para que solo disfrutes. Compra solo la ropa, solo la noche o el paquete completo con prueba y styling de Raffa.",
+      "waysAria": "Formas de elegir",
+      "ways": [
+        "Solo ropa",
+        "Solo la noche",
+        "Paquete completo · look + prueba y styling + noche"
+      ],
+      "matchingPrint": "Estampado de Río",
+      "duration": "Unas {hours} horas",
+      "capsuleHeading": "La cápsula · por separado",
+      "experienceHeading": "La noche · todo incluido con un local",
+      "soldSeparatelyNote": "Hecha a medida en Río. Disponible por separado o en paquete completo.",
+      "realPricesLabel": "Precios locales reales (cubiertos por tu anfitrión)",
+      "freeEntry": "Roda callejera gratuita",
+      "tiersHeading": "Solo la noche o paquete completo (con prueba y styling)",
+      "nightOnlyLabel": "Solo la noche (todo incluido)",
+      "fullPackageLabel": "Paquete completo · look + prueba y styling + noche",
+      "saveBadge": "Ahorra {amount} (~10%)",
+      "tiers": {
+        "one": {
+          "label": "Un invitado",
+          "title": "Individual"
+        },
+        "couple": {
+          "label": "Dos invitados",
+          "title": "Pareja"
+        },
+        "friends": {
+          "label": "Hasta cuatro invitados",
+          "title": "Amigos"
+        }
+      },
+      "fittingNote": "Los paquetes completos incluyen prueba y styling en tu hotel con Raffa antes de salir, más el anfitrión y todas las entradas, bebidas y bocados a precios locales reales.",
+      "conceptNote": "Precios conceptuales propuestos para revisión — pedidos y reservas aún no están abiertos.",
+      "nights": {
+        "lapa": {
+          "place": "Lapa · Arcos da Lapa y Rua do Lavradio",
+          "title": "Noche en Lapa",
+          "schedule": "Mié–Sáb · pico vie y sáb",
+          "summary": "De los arcos blancos de 1750 y la Escadaria Selarón a una casa de samba en vivo como Rio Scenarium, Carioca da Gema o Beco do Rato — con un local que gestiona la entrada, la cuenta y el regreso seguro desde adentro.",
+          "lifestyleAlt": "Mujer con vestido midi slip estampado Arcos da Lapa bajando los escalones de mosaico de la Escadaria Selarón al atardecer.",
+          "lifestyleCaption": "Vestido Midi Slip Lapa en el estampado Arcos da Lapa al atardecer en la Escadaria Selarón.",
+          "capsuleAlt": "Flat-lay del Vestido Midi Slip Lapa y la Camisa Cuello Camp Lapa con cinta métrica.",
+          "capsuleCaption": "La cápsula Lapa: vestido midi slip al bies y camisa cuello camp hechos a medida.",
+          "capsuleTitle": "Cápsula Noche en Lapa",
+          "capsuleLede": "Cortada a tus medidas en nuestro nuevo estampado Arcos da Lapa — arcos coloniales y azulejos de Selarón en terracota, crema y espresso.",
+          "garments": {
+            "lapa-dress": {
+              "name": "Vestido Midi Slip Lapa",
+              "detail": "Vestido midi femenino al bies en viscosa-seda ligera."
+            },
+            "lapa-shirt": {
+              "name": "Camisa Cuello Camp Lapa",
+              "detail": "Camisa masculina manga corta cuello camp en lino-viscosa."
+            }
+          },
+          "experienceTitle": "Noche en Lapa todo incluido",
+          "experienceLede": "Tu anfitrión elige la mejor sala de samba de la noche, paga entradas, cata de cachaça, caipirinhas y petiscos de boteco a precios reales y pide tu coche desde adentro.",
+          "highlights": [
+            "Entrada a casa de samba en vivo incluida (Rio Scenarium, Carioca da Gema o Beco do Rato)",
+            "Cata de cachaça, cervezas, caipirinhas y petiscos de boteco comprados por tu anfitrión",
+            "Sin sorpresas en la comanda — tu anfitrión salda todo y coordina la vuelta segura"
+          ],
+          "fairPrices": {
+            "cover": "Entrada club samba",
+            "beer": "Cerveza / chope",
+            "caipirinha": "Caipirinha",
+            "petiscos": "Petiscos de boteco"
+          },
+          "tierIncludes": {
+            "one": "Incluye 1 prenda Lapa a medida, prueba y styling en el hotel con Raffa y la noche todo incluido en Lapa.",
+            "couple": "Incluye 1 Vestido Slip Lapa + 1 Camisa Cuello Camp, prueba y styling con Raffa y la noche en Lapa para dos.",
+            "friends": "Incluye 4 prendas Lapa a medida, prueba y styling en grupo con Raffa y la noche en Lapa para hasta cuatro."
+          }
+        },
+        "samba": {
+          "place": "Saúde / Gamboa · Pequena África",
+          "title": "Noche de Samba en Pedra do Sal",
+          "schedule": "Lunes desde las 20:00 · y jue–dom",
+          "summary": "Una roda de samba al aire libre en las gradas coloniales donde nació el samba carioca. Sin escenario ni entradas — tu anfitrión te guía por la multitud y compra bebidas frías y comida callejera a precios reales.",
+          "lifestyleAlt": "Hombre con camisa de lino estampada en terracota y crema y bermuda de lino disfrutando una roda de samba bajo guirnaldas de luces.",
+          "lifestyleCaption": "Camisa y Bermuda de Lino Samba en el estampado Roda de Samba.",
+          "capsuleAlt": "Flat-lay del Vestido Midi Fluido Samba, Camisa de Lino Samba y bermuda de lino crema con muestras de tela.",
+          "capsuleCaption": "La cápsula Pedra do Sal: vestido fluido, camisa de lino y bermuda a medida.",
+          "capsuleTitle": "Cápsula Samba Pedra do Sal",
+          "capsuleLede": "Prendas frescas de lino y algodón a medida en nuestro estampado Roda de Samba, pensadas para bailar cómodo al aire libre.",
+          "garments": {
+            "samba-dress": {
+              "name": "Vestido Midi Fluido Samba",
+              "detail": "Vestido midi femenino fluido en algodón-lino estampado."
+            },
+            "samba-shirt": {
+              "name": "Camisa de Lino Samba",
+              "detail": "Camisa masculina manga corta en lino ligero estampado Roda de Samba."
+            },
+            "samba-shorts": {
+              "name": "Bermuda de Lino Samba",
+              "detail": "Bermuda masculina de sastrería en lino crema, hecha a medida."
+            }
+          },
+          "experienceTitle": "Noche en Pedra do Sal todo incluido",
+          "experienceLede": "La roda callejera es gratuita. Tu anfitrión te guía por Pequena África, compra cervezas, caipirinhas, espetinhos y snacks a precios reales y cuida tu regreso seguro.",
+          "highlights": [
+            "Noche guiada en la histórica roda de samba de los lunes (o sesiones jue–dom)",
+            "Cervezas frías, caipirinhas callejeras, espetinhos, snacks y agua comprados por tu anfitrión",
+            "Historia de Pequena África, etiqueta de la roda y recogida segura al volver"
+          ],
+          "fairPrices": {
+            "entry": "Roda callejera",
+            "beer": "Cerveza fría",
+            "caipirinha": "Caipirinha callejera",
+            "snacks": "Espetinho / snacks"
+          },
+          "tierIncludes": {
+            "one": "Incluye 1 look Samba a medida (vestido o camisa + bermuda), prueba y styling con Raffa y la noche todo incluido.",
+            "couple": "Incluye 1 Vestido Fluido Samba + 1 conjunto Camisa y Bermuda de Lino, prueba y styling con Raffa y la noche para dos.",
+            "friends": "Incluye 4 looks Samba a medida, prueba y styling en grupo con Raffa y la noche para hasta cuatro."
+          }
+        }
+      }
     },
     beachDay: {
       eyebrow: 'Experiencias de playa · Propuesta',
@@ -426,6 +557,7 @@ visit: {
         samba: 'Una noche de samba en Pedra do Sal.',
         caipirinha: 'Caipirinhas en Boa Praça.',
         arpoador: 'Atardecer en Arpoador.',
+        lapa: "Atardecer bajo los Arcos da Lapa.",
       },
     },
     pieceStep: {
@@ -681,6 +813,11 @@ visit: {
         place: 'Arpoador',
         text: 'Atardecer en el Arpoador. La gente se reúne en las piedras y en el agua mientras baja el sol, y la playa se vuelve dorada por unos minutos.',
         captions: ['Atardecer en el Arpoador'],
+      },
+      lapa: {
+        place: "Lapa y Santa Teresa",
+        text: "Donde el Centro se encuentra con Santa Teresa: los arcos coloniales del Acueducto da Carioca de 1750 y los escalones de azulejos de la Escadaria Selarón, cerca de las casas de samba de Lapa.",
+        captions: ["Arcos da Lapa (Acueducto da Carioca, 1750)","Escadaria Selarón entre Lapa y Santa Teresa"],
       },
     },
   },

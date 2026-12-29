@@ -1,0 +1,408 @@
+/* ── Rio nights: capsules, hosted evenings & full packages ───────────────────── */
+.rio-nights {
+  padding: clamp(4.2rem, 8.5vw, 7.5rem) var(--pad);
+  max-width: var(--max);
+  margin: 0 auto;
+  border-top: 1px solid var(--rule);
+}
+
+.rio-nights-header {
+  max-width: 48rem;
+}
+
+.rio-nights-header .headline-pair {
+  margin-top: 0.7rem;
+}
+
+.rio-nights-lede {
+  margin-top: 1.25rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.68;
+  color: var(--ink-soft);
+  max-width: 44rem;
+}
+
+.rio-nights-ways {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.rio-nights-ways li {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgba(216, 200, 180, 0.34);
+  border: 1px solid rgba(48, 35, 31, 0.14);
+  border-radius: 999px;
+  padding: 0.44rem 0.9rem;
+}
+
+.rio-nights-chapters {
+  margin-top: clamp(2.8rem, 5vw, 4.2rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.6rem, 6.5vw, 5.5rem);
+}
+
+.rio-night-chapter {
+  padding-top: clamp(2.2rem, 4vw, 3.2rem);
+  border-top: 1px solid var(--rule);
+}
+
+.rio-night-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.4rem 2rem;
+}
+
+.rio-night-meta {
+  max-width: 42rem;
+}
+
+.rio-night-meta h3 {
+  margin-top: 0.35rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.rio-night-schedule {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--terracotta, #B86F55);
+}
+
+.rio-night-summary {
+  margin-top: 0.8rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.rio-night-print-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 1rem 0.55rem 0.55rem;
+  background: rgba(244, 239, 230, 0.9);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rio-night-print-pill:hover {
+  border-color: var(--terracotta, #B86F55);
+  transform: translateY(-1px);
+}
+
+.rio-night-print-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(48, 35, 31, 0.14);
+  flex-shrink: 0;
+}
+
+.rio-night-print-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-right: 0.35rem;
+}
+
+.rio-night-print-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.rio-night-print-name {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.rio-night-media {
+  margin-top: clamp(1.8rem, 3.2vw, 2.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.rio-night-photo {
+  margin: 0;
+}
+
+.rio-night-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: saturate(0.84) sepia(0.12) hue-rotate(-8deg) brightness(1.035) contrast(0.98);
+}
+
+.rio-night-split {
+  margin-top: clamp(2rem, 3.8vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.4rem, 3vw, 2.8rem);
+  align-items: start;
+}
+
+.rio-night-capsule,
+.rio-night-experience {
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: rgba(244, 239, 230, 0.55);
+}
+
+.rio-night-capsule h4,
+.rio-night-experience h4 {
+  margin-top: 0.35rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  color: var(--ink);
+}
+
+.rio-night-box-lede {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.rio-night-garments {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.rio-night-garments li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rio-night-garment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rio-night-garment-name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.rio-night-garment-detail {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-mute);
+}
+
+.rio-night-garment-price {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rio-night-box-note {
+  margin-top: 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+.rio-night-highlights {
+  margin: 1.1rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.rio-night-fair-prices {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.rio-night-fair-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.rio-night-fair-list {
+  margin: 0.7rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.2rem;
+}
+
+.rio-night-fair-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed rgba(48, 35, 31, 0.12);
+}
+
+.rio-night-fair-list dt {
+  color: var(--ink-soft);
+}
+
+.rio-night-fair-list dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rio-night-tiers-wrap {
+  margin-top: clamp(2rem, 3.6vw, 2.8rem);
+}
+
+.rio-night-tiers {
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.rio-night-tier {
+  padding: 1.4rem 1.35rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #F4EFE6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.rio-night-tier-head h5 {
+  margin-top: 0.25rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.rio-night-tier-prices {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rio-night-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(48, 35, 31, 0.1);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.rio-night-price-row.is-full {
+  border-color: rgba(184, 111, 85, 0.45);
+  background: rgba(184, 111, 85, 0.09);
+}
+
+.rio-night-price-row dt {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.rio-night-save {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta, #B86F55);
+}
+
+.rio-night-price-row dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rio-night-tier-includes {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.rio-nights-foot {
+  margin-top: clamp(2.2rem, 4vw, 3rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 960px) {
+  .rio-night-split {
+    grid-template-columns: 1fr;
+  }
+  .rio-night-tiers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .rio-night-media {
+    grid-template-columns: 1fr;
+  }
+  .rio-night-fair-list {
+    grid-template-columns: 1fr;
+  }
+}

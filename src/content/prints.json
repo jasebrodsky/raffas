@@ -507,5 +507,84 @@
         }
       ]
     }
+  },
+  {
+    "id": "lapa",
+    "name": "Arcos da Lapa",
+    "englishName": "Lapa Mosaic",
+    "patternImage": "/raffas/patterns/lapa.webp",
+    "accent": "#B86F55",
+    "mood": {
+      "washA": "#E7CFC0",
+      "washB": "#F1E3D3",
+      "glow": "#9E583F",
+      "badge": "#30231F"
+    },
+    "subtitle": {
+      "en": "Lapa Mosaic",
+      "pt": "Mosaico da Lapa",
+      "es": "Mosaico de Lapa",
+      "fr": "Mosaïque de Lapa",
+      "it": "Mosaico di Lapa",
+      "de": "Lapa-Mosaik"
+    },
+    "story": {
+      "en": "Colonial white aqueduct arches and hand-laid Selarón ceramic tiles.",
+      "pt": "Os arcos coloniais do aqueduto e os azulejos artesanais da Escadaria Selarón.",
+      "es": "Los arcos coloniales del acueducto y los azulejos artesanales de la Escadaria Selarón.",
+      "fr": "Les arches coloniales de l’aqueduc et les carreaux artisanaux de l’Escadaria Selarón.",
+      "it": "Gli archi coloniali dell’acquedotto e le piastrelle artigianali dell’Escadaria Selarón.",
+      "de": "Die kolonialen Bögen des Aquädukts und die handgelegten Fliesen der Escadaria Selarón."
+    },
+    "inspiration": {
+      "en": "Inspired by the 1750 Arcos da Lapa aqueduct and the mosaic steps of Escadaria Selarón",
+      "pt": "Inspirado nos Arcos da Lapa de 1750 e nos degraus de mosaico da Escadaria Selarón",
+      "es": "Inspirado en los Arcos da Lapa de 1750 y los escalones de mosaico de la Escadaria Selarón",
+      "fr": "Inspiré par les Arcos da Lapa de 1750 et les marches en mosaïque de l’Escadaria Selarón",
+      "it": "Ispirato agli Arcos da Lapa del 1750 e ai gradini a mosaico dell’Escadaria Selarón",
+      "de": "Inspiriert von den Arcos da Lapa aus dem Jahr 1750 und den Mosaikstufen der Escadaria Selarón"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Lapa & Santa Teresa",
+        "pt": "Lapa e Santa Teresa",
+        "es": "Lapa y Santa Teresa",
+        "fr": "Lapa et Santa Teresa",
+        "it": "Lapa e Santa Teresa",
+        "de": "Lapa & Santa Teresa"
+      },
+      "text": {
+        "en": "Where Centro meets Santa Teresa: the white colonial arches of the 1750 Carioca Aqueduct and the hand-tiled steps of Escadaria Selarón, a few blocks from Lapa's live samba rooms.",
+        "pt": "Onde o Centro encontra Santa Teresa: os arcos coloniais brancos do Aqueduto da Carioca de 1750 e os degraus de azulejos da Escadaria Selarón, a poucos quarteirões das casas de samba da Lapa.",
+        "es": "Donde el Centro se encuentra con Santa Teresa: los arcos coloniales blancos del Acueducto da Carioca de 1750 y los escalones de azulejos de la Escadaria Selarón, a pocas cuadras de las casas de samba de Lapa.",
+        "fr": "Là où le Centro rejoint Santa Teresa : les arches coloniales blanches de l’aqueduc da Carioca de 1750 et les marches carrelées de l’Escadaria Selarón, à quelques rues des salles de samba de Lapa.",
+        "it": "Dove il Centro incontra Santa Teresa: gli archi coloniali bianchi dell’Acquedotto da Carioca del 1750 e i gradini piastrellati dell’Escadaria Selarón, a pochi isolati dalle sale di samba di Lapa.",
+        "de": "Wo Centro auf Santa Teresa trifft: die weißen Kolonialbögen des Carioca-Aquädukts von 1750 und die gekachelten Stufen der Escadaria Selarón, nur wenige Blocks von Lapas Live-Samba-Clubs entfernt."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "Arcos da Lapa (Carioca Aqueduct, 1750)",
+            "pt": "Arcos da Lapa (Aqueduto da Carioca, 1750)",
+            "es": "Arcos da Lapa (Acueducto da Carioca, 1750)",
+            "fr": "Arcos da Lapa (Aqueduc da Carioca, 1750)",
+            "it": "Arcos da Lapa (Acquedotto da Carioca, 1750)",
+            "de": "Arcos da Lapa (Carioca-Aquädukt, 1750)"
+          },
+          "image": "/raffas/inspiration/stories/lapa-arcos.webp"
+        },
+        {
+          "caption": {
+            "en": "Escadaria Selarón between Lapa and Santa Teresa",
+            "pt": "Escadaria Selarón entre a Lapa e Santa Teresa",
+            "es": "Escadaria Selarón entre Lapa y Santa Teresa",
+            "fr": "Escadaria Selarón entre Lapa et Santa Teresa",
+            "it": "Escadaria Selarón tra Lapa e Santa Teresa",
+            "de": "Escadaria Selarón zwischen Lapa und Santa Teresa"
+          },
+          "image": "/raffas/inspiration/stories/lapa-selaron.webp"
+        }
+      ]
+    }
   }
 ]

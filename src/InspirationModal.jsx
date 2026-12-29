@@ -56,6 +56,10 @@ const STORY_CREDITS = {
     { who: 'Jenna Post', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Avenida_Vieira_Souto.jpg' },
   ],
   arpoador: [{ who: 'DiegoL569', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Banhistas_assistindo_o_P%C3%B4r_do_Sol.jpg' }],
+  lapa: [
+    { who: 'Rodrigo Soldon', license: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Arcos_da_Lapa_in_Rio_de_Janeiro.jpg' },
+    { who: 'Henrique Franco', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Escada_Selar%C3%B3n_-_Lapa_RJ.jpg' },
+  ],
 }
 
 export function InspirationCorner({ printId, onOpen }) {

@@ -5,6 +5,7 @@ export const navLinks = [
   { href: '#designer', key: 'designer' },
   { href: '#visite', key: 'fitting' },
   { href: '#dia-de-praia', key: 'beachDay' },
+  { href: '#noites-no-rio', key: 'rioNights' },
 ]
 
 export const stepLinks = [
