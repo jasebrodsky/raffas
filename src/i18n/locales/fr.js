@@ -353,7 +353,7 @@ export default {
           }
         },
         "samba": {
-          "place": "Pedra do Sal, Saúde · Lun & Ven",
+          "place": "Pedra do Sal, Saúde · Soirées",
           "title": "Samba à Pedra do Sal",
           "summary": "L’historique roda de samba en plein air. Robe fluide ou chemise en lin sur mesure dans l’imprimé de votre choix, avec un local qui trouve la bonne place et commande aux vrais prix.",
           "heroAlt": "Amis profitant d’une roda de samba le soir à Rio.",
@@ -370,7 +370,7 @@ export default {
           }
         },
         "lapa": {
-          "place": "Arcos da Lapa · Jeu–Dim",
+          "place": "Arcos da Lapa · Soirées",
           "title": "Nuit à Lapa",
           "summary": "Clubs de samba live, arches historiques et botecos. Robe nuisette ou chemise col cubain sur mesure dans l’imprimé de votre choix, avec un hôte local qui connaît les bonnes portes.",
           "heroAlt": "Soirée près des Arcos da Lapa illuminés à Rio.",

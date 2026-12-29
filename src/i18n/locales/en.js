@@ -353,7 +353,7 @@ export default {
           }
         },
         "samba": {
-          "place": "Pedra do Sal, Saúde · Mon & Fri",
+          "place": "Pedra do Sal, Saúde · Evenings",
           "title": "Samba at Pedra do Sal",
           "summary": "Rio’s historic open-air roda de samba at the foot of Morro da Conceição. A breezy made-to-measure dress or shirt in any Rio print, paired with an insider who navigates the crowd, grabs the best spot, and orders rounds at real prices.",
           "heroAlt": "Friends enjoying an evening roda de samba in Rio de Janeiro wearing printed resort pieces.",
@@ -370,7 +370,7 @@ export default {
           }
         },
         "lapa": {
-          "place": "Arcos da Lapa · Thu–Sun",
+          "place": "Arcos da Lapa · Evenings",
           "title": "Lapa night",
           "summary": "Live samba houses, historic arches, and late-night botecos. One made-to-measure piece — a slip dress or camp-collar shirt in any Rio print — paired with a local host who knows which doors to walk through and what to order.",
           "heroAlt": "Evening out near the illuminated Arcos da Lapa in Rio de Janeiro.",

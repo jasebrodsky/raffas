@@ -353,7 +353,7 @@ export default {
           }
         },
         "samba": {
-          "place": "Pedra do Sal, Saúde · Lun y Vie",
+          "place": "Pedra do Sal, Saúde · Noches",
           "title": "Samba en Pedra do Sal",
           "summary": "La histórica roda de samba al aire libre. Un vestido fluido o camisa de lino a medida en cualquier estampado de Río, con un local que consigue buen sitio y pide a precios reales.",
           "heroAlt": "Amigos disfrutando de una roda de samba nocturna en Río.",
@@ -370,7 +370,7 @@ export default {
           }
         },
         "lapa": {
-          "place": "Arcos da Lapa · Jue–Dom",
+          "place": "Arcos da Lapa · Noches",
           "title": "Noche en Lapa",
           "summary": "Casas de samba en vivo, arcos históricos y botecos. Un vestido lencero o camisa cuello camp a medida en cualquier estampado de Río, con un local que sabe a qué puertas entrar.",
           "heroAlt": "Noche junto a los Arcos da Lapa iluminados en Río.",

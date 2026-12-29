@@ -353,7 +353,7 @@ export default {
           }
         },
         "samba": {
-          "place": "Pedra do Sal, Saúde · Seg & Sex",
+          "place": "Pedra do Sal, Saúde · Noites",
           "title": "Samba na Pedra do Sal",
           "summary": "A histórica roda de samba ao ar livre aos pés do Morro da Conceição. Um vestido fluido ou camisa de linho sob medida em qualquer estampa do Rio, com um local que garante o melhor lugar e pede tudo a preços reais.",
           "heroAlt": "Amigos curtindo uma roda de samba à noite no Rio com peças estampadas.",
@@ -370,7 +370,7 @@ export default {
           }
         },
         "lapa": {
-          "place": "Arcos da Lapa · Qui–Dom",
+          "place": "Arcos da Lapa · Noites",
           "title": "Noite na Lapa",
           "summary": "Casas de samba ao vivo, arcos históricos e botecos clássicos. Uma peça sob medida — slip dress ou camisa gola camp em qualquer estampa do Rio — com um local que sabe exatamente onde entrar e o que pedir.",
           "heroAlt": "Noite perto dos Arcos da Lapa iluminados no Rio de Janeiro.",

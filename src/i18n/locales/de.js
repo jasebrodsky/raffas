@@ -353,7 +353,7 @@ export default {
           }
         },
         "samba": {
-          "place": "Pedra do Sal, Saúde · Mo & Fr",
+          "place": "Pedra do Sal, Saúde · Abends",
           "title": "Samba an der Pedra do Sal",
           "summary": "Rios historische Open-Air-Roda de Samba. Ein fließendes Midi-Kleid oder Leinenhemd nach Maß in jedem Rio-Print, mit einem Local für den besten Platz und echte Preise.",
           "heroAlt": "Freunde bei einer abendlichen Roda de Samba in Rio de Janeiro.",
@@ -370,7 +370,7 @@ export default {
           }
         },
         "lapa": {
-          "place": "Arcos da Lapa · Do–So",
+          "place": "Arcos da Lapa · Abends",
           "title": "Nacht in Lapa",
           "summary": "Live-Sambahäuser, historische Bögen und Botecos. Ein Slip-Kleid oder Camp-Kragen-Hemd nach Maß in jedem Rio-Print, mit einem Local, der die besten Türen kennt.",
           "heroAlt": "Abend an den beleuchteten Arcos da Lapa in Rio de Janeiro.",
