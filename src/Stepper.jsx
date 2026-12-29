@@ -22,10 +22,16 @@ import {
 } from './stepperShared'
 import PhotoCustomizer from './customizer/PhotoCustomizer'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
+import VibeLookbook from './VibeLookbook'
+import PiecePatternThumb from './PiecePatternThumb'
+import './vibe-lookbook.css'
 
 const STORAGE_KEY = 'raffas.design.v4'
 
-const STEP_IDS = ['piece', 'pattern', 'accessories']
+const STEP_IDS = ['vibe', 'piece', 'pattern', 'accessories']
+const PIECE_INDEX = STEP_IDS.indexOf('piece')
+// Bumped when the Rio vibe step was added in front, so older saved step numbers shift by one.
+const FLOW_VERSION = 4
 
 const defaultAccessories = (pieceId) => {
   const groups = accessoryGroups[pieceId] || []
@@ -38,6 +44,8 @@ const defaultAccessories = (pieceId) => {
 
 const empty = () => ({
   step: 0,
+  flowVersion: FLOW_VERSION,
+  vibeChosen: false,
   piece: null,
   print: 'calcadao',
   // True only after the user picks a pattern (or arrives from a print link).
@@ -54,8 +62,10 @@ const empty = () => ({
 
 // Deep links from the homepage, read from the hash query:
 //   #/design?piece=bikini        -> piece preselected, stay on the piece step
-//   #/design?print=arpoador      -> print kept, land on the piece step (no piece assumed)
+//   #/design?print=arpoador      -> print (and its Rio vibe) kept, land on the piece step (no piece assumed)
 //   #/design?step=pattern        -> that step, or the piece step if no piece is chosen yet
+//   #/design?step=vibe           -> the Rio vibe step
+//   #/design (no query)          -> the Rio vibe step, the new first step
 export function readUrlIntent(hash = typeof window !== 'undefined' ? window.location.hash : '') {
   const intent = { piece: null, print: null, step: null }
   try {
@@ -93,6 +103,11 @@ function loadDraft() {
 
   if (!pieces.some((x) => x.id === draft.piece)) draft.piece = null
   if (!prints.some((x) => x.id === draft.print)) draft.print = base.print
+  if (saved && saved.flowVersion !== FLOW_VERSION && Number.isInteger(draft.step)) {
+    // Draft saved before the vibe step existed: piece 0, pattern 1, accessories 2.
+    draft.step += 1
+  }
+  draft.flowVersion = FLOW_VERSION
   draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(STEP_IDS.length - 1, draft.step)) : 0
   draft.details = { ...defaultAccessories(draft.piece || 'bikini'), ...(saved?.details || {}) }
   draft.requested = false
@@ -109,17 +124,20 @@ function loadDraft() {
     draft.print = intent.print
     draft.printChosen = true
   }
+  // A vibe is chosen once the user taps a scene, or when a print is already chosen
+  // (a print link, or a draft saved before the vibe step existed).
+  draft.vibeChosen = draft.printChosen || (saved?.vibeChosen === true && prints.some((x) => x.id === draft.print))
 
   if (intent.step) {
     draft.step = STEP_IDS.indexOf(intent.step)
   } else if (intent.piece || intent.print) {
     // Arriving from a piece card or a print tile starts at the piece step,
     // with the choice carried over, so the piece is always chosen deliberately.
-    draft.step = 0
+    draft.step = PIECE_INDEX
   }
 
   // Pattern and accessories need a piece. Without one, land on the piece step.
-  if (draft.step > 0 && !draft.piece) draft.step = 0
+  if (draft.step > PIECE_INDEX && !draft.piece) draft.step = PIECE_INDEX
 
   return draft
 }
@@ -207,6 +225,10 @@ export default function Stepper() {
   const closeInspiration = useCallback(() => setInspirationId(null), [])
   const headingRef = useRef(null)
   const firstRender = useRef(true)
+  // After a vibe is chosen, its photo stays as the backdrop and eases into the matching
+  // pattern as the user moves on to the piece step. 'held' = photo showing, 'leaving' = crossfading.
+  const [scenePhase, setScenePhase] = useState(null)
+  const sceneFromVibeRef = useRef(false)
 
   useEffect(() => {
     try {
@@ -243,13 +265,44 @@ export default function Stepper() {
     setD((prev) => ({ ...prev, ...(typeof patch === 'function' ? patch(prev) : patch) }))
   }
 
-  const step = STEP_IDS[d.step] || 'piece'
+  const step = STEP_IDS[d.step] || 'vibe'
+
+  useEffect(() => {
+    if (step === 'vibe' && d.vibeChosen) {
+      setScenePhase('held')
+      return
+    }
+    if (step === 'piece' && sceneFromVibeRef.current && d.vibeChosen) {
+      if (prefersReducedMotion()) {
+        setScenePhase(null)
+        return
+      }
+      setScenePhase('held')
+      const hold = setTimeout(() => setScenePhase('leaving'), 260)
+      const done = setTimeout(() => {
+        sceneFromVibeRef.current = false
+        setScenePhase(null)
+      }, 260 + BACKDROP_FADE_MS + 60)
+      // StrictMode runs effects twice on mount; keep the flag until the crossfade finishes
+      // so the second run still sees that we arrived from the vibe step.
+      return () => {
+        clearTimeout(hold)
+        clearTimeout(done)
+      }
+    }
+    sceneFromVibeRef.current = false
+    setScenePhase(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, d.vibeChosen])
   const piece = d.piece
   const previewPiece = piece || 'bikini'
   const isCanga = previewPiece === 'canga'
   const mood = useMemo(() => computeMood({ print: d.print }), [d.print])
 
   const problem = useMemo(() => {
+    if (step === 'vibe' && !d.vibeChosen) {
+      return s.errors.chooseVibe
+    }
     if (step === 'piece' && !piece) {
       return s.errors.choosePiece
     }
@@ -257,7 +310,7 @@ export default function Stepper() {
       return s.errors.choosePattern
     }
     return ''
-  }, [step, piece, d.print, s.errors])
+  }, [step, piece, d.print, d.vibeChosen, s.errors])
 
   const choosePiece = (id) => {
     set((prev) => {
@@ -269,6 +322,11 @@ export default function Stepper() {
         requested: false,
       }
     })
+  }
+
+  // Choosing a Rio vibe sets the matching print. The print stays changeable on the pattern step.
+  const chooseVibe = (id) => {
+    set({ print: id, printChosen: true, vibeChosen: true, requested: false })
   }
 
   const chooseAccessory = (groupKey, optId) => {
@@ -285,7 +343,7 @@ export default function Stepper() {
     setD((prev) => ({
       ...prev,
       // Never assume a piece: later steps need one, so stay on the piece step without it.
-      step: n > 0 && !prev.piece ? 0 : Math.max(0, Math.min(STEP_IDS.length - 1, n)),
+      step: n > PIECE_INDEX && !prev.piece ? PIECE_INDEX : Math.max(0, Math.min(STEP_IDS.length - 1, n)),
       requested: false,
     }))
   }
@@ -295,9 +353,10 @@ export default function Stepper() {
       setMissing(problem)
       return
     }
+    if (step === 'vibe') sceneFromVibeRef.current = true
     // Came from a "Como funciona" step before a piece was chosen: once the piece
     // is picked, continue on to the step they asked for.
-    if (d.step === 0 && resumeStep && piece) {
+    if (step === 'piece' && resumeStep && piece) {
       const target = STEP_IDS.indexOf(resumeStep)
       setResumeStep(null)
       go(target)
@@ -361,13 +420,20 @@ export default function Stepper() {
   return (
     <div
       id="design-stepper"
-      className={`stepper stepper-mood-${moodIntensity}${d.printChosen ? ' has-chosen-pattern' : ' is-neutral-backdrop'}`}
+      className={`stepper stepper-mood-${moodIntensity}${d.printChosen ? ' has-chosen-pattern' : ' is-neutral-backdrop'}${
+        scenePhase === 'held' ? ' is-scene-backdrop' : scenePhase === 'leaving' ? ' is-scene-leaving' : ''
+      }`}
       style={stepperStyle}
     >
       {/* Immersive atmospheric backdrop that shifts smoothly with the chosen Rio pattern */}
       <div className="stepper-backdrop" aria-hidden="true">
         <div className="stepper-backdrop-wash" />
         <PatternBackdrop image={d.printChosen && mood.patternImage ? mood.patternImage : null} />
+        {scenePhase && d.vibeChosen && (
+          <div className={`stepper-backdrop-scene is-${scenePhase}`}>
+            <img src={`./inspiration/${d.print}-1400.webp`} alt="" />
+          </div>
+        )}
         <div className="stepper-backdrop-vignette" />
       </div>
 
@@ -376,7 +442,7 @@ export default function Stepper() {
           <div className="stepper-heading">
             <div className="stepper-eyebrow-row">
               <span className="eyebrow">{s.eyebrow}</span>
-              {step !== 'piece' && (
+              {step !== 'piece' && step !== 'vibe' && (
                 <span className="mood-pill">
                   <span className="mood-pill-dot" style={{ background: mood.accent }} aria-hidden="true" />
                   <span lang="pt-BR">{mood.label}</span>
@@ -387,11 +453,15 @@ export default function Stepper() {
           </div>
 
           <nav className="progress-wrap" aria-label={s.stepsAria}>
-            <ol className="progress progress-3">
+            <ol className="progress progress-4">
               {STEP_IDS.map((stepId, i) => {
                 const done = i < d.step
                 const current = i === d.step
-                const canJump = i <= d.step || (i === 1 && !!piece) || (i === 2 && !!piece && !!d.print)
+                const canJump =
+                  i <= d.step ||
+                  (stepId === 'piece' && d.vibeChosen) ||
+                  (stepId === 'pattern' && !!piece) ||
+                  (stepId === 'accessories' && !!piece && !!d.print)
                 return (
                   <li
                     key={stepId}
@@ -406,7 +476,7 @@ export default function Stepper() {
                       <span className="progress-n" aria-hidden="true">
                         {done ? '✓' : i + 1}
                       </span>
-                      <RioIcon name={{ piece: 'canga', pattern: 'calcadao', accessories: 'umbrella' }[stepId]} className="rio-icon-progress" />
+                      <RioIcon name={{ vibe: 'doisirmaos', piece: 'canga', pattern: 'calcadao', accessories: 'umbrella' }[stepId]} className="rio-icon-progress" />
                       <span className="progress-label">
                         <span>{s.steps[stepId]}</span>
                       </span>
@@ -429,9 +499,25 @@ export default function Stepper() {
           </nav>
         </div>
 
-        <div className={`stepper-body${isAccessories ? ' is-accessories' : ''}`}>
+        <div className={`stepper-body${isAccessories ? ' is-accessories' : ''}${step === 'vibe' ? ' is-vibe' : ''}`}>
           <div className="stepper-main" key={step}>
-            {/* STEP 1 — PIECE */}
+            {/* STEP 1 — RIO VIBE (full-width lookbook of the scenes behind the patterns) */}
+            {step === 'vibe' && (
+              <section className="step vibe-step">
+                <header className="step-head">
+                  <h1 ref={headingRef} tabIndex={-1}>
+                    {s.vibeStep.title}
+                  </h1>
+                </header>
+                <VibeLookbook
+                  chosenId={d.vibeChosen ? d.print : null}
+                  onChoose={chooseVibe}
+                  onOpenInspiration={openInspiration}
+                />
+              </section>
+            )}
+
+            {/* STEP 2 — PIECE */}
             {step === 'piece' && (
               <section className="step">
                 <header className="step-head">
@@ -487,7 +573,12 @@ export default function Stepper() {
                         onClick={() => choosePiece(p.id)}
                       >
                         <div className="piece-card-media">
-                          <img src={p.thumb} alt={p.pt} loading="eager" />
+                          <PiecePatternThumb
+                            pieceId={p.id}
+                            patternSrc={d.vibeChosen ? activePrint.image : null}
+                            fallbackSrc={p.thumb}
+                            alt={p.pt}
+                          />
                           {selected && (
                             <span className="card-check" aria-hidden="true">
                               ✓
@@ -521,6 +612,35 @@ export default function Stepper() {
                   </p>
                 </header>
 
+                <div className="pattern-origin">
+                  <figure>
+                    <div className="pattern-origin-media">
+                      <img src={activePrint.image} alt={`${activePrint.pt} — ${t.home.prints.printMeta[activePrint.id].subtitle}`} />
+                    </div>
+                    <figcaption>
+                      {s.patternStep.originPrint}: <span lang="pt-BR">{activePrint.pt}</span>
+                    </figcaption>
+                  </figure>
+                  <span className="pattern-origin-link" aria-hidden="true">
+                    ↔
+                  </span>
+                  <figure>
+                    <div className="pattern-origin-media">
+                      <img
+                        src={`./inspiration/${activePrint.id}-800.webp`}
+                        alt={t.home.prints.printMeta[activePrint.id].inspiration}
+                      />
+                      <InspirationCorner printId={activePrint.id} onOpen={openInspiration} />
+                    </div>
+                    <figcaption>
+                      {s.patternStep.originScene}:{' '}
+                      <span className="pattern-origin-place" lang="pt-BR">
+                        {t.inspiration.stories[activePrint.id]?.place}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+
                 <div className="rio-vibe-grid" role="radiogroup" aria-label={s.patternStep.radiogroupAria}>
                   {prints.map((p) => {
                     const selected = d.print === p.id
@@ -543,7 +663,7 @@ export default function Stepper() {
                       >
                         <div className="rio-vibe-art">
                           <img src={p.image} alt={`${p.pt} — ${meta.subtitle}`} loading="eager" />
-                          <InspirationCorner printId={p.id} />
+                          <InspirationCorner printId={p.id} onOpen={openInspiration} />
                           {selected && (
                             <span className="card-check" aria-hidden="true">
                               ✓
@@ -969,15 +1089,16 @@ export default function Stepper() {
 
                         <p className="review-disclaimer">{s.summary.disclaimer}</p>
 
-                        <div className="step-actions finish-actions">
-                          <button type="button" className="btn btn-outline" onClick={back}>
-                            {s.summary.back}
-                          </button>
-                          <button type="submit" className="btn btn-terracotta">
-                            {s.summary.finish}
-                          </button>
-                        </div>
                       </div>
+                    </div>
+                    {/* Back + Finish sit after the summary card so the sticky footer can pin to the viewport. */}
+                    <div className="step-actions finish-actions">
+                      <button type="button" className="btn btn-outline" onClick={back}>
+                        {s.summary.back}
+                      </button>
+                      <button type="submit" className="btn btn-terracotta">
+                        {s.summary.finish}
+                      </button>
                     </div>
                   </form>
                 )}

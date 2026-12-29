@@ -1,0 +1,54 @@
+.designer-visit {
+  margin-top: 1.4rem;
+  padding: 1.2rem 1.15rem 1.25rem;
+  background: #fffdf8;
+  border: 1px solid #d8c8b4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 34rem;
+}
+.designer-visit h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.designer-visit p {
+  margin: 0;
+  line-height: 1.5;
+}
+.designer-visit-kicker {
+  color: #b86f55;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+.designer-visit label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+.designer-visit input {
+  border: 1px solid #d8c8b4;
+  background: #f4efe6;
+  color: #30231f;
+  padding: 0.65rem 0.7rem;
+  font: inherit;
+}
+.designer-visit-when {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+.designer-visit .btn[disabled] {
+  opacity: 0.55;
+}
+.designer-visit-note {
+  color: #77765d;
+  font-size: 0.85rem;
+}
+@media (max-width: 560px) {
+  .designer-visit-when {
+    grid-template-columns: 1fr;
+  }
+}

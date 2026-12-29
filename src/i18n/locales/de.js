@@ -46,7 +46,7 @@ export default {
       madeInRioLine: 'Jedes Stück ist Feito no Rio — in Rio entworfen und vollendet, nie von der Stange.',
       ctaDesign: 'Online gestalten',
       ctaPieces: 'Stück wählen',
-      ctaFitting: 'Optionale Anprobe mit Raffa',
+      ctaFitting: 'Anprobe im Stück enthalten',
     },
     marquee: [
       'Biquíni, Sunga & Canga',
@@ -221,20 +221,32 @@ export default {
       note: 'Von Arpoador bis Recreio ist Rio das Atelier — Feito no Rio.',
       waveCaption: 'Die Welle',
     },
-    visit: {
-      eyebrow: 'Optionale Anprobe mit Raffa',
-      titleLine1: 'Komm zur Anprobe',
+        designerVisit: {
+      kicker: 'In Rio',
+      title: 'Die Designerin kommt zu dir',
+      body: 'Eine Anprobe ist im Stück enthalten. Sie zu nutzen ist optional. Wähle, wo in Rio die Designerin dich treffen soll, und dann Tag und Uhrzeit. Ein Laden ist nicht nötig.',
+      location: 'Ort in Rio',
+      placeholder: 'Hotel, Strand oder Adresse in Rio',
+      day: 'Tag',
+      time: 'Uhrzeit',
+      submit: 'Diesen Besuch anfragen',
+      note: 'Nur Konzept. Besuchsanfragen werden noch nicht gesendet.',
+    },
+visit: {
+      eyebrow: 'Eine Anprobe ist enthalten',
+      titleLine1: 'Eine Designerin kommt zu dir',
       titleLine2: 'für die beste maßgeschneiderte Passform.',
-      lede: 'Komm zur Anprobe für die beste maßgeschneiderte Passform. Wenn du nicht in Rio bist, nutze unser Online-Tool als Hilfe für die Passform. Eine persönliche Anprobe mit Raffa ist optional und niemals Pflicht. Online zu gestalten bleibt der einfachste Einstieg.',
+      lede: 'Eine Anprobe ist im Stück enthalten, und sie zu nutzen ist optional. In Rio kommt die Designerin zu dir, ein Laden ist also nicht nötig. Wähle einen Ort in Rio und eine Uhrzeit. Wenn du nicht in Rio bist, nutze unser Online-Tool als Hilfe für die Passform.',
       notInRioTitle: 'Nicht in Rio?',
       notInRioText:
         'Das Online-Tool und die Größentabelle helfen bei der Passform. Danach erhältst du dein Stück per Abholung in Ipanema, Lieferung ins Hotel in Rio oder Versand nach Hause.',
-      inRioTitle: 'In Rio · Anprobe mit Raffa',
+      inRioTitle: 'In Rio · Die Designerin kommt zu dir',
       inRioText:
-        'Eine persönliche Anprobe mit Raffa in Ipanema. Optional und unabhängig von der Abholung deines fertigen Stücks.',
+        'Eine persönliche Anprobe mit Raffa an dem Ort in Rio, den du wählst. Im Stück enthalten und optional.',
       facts: {
         whereLabel: 'Wo',
         whereTbc: '(Adresse wird noch bestätigt)',
+        whereChosen: 'Ein Ort in Rio, den du wählst',
         languagesLabel: 'Sprachen',
         languagesValue: 'Englisch & Portugiesisch',
         takeHomeLabel: 'Du nimmst mit',
@@ -244,7 +256,7 @@ export default {
         priceLink: 'Strand-Sets ansehen →',
       },
       ctaDesign: 'Online gestalten',
-      ctaFittingSoon: 'Anprobe mit Raffa bald',
+      ctaFittingSoon: 'Ort und Uhrzeit in Rio wählen',
       conceptNote: 'Konzeptseite. Buchungen und Bestellungen sind hier noch nicht möglich.',
       mediaCaption: 'Ipanema an einem sonnigen Tag.',
     },
@@ -265,18 +277,40 @@ export default {
     conceptNotice: 'Konzeptvorschau — es werden noch keine Anfragen gesendet.',
     stepsAria: 'Designschritte',
     steps: {
+      vibe: 'Rio-Vibe',
       piece: 'Stück',
       pattern: 'Muster',
       accessories: 'Accessoires',
     },
     errors: {
+      chooseVibe: 'Wähle einen Rio-Vibe, um fortzufahren.',
       choosePiece: 'Wähle ein Stück, um fortzufahren.',
       choosePattern: 'Wähle ein Rio-Muster, um fortzufahren.',
       chooseSize: 'Wähle eine Standardgröße, um deine Vorschau abzuschließen.',
     },
+    vibeStep: {
+      title: 'Was ist dein Rio-Vibe?',
+      lede: 'Jedes Rio-Muster beginnt mit einer Szene aus der Stadt. Wische durch die Vibes und tippe einen an, um ihn zu wählen.',
+      radiogroupAria: 'Rio-Vibe',
+      choose: 'Zum Wählen tippen',
+      chosen: 'Dein Vibe',
+      prev: 'Vorheriger Vibe',
+      next: 'Nächster Vibe',
+      swipeHint: 'Wischen oder die Pfeile nutzen',
+      chosenNote: 'Dein Vibe: {place}. Er bestimmt das Muster {print}, das du im Musterschritt noch ändern kannst.',
+      lines: {
+        calcadao: 'Ein Sonntagsspaziergang auf dem calçadão.',
+        praia: 'Ein Strandtag am Posto 9.',
+        floresta: 'Ein Spaziergang unter dem Blätterdach der Floresta da Tijuca.',
+        tucano: 'Ein Tukan im Jardim Botânico.',
+        samba: 'Eine Sambanacht an der Pedra do Sal.',
+        caipirinha: 'Caipirinhas im Boa Praça.',
+        arpoador: 'Sonnenuntergang am Arpoador.',
+      },
+    },
     pieceStep: {
       title: 'Welches Stück möchtest du gestalten?',
-      lede: 'Drei schnelle Schritte: Wähle dein Signature-Stück aus Rio, suche dein Rio-Muster aus und passe die Accessoires live an.',
+      lede: 'Beginne mit deinem Rio vibe, wähle dann dein Signature-Stück aus Rio, suche dein Rio-Muster aus und passe die Accessoires live an.',
       arrivalPrint: 'Muster behalten: {print}. Wähle jetzt dein Stück.',
       arrivalPiece: 'Stück gewählt: {piece}. Weiter zum Muster oder Stück wechseln.',
       arrivalStep: 'Wähle zuerst dein Stück. Danach geht es weiter zu {target}.',
@@ -311,6 +345,8 @@ export default {
     patternStep: {
       title: 'Wähle dein Rio-Muster',
       lede: 'Jedes originale Rio-Muster wird in seiner originalen Palette und Skalierung gefertigt — tippe auf ein Muster, um es live auf deinem {piece} zu sehen.',
+      originPrint: 'Das Muster',
+      originScene: 'Die Rio-Szene',
       radiogroupAria: 'Rio-Muster',
     },
     accessoriesStep: {
@@ -415,7 +451,7 @@ export default {
     fitting: {
       title: 'Anprobe mit Raffa',
       subtitle: 'Optional · Für die beste maßgeschneiderte Passform',
-      hint: 'Komm zur Anprobe für die beste maßgeschneiderte Passform. Wenn du nicht in Rio bist, nutze unser Online-Tool als Hilfe. Optional und niemals Pflicht.',
+      hint: 'Eine Anprobe ist im Stück enthalten. Sie zu nutzen ist optional. In Rio kommt die Designerin zu dir. Wenn du nicht in Rio bist, nutze unser Online-Tool als Hilfe.',
       checkboxLabel: 'Ich interessiere mich für eine Anprobe mit Raffa',
     },
     summary: {
@@ -488,5 +524,44 @@ export default {
     modalEyebrow: 'Inspiration aus Rio',
     patternLabel: 'Das Muster',
     sceneLabel: 'Die Rio-Szene',
+    storyLabel: 'Die Geschichte',
+    creditsLabel: 'Bildnachweise',
+    stories: {
+      calcadao: {
+        place: 'Calçadão de Copacabana',
+        text: 'Ein Spaziergang auf dem calçadão am Sonntag. Die strandnahen Spuren der Avenida Atlântica sind dann für Autos gesperrt, und die Leute gehen auf der Straße und über das schwarz-cremeweiße Wellenmosaik neben dem Sand.',
+        captions: ['Avenida Atlântica an einem Sonntag, gesperrt zum Spazieren', 'Das Wellenmosaik des calçadão von Copacabana'],
+      },
+      praia: {
+        place: 'Posto 9, Ipanema',
+        text: 'Ein Strandtag am Posto 9. Handtücher im Sand, die auflaufende Flut und der Morro Dois Irmãos am Ende von Ipanema.',
+        captions: ['Ipanema am Posto 9, mit dem Morro Dois Irmãos im Hintergrund'],
+      },
+      floresta: {
+        place: 'Floresta da Tijuca',
+        text: 'Ein Spaziergang unter dem Blätterdach der Floresta da Tijuca. Schatten, Farne und das tiefe Grün des Atlantischen Regenwalds, noch mitten in der Stadt.',
+        captions: ['In der Floresta da Tijuca'],
+      },
+      tucano: {
+        place: 'Jardim Botânico',
+        text: 'Ein Tukan im Jardim Botânico. Zwischen den Palmen hält ein Tukan zum Fressen inne, schwarze Federn gegen Orange und Gelb.',
+        captions: ['Ein Tukan beim Fressen im Jardim Botânico'],
+      },
+      samba: {
+        place: 'Pedra do Sal, Saúde',
+        text: 'Eine Nacht an der Pedra do Sal für Samba. In Saúde füllt sich der Platz neben dem alten Stein mit Menschen, und die Roda geht bis spät.',
+        captions: ['Eine Nacht an der Pedra do Sal', 'Die Steinstufen der Pedra do Sal'],
+      },
+      caipirinha: {
+        place: 'Boteco Boa Praça, Ipanema',
+        text: 'Caipirinhas im Boa Praça. Limette, Eis und Cachaça im Boteco an der Avenida Vieira Souto, das calçadão von Ipanema gleich davor.',
+        captions: ['Eine Limetten-Caipirinha', 'Avenida Vieira Souto, Ipanema'],
+      },
+      arpoador: {
+        place: 'Arpoador',
+        text: 'Sonnenuntergang am Arpoador. Die Leute sammeln sich auf den Felsen und im Wasser, während die Sonne sinkt, und der Strand wird für ein paar Minuten golden.',
+        captions: ['Sonnenuntergang am Arpoador'],
+      },
+    },
   },
 }

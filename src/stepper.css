@@ -2235,3 +2235,31 @@
     opacity: 1;
   }
 }
+
+/* ---------- Sticky wizard footer ----------
+   Back + Continue (and Back + Finish preview on the accessories step) stay pinned to
+   the bottom of the viewport on every scrolling wizard step, so they are always
+   available. Extra space below the step lets the last content and the site footer
+   scroll clear of the bar. The vibe step keeps its own floating Continue. */
+.stepper:not(:has(.vibe-step)) .step-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 0.7rem var(--pad, 1rem) calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(48, 35, 31, 0.1);
+  background: rgba(244, 239, 230, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 -10px 24px rgba(48, 35, 31, 0.08);
+}
+
+.stepper:not(:has(.vibe-step)) {
+  padding-bottom: 6.5rem;
+}
+
+body:has(.stepper:not(:has(.vibe-step))) .site-footer {
+  padding-bottom: 6.5rem;
+}

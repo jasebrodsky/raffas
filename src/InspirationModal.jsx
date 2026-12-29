@@ -35,11 +35,59 @@ export function InspirationButton({ printId, onOpen, className = '' }) {
   )
 }
 
-export function InspirationCorner({ printId, alt }) {
+const STORY_PHOTOS = {
+  calcadao: ['calcadao-sunday', 'calcadao-mosaic'],
+  praia: ['praia-posto9'],
+  floresta: ['floresta-tijuca'],
+  tucano: ['tucano-jardim'],
+  samba: ['samba-night', 'samba-pedra'],
+  caipirinha: ['caipirinha-drink', 'caipirinha-vieira'],
+  arpoador: ['arpoador-sunset'],
+}
+
+const STORY_CREDITS = {
+  calcadao: [
+    { who: 'Ludwik Boehm', license: 'CC BY 2.0', href: 'https://www.flickr.com/photos/14189293@N08/2339791138' },
+    { who: 'Mteixeira62', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Cal%C3%A7ad%C3%A3o_de_Copacabana.JPG' },
+  ],
+  praia: [{ who: 'Lorena Vasconcelos Viana', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Posto_9-RJ.jpg' }],
+  floresta: [{ who: 'Jose Paschenda', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:8M_D7K-4851.jpg' }],
+  tucano: [{ who: 'Lidia Oliveira', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Tucano_Jardim_Botanico.jpg' }],
+  samba: [
+    { who: 'Matt Spurr', license: 'CC BY 2.0', href: 'https://www.flickr.com/photos/50548240@N06/15166967581' },
+    { who: 'Donatas Dabravolskas', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Pedra_do_Sal_3.jpg' },
+  ],
+  caipirinha: [
+    { who: 'Márcia Cristina Machado', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Caipirinha_de_lim%C3%A3o.jpg' },
+    { who: 'Jenna Post', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Avenida_Vieira_Souto.jpg' },
+  ],
+  arpoador: [{ who: 'DiegoL569', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Banhistas_assistindo_o_P%C3%B4r_do_Sol.jpg' }],
+}
+
+export function InspirationCorner({ printId, onOpen }) {
+  const { t } = useI18n()
+  const print = prints.find((p) => p.id === printId)
+  const open = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    onOpen?.(printId, e.currentTarget)
+  }
   return (
-    <span className="inspiration-corner" aria-hidden="true">
+    <button
+      type="button"
+      className="inspiration-corner"
+      aria-haspopup="dialog"
+      aria-label={`${t.inspiration.see}: ${print ? print.pt : ''}`}
+      onClick={open}
+      onMouseDown={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
+      onKeyDown={(e) => {
+        if (e.key === ' ' || e.key === 'Enter') e.stopPropagation()
+      }}
+      onKeyUp={(e) => e.stopPropagation()}
+    >
       <img src={`./inspiration/${printId}-800.webp`} alt="" loading="lazy" />
-    </span>
+    </button>
   )
 }
 
@@ -49,6 +97,9 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
   const dialogRef = useRef(null)
   const print = prints.find((p) => p.id === printId)
   const meta = print ? t.home.prints.printMeta[print.id] : null
+  const story = print ? t.inspiration.stories?.[print.id] : null
+  const photos = print ? STORY_PHOTOS[print.id] || [] : []
+  const credits = print ? STORY_CREDITS[print.id] || [] : []
 
   useEffect(() => {
     if (!printId) return undefined
@@ -61,7 +112,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
         e.stopPropagation()
         onClose()
       } else if (e.key === 'Tab' && dialogRef.current) {
-        const focusables = dialogRef.current.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')
+        const focusables = dialogRef.current.querySelectorAll('button, [href], summary, [tabindex]:not([tabindex="-1"])')
         if (!focusables.length) return
         const first = focusables[0]
         const last = focusables[focusables.length - 1]
@@ -132,6 +183,42 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
           </figure>
         </div>
         <p className="inspiration-modal-line">{meta.inspiration}</p>
+        {story && (
+          <section className="inspiration-story" aria-labelledby="inspiration-story-title">
+            <p className="eyebrow" id="inspiration-story-title">
+              {t.inspiration.storyLabel}
+            </p>
+            <p className="inspiration-story-place" lang="pt-BR">
+              {story.place}
+            </p>
+            <p className="inspiration-story-text">{story.text}</p>
+            {photos.length > 0 && (
+              <div className={`inspiration-story-photos${photos.length === 1 ? ' is-single' : ''}`}>
+                {photos.map((name, i) => (
+                  <figure key={name}>
+                    <img src={`./inspiration/stories/${name}.webp`} alt={story.captions?.[i] || story.place} loading="lazy" />
+                    {story.captions?.[i] && <figcaption>{story.captions[i]}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+            {credits.length > 0 && (
+              <details className="inspiration-credits">
+                <summary>{t.inspiration.creditsLabel}</summary>
+                <ul>
+                  {credits.map((c) => (
+                    <li key={c.href}>
+                      <a href={c.href} target="_blank" rel="noreferrer">
+                        {c.who}
+                      </a>
+                      {', '}{c.license}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </section>
+        )}
       </div>
     </div>,
     document.body,

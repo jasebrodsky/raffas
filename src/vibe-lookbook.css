@@ -1,0 +1,821 @@
+/* ---------- Rio vibe lookbook (first wizard step) ---------- */
+
+.stepper-body.is-vibe {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.1rem;
+}
+
+.stepper-body.is-vibe .stepper-preview {
+  display: none;
+}
+
+.vibe-step .step-head {
+  margin-bottom: 0.9rem;
+}
+
+.vibe-lookbook {
+  /* Break out of the stepper column so the strip runs edge to edge. */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  position: relative;
+}
+
+.vibe-track {
+  --vibe-slide: 58%;
+  --vibe-gap: 1.1rem;
+  display: flex;
+  gap: var(--vibe-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: calc((100% - var(--vibe-slide)) / 2);
+  padding: 0.4rem calc((100% - var(--vibe-slide)) / 2) 0.8rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.vibe-track::-webkit-scrollbar {
+  display: none;
+}
+
+.vibe-slide {
+  position: relative;
+  flex: 0 0 var(--vibe-slide);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  height: clamp(24rem, calc(100svh - 22rem), 40rem);
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: #2b2320;
+  box-shadow: 0 18px 40px rgba(48, 35, 31, 0.18);
+  transform: scale(0.94);
+  opacity: 0.72;
+  transition: transform 450ms var(--ease), opacity 450ms var(--ease), box-shadow 450ms var(--ease);
+}
+
+.vibe-slide.is-active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.vibe-slide.is-selected {
+  box-shadow: 0 0 0 4px var(--terracotta), 0 18px 40px rgba(48, 35, 31, 0.22);
+}
+
+.vibe-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fcf9f3;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.vibe-scene:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: -6px;
+}
+
+.vibe-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.vibe-scene-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 16, 12, 0.08) 0%,
+    rgba(24, 16, 12, 0) 35%,
+    rgba(24, 16, 12, 0.55) 68%,
+    rgba(24, 16, 12, 0.86) 100%
+  );
+}
+
+.vibe-scene-copy {
+  position: absolute;
+  left: clamp(1.1rem, 3vw, 2.4rem);
+  right: clamp(1.1rem, 3vw, 2.4rem);
+  bottom: clamp(1.1rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+}
+
+.vibe-scene-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.vibe-scene-place {
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+.vibe-scene-line {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  line-height: 1.4;
+  max-width: 34rem;
+  opacity: 0.95;
+}
+
+.vibe-scene-cta {
+  margin-top: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 249, 243, 0.85);
+  background: rgba(252, 249, 243, 0.14);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+.vibe-scene-cta.is-selected {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+/* The corner inspiration photo sits top-right here, clear of the caption. */
+.vibe-slide .inspiration-corner {
+  left: auto;
+  right: 0.8rem;
+  top: 0.8rem;
+  bottom: auto;
+}
+
+.vibe-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+  padding: 0 var(--pad);
+}
+
+.vibe-arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 35, 31, 0.28);
+  background: rgba(252, 249, 243, 0.85);
+  color: var(--espresso);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vibe-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.vibe-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.vibe-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(48, 35, 31, 0.25);
+  transition: width 300ms var(--ease), background 300ms var(--ease);
+}
+
+.vibe-dot.is-active {
+  width: 1.3rem;
+  background: var(--espresso);
+}
+
+.vibe-dot.is-chosen {
+  background: var(--terracotta);
+}
+
+@media (max-width: 760px) {
+  .vibe-track {
+    /* One scene fills most of the screen; the next peeks in from the edge. */
+    --vibe-slide: 84%;
+    --vibe-gap: 0.7rem;
+  }
+
+  .vibe-slide {
+    height: clamp(22rem, calc(100svh - 19.5rem), 44rem);
+    border-radius: 1.1rem;
+  }
+
+  .vibe-controls {
+    margin-top: 0.2rem;
+  }
+}
+
+/* ---------- Chosen vibe photo as the backdrop, easing into its pattern ---------- */
+
+.stepper-backdrop-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stepper-backdrop-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stepper-backdrop-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 230, 0.62) 0%,
+    rgba(244, 239, 230, 0.5) 40%,
+    rgba(244, 239, 230, 0.62) 100%
+  );
+}
+
+.stepper-backdrop-scene.is-held {
+  opacity: 1;
+}
+
+.stepper-backdrop-scene.is-leaving {
+  animation: stepper-backdrop-fade-out 650ms var(--ease) both;
+}
+
+.stepper.is-scene-backdrop .stepper-backdrop-patterns {
+  opacity: 0;
+}
+
+.stepper.is-scene-leaving .stepper-backdrop-patterns {
+  animation: stepper-scene-patterns-in 650ms var(--ease) both;
+}
+
+@keyframes stepper-scene-patterns-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.34;
+  }
+}
+
+@media (max-width: 760px) {
+  @keyframes stepper-scene-patterns-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 0.3;
+    }
+  }
+}
+
+/* ---------- Pattern step: the chosen print beside the scene it came from ---------- */
+
+.pattern-origin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+  padding: 0.8rem;
+  border-radius: 1.1rem;
+  background: rgba(252, 249, 243, 0.82);
+  border: 1px solid rgba(48, 35, 31, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.pattern-origin figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pattern-origin-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #e8d9c4;
+}
+
+.pattern-origin-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pattern-origin figcaption {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(48, 35, 31, 0.7);
+}
+
+.pattern-origin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 1rem;
+}
+
+.pattern-origin-place {
+  font-size: 0.86rem;
+  color: var(--espresso);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .pattern-origin {
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+
+  .pattern-origin-link {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-slide,
+  .vibe-dot {
+    transition: none;
+  }
+
+  .stepper-backdrop-scene.is-leaving,
+  .stepper.is-scene-leaving .stepper-backdrop-patterns {
+    animation: none;
+  }
+
+  .stepper-backdrop-scene.is-leaving {
+    opacity: 0;
+  }
+}
+
+/* Four steps in the progress bar. */
+.progress.progress-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Keep the lookbook, its controls and Continue inside the first screen. */
+.stepper:has(.vibe-step) .stepper-heading {
+  display: none;
+}
+
+.vibe-step .step-head {
+  margin-bottom: 0.6rem;
+}
+
+.vibe-step .step-head h1 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 761px) {
+  .vibe-slide {
+    height: clamp(17rem, calc(100svh - 32.5rem), 34rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .vibe-slide {
+    height: clamp(15rem, calc(100svh - 38rem), 34rem);
+  }
+
+  .vibe-step .step-head h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- Full-screen Rio vibe lookbook ----------
+   On the vibe step the scenes fill the viewport under the site header, edge to edge.
+   Step progress, the step title, browsing controls and Continue float over the imagery. */
+
+.stepper:has(.vibe-step) {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding-top: var(--header-h);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.stepper:has(.vibe-step) .stepper-shell,
+.stepper:has(.vibe-step) .stepper-body.is-vibe,
+.stepper:has(.vibe-step) .stepper-main,
+.stepper:has(.vibe-step) .vibe-step {
+  height: 100%;
+}
+
+.stepper:has(.vibe-step) .stepper-shell {
+  position: relative;
+}
+
+.stepper:has(.vibe-step) .stepper-body.is-vibe {
+  margin-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
+}
+
+.stepper:has(.vibe-step) .vibe-step {
+  position: relative;
+}
+
+.stepper:has(.vibe-step) .vibe-lookbook {
+  width: 100%;
+  margin-left: 0;
+  height: 100%;
+}
+
+.stepper:has(.vibe-step) .vibe-track {
+  height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.stepper:has(.vibe-step) .vibe-slide {
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.stepper:has(.vibe-step) .vibe-slide.is-selected {
+  box-shadow: inset 0 0 0 4px var(--terracotta);
+}
+
+/* Step progress floats over the top of the scenes. */
+.stepper:has(.vibe-step) .stepper-top {
+  position: absolute;
+  z-index: 6;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  max-width: none;
+  padding-left: clamp(0.75rem, 3vw, 2rem);
+  padding-right: clamp(0.75rem, 3vw, 2rem);
+  pointer-events: none;
+}
+
+.stepper:has(.vibe-step) .progress-wrap {
+  pointer-events: auto;
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 0.45rem 0.9rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(252, 249, 243, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+/* Step title floats under the progress, over the scenes. */
+.stepper:has(.vibe-step) .vibe-step .step-head {
+  position: absolute;
+  z-index: 5;
+  top: 5.2rem;
+  left: clamp(1rem, 4vw, 3rem);
+  right: clamp(1rem, 4vw, 3rem);
+  margin: 0;
+  pointer-events: none;
+  color: #fcf9f3;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55);
+}
+
+.stepper:has(.vibe-step) .vibe-step .step-head h1 {
+  margin: 0;
+  color: #fcf9f3;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+}
+
+/* Browsing controls float over the bottom of the scenes. */
+.stepper:has(.vibe-step) .vibe-controls {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 1.1rem;
+  margin: 0;
+  pointer-events: none;
+}
+
+.stepper:has(.vibe-step) .vibe-controls > * {
+  pointer-events: auto;
+}
+
+.stepper:has(.vibe-step) .vibe-arrow {
+  background: rgba(252, 249, 243, 0.88);
+  border-color: rgba(252, 249, 243, 0.6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.stepper:has(.vibe-step) .vibe-dot {
+  background: rgba(252, 249, 243, 0.55);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.stepper:has(.vibe-step) .vibe-dot.is-active {
+  background: #fcf9f3;
+}
+
+.stepper:has(.vibe-step) .vibe-dot.is-chosen {
+  background: var(--terracotta);
+}
+
+/* Scene caption sits above the floating controls. */
+.stepper:has(.vibe-step) .vibe-scene-copy {
+  bottom: 4.9rem;
+}
+
+.stepper:has(.vibe-step) .vibe-scene-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 16, 12, 0.5) 0%,
+    rgba(24, 16, 12, 0.12) 22%,
+    rgba(24, 16, 12, 0) 40%,
+    rgba(24, 16, 12, 0.55) 68%,
+    rgba(24, 16, 12, 0.88) 100%
+  );
+}
+
+/* Continue floats bottom-right over the scenes. */
+.stepper:has(.vibe-step) .stepper-main > .step-actions {
+  position: absolute;
+  z-index: 6;
+  right: clamp(0.9rem, 3vw, 2rem);
+  bottom: 0.9rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stepper:has(.vibe-step) .stepper-main > .step-actions .btn-terracotta {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.stepper:has(.vibe-step) .stepper-main > .step-error {
+  position: absolute;
+  z-index: 6;
+  right: clamp(0.9rem, 3vw, 2rem);
+  bottom: 4.4rem;
+  margin: 0;
+  max-width: min(22rem, calc(100% - 2rem));
+  background: rgba(252, 249, 243, 0.94);
+}
+
+@media (min-width: 761px) {
+  .stepper:has(.vibe-step) .vibe-track {
+    --vibe-slide: 93%;
+    --vibe-gap: 0.5rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .stepper:has(.vibe-step) .progress-wrap {
+    padding: 0.4rem 0.7rem 0.45rem;
+    border-radius: 1.1rem;
+  }
+
+  .stepper:has(.vibe-step) .progress-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .stepper:has(.vibe-step) .vibe-track {
+    --vibe-slide: 94%;
+    --vibe-gap: 0.4rem;
+  }
+
+  .stepper:has(.vibe-step) .vibe-step .step-head {
+    top: 6.6rem;
+  }
+
+  .stepper:has(.vibe-step) .vibe-step .step-head h1 {
+    font-size: 1.55rem;
+  }
+
+  /* Phone: controls sit bottom-left, Continue bottom-right, on one row. */
+  .stepper:has(.vibe-step) .vibe-controls {
+    justify-content: flex-start;
+    padding-left: 0.9rem;
+    bottom: 0.95rem;
+  }
+
+  .stepper:has(.vibe-step) .vibe-scene-copy {
+    bottom: 4.6rem;
+  }
+}
+
+/* Flex-basis percentages resolve against the track's content box, which the centering
+   padding already narrows, so the slide share is set high to leave only a slim peek. */
+html:has(.vibe-step),
+body:has(.vibe-step) {
+  overflow: hidden;
+}
+
+.stepper:has(.vibe-step) .vibe-track {
+  background: #1f1916;
+}
+
+/* Title sits on its own soft shade so it stays legible over bright skies. */
+.stepper:has(.vibe-step) .vibe-step .step-head {
+  right: auto;
+  max-width: min(34rem, calc(100% - 2rem));
+  padding: 0.55rem 0.9rem 0.65rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(90deg, rgba(24, 16, 12, 0.42), rgba(24, 16, 12, 0.18));
+  backdrop-filter: blur(3px);
+}
+
+/* The shared .step padding would inset the lookbook; drop it so scenes run header to bottom. */
+.stepper:has(.vibe-step) .vibe-step {
+  padding: 0;
+}
+
+/* Keep the inspiration thumbnail below the floating progress bar. */
+.stepper:has(.vibe-step) .vibe-slide .inspiration-corner {
+  top: 5.4rem;
+}
+
+@media (max-width: 760px) {
+  .stepper:has(.vibe-step) .vibe-slide .inspiration-corner {
+    top: 5.6rem;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Phone: the "choose a vibe" message sits under the title instead of over the caption. */
+  .stepper:has(.vibe-step) .stepper-main > .step-error {
+    left: 1rem;
+    right: 1rem;
+    top: calc(6.6rem + 4rem);
+    bottom: auto;
+    max-width: none;
+  }
+}
+
+/* ---------- Phone: stack the vibe step so no text sits on other text ----------
+   Step progress and the question sit on the cream background above the scenes.
+   The validation message only takes a row when it is shown.
+   The scenes stay large below, with the scene name above the arrows and Continue. */
+@media (max-width: 760px) {
+  .stepper:has(.vibe-step) .stepper-shell {
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+
+  .stepper:has(.vibe-step) .stepper-top {
+    position: relative;
+    top: auto;
+    flex: 0 0 auto;
+    padding: 0.6rem 0.75rem 0.2rem;
+    background: var(--cream);
+  }
+
+  .stepper:has(.vibe-step) .progress-wrap {
+    background: rgba(252, 249, 243, 0.9);
+    border: 1px solid rgba(48, 35, 31, 0.08);
+  }
+
+  /* Auto side margins would otherwise shrink these flex items to their content. */
+  .stepper:has(.vibe-step) .stepper-body.is-vibe {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    width: 100%;
+  }
+
+  .stepper:has(.vibe-step) .stepper-top {
+    width: 100%;
+  }
+
+  .stepper:has(.vibe-step) .stepper-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .stepper:has(.vibe-step) .vibe-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+    grid-column: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .stepper:has(.vibe-step) .vibe-step .step-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    grid-row: 1;
+    grid-column: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0.55rem 1rem 0.6rem;
+    border-radius: 0;
+    background: var(--cream);
+    backdrop-filter: none;
+    color: var(--espresso);
+    text-shadow: none;
+  }
+
+  .stepper:has(.vibe-step) .vibe-step .step-head h1 {
+    color: var(--espresso);
+  }
+
+  .stepper:has(.vibe-step) .stepper-main > .step-error {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    grid-row: 2;
+    grid-column: 1;
+    align-self: start;
+    margin: 0 1rem 0.6rem;
+    max-width: none;
+    transform: none;
+  }
+
+  .stepper:has(.vibe-step) .vibe-lookbook {
+    grid-row: 3;
+    grid-column: 1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .stepper:has(.vibe-step) .stepper-main > .step-actions {
+    grid-row: 3;
+    grid-column: 1;
+    align-self: end;
+    justify-self: end;
+  }
+
+  /* Thumbnail sits at the top of its own scene, clear of the text rows above. */
+  .stepper:has(.vibe-step) .vibe-slide .inspiration-corner {
+    top: 0.8rem;
+  }
+
+  .stepper:has(.vibe-step) .vibe-scene-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 16, 12, 0.12) 0%,
+      rgba(24, 16, 12, 0) 30%,
+      rgba(24, 16, 12, 0.55) 68%,
+      rgba(24, 16, 12, 0.88) 100%
+    );
+  }
+}
+
+@media (min-width: 761px) {
+  /* Desktop: the "choose a vibe" message sits under the title, clear of the scene caption. */
+  .stepper:has(.vibe-step) .stepper-main > .step-error {
+    left: clamp(1rem, 4vw, 3rem);
+    right: auto;
+    top: calc(5.2rem + 4.6rem);
+    bottom: auto;
+  }
+}

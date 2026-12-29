@@ -7,6 +7,7 @@ import { Photo, Reveal, Pt } from './ui'
 import RioIcon from './RioIcons'
 import { useHomepageParallax } from './parallax'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
+import DesignerVisit from './DesignerVisit'
 
 const rioPrints = prints.filter((p) => p.image)
 
@@ -385,7 +386,7 @@ export default function Home() {
                   <a className="rio-print-tile-link" href={`#/design?print=${p.id}`} aria-label={`${p.pt} — ${meta.subtitle}`} />
                   <div className="rio-print-tile-art">
                     <img src={p.image} alt={`${p.pt} — ${meta.subtitle}`} loading="lazy" />
-                    <InspirationCorner printId={p.id} />
+                    <InspirationCorner printId={p.id} onOpen={openInspiration} />
                     <span className="rio-print-tile-cta">{h.prints.tileCta}</span>
                   </div>
                   <div className="rio-print-tile-body">
@@ -440,7 +441,7 @@ export default function Home() {
           <Reveal as="figure" className="process-item">
             <Photo
               name="fabric-swatches"
-              alt="Fabric swatches in warm earth tones laid out on a table."
+              alt="Hands with warm brown skin resting on rolls of printed swimwear fabric, including the black-and-white Copacabana wave print, on a cream linen table."
               sizes="(min-width: 900px) 30vw, 80vw"
               widths={[800, 1400]}
             />
@@ -449,7 +450,7 @@ export default function Home() {
           <Reveal as="figure" className="process-item" delay={80}>
             <Photo
               name="fitting-hands"
-              alt="Hands holding black fabric beside gold scissors, a measuring tape and a dish of pins on a white table."
+              alt="Hands with warm brown skin attaching a small gold ring to the strap of a terracotta bikini, beside an embroidered hoop and a dish of gold hardware."
               sizes="(min-width: 900px) 30vw, 80vw"
               widths={[800, 1400]}
               objectPos="center 40%"
@@ -459,7 +460,7 @@ export default function Home() {
           <Reveal as="figure" className="process-item" delay={160}>
             <Photo
               name="sewing-hands"
-              alt="Hands guiding dark blue fabric under the needle of a sewing machine."
+              alt="Hands with warm brown skin hand-stitching a terracotta bikini on a wooden table, with Sugarloaf Mountain and the Rio bay through the window."
               sizes="(min-width: 900px) 30vw, 80vw"
               widths={[800, 1400]}
               objectPos="center 45%"
@@ -475,12 +476,15 @@ export default function Home() {
       {/* Designer */}
       <section className="founder founder-rio" id="designer">
         <div className="founder-grid founder-grid-text">
-          <Reveal className="founder-media founder-mark founder-mark-rio" aria-hidden="true">
-            <div className="founder-mark-inner">
-              <span className="founder-mark-tag">{h.designer.markTag}</span>
-              <p className="founder-wordmark" lang="pt-BR">Raffa</p>
-              <p className="media-caption">Recreio dos Bandeirantes, Rio de Janeiro.</p>
-            </div>
+          <Reveal className="founder-media founder-portrait founder-portrait-rio">
+            <Photo
+              name="raffa-designer"
+              alt="A woman seen from behind, wearing a pink bikini and a cream canga, standing on a wooden pier and looking toward Sugarloaf Mountain in Rio de Janeiro."
+              sizes="(min-width: 900px) 36vw, 88vw"
+              widths={[800, 1400]}
+              objectPos="center 28%"
+            />
+            <p className="media-caption">Recreio dos Bandeirantes, Rio de Janeiro.</p>
           </Reveal>
           <div className="founder-copy">
             <Reveal as="p" className="eyebrow">
@@ -566,10 +570,14 @@ export default function Home() {
               </div>
             </Reveal>
 
+            <Reveal delay={200}>
+              <DesignerVisit />
+            </Reveal>
+
             <Reveal as="dl" className="visit-facts" delay={220}>
               <div>
                 <dt>{h.visit.facts.whereLabel}</dt>
-                <dd>Ipanema, Rio de Janeiro <span className="soft">{h.visit.facts.whereTbc}</span></dd>
+                <dd>{h.visit.facts.whereChosen || 'A Rio location you choose'}</dd>
               </div>
               <div>
                 <dt>{h.visit.facts.languagesLabel}</dt>

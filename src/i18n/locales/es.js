@@ -46,7 +46,7 @@ export default {
       madeInRioLine: 'Cada pieza es Feito no Rio — diseñada y terminada en Río, nunca sacada de un perchero genérico.',
       ctaDesign: 'Diseña el tuyo online',
       ctaPieces: 'Elige tu pieza',
-      ctaFitting: 'Prueba opcional con Raffa',
+      ctaFitting: 'Prueba incluida con tu pieza',
     },
     marquee: [
       'Biquíni, Sunga & Canga',
@@ -221,20 +221,32 @@ export default {
       note: 'De Arpoador a Recreio, Río es el taller — Feito no Rio.',
       waveCaption: 'La ola',
     },
-    visit: {
-      eyebrow: 'Prueba opcional con Raffa',
-      titleLine1: 'Ven a una prueba',
+        designerVisit: {
+      kicker: 'En Río',
+      title: 'La diseñadora va a ti',
+      body: 'La prueba está incluida con tu pieza. Usarla es opcional. Elige dónde en Río debe encontrarte la diseñadora y luego elige el día y la hora. No hace falta visitar una tienda.',
+      location: 'Lugar en Río',
+      placeholder: 'Hotel, playa o dirección en Río',
+      day: 'Día',
+      time: 'Hora',
+      submit: 'Pedir esta visita',
+      note: 'Solo concepto. Las solicitudes de visita aún no se envían.',
+    },
+visit: {
+      eyebrow: 'La prueba está incluida',
+      titleLine1: 'Una diseñadora va a ti',
       titleLine2: 'para el mejor calce a medida.',
-      lede: 'Ven a una prueba para el mejor calce a medida. Si no estás en Río, usa nuestra herramienta online para ayudarte con la talla. La prueba personal con Raffa es opcional y nunca obligatoria. Diseñar online sigue siendo la forma más fácil de empezar.',
+      lede: 'La prueba está incluida con tu pieza, y usarla es opcional. En Río, la diseñadora va a ti, así que no hace falta visitar una tienda. Elige un lugar en Río y una hora. Si no estás en Río, usa nuestra herramienta online para ayudarte con la talla.',
       notInRioTitle: '¿No estás en Río?',
       notInRioText:
         'La herramienta online y la guía de tallas te ayudan con el ajuste. Luego recibe tu pieza recogiéndola en Ipanema, en un hotel en Río o enviada a casa.',
-      inRioTitle: 'En Río · Prueba con Raffa',
+      inRioTitle: 'En Río · La diseñadora va a ti',
       inRioText:
-        'Una prueba personal con Raffa en Ipanema. Opcional e independiente de recoger tu pieza terminada.',
+        'Una prueba personal con Raffa en el lugar de Río que elijas. Incluida con tu pieza, y opcional.',
       facts: {
         whereLabel: 'Dónde',
         whereTbc: '(ubicación por confirmar)',
+        whereChosen: 'Un lugar en Río que tú elijas',
         languagesLabel: 'Idiomas',
         languagesValue: 'Inglés y portugués',
         takeHomeLabel: 'Te llevas',
@@ -244,7 +256,7 @@ export default {
         priceLink: 'Ver conjuntos de playa →',
       },
       ctaDesign: 'Diseña el tuyo online',
-      ctaFittingSoon: 'Prueba con Raffa pronto',
+      ctaFittingSoon: 'Elige un lugar y una hora en Río',
       conceptNote: 'Sitio concepto. Todavía no es posible reservar ni finalizar pedidos aquí.',
       mediaCaption: 'Ipanema, un día de sol.',
     },
@@ -265,18 +277,40 @@ export default {
     conceptNotice: 'Vista previa concepto — todavía no se envían solicitudes.',
     stepsAria: 'Pasos de diseño',
     steps: {
+      vibe: 'Vibe de Río',
       piece: 'Pieza',
       pattern: 'Estampado',
       accessories: 'Accesorios',
     },
     errors: {
+      chooseVibe: 'Elige una vibe de Río para continuar.',
       choosePiece: 'Elige una pieza para continuar.',
       choosePattern: 'Elige un estampado de Río para continuar.',
       chooseSize: 'Elige una talla estándar para finalizar tu vista previa.',
     },
+    vibeStep: {
+      title: '¿Cuál es tu vibe de Río?',
+      lede: 'Cada estampado de Río nace de una escena de la ciudad. Desliza por las vibes y toca una para elegirla.',
+      radiogroupAria: 'Vibe de Río',
+      choose: 'Toca para elegir',
+      chosen: 'Tu vibe',
+      prev: 'Vibe anterior',
+      next: 'Siguiente vibe',
+      swipeHint: 'Desliza o usa las flechas',
+      chosenNote: 'Tu vibe: {place}. Define el estampado {print}, y aún puedes cambiarlo en el paso del estampado.',
+      lines: {
+        calcadao: 'Un paseo por el calçadão los domingos.',
+        praia: 'Un día de playa en el Posto 9.',
+        floresta: 'Un paseo bajo la copa de la Floresta da Tijuca.',
+        tucano: 'Un tucán en el Jardim Botânico.',
+        samba: 'Una noche de samba en Pedra do Sal.',
+        caipirinha: 'Caipirinhas en Boa Praça.',
+        arpoador: 'Atardecer en Arpoador.',
+      },
+    },
     pieceStep: {
       title: '¿Qué pieza quieres diseñar?',
-      lede: 'Tres pasos rápidos: elige tu pieza icónica de Río, selecciona tu estampado de Río y personaliza los accesorios en vivo.',
+      lede: 'Empieza por tu Rio vibe, luego elige tu pieza icónica de Río, selecciona tu estampado de Río y personaliza los accesorios en vivo.',
       arrivalPrint: 'Estampado guardado: {print}. Ahora elige tu pieza.',
       arrivalPiece: 'Pieza elegida: {piece}. Continúa al estampado o cambia de pieza.',
       arrivalStep: 'Primero elige tu pieza. Luego seguimos con {target}.',
@@ -311,6 +345,8 @@ export default {
     patternStep: {
       title: 'Elige tu estampado de Río',
       lede: 'Cada estampado original de Río se produce en su paleta y escala características — toca cualquiera para verlo en vivo en tu {piece}.',
+      originPrint: 'El estampado',
+      originScene: 'La escena de Río',
       radiogroupAria: 'Estampado de Río',
     },
     accessoriesStep: {
@@ -415,7 +451,7 @@ export default {
     fitting: {
       title: 'Prueba con Raffa',
       subtitle: 'Opcional · Para el mejor calce a medida',
-      hint: 'Ven a una prueba para el mejor calce a medida. Si no estás en Río, usa nuestra herramienta online para ayudarte con la talla. Opcional y nunca obligatoria.',
+      hint: 'La prueba está incluida con tu pieza. Usarla es opcional. En Río, la diseñadora va a ti. Si no estás en Río, usa nuestra herramienta online para ayudarte con la talla.',
       checkboxLabel: 'Me interesa una prueba con Raffa',
     },
     summary: {
@@ -488,5 +524,44 @@ export default {
     modalEyebrow: 'Inspiración de Río',
     patternLabel: 'El estampado',
     sceneLabel: 'La escena de Río',
+    storyLabel: 'La historia',
+    creditsLabel: 'Créditos de las fotos',
+    stories: {
+      calcadao: {
+        place: 'Calçadão de Copacabana',
+        text: 'Un paseo por el calçadão los domingos. Los carriles junto a la playa de la Avenida Atlântica se cierran a los coches, y la gente se queda con la calle y con el mosaico de olas negras y crema junto a la arena.',
+        captions: ['Avenida Atlântica un domingo, cerrada para caminar', 'El mosaico de olas del calçadão de Copacabana'],
+      },
+      praia: {
+        place: 'Posto 9, Ipanema',
+        text: 'Un día de playa en el Posto 9. Toallas en la arena, la marea que llega y el Morro Dois Irmãos al final de Ipanema.',
+        captions: ['Ipanema en el Posto 9, con el Morro Dois Irmãos al fondo'],
+      },
+      floresta: {
+        place: 'Floresta da Tijuca',
+        text: 'Un paseo bajo la copa de la Floresta da Tijuca. Sombra, helechos y el verde profundo de la Mata Atlántica, todavía dentro de la ciudad.',
+        captions: ['Dentro de la Floresta da Tijuca'],
+      },
+      tucano: {
+        place: 'Jardim Botânico',
+        text: 'Un tucán en el Jardim Botânico. Entre las palmeras, un tucán se detiene a comer, plumas negras contra el naranja y el amarillo.',
+        captions: ['Un tucán comiendo en el Jardim Botânico'],
+      },
+      samba: {
+        place: 'Pedra do Sal, Saúde',
+        text: 'Una noche en la Pedra do Sal para el samba. En Saúde, la plaza junto a la piedra antigua se llena de gente, y la roda sigue hasta tarde.',
+        captions: ['Una noche en la Pedra do Sal', 'La escalinata de piedra de la Pedra do Sal'],
+      },
+      caipirinha: {
+        place: 'Boteco Boa Praça, Ipanema',
+        text: 'Caipirinhas en Boa Praça. Lima, hielo y cachaça en el boteco de la Avenida Vieira Souto, con el calçadão de Ipanema justo afuera.',
+        captions: ['Una caipirinha de lima', 'Avenida Vieira Souto, Ipanema'],
+      },
+      arpoador: {
+        place: 'Arpoador',
+        text: 'Atardecer en el Arpoador. La gente se reúne en las piedras y en el agua mientras baja el sol, y la playa se vuelve dorada por unos minutos.',
+        captions: ['Atardecer en el Arpoador'],
+      },
+    },
   },
 }
