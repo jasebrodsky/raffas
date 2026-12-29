@@ -1,0 +1,272 @@
+# Pages CMS configuration for Raffa's (https://pagescms.org/docs/configuration/)
+# Jason and Raffa edit products, prices, sets, experience packages and print stories
+# here. Every save is a commit, and GitHub Actions rebuilds the live site.
+
+media:
+  - name: images
+    label: Site photos
+    input: public/images
+    output: /raffas/images
+    extensions: [webp, jpg, jpeg, png, svg]
+  - name: patterns
+    label: Rio print artwork
+    input: public/patterns
+    output: /raffas/patterns
+    extensions: [webp, jpg, jpeg, png]
+  - name: inspiration
+    label: Inspiration photos
+    input: public/inspiration
+    output: /raffas/inspiration
+    extensions: [webp, jpg, jpeg, png]
+  - name: customizer
+    label: Designer piece images
+    input: public/customizer
+    output: /raffas/customizer
+    extensions: [webp, png]
+
+i18n:
+  default: en
+  locales:
+    - code: en
+      label: English
+    - code: pt
+      label: Português
+    - code: es
+      label: Español
+    - code: fr
+      label: Français
+    - code: it
+      label: Italiano
+    - code: de
+      label: Deutsch
+
+content:
+  - name: products
+    label: Products & prices
+    type: file
+    path: src/content/products.json
+    list: true
+    icon: ShoppingBag01
+    operations:
+      delete: false
+    fields:
+      - name: id
+        label: Product ID (do not change)
+        type: string
+        readonly: true
+        description: Used by the site to find this product. Leave it as it is.
+      - name: name
+        label: Product name
+        type: string
+        required: true
+        description: Shown in Portuguese on every language of the site, e.g. Biquíni.
+      - name: priceBrl
+        label: Price (BRL)
+        type: number
+        required: true
+        description: Price in Brazilian reais, numbers only, e.g. 420. Other currencies are converted automatically.
+        options:
+          min: 0
+      - name: description
+        label: Short description (designer piece step)
+        type: text
+        localized: true
+      - name: cardCut
+        label: Homepage card – cut / size line
+        type: text
+        localized: true
+      - name: cardCustomize
+        label: Homepage card – customize line
+        type: text
+        localized: true
+      - name: who
+        label: Designer piece step – "For her / For him" label
+        type: string
+        localized: true
+      - name: cutNote
+        label: Designer piece step – cut note
+        type: string
+        localized: true
+      - name: homeImages
+        label: Homepage card photos
+        type: object
+        description: Pick the -1400 version of a photo. The site loads the matching smaller sizes automatically. Leave empty for the Canga, which uses the print artwork.
+        list:
+          max: 2
+          collapsible:
+            collapsed: true
+            summary: "{fields.image}"
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options:
+              media: images
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+      - name: designerImage
+        label: Designer piece image (plain studio photo)
+        type: image
+        options:
+          media: customizer
+
+  - name: sets
+    label: Beach sets & prices
+    type: file
+    path: src/content/sets.json
+    list: true
+    icon: Umbrella
+    operations:
+      delete: false
+    fields:
+      - name: id
+        label: Set ID (do not change)
+        type: string
+        readonly: true
+      - name: pieces
+        label: Pieces in the set
+        type: select
+        description: The "bought separately" price is the sum of these pieces' prices.
+        list:
+          min: 2
+          max: 3
+        options:
+          values:
+            - value: bikini
+              label: Biquíni
+            - value: sunga
+              label: Sunga
+            - value: shorts
+              label: Shorts de banho
+            - value: canga
+              label: Canga
+      - name: setPriceBrl
+        label: Set price (BRL)
+        type: number
+        required: true
+        description: Price of the set in Brazilian reais, numbers only. The saving is calculated automatically.
+        options:
+          min: 0
+
+  - name: experiences
+    label: Experience / gift prices
+    type: file
+    path: src/content/experiences.json
+    list: true
+    icon: Gift
+    operations:
+      delete: false
+    fields:
+      - name: id
+        label: Package
+        type: select
+        readonly: true
+        options:
+          values:
+            - value: gift-one
+              label: Gift for one (one guest)
+            - value: couples
+              label: Couples (two guests)
+            - value: friends
+              label: Friends (up to 4 guests)
+      - name: priceBrl
+        label: Price (BRL)
+        type: number
+        required: true
+        description: Price in Brazilian reais, numbers only. USD and EUR are converted automatically.
+        options:
+          min: 0
+
+  - name: prints
+    label: Rio prints & inspiration stories
+    type: file
+    path: src/content/prints.json
+    list: true
+    icon: PaintBoard
+    operations:
+      delete: false
+    fields:
+      - name: id
+        label: Print ID (do not change)
+        type: string
+        readonly: true
+      - name: name
+        label: Print name (Portuguese)
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        type: string
+        localized: true
+      - name: story
+        label: Short story (print library tile)
+        type: text
+        localized: true
+      - name: inspiration
+        label: Inspiration line
+        type: text
+        localized: true
+      - name: patternImage
+        label: Print artwork
+        type: image
+        options:
+          media: patterns
+      - name: inspirationStory
+        label: Inspiration story (modal)
+        type: object
+        collapsible:
+          collapsed: true
+          summary: "{fields.place.en}"
+        fields:
+          - name: place
+            label: Place
+            type: string
+            localized: true
+          - name: text
+            label: Story text
+            type: text
+            localized: true
+          - name: photos
+            label: Story photos
+            type: object
+            list:
+              max: 2
+              collapsible:
+                collapsed: true
+                summary: "{fields.image}"
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: inspiration
+              - name: caption
+                label: Caption
+                type: string
+                localized: true
+      - name: englishName
+        label: English name (internal)
+        type: string
+        hidden: true
+      - name: accent
+        label: Accent colour
+        type: color
+        hidden: true
+      - name: mood
+        label: Background mood colours
+        type: object
+        hidden: true
+        fields:
+          - name: washA
+            type: color
+          - name: washB
+            type: color
+          - name: glow
+            type: color
+          - name: badge
+            type: color
+
+settings:
+  content:
+    merge: true

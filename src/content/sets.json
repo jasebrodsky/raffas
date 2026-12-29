@@ -1,0 +1,35 @@
+[
+  {
+    "id": "bikini-canga",
+    "pieces": [
+      "bikini",
+      "canga"
+    ],
+    "setPriceBrl": 590
+  },
+  {
+    "id": "sunga-canga",
+    "pieces": [
+      "sunga",
+      "canga"
+    ],
+    "setPriceBrl": 520
+  },
+  {
+    "id": "shorts-canga",
+    "pieces": [
+      "shorts",
+      "canga"
+    ],
+    "setPriceBrl": 560
+  },
+  {
+    "id": "couple-canga",
+    "pieces": [
+      "bikini",
+      "sunga",
+      "canga"
+    ],
+    "setPriceBrl": 850
+  }
+]

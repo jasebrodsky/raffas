@@ -28,3 +28,6 @@ screens/
 
 # scratch image candidates
 candidates/
+
+# scratch prototypes
+proto/

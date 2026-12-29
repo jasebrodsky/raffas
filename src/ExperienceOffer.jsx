@@ -1,27 +1,13 @@
 import { Reveal } from './ui'
 import { formatPrice } from './pricing'
+import { experiencePrice } from './content'
 import { useI18n } from './i18n'
 import './experience-offer.css'
 
 // Giftable local experience: a hosted beachwear class with a custom fitting.
 // Concept prices, not approved. Draft only.
-export const experiencePackages = [
-  {
-    id: 'gift-one',
-    priceBrl: 780,
-    guests: '1 guest',
-  },
-  {
-    id: 'couples',
-    priceBrl: 1390,
-    guests: '2 guests',
-  },
-  {
-    id: 'friends',
-    priceBrl: 2480,
-    guests: 'Up to 4 guests',
-  },
-]
+// Package prices come from src/content/experiences.json (editable in Pages CMS).
+export { experiencePackages } from './content'
 
 export default function ExperienceOffer() {
   const { lang } = useI18n()
@@ -43,21 +29,21 @@ export default function ExperienceOffer() {
           <p className="pillar-label">Gift for one</p>
           <h3>One guest</h3>
           <p>A private session: design the piece, try the fit, and take home one custom beachwear piece.</p>
-          <p className="experience-offer-price">{price(780)}</p>
+          <p className="experience-offer-price">{price(experiencePrice['gift-one'])}</p>
           <p className="experience-offer-note">Concept price, includes one piece</p>
         </Reveal>
         <Reveal className="experience-offer-card" delay={80}>
           <p className="pillar-label">Couples</p>
           <h3>Two guests</h3>
           <p>A shared session for two, each designing and fitting their own piece.</p>
-          <p className="experience-offer-price">{price(1390)}</p>
+          <p className="experience-offer-price">{price(experiencePrice['couples'])}</p>
           <p className="experience-offer-note">Concept price, includes two pieces</p>
         </Reveal>
         <Reveal className="experience-offer-card" delay={140}>
           <p className="pillar-label">Friends</p>
           <h3>Up to 4 guests</h3>
           <p>For a group in Rio who want this on the itinerary: one hosted class, a fitting for each guest, and a piece for each.</p>
-          <p className="experience-offer-price">{price(2480)}</p>
+          <p className="experience-offer-price">{price(experiencePrice['friends'])}</p>
           <p className="experience-offer-note">Concept price, includes up to four pieces</p>
         </Reveal>
       </div>

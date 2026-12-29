@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { stepLinks, colorways, rioImages } from './data'
 import { piecePrices, beachSets, formatPrice } from './pricing'
 import { prints } from './stepperData'
+import { productById, beachSets as contentSets } from './content'
 import { useI18n, format } from './i18n'
 import { Photo, Reveal, Pt } from './ui'
 import RioIcon from './RioIcons'
@@ -103,21 +104,21 @@ export default function Home() {
           <Reveal as="a" href="#/design?piece=bikini" className="design-card design-card-link">
             <div className="design-media design-media-pair">
               <Photo
-                name="product-copacabana"
-                alt="A woman seen from behind sits on driftwood in a terracotta bikini, looking out to a calm sea."
+                name={productById.bikini.homeImages[0].photo}
+                alt={productById.bikini.homeImages[0].alt}
                 sizes="(min-width: 900px) 24vw, 60vw"
                 widths={[800, 1400]}
               />
               <Photo
-                name="product-leblon-2"
-                alt="An olive high-cut bikini brief, worn at the edge of the water."
+                name={productById.bikini.homeImages[1].photo}
+                alt={productById.bikini.homeImages[1].alt}
                 sizes="(min-width: 900px) 16vw, 40vw"
                 widths={[800, 1400]}
               />
             </div>
             <div className="design-card-body">
               <p className="design-kicker"><RioIcon name="sea" className="rio-icon-kicker" />{h.pieces.forHer}</p>
-              <h3><Pt>Biquíni</Pt></h3>
+              <h3><Pt>{productById.bikini.name}</Pt></h3>
               <dl className="design-specs">
                 <div>
                   <dt>{h.pieces.cutLabel}</dt>
@@ -139,15 +140,15 @@ export default function Home() {
           <Reveal as="a" href="#/design?piece=sunga" className="design-card design-card-link" delay={80}>
             <div className="design-media design-media-pair">
               <Photo
-                name="sunga-front-gen"
-                alt="A man in a terracotta sunga sits on driftwood, seen from behind, looking out to a calm sea."
+                name={productById.sunga.homeImages[0].photo}
+                alt={productById.sunga.homeImages[0].alt}
                 sizes="(min-width: 900px) 24vw, 60vw"
                 widths={[800, 1400]}
                 objectPos="center 40%"
               />
               <Photo
-                name="sunga-back-gen"
-                alt="A man in a sand-colored sunga walks toward the shoreline, with Rio mountains behind."
+                name={productById.sunga.homeImages[1].photo}
+                alt={productById.sunga.homeImages[1].alt}
                 sizes="(min-width: 900px) 16vw, 40vw"
                 widths={[800, 1400]}
                 objectPos="center 45%"
@@ -155,7 +156,7 @@ export default function Home() {
             </div>
             <div className="design-card-body">
               <p className="design-kicker"><RioIcon name="doisirmaos" className="rio-icon-kicker" />{h.pieces.forHim}</p>
-              <h3><Pt>Sunga</Pt></h3>
+              <h3><Pt>{productById.sunga.name}</Pt></h3>
               <dl className="design-specs">
                 <div>
                   <dt>{h.pieces.cutLabel}</dt>
@@ -177,15 +178,15 @@ export default function Home() {
           <Reveal as="a" href="#/design?piece=shorts" className="design-card design-card-link" delay={140}>
             <div className="design-media">
               <Photo
-                name="shorts-gen"
-                alt="A man in terracotta swim shorts with a cream wave print stands on pale sand beside driftwood, the sea behind him."
+                name={productById.shorts.homeImages[0].photo}
+                alt={productById.shorts.homeImages[0].alt}
                 sizes="(min-width: 900px) 25vw, 90vw"
                 widths={[800, 1400]}
               />
             </div>
             <div className="design-card-body">
               <p className="design-kicker"><RioIcon name="palm" className="rio-icon-kicker" />{h.pieces.forHim}</p>
-              <h3><Pt>Shorts de banho</Pt></h3>
+              <h3><Pt>{productById.shorts.name}</Pt></h3>
               <dl className="design-specs">
                 <div>
                   <dt>{h.pieces.cutLabel}</dt>
@@ -221,7 +222,7 @@ export default function Home() {
             </div>
             <div className="design-card-body">
               <p className="design-kicker"><RioIcon name="canga" className="rio-icon-kicker" />{h.pieces.forSand}</p>
-              <h3><Pt>Canga</Pt></h3>
+              <h3><Pt>{productById.canga.name}</Pt></h3>
               <dl className="design-specs">
                 <div>
                   <dt>{h.pieces.oneSizeLabel}</dt>
@@ -590,7 +591,7 @@ export default function Home() {
               <div>
                 <dt>{h.visit.facts.priceLabel}</dt>
                 <dd>
-                  {format(h.visit.facts.priceValue, { canga: price(piecePrices.canga), sunga: price(piecePrices.sunga), shorts: price(piecePrices.shorts), bikini: price(piecePrices.bikini), from: price(520) })}{' '}
+                  {format(h.visit.facts.priceValue, { canga: price(piecePrices.canga), sunga: price(piecePrices.sunga), shorts: price(piecePrices.shorts), bikini: price(piecePrices.bikini), from: price(Math.min(...contentSets.map((s) => s.set))) })}{' '}
                   <a className="visit-price-link" href="#conjuntos">{h.visit.facts.priceLink}</a>
                 </dd>
               </div>

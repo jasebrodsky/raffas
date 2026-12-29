@@ -1,0 +1,213 @@
+[
+  {
+    "id": "bikini",
+    "name": "Biquíni",
+    "priceBrl": 420,
+    "homeImages": [
+      {
+        "image": "/raffas/images/product-copacabana-1400.webp",
+        "alt": "A woman seen from behind sits on driftwood in a terracotta bikini, looking out to a calm sea."
+      },
+      {
+        "image": "/raffas/images/product-leblon-2-1400.webp",
+        "alt": "An olive high-cut bikini brief, worn at the edge of the water."
+      }
+    ],
+    "designerImage": "/raffas/customizer/bikini-base.webp",
+    "description": {
+      "en": "Our classic Rio triangle bikini with tie-side Brazilian bottom.",
+      "pt": "Nosso biquíni triângulo carioca clássico com calcinha de lacinho.",
+      "es": "Nuestro clásico bikini triángulo carioca con parte inferior brasileña de lazos.",
+      "fr": "Notre bikini triangle classique de Rio avec bas brésilien à nouer.",
+      "it": "Il nostro classico bikini a triangolo di Rio con slip brasiliano con laccetti.",
+      "de": "Unser klassischer Rio-Triangel-Bikini mit brasilianischem Schnür-Slip."
+    },
+    "cardCut": {
+      "en": "Classic Rio triangle top with tie-side Brazilian bottom.",
+      "pt": "Top triângulo carioca clássico com calcinha de lacinho.",
+      "es": "Top triángulo clásico de Río con parte inferior brasileña de lazos.",
+      "fr": "Haut triangle classique de Rio avec bas brésilien à nouer.",
+      "it": "Top a triangolo classico di Rio con slip brasiliano con laccetti.",
+      "de": "Klassisches Rio-Triangel-Top mit brasilianischem Schnür-Slip."
+    },
+    "cardCustomize": {
+      "en": "Rio print, hardware, tie ends & optional embroidery · Sizes XS–XL (BR PP–GG).",
+      "pt": "Estampa do Rio, metais, pontas das amarrações e bordado opcional · Tamanhos PP–GG.",
+      "es": "Estampado de Río, herrajes, puntas de los lazos y bordado opcional · Tallas XS–XL (BR PP–GG).",
+      "fr": "Imprimé de Rio, finitions métalliques, embouts des liens et broderie optionnelle · Tailles XS–XL (BR PP–GG).",
+      "it": "Stampa di Rio, dettagli metallici, terminali dei laccetti e ricamo opzionale · Taglie XS–XL (BR PP–GG).",
+      "de": "Rio-Muster, Metalldetails, Schnurenden & optionale Stickerei · Größen XS–XL (BR PP–GG)."
+    },
+    "who": {
+      "en": "For her",
+      "pt": "Para ela",
+      "es": "Para ella",
+      "fr": "Pour elle",
+      "it": "Per lei",
+      "de": "Für sie"
+    },
+    "cutNote": {
+      "en": "Signature cut · Triangle top & tie-side bottom",
+      "pt": "Corte assinatura · Triângulo + calcinha lacinho",
+      "es": "Corte icónico · Top triángulo y parte inferior con lazos",
+      "fr": "Coupe signature · Haut triangle & bas à nouer",
+      "it": "Taglio iconico · Top a triangolo e slip con laccetti",
+      "de": "Signature-Schnitt · Triangel-Top & Schnür-Slip"
+    }
+  },
+  {
+    "id": "sunga",
+    "name": "Sunga",
+    "priceBrl": 340,
+    "homeImages": [
+      {
+        "image": "/raffas/images/sunga-front-gen-1400.webp",
+        "alt": "A man in a terracotta sunga sits on driftwood, seen from behind, looking out to a calm sea."
+      },
+      {
+        "image": "/raffas/images/sunga-back-gen-1400.webp",
+        "alt": "A man in a sand-colored sunga walks toward the shoreline, with Rio mountains behind."
+      }
+    ],
+    "designerImage": "/raffas/customizer/sunga-base.webp",
+    "description": {
+      "en": "The iconic Brazilian swim brief in our signature tailored mid-rise cut.",
+      "pt": "A icônica sunga brasileira no nosso corte clássico de cintura média.",
+      "es": "El icónico traje de baño brasileño en nuestro corte entallado de tiro medio.",
+      "fr": "L’iconique slip de bain brésilien dans notre coupe ajustée taille mi-haute.",
+      "it": "L’iconico slip da mare brasiliano nel nostro taglio sartoriale a vita media.",
+      "de": "Der ikonische brasilianische Badeslip in unserem taillierten mittelhohen Schnitt."
+    },
+    "cardCut": {
+      "en": "Iconic Brazilian swim brief in our tailored mid-rise cut.",
+      "pt": "A clássica sunga brasileira no nosso corte de cintura média.",
+      "es": "El icónico traje de baño brasileño en nuestro corte de tiro medio.",
+      "fr": "L’iconique slip de bain brésilien dans notre coupe taille mi-haute.",
+      "it": "L’iconico slip da mare brasiliano nel nostro taglio a vita media.",
+      "de": "Der ikonische brasilianische Badeslip in unserem mittelhohen Schnitt."
+    },
+    "cardCustomize": {
+      "en": "Rio print, drawcord & tips, plus optional embroidery · Sizes XS–XL (BR PP–GG).",
+      "pt": "Estampa do Rio, cordão e ponteiras, além de bordado opcional · Tamanhos PP–GG.",
+      "es": "Estampado de Río, cordón y puntas, más bordado opcional · Tallas XS–XL (BR PP–GG).",
+      "fr": "Imprimé de Rio, cordon et embouts, plus broderie optionnelle · Tailles XS–XL (BR PP–GG).",
+      "it": "Stampa di Rio, coulisse e terminali, più ricamo opzionale · Taglie XS–XL (BR PP–GG).",
+      "de": "Rio-Muster, Kordel & Endstücke sowie optionale Stickerei · Größen XS–XL (BR PP–GG)."
+    },
+    "who": {
+      "en": "For him",
+      "pt": "Para ele",
+      "es": "Para él",
+      "fr": "Pour lui",
+      "it": "Per lui",
+      "de": "Für ihn"
+    },
+    "cutNote": {
+      "en": "Signature cut · Classic mid-rise Rio brief",
+      "pt": "Corte assinatura · Cintura média clássica",
+      "es": "Corte icónico · Tiro medio clásico de Río",
+      "fr": "Coupe signature · Slip taille mi-haute classique",
+      "it": "Taglio iconico · Slip classico a vita media",
+      "de": "Signature-Schnitt · Klassischer mittelhoher Rio-Slip"
+    }
+  },
+  {
+    "id": "shorts",
+    "name": "Shorts de banho",
+    "priceBrl": 380,
+    "homeImages": [
+      {
+        "image": "/raffas/images/shorts-gen-1400.webp",
+        "alt": "A man in terracotta swim shorts with a cream wave print stands on pale sand beside driftwood, the sea behind him."
+      }
+    ],
+    "designerImage": "/raffas/customizer/shorts-base.webp",
+    "description": {
+      "en": "Tailored Rio beach shorts with quick-dry mesh liner and drawstring waist.",
+      "pt": "Shorts de praia carioca com forro em tela de secagem rápida e cordão na cintura.",
+      "es": "Shorts de playa cariocas con forro de malla de secado rápido y cintura con cordón.",
+      "fr": "Short de plage carioca avec doublure en filet à séchage rapide et cordon à la taille.",
+      "it": "Pantaloncini da spiaggia carioca con retina ad asciugatura rapida e coulisse in vita.",
+      "de": "Geschnittene Rio-Strandshorts mit schnell trocknender Mesh-Innenhose und Kordelzug."
+    },
+    "cardCut": {
+      "en": "Tailored above-the-knee swim shorts with drawstring and mesh liner.",
+      "pt": "Shorts acima do joelho com cordão na cintura e forro em tela.",
+      "es": "Shorts de baño por encima de la rodilla con cordón y forro de malla.",
+      "fr": "Short de bain au-dessus du genou avec cordon et doublure en filet.",
+      "it": "Pantaloncini da mare sopra il ginocchio con coulisse e retina interna.",
+      "de": "Knieumspielende Badeshorts mit Kordelzug und Mesh-Innenhose."
+    },
+    "cardCustomize": {
+      "en": "Rio print, drawstring tips, pocket detail & optional embroidery · Sizes XS–XL (BR PP–GG).",
+      "pt": "Estampa do Rio, ponteiras do cordão, detalhe do bolso e bordado opcional · Tamanhos PP–GG.",
+      "es": "Estampado de Río, puntas del cordón, detalle del bolsillo y bordado opcional · Tallas XS–XL (BR PP–GG).",
+      "fr": "Imprimé de Rio, embouts de cordon, détail de poche et broderie optionnelle · Tailles XS–XL (BR PP–GG).",
+      "it": "Stampa di Rio, terminali della coulisse, dettaglio tasca e ricamo opzionale · Taglie XS–XL (BR PP–GG).",
+      "de": "Rio-Muster, Kordelenden, Taschendetail & optionale Stickerei · Größen XS–XL (BR PP–GG)."
+    },
+    "who": {
+      "en": "For him",
+      "pt": "Para ele",
+      "es": "Para él",
+      "fr": "Pour lui",
+      "it": "Per lui",
+      "de": "Für ihn"
+    },
+    "cutNote": {
+      "en": "Signature cut · Above-the-knee, drawstring & liner",
+      "pt": "Corte assinatura · Acima do joelho, cordão e forro",
+      "es": "Corte icónico · Por encima de la rodilla, cordón y forro",
+      "fr": "Coupe signature · Au-dessus du genou, cordon & filet",
+      "it": "Taglio iconico · Sopra il ginocchio, coulisse e retina",
+      "de": "Signature-Schnitt · Über dem Knie, Kordel & Innenhose"
+    }
+  },
+  {
+    "id": "canga",
+    "name": "Canga",
+    "priceBrl": 240,
+    "homeImages": [],
+    "designerImage": "/raffas/customizer/canga-base.webp",
+    "description": {
+      "en": "Classic Rio beach wrap & towel, generously sized to carry the print.",
+      "pt": "Clássica canga carioca de praia, em tamanho generoso para valorizar a estampa.",
+      "es": "Clásico pareo y toalla de playa carioca, amplio para lucir el estampado.",
+      "fr": "Paréo et drap de plage classique de Rio, aux dimensions généreuses pour mettre l’imprimé en valeur.",
+      "it": "Classico pareo e telo mare di Rio, generoso per valorizzare la stampa.",
+      "de": "Klassisches Rio-Strandtuch & Wickeltuch, großzügig geschnitten für das Muster."
+    },
+    "cardCut": {
+      "en": "Generous 1.15 × 1.75 m Rio beach wrap & towel.",
+      "pt": "Canga carioca generosa de 1,15 × 1,75 m para a areia e pós-praia.",
+      "es": "Amplio pareo y toalla de playa carioca de 1,15 × 1,75 m.",
+      "fr": "Généreux paréo et drap de plage carioca de 1,15 × 1,75 m.",
+      "it": "Ampio pareo e telo mare carioca da 1,15 × 1,75 m.",
+      "de": "Großzügiges 1,15 × 1,75 m Strandtuch & Wickeltuch aus Rio."
+    },
+    "cardCustomize": {
+      "en": "Any Rio print, cotton fringe, pom-poms or rolled hem & optional embroidery.",
+      "pt": "Qualquer estampa do Rio, franjas de algodão, pompons ou barra simples e bordado opcional.",
+      "es": "Cualquier estampado de Río, flecos de algodón, pompones o dobladillo y bordado opcional.",
+      "fr": "N’importe quel imprimé de Rio, franges en coton, pompons ou ourlet roulotté et broderie optionnelle.",
+      "it": "Qualsiasi stampa di Rio, frange in cotone, pompon o orlo pulito e ricamo opzionale.",
+      "de": "Jedes Rio-Muster, Baumwollfransen, Pompons oder schlichter Saum & optionale Stickerei."
+    },
+    "who": {
+      "en": "For the sand",
+      "pt": "Para a areia",
+      "es": "Para la arena",
+      "fr": "Pour le sable",
+      "it": "Per la sabbia",
+      "de": "Für den Strand"
+    },
+    "cutNote": {
+      "en": "One size · 1.15 × 1.75 m",
+      "pt": "Tamanho único · 1,15 × 1,75 m",
+      "es": "Talla única · 1,15 × 1,75 m",
+      "fr": "Taille unique · 1,15 × 1,75 m",
+      "it": "Taglia unica · 1,15 × 1,75 m",
+      "de": "Einheitsgröße · 1,15 × 1,75 m"
+    }
+  }
+]

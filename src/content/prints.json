@@ -1,0 +1,511 @@
+[
+  {
+    "id": "calcadao",
+    "name": "Calçadão",
+    "englishName": "Copacabana Waves",
+    "patternImage": "/raffas/patterns/calcadao.webp",
+    "accent": "#2B2320",
+    "mood": {
+      "washA": "#D9CEBE",
+      "washB": "#EAE2D5",
+      "glow": "#3B302B",
+      "badge": "#2B2320"
+    },
+    "subtitle": {
+      "en": "Copacabana Waves",
+      "pt": "Ondas de Copacabana",
+      "es": "Olas de Copacabana",
+      "fr": "Vagues de Copacabana",
+      "it": "Onde di Copacabana",
+      "de": "Copacabana-Wellen"
+    },
+    "story": {
+      "en": "Copacabana's iconic black-and-cream mosaic sidewalk waves.",
+      "pt": "As ondas icônicas em preto e creme do calçadão de Copacabana.",
+      "es": "Las icónicas olas en blanco y negro del paseo marítimo de Copacabana.",
+      "fr": "Les célèbres vagues en mosaïque noire et crème de la promenade de Copacabana.",
+      "it": "Le iconiche onde a mosaico nere e crema del lungomare di Copacabana.",
+      "de": "Die ikonischen schwarz-cremefarbenen Mosaikwellen der Promenade von Copacabana."
+    },
+    "inspiration": {
+      "en": "Inspired by the Copacabana calçadão waves beside the beach and ocean",
+      "pt": "Inspirado nas ondas do calçadão de Copacabana, entre a praia e o mar",
+      "es": "Inspirado en las ondas del calçadão de Copacabana, junto a la playa y el mar",
+      "fr": "Inspiré par les vagues du calçadão de Copacabana, entre la plage et l’océan",
+      "it": "Ispirato alle onde del calçadão di Copacabana, tra la spiaggia e l’oceano",
+      "de": "Inspiriert von den Wellen des Calçadão in Copacabana, zwischen Strand und Meer"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Calçadão de Copacabana",
+        "pt": "Calçadão de Copacabana",
+        "es": "Calçadão de Copacabana",
+        "fr": "Calçadão de Copacabana",
+        "it": "Calçadão de Copacabana",
+        "de": "Calçadão de Copacabana"
+      },
+      "text": {
+        "en": "A walk on the calçadão on Sundays. The beach lanes of Avenida Atlântica close to cars, and people take the road and the black-and-cream wave mosaic beside the sand.",
+        "pt": "Um passeio no calçadão aos domingos. As pistas da orla da Avenida Atlântica fecham para os carros, e as pessoas ficam com a rua e com o mosaico de ondas pretas e creme ao lado da areia.",
+        "es": "Un paseo por el calçadão los domingos. Los carriles junto a la playa de la Avenida Atlântica se cierran a los coches, y la gente se queda con la calle y con el mosaico de olas negras y crema junto a la arena.",
+        "fr": "Une promenade sur le calçadão le dimanche. Les voies côté plage de l’Avenida Atlântica ferment aux voitures, et les gens prennent la chaussée et la mosaïque de vagues noires et crème au bord du sable.",
+        "it": "Una passeggiata sul calçadão la domenica. Le corsie lato spiaggia dell’Avenida Atlântica chiudono alle auto, e le persone si prendono la strada e il mosaico di onde nere e crema accanto alla sabbia.",
+        "de": "Ein Spaziergang auf dem calçadão am Sonntag. Die strandnahen Spuren der Avenida Atlântica sind dann für Autos gesperrt, und die Leute gehen auf der Straße und über das schwarz-cremeweiße Wellenmosaik neben dem Sand."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "Avenida Atlântica on a Sunday, closed for walking",
+            "pt": "Avenida Atlântica num domingo, fechada para caminhar",
+            "es": "Avenida Atlântica un domingo, cerrada para caminar",
+            "fr": "Avenida Atlântica un dimanche, fermée à la promenade",
+            "it": "Avenida Atlântica di domenica, chiusa per passeggiare",
+            "de": "Avenida Atlântica an einem Sonntag, gesperrt zum Spazieren"
+          },
+          "image": "/raffas/inspiration/stories/calcadao-sunday.webp"
+        },
+        {
+          "caption": {
+            "en": "The wave mosaic of the Copacabana calçadão",
+            "pt": "O mosaico de ondas do calçadão de Copacabana",
+            "es": "El mosaico de olas del calçadão de Copacabana",
+            "fr": "La mosaïque de vagues du calçadão de Copacabana",
+            "it": "Il mosaico di onde del calçadão di Copacabana",
+            "de": "Das Wellenmosaik des calçadão von Copacabana"
+          },
+          "image": "/raffas/inspiration/stories/calcadao-mosaic.webp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "praia",
+    "name": "Praia & Posto 9",
+    "englishName": "Ipanema Tide",
+    "patternImage": "/raffas/patterns/praia.webp",
+    "accent": "#2F7F95",
+    "mood": {
+      "washA": "#B8DDE6",
+      "washB": "#F2DFC0",
+      "glow": "#2F7F95",
+      "badge": "#1F6478"
+    },
+    "subtitle": {
+      "en": "Ipanema Tide",
+      "pt": "Maré de Ipanema",
+      "es": "Marea de Ipanema",
+      "fr": "Marée d’Ipanema",
+      "it": "Marea di Ipanema",
+      "de": "Ipanema-Gezeiten"
+    },
+    "story": {
+      "en": "Sun-drenched Ipanema beach stripes, turquoise tide, golden sand.",
+      "pt": "Listras ensolaradas de Ipanema, mar turquesa e areia dourada.",
+      "es": "Rayas soleadas de Ipanema, marea turquesa y arena dorada.",
+      "fr": "Rayures ensoleillées d’Ipanema, eau turquoise et sable doré.",
+      "it": "Righe assolate di Ipanema, acqua turchese e sabbia dorata.",
+      "de": "Sonnige Ipanema-Strandstreifen, türkises Meer und goldener Sand."
+    },
+    "inspiration": {
+      "en": "Inspired by Ipanema at Posto 9, turquoise tide and golden sand",
+      "pt": "Inspirado em Ipanema no Posto 9, maré turquesa e areia dourada",
+      "es": "Inspirado en Ipanema en el Posto 9, marea turquesa y arena dorada",
+      "fr": "Inspiré par Ipanema au Posto 9, marée turquoise et sable doré",
+      "it": "Ispirato a Ipanema al Posto 9, marea turchese e sabbia dorata",
+      "de": "Inspiriert von Ipanema am Posto 9, türkisfarbene Brandung und goldener Sand"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Posto 9, Ipanema",
+        "pt": "Posto 9, Ipanema",
+        "es": "Posto 9, Ipanema",
+        "fr": "Posto 9, Ipanema",
+        "it": "Posto 9, Ipanema",
+        "de": "Posto 9, Ipanema"
+      },
+      "text": {
+        "en": "A beach day at Posto 9. Towels on the sand, the tide coming in, and the Morro Dois Irmãos at the end of Ipanema.",
+        "pt": "Um dia de praia no Posto 9. Cangas na areia, a maré chegando e o Morro Dois Irmãos no fim de Ipanema.",
+        "es": "Un día de playa en el Posto 9. Toallas en la arena, la marea que llega y el Morro Dois Irmãos al final de Ipanema.",
+        "fr": "Une journée de plage au Posto 9. Des serviettes sur le sable, la marée qui monte, et le Morro Dois Irmãos au bout d’Ipanema.",
+        "it": "Una giornata in spiaggia al Posto 9. Teli sulla sabbia, la marea che arriva e il Morro Dois Irmãos in fondo a Ipanema.",
+        "de": "Ein Strandtag am Posto 9. Handtücher im Sand, die auflaufende Flut und der Morro Dois Irmãos am Ende von Ipanema."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "Ipanema at Posto 9, with the Morro Dois Irmãos beyond",
+            "pt": "Ipanema no Posto 9, com o Morro Dois Irmãos ao fundo",
+            "es": "Ipanema en el Posto 9, con el Morro Dois Irmãos al fondo",
+            "fr": "Ipanema au Posto 9, avec le Morro Dois Irmãos au loin",
+            "it": "Ipanema al Posto 9, con il Morro Dois Irmãos sullo sfondo",
+            "de": "Ipanema am Posto 9, mit dem Morro Dois Irmãos im Hintergrund"
+          },
+          "image": "/raffas/inspiration/stories/praia-posto9.webp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "floresta",
+    "name": "Floresta da Tijuca",
+    "englishName": "Atlantic Jungle",
+    "patternImage": "/raffas/patterns/floresta.webp",
+    "accent": "#265C42",
+    "mood": {
+      "washA": "#BFD5C6",
+      "washB": "#E2E8D8",
+      "glow": "#265C42",
+      "badge": "#265C42"
+    },
+    "subtitle": {
+      "en": "Atlantic Jungle",
+      "pt": "Mata Atlântica",
+      "es": "Selva Atlántica",
+      "fr": "Forêt Atlantique",
+      "it": "Foresta Atlantica",
+      "de": "Atlantischer Regenwald"
+    },
+    "story": {
+      "en": "Deep Atlantic rainforest palms, ferns, and monstera leaves.",
+      "pt": "Palmeiras, samambaias e folhas de costela-de-adão da floresta carioca.",
+      "es": "Palmeras, helechos y hojas de monstera de la selva de Tijuca.",
+      "fr": "Palmiers, fougères et feuilles de monstera de la forêt de Tijuca.",
+      "it": "Palme, felci e foglie di monstera della foresta di Tijuca.",
+      "de": "Palmen, Farne und Monstera-Blätter aus dem Regenwald von Tijuca."
+    },
+    "inspiration": {
+      "en": "Inspired by the Atlantic rainforest of Floresta da Tijuca",
+      "pt": "Inspirado na mata atlântica da Floresta da Tijuca",
+      "es": "Inspirado en la selva atlántica de la Floresta da Tijuca",
+      "fr": "Inspiré par la forêt atlantique de la Floresta da Tijuca",
+      "it": "Ispirato alla foresta atlantica della Floresta da Tijuca",
+      "de": "Inspiriert vom atlantischen Regenwald der Floresta da Tijuca"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Floresta da Tijuca",
+        "pt": "Floresta da Tijuca",
+        "es": "Floresta da Tijuca",
+        "fr": "Floresta da Tijuca",
+        "it": "Floresta da Tijuca",
+        "de": "Floresta da Tijuca"
+      },
+      "text": {
+        "en": "A walk under the canopy of the Floresta da Tijuca. Shade, ferns, and the deep green of the Atlantic forest, still inside the city.",
+        "pt": "Uma caminhada sob a copa da Floresta da Tijuca. Sombra, samambaias e o verde fechado da Mata Atlântica, ainda dentro da cidade.",
+        "es": "Un paseo bajo la copa de la Floresta da Tijuca. Sombra, helechos y el verde profundo de la Mata Atlántica, todavía dentro de la ciudad.",
+        "fr": "Une marche sous la canopée de la Floresta da Tijuca. L’ombre, les fougères et le vert profond de la forêt atlantique, encore dans la ville.",
+        "it": "Una camminata sotto la volta della Floresta da Tijuca. Ombra, felci e il verde fitto della Mata Atlântica, ancora dentro la città.",
+        "de": "Ein Spaziergang unter dem Blätterdach der Floresta da Tijuca. Schatten, Farne und das tiefe Grün des Atlantischen Regenwalds, noch mitten in der Stadt."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "Inside the Floresta da Tijuca",
+            "pt": "Dentro da Floresta da Tijuca",
+            "es": "Dentro de la Floresta da Tijuca",
+            "fr": "Dans la Floresta da Tijuca",
+            "it": "Dentro la Floresta da Tijuca",
+            "de": "In der Floresta da Tijuca"
+          },
+          "image": "/raffas/inspiration/stories/floresta-tijuca.webp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tucano",
+    "name": "Tucano & Arara",
+    "englishName": "Tropical Birds",
+    "patternImage": "/raffas/patterns/tucano.webp",
+    "accent": "#C95B42",
+    "mood": {
+      "washA": "#F1CCB9",
+      "washB": "#C7DEC8",
+      "glow": "#C95B42",
+      "badge": "#B44B34"
+    },
+    "subtitle": {
+      "en": "Tropical Birds",
+      "pt": "Aves Tropicais",
+      "es": "Aves Tropicales",
+      "fr": "Oiseaux Tropicaux",
+      "it": "Uccelli Tropicali",
+      "de": "Tropische Vögel"
+    },
+    "story": {
+      "en": "Vibrant Rio toucans, scarlet macaws, and botanical feathers.",
+      "pt": "Tucanos vibrantes do Rio, araras-vermelhas e penas botânicas.",
+      "es": "Tucanes vibrantes de Río, guacamayos rojos y plumas botánicas.",
+      "fr": "Toucans éclatants de Rio, aras rouges et plumes botaniques.",
+      "it": "Tucani vivaci di Rio, are scarlatte e piume botaniche.",
+      "de": "Lebendige Tukane aus Rio, rote Aras und botanische Federn."
+    },
+    "inspiration": {
+      "en": "Inspired by a toucan and a scarlet macaw in Rio greenery",
+      "pt": "Inspirado em um tucano e uma arara-vermelha no verde do Rio",
+      "es": "Inspirado en un tucán y un guacamayo rojo entre el verde de Río",
+      "fr": "Inspiré par un toucan et un ara rouge dans la verdure de Rio",
+      "it": "Ispirato a un tucano e a un’ara rossa nel verde di Rio",
+      "de": "Inspiriert von einem Tukan und einem Hellroten Ara im Grün Rios"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Jardim Botânico",
+        "pt": "Jardim Botânico",
+        "es": "Jardim Botânico",
+        "fr": "Jardim Botânico",
+        "it": "Jardim Botânico",
+        "de": "Jardim Botânico"
+      },
+      "text": {
+        "en": "A toucan in the Jardim Botânico. Among the palms, a toucan stops to eat, black feathers against orange and yellow.",
+        "pt": "Um tucano no Jardim Botânico. Entre as palmeiras, um tucano para para comer, penas pretas contra o laranja e o amarelo.",
+        "es": "Un tucán en el Jardim Botânico. Entre las palmeras, un tucán se detiene a comer, plumas negras contra el naranja y el amarillo.",
+        "fr": "Un toucan au Jardim Botânico. Parmi les palmiers, un toucan s’arrête pour manger, plumes noires contre l’orange et le jaune.",
+        "it": "Un tucano nel Jardim Botânico. Tra le palme, un tucano si ferma a mangiare, piume nere contro l’arancio e il giallo.",
+        "de": "Ein Tukan im Jardim Botânico. Zwischen den Palmen hält ein Tukan zum Fressen inne, schwarze Federn gegen Orange und Gelb."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "A toucan eating in the Jardim Botânico",
+            "pt": "Um tucano comendo no Jardim Botânico",
+            "es": "Un tucán comiendo en el Jardim Botânico",
+            "fr": "Un toucan en train de manger au Jardim Botânico",
+            "it": "Un tucano che mangia nel Jardim Botânico",
+            "de": "Ein Tukan beim Fressen im Jardim Botânico"
+          },
+          "image": "/raffas/inspiration/stories/tucano-jardim.webp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "samba",
+    "name": "Roda de Samba",
+    "englishName": "Rio Rhythm",
+    "patternImage": "/raffas/patterns/samba.webp",
+    "accent": "#B86F55",
+    "mood": {
+      "washA": "#E9CCB7",
+      "washB": "#F3DFBE",
+      "glow": "#B86F55",
+      "badge": "#9E583F"
+    },
+    "subtitle": {
+      "en": "Rio Rhythm",
+      "pt": "Ritmo do Rio",
+      "es": "Ritmo de Río",
+      "fr": "Rythme de Rio",
+      "it": "Ritmo di Rio",
+      "de": "Rio-Rhythmus"
+    },
+    "story": {
+      "en": "Warm rhythmic brass, pandeiros, and acoustic guitar motifs.",
+      "pt": "Metais quentes, pandeiros e violões inspirados nas rodas cariocas.",
+      "es": "Metales cálidos, panderetas y guitarras acústicas llenas de ritmo.",
+      "fr": "Cuivres chaleureux, pandeiros et guitares acoustiques rythmés.",
+      "it": "Ottoni caldi, pandeiros e chitarre acustiche pieni di ritmo.",
+      "de": "Warme Bläser, Pandeiros und akustische Gitarren voller Rhythmus."
+    },
+    "inspiration": {
+      "en": "Inspired by a samba night, a roda de samba with pandeiro and guitar",
+      "pt": "Inspirado em uma noite de samba, uma roda com pandeiro e violão",
+      "es": "Inspirado en una noche de samba, una roda con pandeiro y guitarra",
+      "fr": "Inspiré par une nuit de samba, une roda avec pandeiro et guitare",
+      "it": "Ispirato a una notte di samba, una roda con pandeiro e chitarra",
+      "de": "Inspiriert von einer Samba-Nacht, einer Roda mit Pandeiro und Gitarre"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Pedra do Sal, Saúde",
+        "pt": "Pedra do Sal, Saúde",
+        "es": "Pedra do Sal, Saúde",
+        "fr": "Pedra do Sal, Saúde",
+        "it": "Pedra do Sal, Saúde",
+        "de": "Pedra do Sal, Saúde"
+      },
+      "text": {
+        "en": "A night at Pedra do Sal for samba. In Saúde, the square by the old stone fills with people, and the roda goes late.",
+        "pt": "Uma noite na Pedra do Sal para o samba. Na Saúde, o largo junto à pedra antiga se enche de gente, e a roda vai até tarde.",
+        "es": "Una noche en la Pedra do Sal para el samba. En Saúde, la plaza junto a la piedra antigua se llena de gente, y la roda sigue hasta tarde.",
+        "fr": "Une nuit à la Pedra do Sal pour le samba. À Saúde, la place près de la vieille pierre se remplit de monde, et la roda dure tard.",
+        "it": "Una notte alla Pedra do Sal per il samba. A Saúde, la piazza accanto alla vecchia pietra si riempie di gente, e la roda va avanti fino a tardi.",
+        "de": "Eine Nacht an der Pedra do Sal für Samba. In Saúde füllt sich der Platz neben dem alten Stein mit Menschen, und die Roda geht bis spät."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "A night at Pedra do Sal",
+            "pt": "Uma noite na Pedra do Sal",
+            "es": "Una noche en la Pedra do Sal",
+            "fr": "Une nuit à la Pedra do Sal",
+            "it": "Una notte alla Pedra do Sal",
+            "de": "Eine Nacht an der Pedra do Sal"
+          },
+          "image": "/raffas/inspiration/stories/samba-night.webp"
+        },
+        {
+          "caption": {
+            "en": "The stone steps of Pedra do Sal",
+            "pt": "A escadaria de pedra da Pedra do Sal",
+            "es": "La escalinata de piedra de la Pedra do Sal",
+            "fr": "Les marches de pierre de la Pedra do Sal",
+            "it": "La scalinata di pietra della Pedra do Sal",
+            "de": "Die Steinstufen der Pedra do Sal"
+          },
+          "image": "/raffas/inspiration/stories/samba-pedra.webp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "caipirinha",
+    "name": "Caipirinha",
+    "englishName": "Lime & Ice",
+    "patternImage": "/raffas/patterns/caipirinha.webp",
+    "accent": "#5FA648",
+    "mood": {
+      "washA": "#CFE5BF",
+      "washB": "#EFEFD5",
+      "glow": "#5FA648",
+      "badge": "#478434"
+    },
+    "subtitle": {
+      "en": "Lime & Ice",
+      "pt": "Limão & Gelo",
+      "es": "Lima y Hielo",
+      "fr": "Citron vert & Glace",
+      "it": "Lime e Ghiaccio",
+      "de": "Limette & Eis"
+    },
+    "story": {
+      "en": "Fresh Tahitian lime slices, ice crystals, and cane-sugar botanicals.",
+      "pt": "Rodelas frescas de limão-taiti, cristais de gelo e botânicos da cana.",
+      "es": "Rodajas frescas de lima, cristales de hielo y botánicos de caña.",
+      "fr": "Rondelles de citron vert frais, éclats de glace et botaniques de canne.",
+      "it": "Fette fresche di lime, cristalli di ghiaccio e note botaniche di canna.",
+      "de": "Frische Limettenscheiben, Eiskristalle und Zuckerrohr-Botanicals."
+    },
+    "inspiration": {
+      "en": "Inspired by caipirinhas on the beach",
+      "pt": "Inspirado em caipirinhas na praia",
+      "es": "Inspirado en caipirinhas en la playa",
+      "fr": "Inspiré par des caipirinhas sur la plage",
+      "it": "Ispirato alle caipirinha in spiaggia",
+      "de": "Inspiriert von Caipirinhas am Strand"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Boteco Boa Praça, Ipanema",
+        "pt": "Boteco Boa Praça, Ipanema",
+        "es": "Boteco Boa Praça, Ipanema",
+        "fr": "Boteco Boa Praça, Ipanema",
+        "it": "Boteco Boa Praça, Ipanema",
+        "de": "Boteco Boa Praça, Ipanema"
+      },
+      "text": {
+        "en": "Caipirinhas at Boa Praça. Lime, ice, and cachaça at the boteco on Avenida Vieira Souto, with the Ipanema calçadão just outside.",
+        "pt": "Caipirinhas no Boa Praça. Limão, gelo e cachaça no boteco da Avenida Vieira Souto, com o calçadão de Ipanema logo ali.",
+        "es": "Caipirinhas en Boa Praça. Lima, hielo y cachaça en el boteco de la Avenida Vieira Souto, con el calçadão de Ipanema justo afuera.",
+        "fr": "Des caipirinhas au Boa Praça. Citron vert, glace et cachaça au boteco de l’Avenida Vieira Souto, avec le calçadão d’Ipanema juste dehors.",
+        "it": "Caipirinhas al Boa Praça. Lime, ghiaccio e cachaça nel boteco sull’Avenida Vieira Souto, con il calçadão di Ipanema appena fuori.",
+        "de": "Caipirinhas im Boa Praça. Limette, Eis und Cachaça im Boteco an der Avenida Vieira Souto, das calçadão von Ipanema gleich davor."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "A lime caipirinha",
+            "pt": "Uma caipirinha de limão",
+            "es": "Una caipirinha de lima",
+            "fr": "Une caipirinha au citron vert",
+            "it": "Una caipirinha al lime",
+            "de": "Eine Limetten-Caipirinha"
+          },
+          "image": "/raffas/inspiration/stories/caipirinha-drink.webp"
+        },
+        {
+          "caption": {
+            "en": "Avenida Vieira Souto, Ipanema",
+            "pt": "Avenida Vieira Souto, Ipanema",
+            "es": "Avenida Vieira Souto, Ipanema",
+            "fr": "Avenida Vieira Souto, Ipanema",
+            "it": "Avenida Vieira Souto, Ipanema",
+            "de": "Avenida Vieira Souto, Ipanema"
+          },
+          "image": "/raffas/inspiration/stories/caipirinha-vieira.webp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "arpoador",
+    "name": "Arpoador / Carioca",
+    "englishName": "Sunset & Umbrellas",
+    "patternImage": "/raffas/patterns/arpoador.webp",
+    "accent": "#D96B52",
+    "mood": {
+      "washA": "#F3C8B6",
+      "washB": "#C5E0E4",
+      "glow": "#D96B52",
+      "badge": "#C2553C"
+    },
+    "subtitle": {
+      "en": "Sunset & Umbrellas",
+      "pt": "Pôr do Sol & Guarda-sóis",
+      "es": "Atardecer y Sombrillas",
+      "fr": "Coucher de soleil & Parasols",
+      "it": "Tramonto e Ombrelloni",
+      "de": "Sonnenuntergang & Schirme"
+    },
+    "story": {
+      "en": "Festive beach umbrellas, sunset coral, and the warmth of Rio's people.",
+      "pt": "Guarda-sóis festivos, coral de fim de tarde e o calor da gente do Rio.",
+      "es": "Sombrillas festivas, coral de atardecer y la calidez de la gente de Río.",
+      "fr": "Parasols festifs, corail du soir et chaleur des habitants de Rio.",
+      "it": "Ombrelloni festosi, corallo del tramonto e calore della gente di Rio.",
+      "de": "Bunte Sonnenschirme, Korallentöne zum Sonnenuntergang und die Wärme Rios."
+    },
+    "inspiration": {
+      "en": "Inspired by Arpoador at sunset with beach umbrellas",
+      "pt": "Inspirado no Arpoador ao pôr do sol com guarda-sóis",
+      "es": "Inspirado en Arpoador al atardecer con sombrillas de playa",
+      "fr": "Inspiré par Arpoador au coucher du soleil avec ses parasols",
+      "it": "Ispirato ad Arpoador al tramonto con gli ombrelloni",
+      "de": "Inspiriert vom Arpoador bei Sonnenuntergang mit Sonnenschirmen"
+    },
+    "inspirationStory": {
+      "place": {
+        "en": "Arpoador",
+        "pt": "Arpoador",
+        "es": "Arpoador",
+        "fr": "Arpoador",
+        "it": "Arpoador",
+        "de": "Arpoador"
+      },
+      "text": {
+        "en": "Sunset at Arpoador. People gather on the rocks and in the water as the sun drops, and the beach turns gold for a few minutes.",
+        "pt": "Pôr do sol no Arpoador. As pessoas se juntam nas pedras e na água enquanto o sol desce, e a praia fica dourada por alguns minutos.",
+        "es": "Atardecer en el Arpoador. La gente se reúne en las piedras y en el agua mientras baja el sol, y la playa se vuelve dorada por unos minutos.",
+        "fr": "Coucher de soleil à l’Arpoador. Les gens se rassemblent sur les rochers et dans l’eau tandis que le soleil descend, et la plage devient dorée quelques minutes.",
+        "it": "Tramonto all’Arpoador. Le persone si radunano sulle rocce e in acqua mentre il sole scende, e la spiaggia diventa dorata per qualche minuto.",
+        "de": "Sonnenuntergang am Arpoador. Die Leute sammeln sich auf den Felsen und im Wasser, während die Sonne sinkt, und der Strand wird für ein paar Minuten golden."
+      },
+      "photos": [
+        {
+          "caption": {
+            "en": "Sunset at Arpoador",
+            "pt": "Pôr do sol no Arpoador",
+            "es": "Atardecer en el Arpoador",
+            "fr": "Coucher de soleil à l’Arpoador",
+            "it": "Tramonto all’Arpoador",
+            "de": "Sonnenuntergang am Arpoador"
+          },
+          "image": "/raffas/inspiration/stories/arpoador-sunset.webp"
+        }
+      ]
+    }
+  }
+]

@@ -5,6 +5,7 @@ import es from './locales/es'
 import fr from './locales/fr'
 import it from './locales/it'
 import de from './locales/de'
+import { applyContentToTranslations } from '../content'
 
 export const LANG_STORAGE_KEY = 'raffas.lang'
 
@@ -17,7 +18,7 @@ export const LANGUAGES = [
   { code: 'de', short: 'DE', label: 'Deutsch', htmlLang: 'de' },
 ]
 
-const TRANSLATIONS = { en, pt, es, fr, it, de }
+const TRANSLATIONS = applyContentToTranslations({ en, pt, es, fr, it, de })
 const SUPPORTED = new Set(LANGUAGES.map((l) => l.code))
 
 export function detectInitialLang() {

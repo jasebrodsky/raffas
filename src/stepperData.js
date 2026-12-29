@@ -1,151 +1,15 @@
+import { products, prints } from './content'
+
 // Options for the Raffa's digital design stepper (concept preview).
 // Streamlined 3-step flow: Piece -> Rio Pattern -> Accessories (+ optional embroidery & standard size).
 // Patterns are printed in their original Rio artwork palette and signature scale.
 
-export const pieces = [
-  {
-    id: 'bikini',
-    pt: 'Biquíni',
-    en: 'Bikini',
-    who: 'Para ela · For her',
-    cutNote: 'Corte assinatura · Triângulo + calcinha lacinho',
-    cutNoteEn: 'Signature cut · Triangle top & tie-side bottom',
-    text: 'Our classic Rio triangle bikini with tie-side Brazilian bottom.',
-    thumb: './customizer/bikini-base.webp',
-  },
-  {
-    id: 'sunga',
-    pt: 'Sunga',
-    en: 'Sunga',
-    who: 'Para ele · For him',
-    cutNote: 'Corte assinatura · Cintura média clássica',
-    cutNoteEn: 'Signature cut · Classic mid-rise Rio brief',
-    text: 'The iconic Brazilian swim brief in our signature tailored mid-rise cut.',
-    thumb: './customizer/sunga-base.webp',
-  },
-  {
-    id: 'shorts',
-    pt: 'Shorts de banho',
-    en: 'Swim shorts',
-    who: 'Para ele · For him',
-    cutNote: 'Corte assinatura · Acima do joelho, cordão e forro',
-    cutNoteEn: 'Signature cut · Above-the-knee, drawstring & liner',
-    text: 'Tailored Rio beach shorts with quick-dry mesh liner and drawstring waist.',
-    thumb: './customizer/shorts-base.webp',
-  },
-  {
-    id: 'canga',
-    pt: 'Canga',
-    en: 'Beach towel',
-    who: 'Para a areia · For the sand',
-    cutNote: 'Tamanho único · 1,15 × 1,75 m',
-    cutNoteEn: 'One size · 1.15 × 1.75 m',
-    text: 'Classic Rio beach wrap & towel, generously sized to carry the print.',
-    thumb: './customizer/canga-base.webp',
-  },
-]
+// Pieces: names and designer thumbnails come from src/content/products.json (editable in Pages CMS).
+export const pieces = products.map((p) => ({ id: p.id, pt: p.name, thumb: p.designerImage }))
 
 // Iconic Rio de Janeiro patterns — rendered in their authentic artwork palette & signature scale.
-export const prints = [
-  {
-    id: 'calcadao',
-    pt: 'Calçadão',
-    en: 'Copacabana Waves',
-    story: "Copacabana's iconic black-and-cream mosaic sidewalk waves.",
-    image: './patterns/calcadao.webp',
-    accent: '#2B2320',
-    mood: {
-      washA: '#D9CEBE',
-      washB: '#EAE2D5',
-      glow: '#3B302B',
-      badge: '#2B2320',
-    },
-  },
-  {
-    id: 'praia',
-    pt: 'Praia & Posto 9',
-    en: 'Ipanema Tide',
-    story: 'Sun-drenched Ipanema beach stripes, turquoise tide, golden sand.',
-    image: './patterns/praia.webp',
-    accent: '#2F7F95',
-    mood: {
-      washA: '#B8DDE6',
-      washB: '#F2DFC0',
-      glow: '#2F7F95',
-      badge: '#1F6478',
-    },
-  },
-  {
-    id: 'floresta',
-    pt: 'Floresta da Tijuca',
-    en: 'Atlantic Jungle',
-    story: 'Deep Atlantic rainforest palms, ferns, and monstera leaves.',
-    image: './patterns/floresta.webp',
-    accent: '#265C42',
-    mood: {
-      washA: '#BFD5C6',
-      washB: '#E2E8D8',
-      glow: '#265C42',
-      badge: '#265C42',
-    },
-  },
-  {
-    id: 'tucano',
-    pt: 'Tucano & Arara',
-    en: 'Tropical Birds',
-    story: 'Vibrant Rio toucans, scarlet macaws, and botanical feathers.',
-    image: './patterns/tucano.webp',
-    accent: '#C95B42',
-    mood: {
-      washA: '#F1CCB9',
-      washB: '#C7DEC8',
-      glow: '#C95B42',
-      badge: '#B44B34',
-    },
-  },
-  {
-    id: 'samba',
-    pt: 'Roda de Samba',
-    en: 'Rio Rhythm',
-    story: 'Warm rhythmic brass, pandeiros, and acoustic guitar motifs.',
-    image: './patterns/samba.webp',
-    accent: '#B86F55',
-    mood: {
-      washA: '#E9CCB7',
-      washB: '#F3DFBE',
-      glow: '#B86F55',
-      badge: '#9E583F',
-    },
-  },
-  {
-    id: 'caipirinha',
-    pt: 'Caipirinha',
-    en: 'Lime & Ice',
-    story: 'Fresh Tahitian lime slices, ice crystals, and cane-sugar botanicals.',
-    image: './patterns/caipirinha.webp',
-    accent: '#5FA648',
-    mood: {
-      washA: '#CFE5BF',
-      washB: '#EFEFD5',
-      glow: '#5FA648',
-      badge: '#478434',
-    },
-  },
-  {
-    id: 'arpoador',
-    pt: 'Arpoador / Carioca',
-    en: 'Sunset & Umbrellas',
-    story: "Festive beach umbrellas, sunset coral, and the warmth of Rio's people.",
-    image: './patterns/arpoador.webp',
-    accent: '#D96B52',
-    mood: {
-      washA: '#F3C8B6',
-      washB: '#C5E0E4',
-      glow: '#D96B52',
-      badge: '#C2553C',
-    },
-  },
-]
+// Rio patterns: names, images, colours and stories come from src/content/prints.json (editable in Pages CMS).
+export { prints }
 
 // Scalable accessories & finishing per piece (rendered live on the zoomed preview).
 export const accessoryGroups = {

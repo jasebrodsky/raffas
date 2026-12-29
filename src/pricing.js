@@ -58,16 +58,5 @@ export function formatPrice(amountBrl, lang) {
   }).format(value)
 }
 
-export const piecePrices = {
-  bikini: 420,
-  sunga: 340,
-  shorts: 380,
-  canga: 240,
-}
-
-export const beachSets = [
-  { id: 'bikini-canga', pieces: ['Biquíni', 'Canga'], separate: 660, set: 590, save: 70 },
-  { id: 'sunga-canga', pieces: ['Sunga', 'Canga'], separate: 580, set: 520, save: 60 },
-  { id: 'shorts-canga', pieces: ['Shorts de banho', 'Canga'], separate: 620, set: 560, save: 60 },
-  { id: 'couple-canga', pieces: ['Biquíni', 'Sunga', 'Canga'], separate: 1000, set: 850, save: 150 },
-]
+// Piece prices and beach sets now live in editable content files (src/content/*.json).
+export { piecePrices, beachSets } from './content'

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { prints } from './stepperData'
+import { storyPhotos } from './content'
 import { useI18n } from './i18n'
 
 // "See the inspiration" control + modal.
@@ -35,15 +36,8 @@ export function InspirationButton({ printId, onOpen, className = '' }) {
   )
 }
 
-const STORY_PHOTOS = {
-  calcadao: ['calcadao-sunday', 'calcadao-mosaic'],
-  praia: ['praia-posto9'],
-  floresta: ['floresta-tijuca'],
-  tucano: ['tucano-jardim'],
-  samba: ['samba-night', 'samba-pedra'],
-  caipirinha: ['caipirinha-drink', 'caipirinha-vieira'],
-  arpoador: ['arpoador-sunset'],
-}
+// Story photos per print come from src/content/prints.json (inspirationStory.photos).
+const STORY_PHOTOS = storyPhotos
 
 const STORY_CREDITS = {
   calcadao: [
