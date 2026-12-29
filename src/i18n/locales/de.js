@@ -4,7 +4,7 @@ export default {
     designTitle: "Gestalte deins · Raffa's",
   },
   header: {
-    wordmarkSub: 'Rio-Strandleben · lokal erlebt",
+    wordmarkSub: 'Rio-Strandleben · lokal erlebt',
     wordmarkAria: "Raffa's, nach oben",
     skipToHow: 'Zu So funktioniert es springen',
     skipToStudio: 'Zum Designstudio springen',
