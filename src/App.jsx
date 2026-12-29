@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
 import Home from './Home'
 import Stepper from './Stepper'
+import MomentBuilder from './MomentBuilder'
 import { Layout } from './ui'
 
 // Routes (hash-based so deep links work on GitHub Pages without server rewrites):
 //   #/design            -> the design stepper
 //   #/design/<section>  -> home, scrolled to <section> (used by nav links on the stepper page)
+//   #/moment/<id>       -> the builder for one Rio moment (beach, samba, lapa)
 export function parseRoute(hash = window.location.hash) {
   if (hash === '#/design' || hash === '#/design/' || hash.startsWith('#/design?')) return { page: 'design' }
   if (hash.startsWith('#/design/')) return { page: 'home', anchor: hash.slice('#/design/'.length) }
+  if (hash.startsWith('#/moment/')) return { page: 'moment', momentId: hash.slice('#/moment/'.length).split('?')[0] }
   return { page: 'home', anchor: hash.startsWith('#') && !hash.startsWith('#/') ? hash.slice(1) : '' }
 }
 
@@ -35,10 +38,17 @@ export default function App() {
   }, [route])
 
   const onDesign = route.page === 'design'
+  const onMoment = route.page === 'moment'
 
   return (
-    <Layout page={onDesign ? 'design' : 'home'}>
-      {onDesign ? <Stepper key={window.location.hash} /> : <Home />}
+    <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
+      {onDesign ? (
+        <Stepper key={window.location.hash} />
+      ) : onMoment ? (
+        <MomentBuilder key={route.momentId} momentId={route.momentId} />
+      ) : (
+        <Home />
+      )}
     </Layout>
   )
 }

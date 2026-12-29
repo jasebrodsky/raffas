@@ -103,6 +103,7 @@ export function applyContentToTranslations(translations) {
 // (with Raffa's fitting always included), and an all-inclusive day or night with a local.
 // Full moment per person = piece + experience per person with ~10% off.
 export const fairPriceGuide = momentsJson.fairPriceGuide
+export const momentsDiscountRate = momentsJson.discountRate ?? 0.1
 
 export const moments = momentsJson.moments.map((m) => {
   const pieces = m.pieces.map((pc) => {
