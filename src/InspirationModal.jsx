@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { prints } from './stepperData'
+import { beachPrints } from './content'
 import { storyPhotos } from './content'
 import { useI18n } from './i18n'
 
@@ -10,7 +11,7 @@ import { useI18n } from './i18n'
 
 export function InspirationButton({ printId, onOpen, className = '' }) {
   const { t } = useI18n()
-  const print = prints.find((p) => p.id === printId)
+  const print = [...prints, ...beachPrints].find((p) => p.id === printId)
   return (
     <button
       type="button"
@@ -60,11 +61,19 @@ const STORY_CREDITS = {
     { who: 'Rodrigo Soldon', license: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Arcos_da_Lapa_in_Rio_de_Janeiro.jpg' },
     { who: 'Henrique Franco', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Escada_Selar%C3%B3n_-_Lapa_RJ.jpg' },
   ],
+  flamengo: [{ who: 'VinnyWiki', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Praia_do_Flamengo_-_Rio.jpg' }],
+  botafogo: [{ who: 'Cornelius Kibelka', license: 'CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:20_Botafogo_%26_P%C3%A3o_de_A%C3%A7%C3%BAcar_(50700568102).jpg' }],
+  urca: [{ who: 'André Gomes de Melo', license: 'CC BY 2.0 BR', href: 'https://commons.wikimedia.org/wiki/File:Praia_da_Urca_(1).jpg' }],
+  leme: [{ who: 'Tânia Rêgo / Agência Brasil', license: 'CC BY 3.0 BR', href: 'https://commons.wikimedia.org/wiki/File:Pescador_na_Praia_do_Leme.jpg' }],
+  diabo: [{ who: 'Viviane Marques dos Reis', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Arpoador_-_Praia_do_Diabo_RJ.jpg' }],
+  amoedo: [{ who: 'Jeff Belmonte', license: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Gay_Beach-Ipanema-Rio_de_Janeiro_Brazil.jpg' }],
+  leblon: [{ who: 'Letsshootaround', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Praialeblon.jpg' }],
+  saoconrado: [{ who: 'Halley Pacheco de Oliveira', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Asa_Delta_pousando_em_S%C3%A3o_Conrado.JPG' }],
 }
 
 export function InspirationCorner({ printId, onOpen }) {
   const { t } = useI18n()
-  const print = prints.find((p) => p.id === printId)
+  const print = [...prints, ...beachPrints].find((p) => p.id === printId)
   const open = (e) => {
     e.preventDefault()
     e.stopPropagation()
@@ -93,7 +102,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
   const { t } = useI18n()
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
-  const print = prints.find((p) => p.id === printId)
+  const print = [...prints, ...beachPrints].find((p) => p.id === printId)
   const meta = print ? t.home.prints.printMeta[print.id] : null
   const story = print ? t.inspiration.stories?.[print.id] : null
   const photos = print ? STORY_PHOTOS[print.id] || [] : []

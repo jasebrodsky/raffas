@@ -5,6 +5,7 @@
 import productsJson from './products.json'
 import printsJson from './prints.json'
 import momentsJson from './moments.json'
+import beachesJson from './beaches.json'
 
 export const CONTENT_LANGS = ['en', 'pt', 'es', 'fr', 'it', 'de']
 
@@ -126,3 +127,15 @@ export const moments = momentsJson.moments.map((m) => {
     prints: m.printIds.map((id) => printById[id]).filter(Boolean),
   }
 })
+
+// Version C · Beaches: the 11 Zona Sul beaches in coastal order (Flamengo -> São Conrado).
+// Each beach is a print. Copacabana, Arpoador and Ipanema reuse existing prints
+// (calcadao, arpoador, praia); the other eight prints are new.
+export const beaches = beachesJson.map((b) => ({ ...b, image: toRelativeAsset(b.patternImage) }))
+export const beachByPrintId = Object.fromEntries(beaches.map((b) => [b.printId, b]))
+export const beachPrints = beaches
+  .filter((b) => !printById[b.printId])
+  .map((b) => ({ id: b.printId, pt: b.name, en: b.name, image: b.image, accent: b.accent, mood: b.mood }))
+// All prints, for lookups that must also resolve the beach prints (customizer, inspiration modal).
+export const allPrints = [...prints, ...beachPrints]
+export const allPrintById = Object.fromEntries(allPrints.map((p) => [p.id, p]))

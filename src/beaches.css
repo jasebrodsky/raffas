@@ -1,0 +1,600 @@
+/* Version C · Beaches — home sections and beaches wizard */
+.beaches,
+.beach-pieces,
+.beach-addon {
+  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.1rem, 5vw, 4rem);
+}
+
+.beaches {
+  background: var(--cream);
+}
+
+.beaches-header {
+  max-width: 44rem;
+  margin-bottom: 1.6rem;
+}
+
+.beaches-header-center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.beaches-lede {
+  margin-top: 0.9rem;
+  color: rgba(48, 35, 31, 0.78);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.beach-coast {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.beach-coast-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(119, 118, 93, 0.6), rgba(184, 111, 85, 0.6));
+}
+
+.beach-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem 1.1rem;
+}
+
+.beach-card {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  border: 1px solid rgba(48, 35, 31, 0.1);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.beach-card-art,
+.bw-beach-art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.beach-card-swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.beach-card-art img,
+.bw-beach-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.beach-card-num {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.9);
+  color: var(--espresso);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.beach-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem 0.95rem 1rem;
+  flex: 1;
+}
+
+.beach-card-name {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.beach-card-vibe {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(48, 35, 31, 0.74);
+  flex: 1;
+}
+
+.beach-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.beach-card-cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Pieces */
+.beach-pieces {
+  background: #efe7da;
+}
+
+.beach-piece-grid {
+  list-style: none;
+  margin: 1.8rem auto 0;
+  padding: 0;
+  max-width: 72rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.beach-piece-card {
+  background: #fffdf8;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(48, 35, 31, 0.1);
+}
+
+.beach-piece-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.beach-piece-media {
+  aspect-ratio: 4 / 5;
+  background: var(--sand);
+}
+
+.beach-piece-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.beach-piece-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.beach-piece-body h3 {
+  margin: 0;
+}
+
+.beach-piece-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(48, 35, 31, 0.74);
+  flex: 1;
+}
+
+.beach-piece-foot {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.4rem !important;
+  color: var(--espresso) !important;
+}
+
+.beach-piece-foot span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+/* Add-on */
+.beach-addon {
+  background: var(--cream);
+}
+
+.beach-addon-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: center;
+  background: #fffdf8;
+  border: 1px solid rgba(48, 35, 31, 0.1);
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+
+.beach-addon-media {
+  height: 100%;
+  min-height: 16rem;
+}
+
+.beach-addon-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.beach-addon-copy {
+  padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) 0;
+}
+
+.beach-addon-copy h2 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.beach-addon-copy > p {
+  margin: 0;
+  line-height: 1.6;
+  color: rgba(48, 35, 31, 0.78);
+}
+
+.beach-addon-details {
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+}
+
+.beach-addon-details summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.beach-addon-details ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.beach-addon-foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem !important;
+}
+
+.beach-addon-foot strong {
+  font-size: 1.2rem;
+  color: var(--espresso);
+}
+
+/* Wizard */
+.bw-backdrop-pattern {
+  position: absolute;
+  inset: 0;
+  background-size: 420px 420px;
+  background-repeat: repeat;
+}
+
+.bw-progress {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bw-beach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bw-beach-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bw-beach-card.is-selected {
+  border-color: var(--espresso);
+  box-shadow: 0 0 0 2px var(--espresso);
+}
+
+.bw-beach-card:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.bw-beach-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+}
+
+.bw-beach-copy strong {
+  font-size: 0.98rem;
+}
+
+.bw-beach-copy > span {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(48, 35, 31, 0.72);
+}
+
+.bw-beach-copy .inspiration-btn {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+}
+
+.bw-piece-price {
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.bw-link-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-left: 0.5rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bw-addon-toggle {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(48, 35, 31, 0.16);
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--espresso);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bw-addon-toggle.is-on {
+  border-color: var(--espresso);
+  box-shadow: 0 0 0 1px var(--espresso);
+}
+
+.bw-addon-switch {
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(48, 35, 31, 0.2);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.bw-addon-switch span {
+  position: absolute;
+  top: 0.18rem;
+  left: 0.18rem;
+  width: 1.14rem;
+  height: 1.14rem;
+  border-radius: 50%;
+  background: #fffdf8;
+  transition: transform 0.2s;
+}
+
+.bw-addon-toggle.is-on .bw-addon-switch {
+  background: var(--terracotta);
+}
+
+.bw-addon-toggle.is-on .bw-addon-switch span {
+  transform: translateX(1.1rem);
+}
+
+.bw-addon-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bw-addon-copy > span {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(48, 35, 31, 0.72);
+}
+
+.bw-addon-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bw-total-card {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+}
+
+.bw-total-lines {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bw-total-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+}
+
+.bw-total-lines dt,
+.bw-total-lines dd {
+  margin: 0;
+}
+
+.bw-total-sum {
+  border-top: 1px solid rgba(48, 35, 31, 0.14);
+  padding-top: 0.5rem;
+  font-size: 1.1rem !important;
+  font-weight: 700;
+}
+
+.bw-total-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(48, 35, 31, 0.7);
+}
+
+.bw-total-card .review-disclaimer {
+  margin: 0.7rem 0;
+}
+
+.bw-request {
+  width: 100%;
+}
+
+.bw-preview-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.7rem 1rem 0.9rem;
+  border-top: 1px solid rgba(48, 35, 31, 0.1);
+  font-size: 0.9rem;
+}
+
+.bw-preview-total strong {
+  font-size: 1.15rem;
+}
+
+.bw-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .beach-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .beach-grid,
+  .beach-piece-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bw-beach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beach-addon-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .beach-addon-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .beach-addon-copy {
+    padding: 0 1.2rem 1.3rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .bw-mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 248, 0.97);
+    border-top: 1px solid rgba(48, 35, 31, 0.14);
+  }
+
+  .bw-mobile-bar > span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bw-mobile-bar-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--olive);
+  }
+
+  .beaches-wizard .stepper-body.is-accessories {
+    padding-bottom: 5rem;
+  }
+
+  .bw-addon-toggle {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .bw-addon-price {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  .beach-card-body {
+    padding: 0.7rem 0.7rem 0.8rem;
+  }
+
+  .beach-card-name {
+    font-size: 0.98rem;
+  }
+
+  .beach-card-vibe {
+    font-size: 0.8rem;
+  }
+}
+
+.beach-card-foot .inspiration-btn {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .beach-card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .beach-card-foot .inspiration-btn {
+    padding: 0.34rem 0.55rem;
+    font-size: 0.6rem;
+  }
+}

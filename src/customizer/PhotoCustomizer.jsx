@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Application, Assets, Container, DisplacementFilter, Sprite, Texture, TilingSprite } from 'pixi.js'
-import { embroideryThreads, pieces, prints } from '../stepperData'
+import { embroideryThreads, pieces } from '../stepperData'
+import { allPrints as prints } from '../content'
 import { useI18n } from '../i18n'
 
 const STAGE_W = 900

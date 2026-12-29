@@ -3,13 +3,14 @@ import { useSyncExternalStore } from 'react'
 // Site version for comparing the two home moments experiences:
 //   a = the live version (0c46985): three-column price cards per moment (default)
 //   b = the moment builder: photo cards + #/moment/<id> builder
-// Priority: ?v=a|b in the URL (before or inside the hash) > localStorage > 'a'.
+//   c = beaches: 11 Zona Sul beach prints, beachwear only, beaches wizard
+// Priority: ?v=a|b|c in the URL (before or inside the hash) > localStorage > 'a'.
 const KEY = 'raffas.version'
 const listeners = new Set()
 
 function fromParams(search) {
   const v = new URLSearchParams(search).get('v')
-  return v === 'a' || v === 'b' ? v : null
+  return v === 'a' || v === 'b' || v === 'c' ? v : null
 }
 
 function urlVersion() {
@@ -23,7 +24,7 @@ function urlVersion() {
 function stored() {
   try {
     const v = localStorage.getItem(KEY)
-    return v === 'a' || v === 'b' ? v : null
+    return v === 'a' || v === 'b' || v === 'c' ? v : null
   } catch {
     return null
   }
@@ -59,7 +60,7 @@ window.addEventListener('hashchange', syncFromUrl)
 window.addEventListener('popstate', syncFromUrl)
 
 export function setVersion(v) {
-  if (v !== 'a' && v !== 'b') return
+  if (v !== 'a' && v !== 'b' && v !== 'c') return
   current = v
   store(v)
   // Keep the address bar shareable: reflect the choice in ?v=

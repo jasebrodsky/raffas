@@ -8,7 +8,8 @@ export default {
       "label": "Version",
       "a": "A · Moments",
       "b": "B · Builder",
-      "aria": "Compare versions"
+      "aria": "Compare versions",
+      "c": "C · Beaches"
     },
     "wordmarkSub": "Rio beach life · Made local",
     "wordmarkAria": "Raffa's, back to top",
@@ -198,6 +199,46 @@ export default {
           "subtitle": "Lapa Mosaic",
           "story": "Colonial white aqueduct arches and hand-laid Selarón ceramic tiles.",
           "inspiration": "Inspired by the 1750 Arcos da Lapa aqueduct and Escadaria Selarón"
+        },
+        "flamengo": {
+          "subtitle": "Aterro gardens",
+          "story": "Loose botanical shapes from Burle Marx’s Aterro gardens, park greens on cream.",
+          "inspiration": "Inspired by Praia do Flamengo, the park beach of the Aterro"
+        },
+        "botafogo": {
+          "subtitle": "Sailboats and Sugarloaf",
+          "story": "A neat repeat of hulls and sails in navy, white and sand.",
+          "inspiration": "Inspired by the sailboats of Botafogo cove in front of Sugarloaf"
+        },
+        "urca": {
+          "subtitle": "Cable car and red cove",
+          "story": "Cable-car lines and the Sugarloaf silhouette in red-sand and rust.",
+          "inspiration": "Inspired by Praia Vermelha, the small cove under Sugarloaf"
+        },
+        "leme": {
+          "subtitle": "Fishermen’s nets",
+          "story": "Hand-drawn fish, nets and Pedra do Leme in soft blues and faded terracotta.",
+          "inspiration": "Inspired by the fishermen of Leme and Pedra do Leme"
+        },
+        "diabo": {
+          "subtitle": "Surf curls",
+          "story": "Raw, inky wave curls in charcoal and foam white.",
+          "inspiration": "Inspired by the surf at Praia do Diabo"
+        },
+        "amoedo": {
+          "subtitle": "Rainbow umbrellas",
+          "story": "A joyful rainbow abstraction of umbrella and flag shapes.",
+          "inspiration": "Inspired by Farme de Amoedo, Rio’s LGBTQ+ beach at Ipanema Posto 8"
+        },
+        "leblon": {
+          "subtitle": "Dois Irmãos geometry",
+          "story": "A minimal geometric of the Dois Irmãos mountains in sand, olive and gold.",
+          "inspiration": "Inspired by Morro Dois Irmãos at the end of Leblon beach"
+        },
+        "saoconrado": {
+          "subtitle": "Hang-glider wings",
+          "story": "Scattered hang-glider wings in bright sail colors on sky blue.",
+          "inspiration": "Inspired by hang gliders landing at São Conrado from Pedra Bonita"
         }
       }
     },
@@ -462,6 +503,108 @@ export default {
       ],
       "fittingPhotoAlt": "Hands holding fabric swatches, measuring tape, and shears during an in-Rio fitting.",
       "fittingPhotoCaption": "Raffa brings fabric swatches and measuring tape to your hotel, Airbnb, or café in Rio."
+    },
+    "beaches": {
+      "hero": {
+        "eyebrow": "Raffa’s · Rio beachwear · Zona Sul",
+        "titleLine1": "Every Rio beach has its own personality.",
+        "titleLine2": "Wear yours.",
+        "lede": "Eleven beaches from Flamengo to São Conrado, each with its own print. Pick your beach, then your beachwear, made to measure by Raffa.",
+        "ctaBeaches": "Choose your beach",
+        "ctaDesign": "Design yours"
+      },
+      "marquee": [
+        "Every Rio beach, its own print",
+        "Beachwear made to measure · Feito no Rio"
+      ],
+      "nav": "Beaches",
+      "choose": {
+        "eyebrow": "Along the coast · Flamengo → São Conrado",
+        "titleLine1": "Choose your beach.",
+        "titleLine2": "Each one is a print.",
+        "lede": "Tap a beach to start your piece in its print.",
+        "cardCta": "Wear this beach →",
+        "inspiration": "Inspired by {beach}",
+        "coastStart": "Flamengo",
+        "coastEnd": "São Conrado"
+      },
+      "items": {
+        "flamengo": {
+          "vibe": "Park beach in Burle Marx’s Aterro gardens, joggers and a Sugarloaf view."
+        },
+        "botafogo": {
+          "vibe": "Postcard sailboats anchored in front of Sugarloaf."
+        },
+        "urca": {
+          "vibe": "A tiny cove under Sugarloaf, sunset beers on the Mureta."
+        },
+        "leme": {
+          "vibe": "The quiet old-Rio end, fishermen on the rock."
+        },
+        "copacabana": {
+          "vibe": "Iconic, busy and festive, on the wave-pattern calçadão."
+        },
+        "diabo": {
+          "vibe": "A hidden surf beach between Copacabana and Arpoador."
+        },
+        "arpoador": {
+          "vibe": "The sunset rock where everyone applauds."
+        },
+        "ipanema": {
+          "vibe": "Cool, creative and chill, with a bossa nova soundtrack."
+        },
+        "amoedo": {
+          "vibe": "Rio’s LGBTQ+ beach: social, joyful and proud."
+        },
+        "leblon": {
+          "vibe": "Polished and upscale, with Dois Irmãos at the end."
+        },
+        "saoconrado": {
+          "vibe": "Hang gliders landing on the sand from Pedra Bonita."
+        }
+      },
+      "pieces": {
+        "eyebrow": "The beachwear",
+        "titleLine1": "Four pieces,",
+        "titleLine2": "any beach print.",
+        "lede": "Made to measure, with Raffa’s fitting included.",
+        "cta": "Design this piece →"
+      },
+      "addon": {
+        "eyebrow": "Optional add-on",
+        "title": "A hosted beach day at your beach",
+        "text": "A local host sets up your chairs and umbrella and buys food and drinks at real local prices, so you just relax.",
+        "price": "{price} / person",
+        "cta": "Add it when you design →",
+        "details": "What’s included",
+        "included": [
+          "Chairs and umbrella set up at your beach",
+          "Food and drinks bought by your host at real local prices",
+          "The best spots and the local beach routine, shown by a carioca"
+        ]
+      },
+      "howItWorks": {
+        "titleLine2": "to sand and sea.",
+        "lede": "No store visit, no tourist guesswork. Choose your beach, design your beachwear online, and Raffa comes to you in Rio.",
+        "steps": [
+          {
+            "title": "Choose your beach",
+            "text": "Pick one of the 11 Zona Sul beaches, each with its own print inspired by its personality."
+          },
+          {
+            "title": "Design your beachwear online",
+            "text": "Choose Biquíni, Sunga, Shorts de banho or Canga in your beach print, with hardware, trims and size."
+          },
+          {
+            "title": "Raffa fits it where you’re staying",
+            "text": "Raffa brings fabric swatches and measuring tape to your hotel, Airbnb, or a Zona Sul café, then finishes your piece in Rio."
+          },
+          {
+            "title": "Live it at your beach",
+            "text": "Wear your piece at the beach that inspired it. Add a hosted beach day if you like: your host handles chairs, umbrella, food and drinks at real local prices."
+          }
+        ]
+      }
     }
   },
   "stepper": {
@@ -808,7 +951,89 @@ export default {
           "Arcos da Lapa (Carioca Aqueduct, 1750)",
           "Escadaria Selarón between Lapa and Santa Teresa"
         ]
+      },
+      "flamengo": {
+        "place": "Praia do Flamengo",
+        "text": "A calm beach along the Aterro do Flamengo park, landscaped by Burle Marx, with joggers on the paths and Sugarloaf across the bay.",
+        "captions": []
+      },
+      "botafogo": {
+        "place": "Enseada de Botafogo",
+        "text": "The postcard view: sailboats anchored in the cove, with Sugarloaf rising behind them.",
+        "captions": []
+      },
+      "urca": {
+        "place": "Praia Vermelha, Urca",
+        "text": "A tiny cove under Sugarloaf where the cable car climbs overhead, and friends meet for sunset beers on the Mureta.",
+        "captions": []
+      },
+      "leme": {
+        "place": "Praia do Leme",
+        "text": "The quiet, old-Rio end of Copacabana, where fishermen still bring their boats up by the rock.",
+        "captions": []
+      },
+      "diabo": {
+        "place": "Praia do Diabo",
+        "text": "A small, hidden surf beach tucked between Copacabana and Arpoador, with strong waves on the rocks.",
+        "captions": []
+      },
+      "amoedo": {
+        "place": "Farme de Amoedo, Ipanema Posto 8",
+        "text": "Rio’s LGBTQ+ beach, marked by rainbow flags: social, welcoming and proud.",
+        "captions": []
+      },
+      "leblon": {
+        "place": "Praia do Leblon",
+        "text": "Rio’s most polished beach, ending at the twin peaks of Dois Irmãos.",
+        "captions": []
+      },
+      "saoconrado": {
+        "place": "Praia de São Conrado",
+        "text": "Hang gliders launch from Pedra Bonita and land on the sand at São Conrado, their colorful wings crossing the sky.",
+        "captions": []
       }
     }
+  },
+  "beachesWizard": {
+    "steps": {
+      "beach": "Beach",
+      "piece": "Piece",
+      "accessories": "Accessories"
+    },
+    "beachStep": {
+      "title": "Which beach is yours?",
+      "lede": "Each beach is a print, inspired by its personality. Pick one to continue.",
+      "radiogroupAria": "Choose your beach print"
+    },
+    "pieceStep": {
+      "title": "Choose your piece",
+      "lede": "Beachwear only, made to measure in your beach print.",
+      "arrival": "Your beach: {beach}. Now choose your piece.",
+      "radiogroupAria": "Choose your beachwear piece"
+    },
+    "accessoriesStep": {
+      "title": "Finishing touches",
+      "lede": "Choose accessories and size, then add a hosted beach day if you like."
+    },
+    "addon": {
+      "title": "Add a hosted beach day at {beach}",
+      "titleNoBeach": "Add a hosted beach day at your beach",
+      "text": "Your local host sets up chairs and umbrella and buys food and drinks at real local prices.",
+      "perPerson": "{price} / person"
+    },
+    "total": {
+      "label": "Total",
+      "piece": "Piece",
+      "beachDay": "Hosted beach day",
+      "choosePiece": "Choose a piece to see your total",
+      "request": "Request this design",
+      "concept": "Concept preview — requests aren’t sent yet.",
+      "requestedTitle": "Thank you — this is a concept preview",
+      "requestedBody": "Requests aren’t sent yet. Your choices stay here so you can keep exploring.",
+      "edit": "Edit my design"
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "changeBeach": "Change beach"
   }
 }

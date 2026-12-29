@@ -8,7 +8,8 @@ export default {
       "label": "Version",
       "a": "A · Momente",
       "b": "B · Builder",
-      "aria": "Versionen vergleichen"
+      "aria": "Versionen vergleichen",
+      "c": "C · Strände"
     },
     "wordmarkSub": "Rio-Strandleben · lokal erlebt",
     "wordmarkAria": "Raffa's, nach oben",
@@ -198,6 +199,46 @@ export default {
           "subtitle": "Lapa-Mosaik",
           "story": "Die kolonialen Bögen des Aquädukts und die handgelegten Fliesen der Escadaria Selarón.",
           "inspiration": "Inspiriert von den Arcos da Lapa von 1750 und der Escadaria Selarón"
+        },
+        "flamengo": {
+          "subtitle": "Aterro-Gärten",
+          "story": "Lockere botanische Formen aus Burle Marx’ Aterro-Gärten, Parkgrün auf Creme.",
+          "inspiration": "Inspiriert von Praia do Flamengo, dem Parkstrand des Aterro"
+        },
+        "botafogo": {
+          "subtitle": "Segelboote und Zuckerhut",
+          "story": "Eine ordentliche Wiederholung von Rümpfen und Segeln in Marineblau, Weiß und Sand.",
+          "inspiration": "Inspiriert von den Segelbooten der Bucht von Botafogo vor dem Zuckerhut"
+        },
+        "urca": {
+          "subtitle": "Seilbahn und rote Bucht",
+          "story": "Seilbahnlinien und die Silhouette des Zuckerhuts in Rotsand und Rost.",
+          "inspiration": "Inspiriert von Praia Vermelha, der kleinen Bucht unter dem Zuckerhut"
+        },
+        "leme": {
+          "subtitle": "Fischernetze",
+          "story": "Handgezeichnete Fische, Netze und die Pedra do Leme in sanftem Blau und verblasstem Terrakotta.",
+          "inspiration": "Inspiriert von den Fischern von Leme und der Pedra do Leme"
+        },
+        "diabo": {
+          "subtitle": "Surfwellen",
+          "story": "Rohe, tuscheartige Wellenkämme in Anthrazit und Schaumweiß.",
+          "inspiration": "Inspiriert vom Surf an der Praia do Diabo"
+        },
+        "amoedo": {
+          "subtitle": "Regenbogen-Schirme",
+          "story": "Eine fröhliche Regenbogen-Abstraktion aus Schirm- und Flaggenformen.",
+          "inspiration": "Inspiriert von Farme de Amoedo, Rios LGBTQ+-Strand am Ipanema Posto 8"
+        },
+        "leblon": {
+          "subtitle": "Dois-Irmãos-Geometrie",
+          "story": "Eine minimale Geometrie der Dois-Irmãos-Berge in Sand, Oliv und Gold.",
+          "inspiration": "Inspiriert vom Morro Dois Irmãos am Ende des Strandes von Leblon"
+        },
+        "saoconrado": {
+          "subtitle": "Drachenflieger-Flügel",
+          "story": "Verstreute Drachenflieger-Flügel in leuchtenden Segelfarben auf Himmelblau.",
+          "inspiration": "Inspiriert von Drachenfliegern, die von der Pedra Bonita in São Conrado landen"
         }
       }
     },
@@ -462,6 +503,108 @@ export default {
       ],
       "fittingPhotoAlt": "Hände mit Stoffmustern, Maßband und Schere bei einer Anprobe in Rio.",
       "fittingPhotoCaption": "Raffa bringt Stoffmuster und Maßband in dein Hotel, Airbnb oder Café in Rio."
+    },
+    "beaches": {
+      "hero": {
+        "eyebrow": "Raffa’s · Rio-Bademode · Zona Sul",
+        "titleLine1": "Jeder Strand in Rio hat seine eigene Persönlichkeit.",
+        "titleLine2": "Trag deinen.",
+        "lede": "Elf Strände von Flamengo bis São Conrado, jeder mit eigenem Print. Wähl deinen Strand und dann deine Bademode, von Raffa nach Maß gefertigt.",
+        "ctaBeaches": "Wähl deinen Strand",
+        "ctaDesign": "Gestalte dein Teil"
+      },
+      "marquee": [
+        "Jeder Rio-Strand, sein eigener Print",
+        "Bademode nach Maß · Feito no Rio"
+      ],
+      "nav": "Strände",
+      "choose": {
+        "eyebrow": "Entlang der Küste · Flamengo → São Conrado",
+        "titleLine1": "Wähl deinen Strand.",
+        "titleLine2": "Jeder ist ein Print.",
+        "lede": "Tippe auf einen Strand, um dein Teil in seinem Print zu beginnen.",
+        "cardCta": "Diesen Strand tragen →",
+        "inspiration": "Inspiriert von {beach}",
+        "coastStart": "Flamengo",
+        "coastEnd": "São Conrado"
+      },
+      "items": {
+        "flamengo": {
+          "vibe": "Parkstrand in Burle Marx’ Aterro-Gärten, Jogger und Blick auf den Zuckerhut."
+        },
+        "botafogo": {
+          "vibe": "Segelboote wie auf einer Postkarte vor dem Zuckerhut."
+        },
+        "urca": {
+          "vibe": "Eine kleine Bucht unter dem Zuckerhut, Feierabendbier auf der Mureta."
+        },
+        "leme": {
+          "vibe": "Das ruhige Ende des alten Rio, Fischer auf dem Felsen."
+        },
+        "copacabana": {
+          "vibe": "Ikonisch, belebt und festlich, an der Wellen-Promenade."
+        },
+        "diabo": {
+          "vibe": "Ein versteckter Surfstrand zwischen Copacabana und Arpoador."
+        },
+        "arpoador": {
+          "vibe": "Der Sonnenuntergangsfelsen, auf dem alle applaudieren."
+        },
+        "ipanema": {
+          "vibe": "Cool, kreativ und entspannt, mit Bossa nova im Ohr."
+        },
+        "amoedo": {
+          "vibe": "Rios LGBTQ+-Strand: gesellig, fröhlich und stolz."
+        },
+        "leblon": {
+          "vibe": "Gepflegt und gehoben, mit dem Dois Irmãos am Ende."
+        },
+        "saoconrado": {
+          "vibe": "Drachenflieger von der Pedra Bonita landen im Sand."
+        }
+      },
+      "pieces": {
+        "eyebrow": "Die Bademode",
+        "titleLine1": "Vier Teile,",
+        "titleLine2": "jeder Strand-Print.",
+        "lede": "Nach Maß gefertigt, mit Raffas Anprobe inklusive.",
+        "cta": "Dieses Teil gestalten →"
+      },
+      "addon": {
+        "eyebrow": "Optionales Extra",
+        "title": "Ein betreuter Strandtag an deinem Strand",
+        "text": "Ein lokaler Gastgeber stellt deine Stühle und den Schirm auf und kauft Essen und Getränke zum echten Preis, damit du einfach entspannen kannst.",
+        "price": "{price} / Person",
+        "cta": "Beim Gestalten hinzufügen →",
+        "details": "Was enthalten ist",
+        "included": [
+          "Stühle und Schirm an deinem Strand aufgestellt",
+          "Essen und Getränke vom Gastgeber zum echten Preis gekauft",
+          "Die besten Plätze und der Strandalltag, gezeigt von einem Carioca"
+        ]
+      },
+      "howItWorks": {
+        "titleLine2": "an Sand und Meer.",
+        "lede": "Kein Ladenbesuch, kein Rätselraten. Wähle deinen Strand, gestalte deine Bademode online und Raffa kommt in Rio zu dir.",
+        "steps": [
+          {
+            "title": "Wähle deinen Strand",
+            "text": "Wähle einen der 11 Strände der Zona Sul, jeder mit eigenem Print, inspiriert von seiner Persönlichkeit."
+          },
+          {
+            "title": "Gestalte deine Bademode online",
+            "text": "Wähle Biquíni, Sunga, Shorts de banho oder Canga im Print deines Strandes, mit Details und Größe."
+          },
+          {
+            "title": "Raffa passt es bei dir an",
+            "text": "Raffa bringt Stoffmuster und Maßband ins Hotel, Airbnb oder Café in Rio und fertigt dein Stück vor Ort."
+          },
+          {
+            "title": "Erlebe es an deinem Strand",
+            "text": "Trage dein Stück an dem Strand, der es inspiriert hat. Füge auf Wunsch einen betreuten Strandtag hinzu: dein Host regelt Stühle, Schirm, Essen und Drinks zu echten Preisen."
+          }
+        ]
+      }
     }
   },
   "stepper": {
@@ -808,7 +951,89 @@ export default {
           "Arcos da Lapa (Carioca-Aquädukt, 1750)",
           "Escadaria Selarón zwischen Lapa und Santa Teresa"
         ]
+      },
+      "flamengo": {
+        "place": "Praia do Flamengo",
+        "text": "Ein ruhiger Strand entlang des von Burle Marx gestalteten Parks Aterro do Flamengo, mit Joggern auf den Wegen und dem Zuckerhut auf der anderen Seite der Bucht.",
+        "captions": []
+      },
+      "botafogo": {
+        "place": "Enseada de Botafogo",
+        "text": "Der Postkartenblick: Segelboote in der Bucht, dahinter der Zuckerhut.",
+        "captions": []
+      },
+      "urca": {
+        "place": "Praia Vermelha, Urca",
+        "text": "Eine kleine Bucht unter dem Zuckerhut, über der die Seilbahn hinauffährt, wo sich Freunde zum Feierabendbier auf der Mureta treffen.",
+        "captions": []
+      },
+      "leme": {
+        "place": "Praia do Leme",
+        "text": "Das ruhige, alte Ende von Copacabana, wo Fischer ihre Boote noch neben dem Felsen an Land ziehen.",
+        "captions": []
+      },
+      "diabo": {
+        "place": "Praia do Diabo",
+        "text": "Ein kleiner, versteckter Surfstrand zwischen Copacabana und Arpoador, mit kräftigen Wellen an den Felsen.",
+        "captions": []
+      },
+      "amoedo": {
+        "place": "Farme de Amoedo, Ipanema Posto 8",
+        "text": "Rios LGBTQ+-Strand, markiert von Regenbogenflaggen: gesellig, einladend und stolz.",
+        "captions": []
+      },
+      "leblon": {
+        "place": "Praia do Leblon",
+        "text": "Rios gepflegtester Strand, der an den zwei Gipfeln des Dois Irmãos endet.",
+        "captions": []
+      },
+      "saoconrado": {
+        "place": "Praia de São Conrado",
+        "text": "Drachenflieger starten von der Pedra Bonita und landen im Sand von São Conrado, ihre bunten Flügel ziehen über den Himmel.",
+        "captions": []
       }
     }
+  },
+  "beachesWizard": {
+    "steps": {
+      "beach": "Strand",
+      "piece": "Teil",
+      "accessories": "Accessoires"
+    },
+    "beachStep": {
+      "title": "Welcher ist dein Strand?",
+      "lede": "Jeder Strand ist ein Print, inspiriert von seiner Persönlichkeit. Wähl einen, um fortzufahren.",
+      "radiogroupAria": "Wähle den Print deines Strandes"
+    },
+    "pieceStep": {
+      "title": "Wähl dein Teil",
+      "lede": "Nur Bademode, nach Maß im Print deines Strandes.",
+      "arrival": "Dein Strand: {beach}. Wähl jetzt dein Teil.",
+      "radiogroupAria": "Wähle dein Bademoden-Teil"
+    },
+    "accessoriesStep": {
+      "title": "Letzte Details",
+      "lede": "Wähle Accessoires und Größe und füge auf Wunsch einen betreuten Strandtag hinzu."
+    },
+    "addon": {
+      "title": "Betreuten Strandtag in {beach} hinzufügen",
+      "titleNoBeach": "Betreuten Strandtag an deinem Strand hinzufügen",
+      "text": "Dein lokaler Gastgeber stellt Stühle und Schirm auf und kauft Essen und Getränke zum echten Preis.",
+      "perPerson": "{price} / Person"
+    },
+    "total": {
+      "label": "Gesamt",
+      "piece": "Teil",
+      "beachDay": "Betreuter Strandtag",
+      "choosePiece": "Wähle ein Teil, um die Summe zu sehen",
+      "request": "Dieses Design anfragen",
+      "concept": "Konzeptvorschau — Anfragen werden noch nicht gesendet.",
+      "requestedTitle": "Danke — dies ist eine Konzeptvorschau",
+      "requestedBody": "Anfragen werden noch nicht gesendet. Deine Auswahl bleibt hier, damit du weiter stöbern kannst.",
+      "edit": "Mein Design bearbeiten"
+    },
+    "back": "Zurück",
+    "continue": "Weiter",
+    "changeBeach": "Strand wechseln"
   }
 }

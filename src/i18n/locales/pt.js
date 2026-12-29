@@ -8,7 +8,8 @@ export default {
       "label": "Versão",
       "a": "A · Momentos",
       "b": "B · Montagem",
-      "aria": "Comparar versões"
+      "aria": "Comparar versões",
+      "c": "C · Praias"
     },
     "wordmarkSub": "Vida de praia no Rio · do jeito local",
     "wordmarkAria": "Raffa's, voltar ao topo",
@@ -198,6 +199,46 @@ export default {
           "subtitle": "Mosaico da Lapa",
           "story": "Os arcos coloniais do aqueduto e os azulejos artesanais da Escadaria Selarón.",
           "inspiration": "Inspirado nos Arcos da Lapa de 1750 e na Escadaria Selarón"
+        },
+        "flamengo": {
+          "subtitle": "Jardins do Aterro",
+          "story": "Formas botânicas soltas dos jardins do Aterro de Burle Marx, verdes de parque sobre creme.",
+          "inspiration": "Inspirado na Praia do Flamengo, a praia de parque do Aterro"
+        },
+        "botafogo": {
+          "subtitle": "Veleiros e Pão de Açúcar",
+          "story": "Uma repetição organizada de cascos e velas em azul-marinho, branco e areia.",
+          "inspiration": "Inspirado nos veleiros da Enseada de Botafogo em frente ao Pão de Açúcar"
+        },
+        "urca": {
+          "subtitle": "Bondinho e enseada vermelha",
+          "story": "Os cabos do bondinho e a silhueta do Pão de Açúcar em areia vermelha e ferrugem.",
+          "inspiration": "Inspirado na Praia Vermelha, a pequena enseada sob o Pão de Açúcar"
+        },
+        "leme": {
+          "subtitle": "Redes de pescador",
+          "story": "Peixes desenhados à mão, redes e a Pedra do Leme em azuis suaves e terracota desbotado.",
+          "inspiration": "Inspirado nos pescadores do Leme e na Pedra do Leme"
+        },
+        "diabo": {
+          "subtitle": "Ondas de surf",
+          "story": "Ondas cruas e nanquim em carvão e branco espuma.",
+          "inspiration": "Inspirado no surf da Praia do Diabo"
+        },
+        "amoedo": {
+          "subtitle": "Guarda-sóis arco-íris",
+          "story": "Uma abstração alegre em arco-íris de formas de guarda-sol e bandeira.",
+          "inspiration": "Inspirado na Farme de Amoedo, a praia LGBTQ+ do Rio no Posto 8 de Ipanema"
+        },
+        "leblon": {
+          "subtitle": "Geometria do Dois Irmãos",
+          "story": "Uma geometria mínima dos morros Dois Irmãos em areia, oliva e dourado.",
+          "inspiration": "Inspirado no Morro Dois Irmãos, no fim da praia do Leblon"
+        },
+        "saoconrado": {
+          "subtitle": "Asas de asa-delta",
+          "story": "Asas de asa-delta espalhadas em cores vivas de vela sobre azul-céu.",
+          "inspiration": "Inspirado nas asas-deltas que pousam em São Conrado vindas da Pedra Bonita"
         }
       }
     },
@@ -462,6 +503,108 @@ export default {
       ],
       "fittingPhotoAlt": "Mãos segurando amostras de tecido, fita métrica e tesoura durante uma prova no Rio.",
       "fittingPhotoCaption": "A Raffa leva amostras de tecido e fita métrica até seu hotel, Airbnb ou café no Rio."
+    },
+    "beaches": {
+      "hero": {
+        "eyebrow": "Raffa’s · Moda praia do Rio · Zona Sul",
+        "titleLine1": "Cada praia do Rio tem sua personalidade.",
+        "titleLine2": "Vista a sua.",
+        "lede": "Onze praias, do Flamengo a São Conrado, cada uma com sua estampa. Escolha sua praia e depois sua moda praia, feita sob medida pela Raffa.",
+        "ctaBeaches": "Escolha sua praia",
+        "ctaDesign": "Crie a sua"
+      },
+      "marquee": [
+        "Cada praia do Rio, sua estampa",
+        "Moda praia sob medida · Feito no Rio"
+      ],
+      "nav": "Praias",
+      "choose": {
+        "eyebrow": "Pela orla · Flamengo → São Conrado",
+        "titleLine1": "Escolha sua praia.",
+        "titleLine2": "Cada uma é uma estampa.",
+        "lede": "Toque numa praia para começar sua peça na estampa dela.",
+        "cardCta": "Vista esta praia →",
+        "inspiration": "Inspirado em {beach}",
+        "coastStart": "Flamengo",
+        "coastEnd": "São Conrado"
+      },
+      "items": {
+        "flamengo": {
+          "vibe": "Praia de parque nos jardins do Aterro de Burle Marx, com corredores e vista para o Pão de Açúcar."
+        },
+        "botafogo": {
+          "vibe": "Veleiros de cartão-postal ancorados em frente ao Pão de Açúcar."
+        },
+        "urca": {
+          "vibe": "Uma pequena enseada sob o Pão de Açúcar, cerveja no pôr do sol na Mureta."
+        },
+        "leme": {
+          "vibe": "O canto tranquilo do Rio antigo, com pescadores na pedra."
+        },
+        "copacabana": {
+          "vibe": "Icônica, movimentada e festiva, no calçadão de ondas."
+        },
+        "diabo": {
+          "vibe": "Uma praia de surf escondida entre Copacabana e o Arpoador."
+        },
+        "arpoador": {
+          "vibe": "A pedra do pôr do sol onde todo mundo aplaude."
+        },
+        "ipanema": {
+          "vibe": "Descolada, criativa e tranquila, com trilha de bossa nova."
+        },
+        "amoedo": {
+          "vibe": "A praia LGBTQ+ do Rio: social, alegre e orgulhosa."
+        },
+        "leblon": {
+          "vibe": "Elegante e sofisticada, com o Dois Irmãos no fim."
+        },
+        "saoconrado": {
+          "vibe": "Asas-deltas pousando na areia vindas da Pedra Bonita."
+        }
+      },
+      "pieces": {
+        "eyebrow": "A moda praia",
+        "titleLine1": "Quatro peças,",
+        "titleLine2": "qualquer estampa de praia.",
+        "lede": "Feitas sob medida, com a prova da Raffa incluída.",
+        "cta": "Crie esta peça →"
+      },
+      "addon": {
+        "eyebrow": "Adicional opcional",
+        "title": "Um dia de praia com anfitrião na sua praia",
+        "text": "Um anfitrião local monta suas cadeiras e o guarda-sol e compra comida e bebidas pelo preço real, para você só relaxar.",
+        "price": "{price} / pessoa",
+        "cta": "Adicione ao criar sua peça →",
+        "details": "O que está incluído",
+        "included": [
+          "Cadeiras e guarda-sol montados na sua praia",
+          "Comida e bebidas compradas pelo anfitrião pelo preço real",
+          "Os melhores pontos e a rotina da praia, mostrados por um carioca"
+        ]
+      },
+      "howItWorks": {
+        "titleLine2": "até a areia e o mar.",
+        "lede": "Sem precisar ir a uma loja, sem cair em armadilhas de turista. Escolha sua praia, crie sua moda praia online e a Raffa vai até você no Rio.",
+        "steps": [
+          {
+            "title": "Escolha sua praia",
+            "text": "Escolha uma das 11 praias da Zona Sul, cada uma com sua estampa inspirada na sua personalidade."
+          },
+          {
+            "title": "Crie sua moda praia online",
+            "text": "Escolha Biquíni, Sunga, Shorts de banho ou Canga na estampa da sua praia, com metais, acabamentos e tamanho."
+          },
+          {
+            "title": "A Raffa ajusta onde você está",
+            "text": "A Raffa leva tecidos e fita métrica até seu hotel, Airbnb ou café na Zona Sul, e finaliza sua peça no Rio."
+          },
+          {
+            "title": "Viva na sua praia",
+            "text": "Use sua peça na praia que a inspirou. Se quiser, adicione um dia de praia com anfitrião: ele resolve cadeiras, guarda-sol, comida e bebidas pelo preço real."
+          }
+        ]
+      }
     }
   },
   "stepper": {
@@ -808,7 +951,89 @@ export default {
           "Arcos da Lapa (Aqueduto da Carioca, 1750)",
           "Escadaria Selarón entre a Lapa e Santa Teresa"
         ]
+      },
+      "flamengo": {
+        "place": "Praia do Flamengo",
+        "text": "Uma praia tranquila ao longo do parque do Aterro do Flamengo, projetado por Burle Marx, com corredores nas pistas e o Pão de Açúcar do outro lado da baía.",
+        "captions": []
+      },
+      "botafogo": {
+        "place": "Enseada de Botafogo",
+        "text": "A vista de cartão-postal: veleiros ancorados na enseada, com o Pão de Açúcar ao fundo.",
+        "captions": []
+      },
+      "urca": {
+        "place": "Praia Vermelha, Urca",
+        "text": "Uma pequena enseada sob o Pão de Açúcar, com o bondinho subindo lá em cima, onde os amigos se encontram para uma cerveja no pôr do sol na Mureta.",
+        "captions": []
+      },
+      "leme": {
+        "place": "Praia do Leme",
+        "text": "O canto tranquilo e antigo de Copacabana, onde pescadores ainda puxam seus barcos junto à pedra.",
+        "captions": []
+      },
+      "diabo": {
+        "place": "Praia do Diabo",
+        "text": "Uma pequena praia de surf escondida entre Copacabana e o Arpoador, com ondas fortes nas pedras.",
+        "captions": []
+      },
+      "amoedo": {
+        "place": "Farme de Amoedo, Posto 8 de Ipanema",
+        "text": "A praia LGBTQ+ do Rio, marcada pelas bandeiras arco-íris: social, acolhedora e orgulhosa.",
+        "captions": []
+      },
+      "leblon": {
+        "place": "Praia do Leblon",
+        "text": "A praia mais sofisticada do Rio, que termina nos dois picos do Dois Irmãos.",
+        "captions": []
+      },
+      "saoconrado": {
+        "place": "Praia de São Conrado",
+        "text": "As asas-deltas decolam da Pedra Bonita e pousam na areia de São Conrado, com suas asas coloridas cruzando o céu.",
+        "captions": []
       }
     }
+  },
+  "beachesWizard": {
+    "steps": {
+      "beach": "Praia",
+      "piece": "Peça",
+      "accessories": "Acessórios"
+    },
+    "beachStep": {
+      "title": "Qual é a sua praia?",
+      "lede": "Cada praia é uma estampa, inspirada na sua personalidade. Escolha uma para continuar.",
+      "radiogroupAria": "Escolha a estampa da sua praia"
+    },
+    "pieceStep": {
+      "title": "Escolha sua peça",
+      "lede": "Só moda praia, feita sob medida na estampa da sua praia.",
+      "arrival": "Sua praia: {beach}. Agora escolha sua peça.",
+      "radiogroupAria": "Escolha sua peça de moda praia"
+    },
+    "accessoriesStep": {
+      "title": "Toques finais",
+      "lede": "Escolha acessórios e tamanho e, se quiser, adicione um dia de praia com anfitrião."
+    },
+    "addon": {
+      "title": "Adicionar um dia de praia com anfitrião em {beach}",
+      "titleNoBeach": "Adicionar um dia de praia com anfitrião na sua praia",
+      "text": "Seu anfitrião local monta cadeiras e guarda-sol e compra comida e bebidas pelo preço real.",
+      "perPerson": "{price} / pessoa"
+    },
+    "total": {
+      "label": "Total",
+      "piece": "Peça",
+      "beachDay": "Dia de praia com anfitrião",
+      "choosePiece": "Escolha uma peça para ver o total",
+      "request": "Pedir este design",
+      "concept": "Prévia conceitual — os pedidos ainda não são enviados.",
+      "requestedTitle": "Obrigado — esta é uma prévia conceitual",
+      "requestedBody": "Os pedidos ainda não são enviados. Suas escolhas ficam aqui para você continuar explorando.",
+      "edit": "Editar meu design"
+    },
+    "back": "Voltar",
+    "continue": "Continuar",
+    "changeBeach": "Trocar de praia"
   }
 }

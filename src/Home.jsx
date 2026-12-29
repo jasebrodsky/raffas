@@ -7,6 +7,7 @@ import InspirationModal from './InspirationModal'
 import Moments from './Moments'
 import MomentsClassic from './MomentsClassic'
 import { useVersion } from './version'
+import BeachesHome from './BeachesHome'
 import DesignerVisit from './DesignerVisit'
 
 export default function Home() {
@@ -20,7 +21,8 @@ export default function Home() {
     setInspirationId(id)
   }, [])
   const closeInspiration = useCallback(() => setInspirationId(null), [])
-  const h = t.home
+  const isC = version === 'c'
+  const h = isC ? { ...t.home, hero: { ...t.home.hero, ...t.home.beaches.hero }, marquee: t.home.beaches.marquee, howItWorks: { ...t.home.howItWorks, ...t.home.beaches.howItWorks } } : t.home
 
   useEffect(() => {
     document.title = t.meta.homeTitle
@@ -61,7 +63,7 @@ export default function Home() {
             <p className="hero-lede">{h.hero.lede}</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#momentos">
-                {h.hero.ctaMoments}
+                {isC ? h.hero.ctaBeaches : h.hero.ctaMoments}
               </a>
               <a className="btn btn-outline" href="#/design">
                 {h.hero.ctaDesign}
@@ -84,7 +86,9 @@ export default function Home() {
       </div>
 
       {/* The three Rio moments */}
-      {version === 'b' ? (
+      {isC ? (
+        <BeachesHome />
+      ) : version === 'b' ? (
         <Moments />
       ) : (
         <MomentsClassic onOpenInspiration={openInspiration} />

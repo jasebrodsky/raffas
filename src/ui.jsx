@@ -210,7 +210,7 @@ function VersionSwitch({ mobile = false }) {
     <div className={`version-switch${mobile ? ' is-mobile' : ''}`} role="group" aria-label={v.aria}>
       {mobile && <span className="version-switch-label">{v.label}</span>}
       <div className="version-switch-options">
-        {['a', 'b'].map((id) => (
+        {['a', 'b', 'c'].map((id) => (
           <button
             key={id}
             type="button"
@@ -233,6 +233,7 @@ function VersionSwitch({ mobile = false }) {
 
 export function Layout({ children, page = 'home' }) {
   const { t } = useI18n()
+  const version = useVersion()
   const [navSolid, setNavSolid] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -280,7 +281,7 @@ export function Layout({ children, page = 'home' }) {
           <nav className="nav-desktop" aria-label={t.header.primaryNavAria}>
             {navLinks.map((link) => (
               <a key={link.key} href={sectionHref(link.href)}>
-                {t.header.nav[link.key]}
+                {link.key === 'moments' && version === 'c' ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
             <VersionSwitch />
@@ -309,7 +310,7 @@ export function Layout({ children, page = 'home' }) {
           <nav className="nav-mobile" aria-label={t.header.primaryNavAria}>
             {navLinks.map((link) => (
               <a key={link.key} href={sectionHref(link.href)} onClick={closeMenu}>
-                {t.header.nav[link.key]}
+                {link.key === 'moments' && version === 'c' ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>

@@ -8,7 +8,8 @@ export default {
       "label": "Version",
       "a": "A · Moments",
       "b": "B · Atelier",
-      "aria": "Comparer les versions"
+      "aria": "Comparer les versions",
+      "c": "C · Plages"
     },
     "wordmarkSub": "La vie de plage à Rio · version locale",
     "wordmarkAria": "Raffa's, retour en haut",
@@ -198,6 +199,46 @@ export default {
           "subtitle": "Mosaïque de Lapa",
           "story": "Les arches coloniales de l’aqueduc et les carreaux artisanaux de l’Escadaria Selarón.",
           "inspiration": "Inspiré par les Arcos da Lapa de 1750 et l’Escadaria Selarón"
+        },
+        "flamengo": {
+          "subtitle": "Jardins de l’Aterro",
+          "story": "Formes botaniques libres des jardins de l’Aterro de Burle Marx, verts de parc sur crème.",
+          "inspiration": "Inspiré par Praia do Flamengo, la plage-parc de l’Aterro"
+        },
+        "botafogo": {
+          "subtitle": "Voiliers et Pain de Sucre",
+          "story": "Une répétition nette de coques et de voiles en bleu marine, blanc et sable.",
+          "inspiration": "Inspiré par les voiliers de l’anse de Botafogo face au Pain de Sucre"
+        },
+        "urca": {
+          "subtitle": "Téléphérique et crique rouge",
+          "story": "Les câbles du téléphérique et la silhouette du Pain de Sucre en sable rouge et rouille.",
+          "inspiration": "Inspiré par Praia Vermelha, la petite crique sous le Pain de Sucre"
+        },
+        "leme": {
+          "subtitle": "Filets de pêcheurs",
+          "story": "Poissons dessinés à la main, filets et Pedra do Leme en bleus doux et terracotta fané.",
+          "inspiration": "Inspiré par les pêcheurs de Leme et la Pedra do Leme"
+        },
+        "diabo": {
+          "subtitle": "Vagues de surf",
+          "story": "Des vagues brutes à l’encre, en charbon et blanc d’écume.",
+          "inspiration": "Inspiré par le surf à Praia do Diabo"
+        },
+        "amoedo": {
+          "subtitle": "Parasols arc-en-ciel",
+          "story": "Une joyeuse abstraction arc-en-ciel de formes de parasols et de drapeaux.",
+          "inspiration": "Inspiré par Farme de Amoedo, la plage LGBTQ+ de Rio à Ipanema Posto 8"
+        },
+        "leblon": {
+          "subtitle": "Géométrie du Dois Irmãos",
+          "story": "Une géométrie minimale des monts Dois Irmãos en sable, olive et or.",
+          "inspiration": "Inspiré par le Morro Dois Irmãos au bout de la plage de Leblon"
+        },
+        "saoconrado": {
+          "subtitle": "Ailes de deltaplane",
+          "story": "Des ailes de deltaplane éparpillées aux couleurs vives de voile sur bleu ciel.",
+          "inspiration": "Inspiré par les deltaplanes qui atterrissent à São Conrado depuis la Pedra Bonita"
         }
       }
     },
@@ -462,6 +503,108 @@ export default {
       ],
       "fittingPhotoAlt": "Mains tenant des échantillons de tissu, un mètre ruban et des ciseaux lors d’un essayage à Rio.",
       "fittingPhotoCaption": "Raffa apporte tissus et mètre ruban à votre hôtel, Airbnb ou café à Rio."
+    },
+    "beaches": {
+      "hero": {
+        "eyebrow": "Raffa’s · Mode de plage de Rio · Zona Sul",
+        "titleLine1": "Chaque plage de Rio a sa personnalité.",
+        "titleLine2": "Portez la vôtre.",
+        "lede": "Onze plages, de Flamengo à São Conrado, chacune avec son imprimé. Choisissez votre plage, puis votre tenue de plage, faite sur mesure par Raffa.",
+        "ctaBeaches": "Choisissez votre plage",
+        "ctaDesign": "Créez la vôtre"
+      },
+      "marquee": [
+        "Chaque plage de Rio, son imprimé",
+        "Mode de plage sur mesure · Feito no Rio"
+      ],
+      "nav": "Plages",
+      "choose": {
+        "eyebrow": "Le long de la côte · Flamengo → São Conrado",
+        "titleLine1": "Choisissez votre plage.",
+        "titleLine2": "Chacune est un imprimé.",
+        "lede": "Touchez une plage pour commencer votre pièce dans son imprimé.",
+        "cardCta": "Porter cette plage →",
+        "inspiration": "Inspiré par {beach}",
+        "coastStart": "Flamengo",
+        "coastEnd": "São Conrado"
+      },
+      "items": {
+        "flamengo": {
+          "vibe": "Plage-parc dans les jardins de l’Aterro de Burle Marx, joggeurs et vue sur le Pain de Sucre."
+        },
+        "botafogo": {
+          "vibe": "Des voiliers de carte postale ancrés face au Pain de Sucre."
+        },
+        "urca": {
+          "vibe": "Une petite crique sous le Pain de Sucre, bières au coucher du soleil sur la Mureta."
+        },
+        "leme": {
+          "vibe": "Le bout tranquille du vieux Rio, des pêcheurs sur le rocher."
+        },
+        "copacabana": {
+          "vibe": "Iconique, animée et festive, sur la promenade aux vagues."
+        },
+        "diabo": {
+          "vibe": "Une plage de surf cachée entre Copacabana et Arpoador."
+        },
+        "arpoador": {
+          "vibe": "Le rocher du coucher du soleil où tout le monde applaudit."
+        },
+        "ipanema": {
+          "vibe": "Cool, créative et décontractée, sur fond de bossa nova."
+        },
+        "amoedo": {
+          "vibe": "La plage LGBTQ+ de Rio : sociale, joyeuse et fière."
+        },
+        "leblon": {
+          "vibe": "Chic et haut de gamme, avec le Dois Irmãos au bout."
+        },
+        "saoconrado": {
+          "vibe": "Des deltaplanes venus de la Pedra Bonita qui atterrissent sur le sable."
+        }
+      },
+      "pieces": {
+        "eyebrow": "La mode de plage",
+        "titleLine1": "Quatre pièces,",
+        "titleLine2": "n’importe quel imprimé de plage.",
+        "lede": "Faites sur mesure, avec l’essayage de Raffa inclus.",
+        "cta": "Créer cette pièce →"
+      },
+      "addon": {
+        "eyebrow": "Option",
+        "title": "Une journée de plage avec hôte sur votre plage",
+        "text": "Un hôte local installe vos chaises et le parasol et achète nourriture et boissons au vrai prix, pour que vous n’ayez qu’à vous détendre.",
+        "price": "{price} / personne",
+        "cta": "Ajoutez-la en créant votre pièce →",
+        "details": "Ce qui est inclus",
+        "included": [
+          "Chaises et parasol installés sur votre plage",
+          "Nourriture et boissons achetées par votre hôte au vrai prix",
+          "Les meilleurs coins et les habitudes de la plage, montrés par un Carioca"
+        ]
+      },
+      "howItWorks": {
+        "titleLine2": "au sable et à la mer.",
+        "lede": "Pas de boutique à chercher, pas de pièges à touristes. Choisissez votre plage, créez votre tenue de plage en ligne et Raffa vient à vous à Rio.",
+        "steps": [
+          {
+            "title": "Choisissez votre plage",
+            "text": "Choisissez l’une des 11 plages de la Zona Sul, chacune avec son imprimé inspiré de sa personnalité."
+          },
+          {
+            "title": "Créez votre tenue de plage en ligne",
+            "text": "Choisissez Biquíni, Sunga, Shorts de banho ou Canga dans l’imprimé de votre plage, avec finitions et taille."
+          },
+          {
+            "title": "Raffa l’ajuste où vous séjournez",
+            "text": "Raffa apporte tissus et mètre ruban à votre hôtel, Airbnb ou café à Rio, puis finalise votre pièce."
+          },
+          {
+            "title": "Vivez-la sur votre plage",
+            "text": "Portez votre pièce sur la plage qui l’a inspirée. Ajoutez si vous le souhaitez une journée de plage avec hôte : il gère chaises, parasol, plats et verres aux vrais prix."
+          }
+        ]
+      }
     }
   },
   "stepper": {
@@ -808,7 +951,89 @@ export default {
           "Arcos da Lapa (Aqueduc da Carioca, 1750)",
           "Escadaria Selarón entre Lapa et Santa Teresa"
         ]
+      },
+      "flamengo": {
+        "place": "Praia do Flamengo",
+        "text": "Une plage calme le long du parc de l’Aterro do Flamengo, dessiné par Burle Marx, avec des joggeurs sur les allées et le Pain de Sucre de l’autre côté de la baie.",
+        "captions": []
+      },
+      "botafogo": {
+        "place": "Enseada de Botafogo",
+        "text": "La vue de carte postale : des voiliers ancrés dans l’anse, avec le Pain de Sucre derrière eux.",
+        "captions": []
+      },
+      "urca": {
+        "place": "Praia Vermelha, Urca",
+        "text": "Une petite crique sous le Pain de Sucre, où le téléphérique monte au-dessus, et où les amis se retrouvent pour une bière au coucher du soleil sur la Mureta.",
+        "captions": []
+      },
+      "leme": {
+        "place": "Praia do Leme",
+        "text": "Le bout tranquille et ancien de Copacabana, où les pêcheurs remontent encore leurs barques près du rocher.",
+        "captions": []
+      },
+      "diabo": {
+        "place": "Praia do Diabo",
+        "text": "Une petite plage de surf cachée entre Copacabana et Arpoador, avec de fortes vagues sur les rochers.",
+        "captions": []
+      },
+      "amoedo": {
+        "place": "Farme de Amoedo, Ipanema Posto 8",
+        "text": "La plage LGBTQ+ de Rio, marquée par les drapeaux arc-en-ciel : sociale, accueillante et fière.",
+        "captions": []
+      },
+      "leblon": {
+        "place": "Praia do Leblon",
+        "text": "La plage la plus chic de Rio, qui se termine aux deux pics du Dois Irmãos.",
+        "captions": []
+      },
+      "saoconrado": {
+        "place": "Praia de São Conrado",
+        "text": "Les deltaplanes décollent de la Pedra Bonita et atterrissent sur le sable de São Conrado, leurs ailes colorées traversant le ciel.",
+        "captions": []
       }
     }
+  },
+  "beachesWizard": {
+    "steps": {
+      "beach": "Plage",
+      "piece": "Pièce",
+      "accessories": "Accessoires"
+    },
+    "beachStep": {
+      "title": "Quelle est votre plage ?",
+      "lede": "Chaque plage est un imprimé, inspiré de sa personnalité. Choisissez-en une pour continuer.",
+      "radiogroupAria": "Choisissez l’imprimé de votre plage"
+    },
+    "pieceStep": {
+      "title": "Choisissez votre pièce",
+      "lede": "Uniquement de la mode de plage, sur mesure dans l’imprimé de votre plage.",
+      "arrival": "Votre plage : {beach}. Choisissez maintenant votre pièce.",
+      "radiogroupAria": "Choisissez votre pièce de plage"
+    },
+    "accessoriesStep": {
+      "title": "Touches finales",
+      "lede": "Choisissez accessoires et taille, puis ajoutez une journée de plage avec hôte si vous le souhaitez."
+    },
+    "addon": {
+      "title": "Ajouter une journée de plage avec hôte à {beach}",
+      "titleNoBeach": "Ajouter une journée de plage avec hôte sur votre plage",
+      "text": "Votre hôte local installe chaises et parasol et achète nourriture et boissons au vrai prix.",
+      "perPerson": "{price} / personne"
+    },
+    "total": {
+      "label": "Total",
+      "piece": "Pièce",
+      "beachDay": "Journée de plage avec hôte",
+      "choosePiece": "Choisissez une pièce pour voir votre total",
+      "request": "Demander ce modèle",
+      "concept": "Aperçu conceptuel — les demandes ne sont pas encore envoyées.",
+      "requestedTitle": "Merci — ceci est un aperçu conceptuel",
+      "requestedBody": "Les demandes ne sont pas encore envoyées. Vos choix restent ici pour continuer à explorer.",
+      "edit": "Modifier mon modèle"
+    },
+    "back": "Retour",
+    "continue": "Continuer",
+    "changeBeach": "Changer de plage"
   }
 }

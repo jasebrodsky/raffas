@@ -1,3 +1,4 @@
+import { beachPrints } from './content'
 import {
   accessoryGroups,
   embroideryThreads,
@@ -55,7 +56,7 @@ export function sizeSummary(d, t) {
 
 // Compute immersive page mood wash from the selected Rio pattern.
 export function computeMood({ print }) {
-  const pr = find(prints, print) || prints[0]
+  const pr = find(prints, print) || find(beachPrints, print) || prints[0]
   const base = pr.mood
 
   return {

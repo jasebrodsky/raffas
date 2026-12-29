@@ -1,0 +1,142 @@
+import { useState } from 'react'
+import { Photo, Reveal } from './ui'
+import RioIcon from './RioIcons'
+import { beaches, products, moments } from './content'
+import { formatPrice } from './pricing'
+import { useI18n, format } from './i18n'
+import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
+import './beaches.css'
+
+const BEACH_PIECES = ['bikini', 'sunga', 'shorts', 'canga']
+const beachDay = moments.find((m) => m.id === 'beach')
+const BEACH_DAY_BRL = beachDay ? beachDay.experiencePerPersonBrl : 520
+
+const beachDesignHref = (printId, piece) =>
+  '#/design?print=' + printId + (piece ? '&piece=' + piece : '')
+
+// Version C · Beaches — home sections: "Choose your beach" (11 print cards in coastal
+// order), the four beachwear pieces, and the optional hosted beach-day add-on.
+export default function BeachesHome() {
+  const { t, lang } = useI18n()
+  const b = t.home.beaches
+  const [inspirationId, setInspirationId] = useState(null)
+  const price = (v) => formatPrice(v, lang)
+  const pieceList = BEACH_PIECES.map((id) => products.find((p) => p.id === id)).filter(Boolean)
+
+  return (
+    <>
+      <section className="beaches" id="momentos" aria-labelledby="beaches-title">
+        <div className="beaches-header">
+          <Reveal as="p" className="eyebrow">
+            <RioIcon name="calcadao" className="rio-icon-eyebrow" />
+            {b.choose.eyebrow}
+          </Reveal>
+          <Reveal as="h2" className="headline-pair" delay={60} id="beaches-title">
+            {b.choose.titleLine1}
+            <em>{b.choose.titleLine2}</em>
+          </Reveal>
+          <Reveal as="p" className="beaches-lede" delay={110}>
+            {b.choose.lede}
+          </Reveal>
+        </div>
+
+        <div className="beach-coast" aria-hidden="true">
+          <span>{b.choose.coastStart}</span>
+          <span className="beach-coast-line" />
+          <span>{b.choose.coastEnd}</span>
+        </div>
+
+        <ol className="beach-grid">
+          {beaches.map((beach, idx) => {
+            const item = b.items[beach.id]
+            const meta = t.home.prints.printMeta[beach.printId]
+            return (
+              <Reveal as="li" className="beach-card" delay={(idx % 4) * 60} key={beach.id}>
+                <div className="beach-card-art">
+                  <a href={beachDesignHref(beach.printId)} className="beach-card-swatch" aria-label={beach.name + ' — ' + b.choose.cardCta}>
+                    <img src={beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
+                  </a>
+                  <InspirationCorner printId={beach.printId} onOpen={setInspirationId} />
+                  <span className="beach-card-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="beach-card-body">
+                  <h3 className="beach-card-name" lang="pt-BR">{beach.name}</h3>
+                  <p className="beach-card-vibe">{item.vibe}</p>
+                  <div className="beach-card-foot">
+                    <InspirationButton printId={beach.printId} onOpen={setInspirationId} />
+                    <a className="beach-card-cta" href={beachDesignHref(beach.printId)}>{b.choose.cardCta}</a>
+                  </div>
+                </div>
+              </Reveal>
+            )
+          })}
+        </ol>
+      </section>
+
+      <section className="beach-pieces" id="pecas" aria-labelledby="beach-pieces-title">
+        <div className="beaches-header beaches-header-center">
+          <Reveal as="p" className="eyebrow">{b.pieces.eyebrow}</Reveal>
+          <Reveal as="h2" className="headline-pair" delay={60} id="beach-pieces-title">
+            {b.pieces.titleLine1}
+            <em>{b.pieces.titleLine2}</em>
+          </Reveal>
+          <Reveal as="p" className="beaches-lede" delay={110}>{b.pieces.lede}</Reveal>
+        </div>
+        <ul className="beach-piece-grid">
+          {pieceList.map((p, idx) => {
+            const copy = t.stepper.pieceStep.pieces[p.id] || {}
+            const img = p.homeImages && p.homeImages[0]
+            return (
+              <Reveal as="li" className="beach-piece-card" delay={idx * 60} key={p.id}>
+                <a href={'#/design?piece=' + p.id} className="beach-piece-link">
+                  <div className="beach-piece-media">
+                    {img ? (
+                      <img src={img.image.replace('/raffas/', './')} alt={img.alt} loading="lazy" />
+                    ) : (
+                      <img src={p.designerImage} alt={p.name} loading="lazy" />
+                    )}
+                  </div>
+                  <div className="beach-piece-body">
+                    <h3 lang="pt-BR">{p.name}</h3>
+                    <p>{copy.cutNote || copy.text}</p>
+                    <p className="beach-piece-foot">
+                      <strong>{price(p.priceBrl)}</strong>
+                      <span>{b.pieces.cta}</span>
+                    </p>
+                  </div>
+                </a>
+              </Reveal>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="beach-addon" id="dia-de-praia" aria-labelledby="beach-addon-title">
+        <Reveal className="beach-addon-inner">
+          <div className="beach-addon-media">
+            <Photo name="beach-day-chairs" alt={b.addon.title} sizes="(min-width: 900px) 32vw, 100vw" widths={[800, 1400]} />
+          </div>
+          <div className="beach-addon-copy">
+            <p className="eyebrow">{b.addon.eyebrow}</p>
+            <h2 id="beach-addon-title">{b.addon.title}</h2>
+            <p>{b.addon.text}</p>
+            <details className="beach-addon-details">
+              <summary>{b.addon.details}</summary>
+              <ul>
+                {b.addon.included.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </details>
+            <p className="beach-addon-foot">
+              <strong>{format(b.addon.price, { price: price(BEACH_DAY_BRL) })}</strong>
+              <a className="btn btn-outline" href="#/design">{b.addon.cta}</a>
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      <InspirationModal printId={inspirationId} onClose={() => setInspirationId(null)} />
+    </>
+  )
+}
