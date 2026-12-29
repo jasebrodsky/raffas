@@ -30,6 +30,31 @@ const STORAGE_KEY = 'raffas.design.v4'
 
 const STEP_IDS = ['vibe', 'piece', 'pattern', 'accessories']
 const HAS_LIVE_PREVIEW = new Set(['bikini', 'sunga', 'shorts', 'canga'])
+
+// Rio moments decide the piece FORM: swimwear (+ canga) for the beach day, a dress or shirt
+// for the Samba and Lapa nights. Any Rio print can still go on any piece.
+const MOMENT_IDS = ['beach', 'samba', 'lapa']
+const MOMENT_PIECES = {
+  beach: ['bikini', 'sunga', 'shorts', 'canga'],
+  samba: ['dress', 'shirt'],
+  lapa: ['dress', 'shirt'],
+}
+// Generic entry (no moment in the link): the chosen Rio vibe suggests a moment.
+// Prints without a home moment (Floresta, Tucano, Caipirinha) suggest nothing.
+const VIBE_MOMENT = {
+  calcadao: 'beach',
+  praia: 'beach',
+  arpoador: 'beach',
+  samba: 'samba',
+  lapa: 'lapa',
+}
+const isNightMoment = (m) => m === 'samba' || m === 'lapa'
+const momentAllows = (moment, pieceId) => !!moment && (MOMENT_PIECES[moment] || []).includes(pieceId)
+const momentForPiece = (pieceId, print) => {
+  if (!pieceId) return null
+  if (MOMENT_PIECES.beach.includes(pieceId)) return 'beach'
+  return print === 'lapa' ? 'lapa' : 'samba'
+}
 const PIECE_INDEX = STEP_IDS.indexOf('piece')
 // Bumped when the Rio vibe step was added in front, so older saved step numbers shift by one.
 const FLOW_VERSION = 4
@@ -47,6 +72,12 @@ const empty = () => ({
   step: 0,
   flowVersion: FLOW_VERSION,
   vibeChosen: false,
+  // Rio moment that sets the piece form: 'beach' | 'samba' | 'lapa' | null (not chosen yet).
+  moment: null,
+  // True when the user picked the moment on the piece step (keeps it when the vibe changes).
+  momentManual: false,
+  // True when the wizard was opened from a moment card; the moment is then fixed.
+  momentLocked: false,
   piece: null,
   print: 'calcadao',
   // True only after the user picks a pattern (or arrives from a print link).
@@ -68,7 +99,7 @@ const empty = () => ({
 //   #/design?step=vibe           -> the Rio vibe step
 //   #/design (no query)          -> the Rio vibe step, the new first step
 export function readUrlIntent(hash = typeof window !== 'undefined' ? window.location.hash : '') {
-  const intent = { piece: null, print: null, step: null }
+  const intent = { piece: null, print: null, step: null, moment: null }
   try {
     const qIndex = (hash || '').indexOf('?')
     if (qIndex === -1) return intent
@@ -76,6 +107,8 @@ export function readUrlIntent(hash = typeof window !== 'undefined' ? window.loca
     const piece = params.get('piece')
     const print = params.get('print')
     const step = params.get('step')
+    const moment = params.get('moment')
+    if (moment && MOMENT_IDS.includes(moment)) intent.moment = moment
     if (piece && pieces.some((x) => x.id === piece)) intent.piece = piece
     if (print && prints.some((x) => x.id === print)) intent.print = print
     if (step && STEP_IDS.includes(step)) intent.step = step
@@ -125,6 +158,38 @@ function loadDraft() {
     draft.print = intent.print
     draft.printChosen = true
   }
+  // Moment: an explicit ?moment= fixes it. Otherwise a linked piece implies its form
+  // (swimwear -> beach, dress/shirt -> Samba or Lapa by print). Otherwise keep the saved
+  // moment, or suggest one from the saved vibe.
+  draft.momentManual = saved?.momentManual === true
+  if (intent.moment) {
+    draft.moment = intent.moment
+    draft.momentLocked = true
+    draft.momentManual = false
+  } else {
+    draft.momentLocked = false
+    const savedMoment = MOMENT_IDS.includes(draft.moment) ? draft.moment : null
+    if (intent.piece) {
+      draft.moment = momentForPiece(intent.piece, intent.print || draft.print)
+      draft.momentManual = false
+    } else if (intent.print) {
+      // A print link suggests the moment of that print's scene.
+      draft.moment = VIBE_MOMENT[intent.print] || savedMoment
+      draft.momentManual = false
+    } else if (savedMoment) {
+      draft.moment = savedMoment
+    } else {
+      draft.moment = draft.vibeChosen ? VIBE_MOMENT[draft.print] || null : null
+      draft.momentManual = false
+    }
+  }
+  // Drop a piece that doesn't belong to the moment's form.
+  if (draft.piece && draft.moment && !momentAllows(draft.moment, draft.piece)) {
+    draft.piece = null
+    draft.details = defaultAccessories(isNightMoment(draft.moment) ? 'dress' : 'bikini')
+  }
+  if (draft.piece && !draft.moment) draft.moment = momentForPiece(draft.piece, draft.print)
+
   // A vibe is chosen once the user taps a scene, or when a print is already chosen
   // (a print link, or a draft saved before the vibe step existed).
   draft.vibeChosen = draft.printChosen || (saved?.vibeChosen === true && prints.some((x) => x.id === draft.print))
@@ -296,13 +361,19 @@ export default function Stepper() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, d.vibeChosen])
   const piece = d.piece
-  const previewPiece = piece || 'bikini'
+  const moment = MOMENT_IDS.includes(d.moment) ? d.moment : null
+  const nightPiece = isNightMoment(moment)
+  const visiblePieces = moment ? pieces.filter((p) => momentAllows(moment, p.id)) : []
+  const previewPiece = piece || (nightPiece ? 'dress' : 'bikini')
   const isCanga = previewPiece === 'canga'
   const mood = useMemo(() => computeMood({ print: d.print }), [d.print])
 
   const problem = useMemo(() => {
     if (step === 'vibe' && !d.vibeChosen) {
       return s.errors.chooseVibe
+    }
+    if (step === 'piece' && !d.moment) {
+      return s.errors.chooseMoment
     }
     if (step === 'piece' && !piece) {
       return s.errors.choosePiece
@@ -312,6 +383,19 @@ export default function Stepper() {
     }
     return ''
   }, [step, piece, d.print, d.vibeChosen, s.errors])
+
+  const chooseMoment = (id) => {
+    set((prev) => {
+      const keepPiece = prev.piece && momentAllows(id, prev.piece)
+      return {
+        moment: id,
+        momentManual: true,
+        piece: keepPiece ? prev.piece : null,
+        details: keepPiece ? prev.details : defaultAccessories(isNightMoment(id) ? 'dress' : 'bikini'),
+        requested: false,
+      }
+    })
+  }
 
   const choosePiece = (id) => {
     set((prev) => {
@@ -327,7 +411,19 @@ export default function Stepper() {
 
   // Choosing a Rio vibe sets the matching print. The print stays changeable on the pattern step.
   const chooseVibe = (id) => {
-    set({ print: id, printChosen: true, vibeChosen: true, requested: false })
+    set((prev) => {
+      const patch = { print: id, printChosen: true, vibeChosen: true, requested: false }
+      // Generic entry: the vibe suggests the moment unless the user picked one themselves.
+      if (!prev.momentLocked && !prev.momentManual) {
+        const suggested = VIBE_MOMENT[id] || null
+        patch.moment = suggested
+        if (prev.piece && !momentAllows(suggested, prev.piece)) {
+          patch.piece = null
+          patch.details = defaultAccessories(isNightMoment(suggested) ? 'dress' : 'bikini')
+        }
+      }
+      return patch
+    })
   }
 
   const chooseAccessory = (groupKey, optId) => {
@@ -558,7 +654,7 @@ export default function Stepper() {
                       </span>
                     </p>
                   )}
-                  {(d.print === 'samba' || d.print === 'lapa') && s.pieceStep.nightTailoredNote && (
+                  {nightPiece && s.pieceStep.nightTailoredNote && (
                     <p className="moment-tailored-note" role="status">
                       {format(s.pieceStep.nightTailoredNote, {
                         print: (find(prints, d.print) || prints[0]).pt,
@@ -567,8 +663,46 @@ export default function Stepper() {
                   )}
                 </header>
 
+                {/* Moment sets the piece form. Fixed when arriving from a moment card;
+                    otherwise the user picks (or switches) it here, suggested by their Rio vibe. */}
+                <div className={`moment-picker${d.momentLocked ? ' is-locked' : ''}`}>
+                  <div className="moment-picker-head">
+                    <span className="moment-picker-label" id="moment-picker-label">
+                      {d.momentLocked ? s.pieceStep.momentLockedLabel : s.pieceStep.momentPickLabel}
+                    </span>
+                    {!d.momentLocked && (
+                      <span className="moment-picker-hint">
+                        {moment ? s.pieceStep.momentPickHint : s.pieceStep.momentPickNone}
+                      </span>
+                    )}
+                  </div>
+                  {d.momentLocked ? (
+                    <p className="moment-picker-fixed">
+                      <strong>{s.pieceStep.momentNames[moment]}</strong>
+                      <span>{nightPiece ? s.pieceStep.momentFormNight : s.pieceStep.momentFormBeach}</span>
+                    </p>
+                  ) : (
+                    <div className="moment-picker-options" role="radiogroup" aria-labelledby="moment-picker-label">
+                      {MOMENT_IDS.map((id) => (
+                        <button
+                          key={id}
+                          type="button"
+                          role="radio"
+                          aria-checked={moment === id}
+                          className={`moment-pill${moment === id ? ' is-selected' : ''}`}
+                          onClick={() => chooseMoment(id)}
+                        >
+                          <strong>{s.pieceStep.momentNames[id]}</strong>
+                          <span>{isNightMoment(id) ? s.pieceStep.momentFormNight : s.pieceStep.momentFormBeach}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {moment && (
                 <div className="piece-grid" role="radiogroup" aria-label={s.pieceStep.radiogroupAria}>
-                  {pieces.map((p) => {
+                  {visiblePieces.map((p) => {
                     const selected = piece === p.id
                     const copy = s.pieceStep.pieces[p.id]
                     return (
@@ -619,6 +753,7 @@ export default function Stepper() {
                     )
                   })}
                 </div>
+                )}
               </section>
             )}
 
@@ -714,7 +849,11 @@ export default function Stepper() {
                   <h1 ref={headingRef} tabIndex={-1}>
                     {s.accessoriesStep.title}
                   </h1>
-                  <p className="step-lede">{s.accessoriesStep.lede}</p>
+                  <p className="step-lede">
+                    {nightPiece && s.accessoriesStep.ledeTailored
+                      ? s.accessoriesStep.ledeTailored
+                      : s.accessoriesStep.lede}
+                  </p>
                 </header>
 
                 {d.requested ? (

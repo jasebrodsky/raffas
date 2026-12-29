@@ -2263,3 +2263,108 @@
 body:has(.stepper:not(:has(.vibe-step))) .site-footer {
   padding-bottom: 6.5rem;
 }
+
+/* ---------- Moment picker on the piece step (sets the piece form) ---------- */
+.moment-picker {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem 1.1rem;
+  border-radius: 1.1rem;
+  background: rgba(255, 252, 246, 0.78);
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.moment-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.moment-picker-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.moment-picker-hint {
+  font-size: 0.82rem;
+  color: rgba(48, 35, 31, 0.7);
+}
+
+.moment-picker-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.moment-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid rgba(48, 35, 31, 0.16);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--espresso);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.moment-pill:hover {
+  border-color: rgba(48, 35, 31, 0.4);
+}
+
+.moment-pill.is-selected {
+  border-color: var(--espresso);
+  box-shadow: 0 0 0 1.5px var(--espresso);
+  background: #fff;
+}
+
+.moment-pill strong,
+.moment-picker-fixed strong {
+  font-size: 0.95rem;
+}
+
+.moment-pill span,
+.moment-picker-fixed span {
+  font-size: 0.78rem;
+  color: rgba(48, 35, 31, 0.68);
+}
+
+.moment-picker-fixed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .moment-picker-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile preview card: the dress/shirt tailored preview is one grid item in the
+   5.2rem thumbnail column, so keep it to the photo and let the chips carry the print. */
+@media (max-width: 899px) {
+  .stepper-preview .tailored-preview {
+    width: 5.2rem;
+    gap: 0;
+  }
+
+  .stepper-preview .tailored-preview-photo {
+    aspect-ratio: 3 / 4;
+    border-radius: 0.75rem;
+  }
+
+  .stepper-preview .tailored-preview-swatch {
+    display: none;
+  }
+}

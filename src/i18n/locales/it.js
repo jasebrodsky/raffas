@@ -429,6 +429,7 @@ export default {
       "chooseVibe": "Scegli una vibe di Rio per continuare.",
       "choosePiece": "Scegli un capo per continuare.",
       "choosePattern": "Scegli una stampa di Rio per continuare.",
+      "chooseMoment": "Scegli il tuo momento a Rio per continuare.",
       "chooseSize": "Scegli una taglia standard per completare l’anteprima."
     },
     "vibeStep": {
@@ -486,6 +487,17 @@ export default {
         }
       },
       "nightTailoredNote": "Partiamo da {print} — puoi cambiare con qualsiasi stampa di Rio al passo successivo. Abito e camicia sono confezionati su misura alla prova con Raffa (l’anteprima 2D dal vivo è per il beachwear).",
+      "momentLockedLabel": "Il tuo momento",
+      "momentPickLabel": "Per quale momento a Rio è questo capo?",
+      "momentPickHint": "La tua vibe di Rio suggerisce un momento. Cambialo se vuoi — ogni stampa di Rio può andare su ogni capo.",
+      "momentPickNone": "Scegli un momento per vedere i suoi capi.",
+      "momentFormBeach": "Beachwear · Canga opzionale",
+      "momentFormNight": "Abito o camicia",
+      "momentNames": {
+        "beach": "Giornata in spiaggia",
+        "samba": "Samba alla Pedra do Sal",
+        "lapa": "Serata a Lapa"
+      },
       "tailoredPreviewNote": "Confezionato su misura nella stampa di Rio scelta alla prova con Raffa (l’anteprima 2D dal vivo è per il beachwear)."
     },
     "patternStep": {
@@ -498,6 +510,7 @@ export default {
     "accessoriesStep": {
       "title": "Accessori e rifiniture",
       "lede": "Guarda l’anteprima ingrandita aggiornarsi in tempo reale mentre scegli accessori, ricamo opzionale e taglia standard.",
+      "ledeTailored": "Scegli le finiture, il ricamo opzionale e una taglia standard. Abito e camicia vengono adattati alle tue misure durante la prova con Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Dettagli metallici",
@@ -528,6 +541,16 @@ export default {
           "title": "Rifinitura del bordo",
           "shortTitle": "Bordo",
           "hint": "Lungo entrambi i lati corti della Canga."
+        },
+        "dress_silhouette": {
+          "title": "Taglio",
+          "shortTitle": "Taglio",
+          "hint": "Adattato alle tue misure durante la prova con Raffa."
+        },
+        "shirt_buttons": {
+          "title": "Bottoni",
+          "shortTitle": "Bottoni",
+          "hint": "Dettagli di finitura naturali per le notti di Rio."
         }
       },
       "options": {
@@ -541,7 +564,11 @@ export default {
         "eyelet": "Occhiello drenante classico",
         "fringe": "Frange in cotone",
         "pompoms": "Pompon",
-        "hem": "Orlo pulito"
+        "hem": "Orlo pulito",
+        "midi": "Midi fluido",
+        "slip": "Sottoveste tagliata in sbieco",
+        "motherofpearl": "Madreperla",
+        "coconut": "Cocco naturale"
       }
     },
     "embroidery": {

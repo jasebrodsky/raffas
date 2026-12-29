@@ -429,6 +429,7 @@ export default {
       "chooseVibe": "Wähle einen Rio-Vibe, um fortzufahren.",
       "choosePiece": "Wähle ein Stück, um fortzufahren.",
       "choosePattern": "Wähle ein Rio-Muster, um fortzufahren.",
+      "chooseMoment": "Wähle deinen Rio-Moment, um fortzufahren.",
       "chooseSize": "Wähle eine Standardgröße, um deine Vorschau abzuschließen."
     },
     "vibeStep": {
@@ -486,6 +487,17 @@ export default {
         }
       },
       "nightTailoredNote": "Start mit {print} — im nächsten Schritt kannst du jeden Rio-Print wählen. Kleid und Hemd werden bei Raffas Anprobe nach Maß gefertigt (die 2D-Live-Vorschau gilt für Bademode).",
+      "momentLockedLabel": "Dein Moment",
+      "momentPickLabel": "Für welchen Rio-Moment ist dieses Teil?",
+      "momentPickHint": "Dein Rio-Vibe schlägt einen Moment vor. Wechsle ihn, wenn du magst — jedes Rio-Muster passt auf jedes Teil.",
+      "momentPickNone": "Wähle einen Moment, um seine Teile zu sehen.",
+      "momentFormBeach": "Bademode · Canga optional",
+      "momentFormNight": "Kleid oder Hemd",
+      "momentNames": {
+        "beach": "Strandtag",
+        "samba": "Samba an der Pedra do Sal",
+        "lapa": "Lapa-Nacht"
+      },
       "tailoredPreviewNote": "Bei Raffas Anprobe nach Maß in deinem gewählten Rio-Print gefertigt (die 2D-Live-Vorschau gilt für Bademode)."
     },
     "patternStep": {
@@ -498,6 +510,7 @@ export default {
     "accessoriesStep": {
       "title": "Accessoires & Finish",
       "lede": "Sieh zu, wie sich die Zoom-Vorschau in Echtzeit aktualisiert, während du Accessoires, optionale Stickerei und deine Standardgröße wählst.",
+      "ledeTailored": "Wähle die Details, die optionale Stickerei und eine Standardgröße. Kleid und Hemd werden bei deiner Anprobe mit Raffa auf deine Maße angepasst.",
       "groups": {
         "bikini_hardware": {
           "title": "Metallfinish",
@@ -528,6 +541,16 @@ export default {
           "title": "Kantenabschluss",
           "shortTitle": "Saum",
           "hint": "Entlang beider kurzen Seiten der Canga."
+        },
+        "dress_silhouette": {
+          "title": "Schnitt",
+          "shortTitle": "Schnitt",
+          "hint": "Bei deiner Anprobe mit Raffa auf deine Maße angepasst."
+        },
+        "shirt_buttons": {
+          "title": "Knöpfe",
+          "shortTitle": "Knöpfe",
+          "hint": "Natürliche Details für laue Rio-Nächte."
         }
       },
       "options": {
@@ -541,7 +564,11 @@ export default {
         "eyelet": "Klassische Ablauföse",
         "fringe": "Baumwollfransen",
         "pompoms": "Pompon-Borte",
-        "hem": "Schlichter Rollsaum"
+        "hem": "Schlichter Rollsaum",
+        "midi": "Fließendes Midi",
+        "slip": "Schräg geschnittenes Slip-Kleid",
+        "motherofpearl": "Perlmutt",
+        "coconut": "Natürliche Kokosnuss"
       }
     },
     "embroidery": {

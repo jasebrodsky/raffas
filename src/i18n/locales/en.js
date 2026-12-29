@@ -429,6 +429,7 @@ export default {
       "chooseVibe": "Choose a Rio vibe to continue.",
       "choosePiece": "Choose a piece to continue.",
       "choosePattern": "Choose a Rio pattern to continue.",
+      "chooseMoment": "Choose your Rio moment to continue.",
       "chooseSize": "Pick a standard size to finish your preview."
     },
     "vibeStep": {
@@ -486,6 +487,17 @@ export default {
         }
       },
       "nightTailoredNote": "Starting on {print} — you can switch to any Rio print on the next step. Dress and shirt are tailored to measure at Raffa’s fitting (live 2D preview is for swimwear).",
+      "momentLockedLabel": "Your moment",
+      "momentPickLabel": "Which Rio moment is this piece for?",
+      "momentPickHint": "Your Rio vibe suggests a moment. Switch it if you like — any Rio print can go on any piece.",
+      "momentPickNone": "Pick a moment to see its pieces.",
+      "momentFormBeach": "Swimwear · optional Canga",
+      "momentFormNight": "Dress or shirt",
+      "momentNames": {
+        "beach": "Beach day",
+        "samba": "Samba at Pedra do Sal",
+        "lapa": "Lapa night"
+      },
       "tailoredPreviewNote": "Tailored to measure in your chosen Rio print at Raffa’s fitting (live 2D preview is for swimwear)."
     },
     "patternStep": {
@@ -498,6 +510,7 @@ export default {
     "accessoriesStep": {
       "title": "Accessories & finishing",
       "lede": "Watch the zoomed preview update in real time as you pick your accessories, optional embroidery, and standard size.",
+      "ledeTailored": "Pick your finishing details, optional embroidery, and a standard size. Dress and shirt are tailored to your measurements at your fitting with Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Hardware finish",
@@ -528,6 +541,16 @@ export default {
           "title": "Edge trim",
           "shortTitle": "Edge trim",
           "hint": "Framed along both short edges of the Canga."
+        },
+        "dress_silhouette": {
+          "title": "Cut",
+          "shortTitle": "Cut",
+          "hint": "Tailored to your measurements at your fitting with Raffa."
+        },
+        "shirt_buttons": {
+          "title": "Buttons",
+          "shortTitle": "Buttons",
+          "hint": "Natural finishing details for breezy Rio nights."
         }
       },
       "options": {
@@ -541,7 +564,11 @@ export default {
         "eyelet": "Classic drain eyelet",
         "fringe": "Cotton fringe",
         "pompoms": "Pom-pom trim",
-        "hem": "Clean rolled hem"
+        "hem": "Clean rolled hem",
+        "midi": "Flowy midi",
+        "slip": "Bias-cut slip",
+        "motherofpearl": "Mother-of-pearl",
+        "coconut": "Natural coconut"
       }
     },
     "embroidery": {

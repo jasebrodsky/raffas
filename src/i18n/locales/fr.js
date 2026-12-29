@@ -429,6 +429,7 @@ export default {
       "chooseVibe": "Choisissez une vibe de Rio pour continuer.",
       "choosePiece": "Choisissez une pièce pour continuer.",
       "choosePattern": "Choisissez un imprimé de Rio pour continuer.",
+      "chooseMoment": "Choisissez votre moment à Rio pour continuer.",
       "chooseSize": "Choisissez une taille standard pour terminer votre aperçu."
     },
     "vibeStep": {
@@ -486,6 +487,17 @@ export default {
         }
       },
       "nightTailoredNote": "Départ sur {print} — vous pouvez passer à n’importe quel imprimé de Rio à l’étape suivante. Robe et chemise sont taillées sur mesure lors de l’essayage avec Raffa (l’aperçu 2D en direct concerne les maillots).",
+      "momentLockedLabel": "Votre moment",
+      "momentPickLabel": "Pour quel moment à Rio est cette pièce ?",
+      "momentPickHint": "Votre vibe de Rio suggère un moment. Changez-le si vous voulez — chaque imprimé de Rio peut aller sur chaque pièce.",
+      "momentPickNone": "Choisissez un moment pour voir ses pièces.",
+      "momentFormBeach": "Maillots · Canga en option",
+      "momentFormNight": "Robe ou chemise",
+      "momentNames": {
+        "beach": "Journée plage",
+        "samba": "Samba à Pedra do Sal",
+        "lapa": "Soirée à Lapa"
+      },
       "tailoredPreviewNote": "Taillé sur mesure dans l’imprimé de Rio choisi lors de l’essayage avec Raffa (l’aperçu 2D en direct concerne les maillots)."
     },
     "patternStep": {
@@ -498,6 +510,7 @@ export default {
     "accessoriesStep": {
       "title": "Accessoires & finitions",
       "lede": "Observez l’aperçu zoomé se mettre à jour en temps réel lorsque vous choisissez vos accessoires, la broderie optionnelle et votre taille standard.",
+      "ledeTailored": "Choisissez les finitions, la broderie en option et une taille standard. La robe et la chemise sont ajustées à vos mesures lors de l’essayage avec Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Finitions métalliques",
@@ -528,6 +541,16 @@ export default {
           "title": "Finition des bords",
           "shortTitle": "Bordure",
           "hint": "Appliquée le long des deux côtés courts de la Canga."
+        },
+        "dress_silhouette": {
+          "title": "Coupe",
+          "shortTitle": "Coupe",
+          "hint": "Ajustée à vos mesures lors de l’essayage avec Raffa."
+        },
+        "shirt_buttons": {
+          "title": "Boutons",
+          "shortTitle": "Boutons",
+          "hint": "Finitions naturelles pour les nuits de Rio."
         }
       },
       "options": {
@@ -541,7 +564,11 @@ export default {
         "eyelet": "Œillet d’évacuation classique",
         "fringe": "Franges en coton",
         "pompoms": "Pompons",
-        "hem": "Ourlet roulotté simple"
+        "hem": "Ourlet roulotté simple",
+        "midi": "Midi fluide",
+        "slip": "Robe nuisette coupée en biais",
+        "motherofpearl": "Nacre",
+        "coconut": "Noix de coco naturelle"
       }
     },
     "embroidery": {

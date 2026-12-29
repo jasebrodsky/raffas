@@ -305,7 +305,7 @@ export default {
       "wayExpTitle": "02 · A experiência",
       "wayExpText": "Um dia ou noite all-inclusive com um anfitrião local que compra tudo a preços reais.",
       "wayFullTitle": "03 · O momento completo",
-      "wayFullText": "Sua peça sob medida, prova com a Raffa e o dia ou noite com anfitrião — cerca de 10% off.",
+      "wayFullText": "Sua peça sob medida, prova com a Raffa e o dia ou noite com anfitrião — cerca de 10% a menos.",
       "guestsLabel": "Pessoas",
       "guestsAria": "Escolher número de pessoas",
       "signatureBadge": "Assinatura",
@@ -316,14 +316,14 @@ export default {
       "optionPieceLabel": "A peça",
       "optionExpLabel": "A experiência",
       "optionFullLabel": "O momento completo",
-      "saveTenTag": "~10% off",
+      "saveTenTag": "~10% menos",
       "fromLabel": "a partir de",
       "perPerson": "pessoa",
       "fittingIncludedNote": "A prova com a Raffa onde você estiver no Rio está sempre incluída.",
       "withPieceLine": "Com {piece}",
       "groupTotal": "Total para {count} pessoas",
       "groupTotalPlus": "Total para {count}+ pessoas",
-      "fullSaveNote": "Inclui peça + prova + momento com anfitrião all-inclusive (~10% off em relação ao avulso).",
+      "fullSaveNote": "Inclui peça + prova + momento com anfitrião all-inclusive (~10% a menos do que comprar separado).",
       "fairGuideTitle": "Preços reais na areia da Zona Sul (por que um local vale a pena)",
       "fairGuideHint": "Ver guia em R$",
       "fairGuideLede": "Preços reais praticados em 2025–26 nas areias de Ipanema e Arpoador. Seu anfitrião paga tudo nesses valores locais para você relaxar sem surpresas.",
@@ -429,6 +429,7 @@ export default {
       "chooseVibe": "Escolha uma vibe do Rio para continuar.",
       "choosePiece": "Escolha uma peça para continuar.",
       "choosePattern": "Escolha uma estampa do Rio para continuar.",
+      "chooseMoment": "Escolha seu momento no Rio para continuar.",
       "chooseSize": "Escolha um tamanho padrão (PP–GG) para finalizar a prévia."
     },
     "vibeStep": {
@@ -486,6 +487,17 @@ export default {
         }
       },
       "nightTailoredNote": "Começando com {print} — você pode trocar para qualquer estampa do Rio no próximo passo. Vestido e camisa são feitos sob medida na prova com a Raffa (o preview 2D ao vivo é para moda praia).",
+      "momentLockedLabel": "Seu momento",
+      "momentPickLabel": "Para qual momento no Rio é esta peça?",
+      "momentPickHint": "Sua vibe do Rio sugere um momento. Troque se quiser — qualquer estampa do Rio pode ir em qualquer peça.",
+      "momentPickNone": "Escolha um momento para ver as peças dele.",
+      "momentFormBeach": "Moda praia · Canga opcional",
+      "momentFormNight": "Vestido ou camisa",
+      "momentNames": {
+        "beach": "Dia de praia",
+        "samba": "Samba na Pedra do Sal",
+        "lapa": "Noite na Lapa"
+      },
       "tailoredPreviewNote": "Feito sob medida na estampa do Rio que você escolher na prova com a Raffa (o preview 2D ao vivo é para moda praia)."
     },
     "patternStep": {
@@ -498,6 +510,7 @@ export default {
     "accessoriesStep": {
       "title": "Acessórios & acabamento",
       "lede": "Veja a prévia ampliada atualizar em tempo real enquanto escolhe acessórios, bordado opcional e tamanho padrão.",
+      "ledeTailored": "Escolha os acabamentos, o bordado opcional e um tamanho padrão. Vestido e camisa são ajustados às suas medidas na prova com a Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Metal",
@@ -528,6 +541,16 @@ export default {
           "title": "Acabamento da borda",
           "shortTitle": "Borda",
           "hint": "Aplicado ao longo das duas bordas menores da Canga."
+        },
+        "dress_silhouette": {
+          "title": "Modelagem",
+          "shortTitle": "Modelagem",
+          "hint": "Ajustado às suas medidas na prova com a Raffa."
+        },
+        "shirt_buttons": {
+          "title": "Botões",
+          "shortTitle": "Botões",
+          "hint": "Detalhes naturais de acabamento para as noites do Rio."
         }
       },
       "options": {
@@ -541,7 +564,11 @@ export default {
         "eyelet": "Clássico com ilhós",
         "fringe": "Franjas de algodão",
         "pompoms": "Pompons",
-        "hem": "Barra simples"
+        "hem": "Barra simples",
+        "midi": "Midi fluido",
+        "slip": "Slip dress enviesado",
+        "motherofpearl": "Madrepérola",
+        "coconut": "Coco natural"
       }
     },
     "embroidery": {

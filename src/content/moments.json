@@ -129,7 +129,7 @@
         "calcadao",
         "arpoador"
       ],
-      "designHref": "#/design?print=calcadao&piece=bikini",
+      "designHref": "#/design?moment=beach&print=calcadao&piece=bikini",
       "heroImage": "beach-day-chairs",
       "secondaryImage": "product-copacabana",
       "experiencePerPersonBrl": 520,
@@ -163,7 +163,7 @@
       "printIds": [
         "samba"
       ],
-      "designHref": "#/design?print=samba&piece=dress",
+      "designHref": "#/design?moment=samba&print=samba&piece=dress",
       "heroImage": "rio-nights-samba",
       "secondaryImage": "rio-nights-samba-capsule",
       "experiencePerPersonBrl": 580,
@@ -191,7 +191,7 @@
       "printIds": [
         "lapa"
       ],
-      "designHref": "#/design?print=lapa&piece=dress",
+      "designHref": "#/design?moment=lapa&print=lapa&piece=dress",
       "heroImage": "rio-nights-lapa",
       "secondaryImage": "rio-nights-lapa-capsule",
       "experiencePerPersonBrl": 660,

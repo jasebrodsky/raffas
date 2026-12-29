@@ -429,6 +429,7 @@ export default {
       "chooseVibe": "Elige una vibe de Río para continuar.",
       "choosePiece": "Elige una pieza para continuar.",
       "choosePattern": "Elige un estampado de Río para continuar.",
+      "chooseMoment": "Elige tu momento en Río para continuar.",
       "chooseSize": "Elige una talla estándar para finalizar tu vista previa."
     },
     "vibeStep": {
@@ -486,6 +487,17 @@ export default {
         }
       },
       "nightTailoredNote": "Empezamos con {print} — puedes cambiar a cualquier estampado de Río en el siguiente paso. Vestido y camisa se confeccionan a medida en tu prueba con Raffa (la vista 2D en vivo es para baño).",
+      "momentLockedLabel": "Tu momento",
+      "momentPickLabel": "¿Para qué momento en Río es esta pieza?",
+      "momentPickHint": "Tu vibra de Río sugiere un momento. Cámbialo si quieres — cualquier estampado de Río puede ir en cualquier pieza.",
+      "momentPickNone": "Elige un momento para ver sus piezas.",
+      "momentFormBeach": "Ropa de baño · Canga opcional",
+      "momentFormNight": "Vestido o camisa",
+      "momentNames": {
+        "beach": "Día de playa",
+        "samba": "Samba en Pedra do Sal",
+        "lapa": "Noche en Lapa"
+      },
       "tailoredPreviewNote": "Confeccionado a medida en tu estampado de Río en la prueba con Raffa (la vista 2D en vivo es para baño)."
     },
     "patternStep": {
@@ -498,6 +510,7 @@ export default {
     "accessoriesStep": {
       "title": "Accesorios y terminaciones",
       "lede": "Mira cómo la vista ampliada se actualiza en tiempo real al elegir accesorios, bordado opcional y talla estándar.",
+      "ledeTailored": "Elige los acabados, el bordado opcional y una talla estándar. El vestido y la camisa se ajustan a tus medidas en tu prueba con Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Herrajes",
@@ -528,6 +541,16 @@ export default {
           "title": "Terminación del borde",
           "shortTitle": "Borde",
           "hint": "En ambos bordes cortos de la Canga."
+        },
+        "dress_silhouette": {
+          "title": "Corte",
+          "shortTitle": "Corte",
+          "hint": "Ajustado a tus medidas en tu prueba con Raffa."
+        },
+        "shirt_buttons": {
+          "title": "Botones",
+          "shortTitle": "Botones",
+          "hint": "Detalles naturales de acabado para las noches de Río."
         }
       },
       "options": {
@@ -541,7 +564,11 @@ export default {
         "eyelet": "Ojal clásico de drenaje",
         "fringe": "Flecos de algodón",
         "pompoms": "Pompones",
-        "hem": "Dobladillo limpio"
+        "hem": "Dobladillo limpio",
+        "midi": "Midi fluido",
+        "slip": "Slip dress al bies",
+        "motherofpearl": "Nácar",
+        "coconut": "Coco natural"
       }
     },
     "embroidery": {
