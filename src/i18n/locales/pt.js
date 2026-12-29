@@ -1,10 +1,10 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — Uma experiência de moda praia sob medida com uma designer carioca",
+    homeTitle: "Raffa's — Vida de praia no Rio, do jeito local",
     designTitle: "Desenhe o seu · Raffa's",
   },
   header: {
-    wordmarkSub: 'Feito no Rio · Experiência local',
+    wordmarkSub: 'Vida de praia no Rio · do jeito local",
     wordmarkAria: "Raffa's, voltar ao topo",
     skipToHow: 'Ir para como funciona',
     skipToStudio: 'Ir para o estúdio de criação',
@@ -15,6 +15,7 @@ export default {
       prints: 'Estampas',
       designer: 'A Designer',
       fitting: 'Prova com a Raffa',
+      beachDay: 'Dia de praia',
     },
     designCta: 'Desenhe o seu',
     openMenu: 'Abrir menu',
@@ -23,7 +24,7 @@ export default {
     chooseLanguage: 'Escolher idioma e moeda',
   },
   footer: {
-    tagline: 'Feito no Rio, com uma carioca.',
+    tagline: 'Vida de praia no Rio, do jeito local.',
     instagramLabel: 'Instagram',
     comingSoon: 'Em breve',
     whereLabel: 'Onde',
@@ -40,9 +41,9 @@ export default {
       ariaLabel: 'Introdução',
       badge: 'Prévia conceito',
       eyebrow: "Raffa’s · Feito no Rio · Rio de Janeiro",
-      titleLine1: 'Uma experiência de',
-      titleLine2: 'moda praia sob medida.',
-      lede: 'Uma experiência de moda praia sob medida com uma designer carioca e uma prova personalizada para o melhor caimento. Desenhar online é o jeito fácil de começar: escolha um Biquíni, Sunga, Shorts de banho ou Canga, uma estampa original do Rio e finalize os acessórios ao vivo.',
+      titleLine1: 'Vida de praia no Rio,',
+      titleLine2: 'do jeito local.',
+      lede: 'Moda praia sob medida com uma designer carioca, com provas que vão até você e dias de praia com um local. Comece online: escolha um Biquíni, Sunga, Shorts de banho ou Canga, uma estampa original do Rio e finalize os acessórios ao vivo.',
       madeInRioLine: 'Cada peça é Feito no Rio — desenhada e finalizada no Rio, longe de qualquer prateleira genérica.',
       ctaDesign: 'Desenhe o seu online',
       ctaPieces: 'Escolha sua peça',
@@ -199,7 +200,7 @@ export default {
       eyebrow: 'A Experiência',
       titleLine1: 'Não é souvenir.',
       titleLine2: 'Feito no Rio, para você.',
-      lede: 'A maioria dos visitantes compra moda praia pronta ou traz de casa. Na Raffa’s, cada peça nasce de uma silhueta carioca assinatura, ganha vida com estampas e acessórios originais do Rio e é Feito no Rio para levar a origem com você.',
+      lede: 'Vida de praia no Rio, do jeito local. Cada peça parte de uma silhueta carioca assinatura, ganha vida com estampas e acessórios originais do Rio e é Feito no Rio para levar esse lugar com você.',
       process: {
         choice: 'A biblioteca de estampas do Rio',
         details: 'Metais e bordado',
@@ -270,6 +271,127 @@ visit: {
       save: 'Economize {amount}',
       note: 'Preços conceito em reais. Esta é uma prévia do conceito, e o checkout ainda não está aberto.',
       cta: 'Desenhe o seu →',
+    },
+    beachDay: {
+      eyebrow: 'Experiências de praia · Proposta',
+      titleLine1: 'Um dia de praia no Rio,',
+      titleLine2: 'como os cariocas fazem.',
+      duration: '{hours} horas · com anfitrião',
+      lede: 'Um anfitrião local encontra você na areia, monta cadeiras e guarda-sol pelo preço real, pede as delícias de praia que valem a pena e leva você aos melhores trechos, do Posto 9 ao pôr do sol no Arpoador. Sem dúvidas e sem preço de turista.',
+      bundleLink: 'Adicione a uma experiência para presente →',
+      images: {
+        chairsAlt: 'Duas cadeiras de praia de lona listrada sob um guarda-sol creme na areia, com um coco verde numa mesinha e os Dois Irmãos do outro lado da enseada.',
+        chairsCaption: 'Seu lugar na areia, montado para você.',
+        hostAlt: 'Uma anfitriã local sorridente, de vestido creme, entrega um coco verde gelado a uma cliente sentada sob um guarda-sol.',
+        hostCaption: 'Um anfitrião local, desde o primeiro coco.',
+        foodAlt: 'Um copo gelado de mate com limão, biscoitos Globo, espetinhos de queijo coalho grelhado e um coco verde numa mesinha de praia.',
+        foodCaption: 'Mate, biscoito Globo, queijo coalho e coco gelado.'
+      },
+      includedTitle: 'O que o seu anfitrião faz',
+      included: [
+        {
+          title: 'Encontra você e escolhe o lugar',
+          text: 'Seu anfitrião encontra você no hotel ou na praia e escolhe o trecho que combina com o seu dia: animado, tranquilo ou para famílias.'
+        },
+        {
+          title: 'Monta tudo pelo preço real',
+          text: 'Cadeiras e guarda-sol de uma barraca com a tabela de preços à vista, com o valor combinado antes de você sentar.'
+        },
+        {
+          title: 'Pede o melhor da praia',
+          text: 'Mate com biscoito Globo, queijo coalho na hora, coco gelado e açaí, pedidos para você pelo preço praticado pelos locais.'
+        },
+        {
+          title: 'Mostra a praia como um carioca',
+          text: 'Postos, barracas, o aplauso ao pôr do sol no Arpoador e dicas simples para pagar, nadar e cuidar dos seus pertences.'
+        },
+        {
+          title: 'Deixa um guia de preços justos',
+          text: 'Um guia impresso e digital com os preços típicos da praia, para o resto da viagem também ficar fácil.'
+        }
+      ],
+      guideTitle: 'Guia de preços justos na praia',
+      guideLede: 'Preços típicos nas praias da Zona Sul, para você saber quanto os locais pagam.',
+      guideItem: 'Item',
+      guideRange: 'Faixa típica',
+      guideNote: 'Faixas típicas registradas em 2025–2026. Os preços variam conforme a praia, o posto, a estação e o dia, e o Leblon costuma ser mais caro. Sempre pergunte o preço antes de pedir e confira o valor na maquininha.',
+      spotsTitle: 'Onde os cariocas ficam',
+      spots: [
+        {
+          place: 'Posto 9 · Ipanema',
+          text: 'Um dos trechos mais movimentados e ecléticos de Ipanema, com público mais jovem e clima de festa durante o dia.'
+        },
+        {
+          place: 'Arpoador · pôr do sol',
+          text: 'A ponta de pedras entre Ipanema e Copacabana, onde as pessoas se reúnem para ver o sol se pôr atrás dos Dois Irmãos e aplaudir.'
+        },
+        {
+          place: 'Leblon · Posto 11',
+          text: 'Conhecido pelas famílias com bebês e crianças pequenas, num trecho bem cuidado com os Dois Irmãos ao fundo.'
+        }
+      ],
+      tiersTitle: 'Preços propostos',
+      hostedLabel: 'Com anfitrião',
+      hostedText: 'O valor do anfitrião. Cadeiras, guarda-sol, comida e bebidas são pagos por você na praia, pelo preço real.',
+      allSetLabel: 'Tudo incluso',
+      allSetText: 'O valor do anfitrião mais cadeiras, guarda-sol e uma rodada de clássicos da praia (mate, biscoito Globo, queijo coalho e água de coco), acertados pelo seu anfitrião.',
+      tiers: {
+        'beach-one': {
+          label: 'Sozinho',
+          title: 'Um convidado',
+          text: 'Um dia de praia privativo com seu anfitrião local.'
+        },
+        'beach-couple': {
+          label: 'Casal',
+          title: 'Dois convidados',
+          text: 'Um dia de praia a dois.'
+        },
+        'beach-friends': {
+          label: 'Amigos',
+          title: 'Até 4 convidados',
+          text: 'Um anfitrião para o grupo, com espaço para todos sob o guarda-sol.'
+        }
+      },
+      conceptPrice: 'Preço conceitual proposto',
+      costNote: 'Na opção Com anfitrião, tudo o que você pedir na praia é pago diretamente à barraca ou aos ambulantes, pelo preço da tabela.',
+      conceptNote: 'Prévia conceitual. Preços propostos, ainda não aprovados. Os dias de praia ainda não podem ser reservados.'
+    },
+    experienceOffer: {
+      eyebrow: 'Um presente e uma experiência local',
+      titleLine1: 'Presenteie com uma experiência',
+      titleLine2: 'de moda praia sob medida no Rio.',
+      lede: 'Uma aula com uma designer carioca: escolha a peça e a estampa, aprenda como se faz um caimento sob medida e leve para casa uma moda praia ajustada para quem vai usar. Compre para você ou presenteie alguém.',
+      cards: {
+        'gift-one': {
+          label: 'Presente para um',
+          title: 'Um convidado',
+          text: 'Uma sessão privativa: desenhe a peça, experimente o caimento e leve para casa uma peça de moda praia sob medida.',
+          note: 'Preço conceitual, inclui uma peça'
+        },
+        couples: {
+          label: 'Casais',
+          title: 'Dois convidados',
+          text: 'Uma sessão a dois, cada um desenhando e provando a sua própria peça.',
+          note: 'Preço conceitual, inclui duas peças'
+        },
+        friends: {
+          label: 'Amigos',
+          title: 'Até 4 convidados',
+          text: 'Para um grupo no Rio que quer incluir isso no roteiro: uma aula, uma prova para cada convidado e uma peça para cada um.',
+          note: 'Preço conceitual, inclui até quatro peças'
+        }
+      },
+      foot: 'Site conceitual. Esta experiência ainda não pode ser reservada.',
+      bundle: {
+        shortName: 'Dia de praia',
+        label: 'Combo proposto',
+        title: 'Prova + dia de praia',
+        lede: 'Junte a prova sob medida a um dia de praia com um local e economize um pouco nos dois.',
+        separate: 'Reservados separadamente',
+        bundlePrice: 'Preço do combo',
+        save: 'Economize {amount}',
+        note: 'Preços conceituais propostos. Os combos ainda não podem ser reservados.'
+      }
     },
   },
   stepper: {

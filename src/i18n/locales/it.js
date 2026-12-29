@@ -1,10 +1,10 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — Un’esperienza beachwear su misura con una designer di Rio",
+    homeTitle: "Raffa's — Vita da spiaggia a Rio, come i local",
     designTitle: "Crea il tuo · Raffa's",
   },
   header: {
-    wordmarkSub: 'Feito no Rio · Esperienza locale',
+    wordmarkSub: 'Vita da spiaggia a Rio · come i local",
     wordmarkAria: "Raffa's, torna in cima",
     skipToHow: 'Vai a come funziona',
     skipToStudio: 'Vai allo studio creativo',
@@ -15,6 +15,7 @@ export default {
       prints: 'Stampe',
       designer: 'La Designer',
       fitting: 'Prova con Raffa',
+      beachDay: 'Giornata in spiaggia',
     },
     designCta: 'Crea il tuo',
     openMenu: 'Apri menu',
@@ -23,7 +24,7 @@ export default {
     chooseLanguage: 'Scegli lingua e valuta',
   },
   footer: {
-    tagline: 'Made in Rio, con una designer carioca.',
+    tagline: 'Vita da spiaggia a Rio, come i local.',
     instagramLabel: 'Instagram',
     comingSoon: 'In arrivo',
     whereLabel: 'Dove',
@@ -40,9 +41,9 @@ export default {
       ariaLabel: 'Introduzione',
       badge: 'Anteprima concept',
       eyebrow: "Raffa’s · Made in Rio · Rio de Janeiro",
-      titleLine1: 'Un’esperienza beachwear',
-      titleLine2: 'su misura.',
-      lede: 'Un’esperienza beachwear su misura con una designer locale di Rio e una prova personalizzata per la migliore vestibilità. Creare online è il modo più semplice per iniziare: scegli Biquíni, Sunga, Shorts de banho o Canga, seleziona una stampa originale di Rio e rifinisci gli accessori dal vivo.',
+      titleLine1: 'Vita da spiaggia a Rio,',
+      titleLine2: 'come i local.',
+      lede: 'Beachwear su misura firmato da una designer locale di Rio, con prove che arrivano da te e giornate in spiaggia con un local. Inizia online: scegli Biquíni, Sunga, Shorts de banho o Canga, seleziona una stampa originale di Rio e rifinisci gli accessori dal vivo.',
       madeInRioLine: 'Ogni capo è Feito no Rio — disegnato e rifinito a Rio, mai preso da uno scaffale qualunque.',
       ctaDesign: 'Crea il tuo online',
       ctaPieces: 'Scegli il tuo capo',
@@ -199,7 +200,7 @@ export default {
       eyebrow: 'L’Esperienza',
       titleLine1: 'Non è un souvenir.',
       titleLine2: 'Made in Rio, fatto per te.',
-      lede: 'La maggior parte dei viaggiatori compra un costume standard o lo porta da casa. Da Raffa’s ogni capo nasce da una silhouette carioca iconica, prende vita con stampe e accessori originali di Rio ed è Feito no Rio per portare a casa la sua origine.',
+      lede: 'Vita da spiaggia a Rio, come i local. Ogni capo parte da una silhouette carioca distintiva, prende vita con stampe e accessori originali di Rio ed è Feito no Rio, per portare quel luogo a casa.',
       process: {
         choice: 'La biblioteca di stampe di Rio',
         details: 'Accessori e ricamo',
@@ -270,6 +271,127 @@ visit: {
       save: 'Risparmi {amount}',
       note: 'Prezzi concept in euro, convertiti da real brasiliani. I prezzi convertiti sono approssimativi. Questa è un’anteprima del concept e il checkout non è ancora aperto.',
       cta: 'Crea il tuo →',
+    },
+    beachDay: {
+      eyebrow: 'Esperienze in spiaggia · Proposta',
+      titleLine1: 'Una giornata in spiaggia a Rio,',
+      titleLine2: 'come la vivono i local.',
+      duration: '{hours} ore · con host',
+      lede: 'Un host locale ti incontra sulla sabbia, ti sistema sedie e ombrellone al prezzo reale, ordina il meglio del cibo da spiaggia e ti porta nei tratti migliori, dal Posto 9 al tramonto all’Arpoador. Senza dubbi e senza prezzi da turista.',
+      bundleLink: 'Aggiungila a un’esperienza regalo →',
+      images: {
+        chairsAlt: 'Due sedie da spiaggia in tela a righe sotto un ombrellone color crema sulla sabbia, con una noce di cocco verde su un tavolino e le due cime del Dois Irmãos dall’altra parte della baia.',
+        chairsCaption: 'Il tuo posto sulla sabbia, preparato per te.',
+        hostAlt: 'Una host locale sorridente, in abito color crema, porge una noce di cocco verde fresca a un’ospite seduta sotto un ombrellone.',
+        hostCaption: 'Un host locale, fin dalla prima noce di cocco.',
+        foodAlt: 'Un bicchiere fresco di mate con lime, biscotti di manioca ad anello, spiedini di queijo coalho alla griglia e una noce di cocco verde su un tavolino da spiaggia.',
+        foodCaption: 'Mate, biscoito Globo, queijo coalho e coco gelado.'
+      },
+      includedTitle: 'Cosa fa il tuo host',
+      included: [
+        {
+          title: 'Ti incontra e sceglie il posto',
+          text: 'Il tuo host ti incontra in hotel o in spiaggia e sceglie il tratto adatto alla tua giornata: vivace, tranquillo o per famiglie.'
+        },
+        {
+          title: 'Sistema tutto al prezzo reale',
+          text: 'Sedie e ombrellone da una barraca con il listino prezzi in vista, con il prezzo concordato prima di sederti.'
+        },
+        {
+          title: 'Ordina il meglio della spiaggia',
+          text: 'Mate con biscoito Globo, queijo coalho appena grigliato, coco gelado e açaí, ordinati per te al prezzo pagato dai local.'
+        },
+        {
+          title: 'Ti mostra la spiaggia come un carioca',
+          text: 'Postos, barracas, l’applauso al tramonto all’Arpoador e semplici consigli per pagare, nuotare e tenere al sicuro le tue cose.'
+        },
+        {
+          title: 'Ti lascia una guida ai prezzi giusti',
+          text: 'Una guida stampata e digitale ai prezzi tipici in spiaggia, così anche il resto del viaggio sarà semplice.'
+        }
+      ],
+      guideTitle: 'Guida ai prezzi giusti in spiaggia',
+      guideLede: 'Prezzi tipici sulle spiagge della Zona Sul, per sapere quanto pagano i local.',
+      guideItem: 'Articolo',
+      guideRange: 'Fascia tipica',
+      guideNote: 'Fasce tipiche rilevate nel 2025–2026. I prezzi variano in base a spiaggia, posto, stagione e giorno, e a Leblon sono spesso più alti. Chiedi sempre il prezzo prima di ordinare e controlla l’importo sul POS.',
+      spotsTitle: 'Dove vanno i local',
+      spots: [
+        {
+          place: 'Posto 9 · Ipanema',
+          text: 'Uno dei tratti più affollati ed eclettici di Ipanema, con un pubblico più giovane e un’atmosfera di festa durante il giorno.'
+        },
+        {
+          place: 'Arpoador · tramonto',
+          text: 'La punta rocciosa tra Ipanema e Copacabana, dove ci si ritrova per vedere il sole tramontare dietro il Dois Irmãos e applaudire.'
+        },
+        {
+          place: 'Leblon · Posto 11',
+          text: 'Noto per le famiglie con neonati e bambini piccoli, su un tratto curato con il Dois Irmãos sullo sfondo.'
+        }
+      ],
+      tiersTitle: 'Prezzi proposti',
+      hostedLabel: 'Con host',
+      hostedText: 'Il compenso dell’host. Sedie, ombrellone, cibo e bevande li paghi tu in spiaggia, al prezzo reale.',
+      allSetLabel: 'Tutto incluso',
+      allSetText: 'Il compenso dell’host più sedie, ombrellone e un giro di classici da spiaggia (mate, biscoito Globo, queijo coalho e acqua di cocco), saldati dal tuo host.',
+      tiers: {
+        'beach-one': {
+          label: 'Singolo',
+          title: 'Un ospite',
+          text: 'Una giornata in spiaggia privata con il tuo host locale.'
+        },
+        'beach-couple': {
+          label: 'Coppia',
+          title: 'Due ospiti',
+          text: 'Una giornata in spiaggia in due.'
+        },
+        'beach-friends': {
+          label: 'Amici',
+          title: 'Fino a 4 ospiti',
+          text: 'Un host per il tuo gruppo, con posto per tutti sotto l’ombrellone.'
+        }
+      },
+      conceptPrice: 'Prezzo concept proposto',
+      costNote: 'Con l’opzione Con host, tutto ciò che ordini in spiaggia si paga direttamente alla barraca o ai venditori, al prezzo del loro listino.',
+      conceptNote: 'Anteprima concept. Prezzi proposti, non ancora approvati. Le giornate in spiaggia non sono ancora prenotabili.'
+    },
+    experienceOffer: {
+      eyebrow: 'Un regalo e un’esperienza locale',
+      titleLine1: 'Regala un’esperienza beachwear',
+      titleLine2: 'su misura a Rio.',
+      lede: 'Una lezione con una designer locale di Rio: scegli il capo e la stampa, scopri come nasce una vestibilità su misura e porta a casa un beachwear adattato a chi lo indosserà. Per te o da regalare.',
+      cards: {
+        'gift-one': {
+          label: 'Regalo per una persona',
+          title: 'Un ospite',
+          text: 'Una sessione privata: disegna il capo, prova la vestibilità e porta a casa un capo beachwear su misura.',
+          note: 'Prezzo concept, include un capo'
+        },
+        couples: {
+          label: 'Coppie',
+          title: 'Due ospiti',
+          text: 'Una sessione condivisa per due, ognuno disegna e prova il proprio capo.',
+          note: 'Prezzo concept, include due capi'
+        },
+        friends: {
+          label: 'Amici',
+          title: 'Fino a 4 ospiti',
+          text: 'Per un gruppo a Rio che vuole metterlo in programma: una lezione, una prova per ogni ospite e un capo per ciascuno.',
+          note: 'Prezzo concept, include fino a quattro capi'
+        }
+      },
+      foot: 'Sito concept. Questa esperienza non è ancora prenotabile.',
+      bundle: {
+        shortName: 'Giornata in spiaggia',
+        label: 'Pacchetto proposto',
+        title: 'Prova + giornata in spiaggia',
+        lede: 'Abbina la prova su misura a una giornata in spiaggia con un local e risparmia un po’ su entrambe.',
+        separate: 'Prenotati separatamente',
+        bundlePrice: 'Prezzo del pacchetto',
+        save: 'Risparmia {amount}',
+        note: 'Prezzi concept proposti. I pacchetti non sono ancora prenotabili.'
+      }
     },
   },
   stepper: {

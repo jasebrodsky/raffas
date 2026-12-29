@@ -1,10 +1,10 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — Une expérience beachwear sur mesure avec une créatrice de Rio",
+    homeTitle: "Raffa's — La vie de plage à Rio, version locale",
     designTitle: "Créez le vôtre · Raffa's",
   },
   header: {
-    wordmarkSub: 'Feito no Rio · Expérience locale',
+    wordmarkSub: 'La vie de plage à Rio · version locale",
     wordmarkAria: "Raffa's, retour en haut",
     skipToHow: 'Aller à comment ça marche',
     skipToStudio: 'Aller au studio de création',
@@ -15,6 +15,7 @@ export default {
       prints: 'Imprimés',
       designer: 'La Créatrice',
       fitting: 'Essayage avec Raffa',
+      beachDay: 'Journée plage',
     },
     designCta: 'Créez le vôtre',
     openMenu: 'Ouvrir le menu',
@@ -23,7 +24,7 @@ export default {
     chooseLanguage: 'Choisir la langue et la devise',
   },
   footer: {
-    tagline: 'Made in Rio, avec une créatrice carioca.',
+    tagline: 'La vie de plage à Rio, version locale.',
     instagramLabel: 'Instagram',
     comingSoon: 'Bientôt',
     whereLabel: 'Où',
@@ -40,9 +41,9 @@ export default {
       ariaLabel: 'Introduction',
       badge: 'Aperçu concept',
       eyebrow: "Raffa’s · Made in Rio · Rio de Janeiro",
-      titleLine1: 'Une expérience beachwear',
-      titleLine2: 'sur mesure.',
-      lede: 'Une expérience beachwear sur mesure avec une créatrice locale de Rio et un essayage personnalisé pour la coupe idéale. Créer en ligne est la porte d’entrée la plus simple : choisissez un Biquíni, une Sunga, un Shorts de banho ou une Canga, sélectionnez un imprimé original de Rio et personnalisez les accessoires en direct.',
+      titleLine1: 'La vie de plage à Rio,',
+      titleLine2: 'version locale.',
+      lede: 'Du beachwear sur mesure signé par une créatrice locale de Rio, avec des essayages qui viennent à vous et des journées de plage accompagnées par un local. Commencez en ligne : choisissez un Biquíni, une Sunga, un Shorts de banho ou une Canga, sélectionnez un imprimé original de Rio et personnalisez les accessoires en direct.',
       madeInRioLine: 'Chaque pièce est Feito no Rio — dessinée et finalisée à Rio, jamais tirée d’un rayon générique.',
       ctaDesign: 'Créez le vôtre en ligne',
       ctaPieces: 'Choisir votre pièce',
@@ -199,7 +200,7 @@ export default {
       eyebrow: 'L’Expérience',
       titleLine1: 'Pas un souvenir.',
       titleLine2: 'Made in Rio, créé pour vous.',
-      lede: 'La plupart des voyageurs achètent un maillot tout fait ou l’apportent de chez eux. Chez Raffa’s, chaque pièce naît d’une coupe carioca signature, s’anime grâce aux imprimés et accessoires originaux de Rio, et est Feito no Rio pour emporter son origine.',
+      lede: 'La vie de plage à Rio, version locale. Chaque pièce part d’une silhouette carioca signature, prend vie grâce à des imprimés et accessoires originaux de Rio, et est Feito no Rio pour rapporter ce lieu chez vous.',
       process: {
         choice: 'Bibliothèque d’imprimés de Rio',
         details: 'Finitions & broderie',
@@ -270,6 +271,127 @@ visit: {
       save: 'Économisez {amount}',
       note: 'Prix concept en euros, convertis depuis des réaux brésiliens. Les prix convertis sont approximatifs. Ceci est un aperçu du concept, et le paiement n’est pas encore ouvert.',
       cta: 'Créez le vôtre →',
+    },
+    beachDay: {
+      eyebrow: 'Expériences de plage · Proposition',
+      titleLine1: 'Une journée de plage à Rio,',
+      titleLine2: 'comme les locaux.',
+      duration: '{hours} heures · avec un hôte',
+      lede: 'Un hôte local vous retrouve sur le sable, installe chaises et parasol au vrai prix, commande les incontournables de la plage et vous emmène sur les plus beaux coins, du Posto 9 au coucher de soleil à Arpoador. Sans hésitation, sans prix touriste.',
+      bundleLink: 'À ajouter à une expérience cadeau →',
+      images: {
+        chairsAlt: 'Deux chaises de plage en toile rayée sous un parasol crème sur le sable, avec une noix de coco verte sur une petite table et les deux pics de Dois Irmãos de l’autre côté de la baie.',
+        chairsCaption: 'Votre place sur le sable, installée pour vous.',
+        hostAlt: 'Une hôtesse locale souriante, en robe crème, tend une noix de coco verte fraîche à une cliente assise sous un parasol.',
+        hostCaption: 'Un hôte local, dès la première noix de coco.',
+        foodAlt: 'Un gobelet frais de maté au citron vert, des biscuits de manioc en anneaux, des brochettes de queijo coalho grillé et une noix de coco verte sur une petite table de plage.',
+        foodCaption: 'Maté, biscoito Globo, queijo coalho et coco gelado.'
+      },
+      includedTitle: 'Ce que fait votre hôte',
+      included: [
+        {
+          title: 'Il vous retrouve et choisit l’endroit',
+          text: 'Votre hôte vous retrouve à l’hôtel ou sur la plage et choisit le coin qui correspond à votre journée : animé, calme ou familial.'
+        },
+        {
+          title: 'Il installe tout au vrai prix',
+          text: 'Chaises et parasol auprès d’une barraca dont les prix sont affichés, avec le tarif convenu avant que vous vous installiez.'
+        },
+        {
+          title: 'Il commande le meilleur de la plage',
+          text: 'Maté et biscoito Globo, queijo coalho tout juste grillé, coco gelado et açaí, commandés pour vous au prix pratiqué par les locaux.'
+        },
+        {
+          title: 'Il vous montre la plage comme un carioca',
+          text: 'Les postos, les barracas, les applaudissements au coucher du soleil à Arpoador, et des conseils simples pour payer, nager et garder vos affaires en sécurité.'
+        },
+        {
+          title: 'Il vous laisse un guide des prix justes',
+          text: 'Un guide imprimé et numérique des prix habituels sur la plage, pour profiter facilement du reste de votre séjour.'
+        }
+      ],
+      guideTitle: 'Guide des prix justes sur la plage',
+      guideLede: 'Les prix habituels sur les plages de la Zona Sul, pour savoir ce que paient les locaux.',
+      guideItem: 'Article',
+      guideRange: 'Fourchette habituelle',
+      guideNote: 'Fourchettes habituelles relevées en 2025–2026. Les prix varient selon la plage, le posto, la saison et le jour, et Leblon est souvent plus cher. Demandez toujours le prix avant de commander et vérifiez le montant sur le terminal de paiement.',
+      spotsTitle: 'Où vont les locaux',
+      spots: [
+        {
+          place: 'Posto 9 · Ipanema',
+          text: 'L’un des coins les plus animés et éclectiques d’Ipanema, avec un public plus jeune et une ambiance de fête en journée.'
+        },
+        {
+          place: 'Arpoador · coucher de soleil',
+          text: 'La pointe rocheuse entre Ipanema et Copacabana, où l’on se rassemble pour voir le soleil se coucher derrière Dois Irmãos et applaudir.'
+        },
+        {
+          place: 'Leblon · Posto 11',
+          text: 'Connu pour les familles avec bébés et jeunes enfants, sur un coin soigné avec Dois Irmãos en toile de fond.'
+        }
+      ],
+      tiersTitle: 'Prix proposés',
+      hostedLabel: 'Avec hôte',
+      hostedText: 'Les honoraires de l’hôte. Chaises, parasol, nourriture et boissons sont payés par vous sur la plage, au vrai prix local.',
+      allSetLabel: 'Tout compris',
+      allSetText: 'Les honoraires de l’hôte, plus les chaises, un parasol et une tournée de classiques de plage (maté, biscoito Globo, queijo coalho et eau de coco), réglés par votre hôte.',
+      tiers: {
+        'beach-one': {
+          label: 'Solo',
+          title: 'Un invité',
+          text: 'Une journée de plage privée avec votre hôte local.'
+        },
+        'beach-couple': {
+          label: 'Couple',
+          title: 'Deux invités',
+          text: 'Une journée de plage à deux.'
+        },
+        'beach-friends': {
+          label: 'Amis',
+          title: 'Jusqu’à 4 invités',
+          text: 'Un hôte pour votre groupe, avec de la place pour tous sous le parasol.'
+        }
+      },
+      conceptPrice: 'Prix concept proposé',
+      costNote: 'Avec la formule Avec hôte, tout ce que vous commandez sur la plage est payé directement à la barraca ou aux vendeurs, au prix affiché.',
+      conceptNote: 'Aperçu concept. Prix proposés, pas encore validés. Les journées de plage ne peuvent pas encore être réservées.'
+    },
+    experienceOffer: {
+      eyebrow: 'Un cadeau et une expérience locale',
+      titleLine1: 'Offrez une expérience beachwear',
+      titleLine2: 'sur mesure à Rio.',
+      lede: 'Un cours avec une créatrice locale de Rio : choisissez la pièce et l’imprimé, découvrez comment se fait une coupe sur mesure et repartez avec un beachwear ajusté pour la personne qui le portera. Pour vous, ou à offrir.',
+      cards: {
+        'gift-one': {
+          label: 'Cadeau pour une personne',
+          title: 'Un invité',
+          text: 'Une séance privée : dessinez la pièce, essayez la coupe et repartez avec une pièce de beachwear sur mesure.',
+          note: 'Prix concept, comprend une pièce'
+        },
+        couples: {
+          label: 'Couples',
+          title: 'Deux invités',
+          text: 'Une séance à deux, chacun dessinant et essayant sa propre pièce.',
+          note: 'Prix concept, comprend deux pièces'
+        },
+        friends: {
+          label: 'Amis',
+          title: 'Jusqu’à 4 invités',
+          text: 'Pour un groupe à Rio qui veut l’inscrire au programme : un cours, un essayage pour chaque invité et une pièce pour chacun.',
+          note: 'Prix concept, comprend jusqu’à quatre pièces'
+        }
+      },
+      foot: 'Site concept. Cette expérience ne peut pas encore être réservée.',
+      bundle: {
+        shortName: 'Journée de plage',
+        label: 'Formule proposée',
+        title: 'Essayage + journée de plage',
+        lede: 'Associez l’essayage sur mesure à une journée de plage avec un local, et économisez un peu sur les deux.',
+        separate: 'Réservés séparément',
+        bundlePrice: 'Prix de la formule',
+        save: 'Économisez {amount}',
+        note: 'Prix concept proposés. Les formules ne peuvent pas encore être réservées.'
+      }
     },
   },
   stepper: {

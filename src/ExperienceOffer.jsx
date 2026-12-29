@@ -1,53 +1,75 @@
 import { Reveal } from './ui'
 import { formatPrice } from './pricing'
-import { experiencePrice } from './content'
-import { useI18n } from './i18n'
+import { experiencePrice, experiencePackages, beachDayBundles } from './content'
+import { useI18n, format } from './i18n'
 import './experience-offer.css'
 
 // Giftable local experience: a hosted beachwear class with a custom fitting.
 // Concept prices, not approved. Draft only.
 // Package prices come from src/content/experiences.json (editable in Pages CMS).
-export { experiencePackages } from './content'
+// PROPOSED add-on: "Fitting + beach day" bundles (src/content/beach-day.json).
+export { experiencePackages }
+
 
 export default function ExperienceOffer() {
-  const { lang } = useI18n()
+  const { t, lang } = useI18n()
+  const c = t.home.experienceOffer
   const price = (n) => formatPrice(n, lang)
   return (
     <section className="experience-offer" id="experiencia-presente" aria-labelledby="experience-offer-title">
       <div className="experience-offer-intro">
-        <Reveal as="p" className="eyebrow">A gift, and a local experience</Reveal>
+        <Reveal as="p" className="eyebrow">{c.eyebrow}</Reveal>
         <Reveal as="h2" id="experience-offer-title" className="headline-pair" delay={60}>
-          Give a custom Rio
-          <em>beachwear experience.</em>
+          {c.titleLine1}
+          <em>{c.titleLine2}</em>
         </Reveal>
         <Reveal as="p" className="experience-offer-lede" delay={120}>
-          A hosted class with a local Rio designer: choose the piece and the print, learn how a custom fit is made, and leave with beachwear fitted for the person who wears it. Buy it for yourself, or give it to someone else.
+          {c.lede}
         </Reveal>
       </div>
       <div className="experience-offer-grid">
-        <Reveal className="experience-offer-card">
-          <p className="pillar-label">Gift for one</p>
-          <h3>One guest</h3>
-          <p>A private session: design the piece, try the fit, and take home one custom beachwear piece.</p>
-          <p className="experience-offer-price">{price(experiencePrice['gift-one'])}</p>
-          <p className="experience-offer-note">Concept price, includes one piece</p>
-        </Reveal>
-        <Reveal className="experience-offer-card" delay={80}>
-          <p className="pillar-label">Couples</p>
-          <h3>Two guests</h3>
-          <p>A shared session for two, each designing and fitting their own piece.</p>
-          <p className="experience-offer-price">{price(experiencePrice['couples'])}</p>
-          <p className="experience-offer-note">Concept price, includes two pieces</p>
-        </Reveal>
-        <Reveal className="experience-offer-card" delay={140}>
-          <p className="pillar-label">Friends</p>
-          <h3>Up to 4 guests</h3>
-          <p>For a group in Rio who want this on the itinerary: one hosted class, a fitting for each guest, and a piece for each.</p>
-          <p className="experience-offer-price">{price(experiencePrice['friends'])}</p>
-          <p className="experience-offer-note">Concept price, includes up to four pieces</p>
-        </Reveal>
+        {experiencePackages.map((pkg, i) => {
+          const card = c.cards[pkg.id]
+          return (
+            <Reveal className="experience-offer-card" delay={i * 80} key={pkg.id}>
+              <p className="pillar-label">{card.label}</p>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              <p className="experience-offer-price">{price(experiencePrice[pkg.id])}</p>
+              <p className="experience-offer-note">{card.note}</p>
+            </Reveal>
+          )
+        })}
       </div>
-      <p className="experience-offer-foot">Concept site. This experience is not bookable yet.</p>
+
+      <Reveal className="experience-bundle" delay={80}>
+        <p className="pillar-label">{c.bundle.label}</p>
+        <h3>{c.bundle.title}</h3>
+        <p className="experience-bundle-lede">{c.bundle.lede}</p>
+        <ul className="experience-bundle-grid">
+          {beachDayBundles.map((b) => (
+            <li className="experience-bundle-card" key={b.id}>
+              <h4>
+                {c.cards[b.id].label} + {c.bundle.shortName}
+              </h4>
+              <dl>
+                <div className="experience-bundle-separate">
+                  <dt>{c.bundle.separate}</dt>
+                  <dd><s>{price(b.separate)}</s></dd>
+                </div>
+                <div className="experience-bundle-price">
+                  <dt>{c.bundle.bundlePrice}</dt>
+                  <dd>{price(b.bundle)}</dd>
+                </div>
+              </dl>
+              <p className="experience-bundle-save">{format(c.bundle.save, { amount: price(b.save) })}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="experience-bundle-note">{c.bundle.note}</p>
+      </Reveal>
+
+      <p className="experience-offer-foot">{c.foot}</p>
     </section>
   )
 }

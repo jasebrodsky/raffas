@@ -1,10 +1,10 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — A custom beachwear experience with a local Rio designer",
+    homeTitle: "Raffa's — Rio beach life, made local",
     designTitle: "Design yours · Raffa's",
   },
   header: {
-    wordmarkSub: 'Made in Rio · Local experience',
+    wordmarkSub: 'Rio beach life · Made local',
     wordmarkAria: "Raffa's, back to top",
     skipToHow: 'Skip to how it works',
     skipToStudio: 'Skip to the design studio',
@@ -15,6 +15,7 @@ export default {
       prints: 'Prints',
       designer: 'The Designer',
       fitting: 'Fitting with Raffa',
+      beachDay: 'Beach day',
     },
     designCta: 'Design yours',
     openMenu: 'Open menu',
@@ -23,7 +24,7 @@ export default {
     chooseLanguage: 'Choose language and currency',
   },
   footer: {
-    tagline: 'Made in Rio, with a carioca designer.',
+    tagline: 'Rio beach life, made local.',
     instagramLabel: 'Instagram',
     comingSoon: 'Coming soon',
     whereLabel: 'Where',
@@ -40,9 +41,9 @@ export default {
       ariaLabel: 'Introduction',
       badge: 'Concept preview',
       eyebrow: "Raffa’s · Made in Rio · Rio de Janeiro",
-      titleLine1: 'A custom beachwear',
-      titleLine2: 'experience.',
-      lede: 'A custom beachwear experience with a local Rio designer, and a custom fitting for the best swimwear. Designing online is the easy way in: choose a Biquíni, Sunga, Shorts de banho or Canga, pick an original Rio print, and finish the accessories live.',
+      titleLine1: 'Rio beach life,',
+      titleLine2: 'made local.',
+      lede: 'Custom swimwear by a local Rio designer, with fittings that come to you and beach days hosted by a local. Start online: choose a Biquíni, Sunga, Shorts de banho or Canga, pick an original Rio print, and finish the accessories live.',
       madeInRioLine: 'Every piece is Feito no Rio — designed and finished in Rio, never pulled from a generic rack.',
       ctaDesign: 'Design yours online',
       ctaPieces: 'Choose your piece',
@@ -199,7 +200,7 @@ export default {
       eyebrow: 'The Experience',
       titleLine1: 'Not a souvenir.',
       titleLine2: 'Made in Rio, made for you.',
-      lede: 'Most visitors buy swimwear off the rack, or pack one from home. At Raffa’s, every piece starts from a signature carioca silhouette, comes alive through original Rio prints and accessories, and is Feito no Rio to carry the place home.',
+      lede: 'Rio beach life, made local. Every piece starts from a signature carioca silhouette, comes alive through original Rio prints and accessories, and is Feito no Rio to carry the place home.',
       process: {
         choice: 'The Rio print library',
         details: 'Hardware & embroidery',
@@ -270,6 +271,127 @@ visit: {
       save: 'Save {amount}',
       note: 'Concept prices in US dollars, converted from Brazilian reais. Converted prices are approximate. This is a concept preview, and checkout is not open yet.',
       cta: 'Design yours →',
+    },
+    beachDay: {
+      eyebrow: 'Beach experiences · Proposed',
+      titleLine1: 'A beach day in Rio,',
+      titleLine2: 'the way locals do it.',
+      duration: '{hours} hours · hosted',
+      lede: 'A local host meets you on the sand, sets you up with chairs and an umbrella at real local prices, orders the beach classics worth eating, and shows you the best stretches, from Posto 9 to the Arpoador sunset. No guesswork, no tourist prices.',
+      bundleLink: 'Add it to a gift experience →',
+      images: {
+        chairsAlt: 'Two striped canvas beach chairs under a cream umbrella on the sand, with a green coconut on a small table and the twin peaks of Dois Irmãos across the bay.',
+        chairsCaption: 'Your spot on the sand, set up for you.',
+        hostAlt: 'A smiling local host in a cream dress hands a cold green coconut to a guest seated under a beach umbrella.',
+        hostCaption: 'A local host, from the first coconut.',
+        foodAlt: 'A chilled cup of mate with lime, ring-shaped cassava biscuits, grilled queijo coalho skewers and a green coconut on a small beach table.',
+        foodCaption: 'Mate, biscoito Globo, queijo coalho and coco gelado.'
+      },
+      includedTitle: 'What your host does',
+      included: [
+        {
+          title: 'Meets you and picks the spot',
+          text: 'Your host meets you at your hotel or on the beach and chooses the stretch that fits your day, whether lively, calm or family-friendly.'
+        },
+        {
+          title: 'Sets up at real local prices',
+          text: 'Chairs and umbrella from a barraca with its price list on display, with the price agreed before you sit down.'
+        },
+        {
+          title: 'Orders the best beach food',
+          text: 'Mate with biscoito Globo, queijo coalho fresh off the grill, coco gelado and açaí, ordered for you at the going local price.'
+        },
+        {
+          title: 'Shows you the beach like a carioca',
+          text: 'Postos, barracas, the sunset applause at Arpoador, and simple tips on paying, swimming and keeping your things safe.'
+        },
+        {
+          title: 'Leaves you a fair-price guide',
+          text: 'A printed and digital guide to typical beach prices, so the rest of your trip is easy too.'
+        }
+      ],
+      guideTitle: 'Fair beach price guide',
+      guideLede: 'Typical prices on the Zona Sul beaches, so you know what locals pay.',
+      guideItem: 'Item',
+      guideRange: 'Typical range',
+      guideNote: 'Typical ranges reported in 2025–2026. Prices vary by beach, posto, season and day, and Leblon often runs higher. Always ask the price before you order, and check the amount on the card machine.',
+      spotsTitle: 'Where locals go',
+      spots: [
+        {
+          place: 'Posto 9 · Ipanema',
+          text: 'One of Ipanema’s busiest, most eclectic stretches, with a younger crowd and a daytime party feel.'
+        },
+        {
+          place: 'Arpoador · sunset',
+          text: 'The rocky point between Ipanema and Copacabana, where crowds gather to watch the sun set behind Dois Irmãos and applaud.'
+        },
+        {
+          place: 'Leblon · Posto 11',
+          text: 'Known for families with babies and small children, on a polished stretch backed by Dois Irmãos.'
+        }
+      ],
+      tiersTitle: 'Proposed prices',
+      hostedLabel: 'Hosted',
+      hostedText: 'The host fee. Chairs, umbrella, food and drinks are paid by you at the beach, at real local prices.',
+      allSetLabel: 'All set',
+      allSetText: 'The host fee plus chairs, an umbrella and a round of beach classics (mate, biscoito Globo, queijo coalho and coconut water), settled by your host.',
+      tiers: {
+        'beach-one': {
+          label: 'Solo',
+          title: 'One guest',
+          text: 'A private beach day with your local host.'
+        },
+        'beach-couple': {
+          label: 'Couple',
+          title: 'Two guests',
+          text: 'A shared beach day for two.'
+        },
+        'beach-friends': {
+          label: 'Friends',
+          title: 'Up to 4 guests',
+          text: 'One host for your group, with room for everyone under the umbrella.'
+        }
+      },
+      conceptPrice: 'Proposed concept price',
+      costNote: 'With Hosted, anything you order at the beach is paid directly to the barraca or vendors, at the price on their list.',
+      conceptNote: 'Concept preview. Proposed prices, not yet approved. Beach days are not bookable yet.'
+    },
+    experienceOffer: {
+      eyebrow: 'A gift, and a local experience',
+      titleLine1: 'Give a custom Rio',
+      titleLine2: 'beachwear experience.',
+      lede: 'A hosted class with a local Rio designer: choose the piece and the print, learn how a custom fit is made, and leave with beachwear fitted for the person who wears it. Buy it for yourself, or give it to someone else.',
+      cards: {
+        'gift-one': {
+          label: 'Gift for one',
+          title: 'One guest',
+          text: 'A private session: design the piece, try the fit, and take home one custom beachwear piece.',
+          note: 'Concept price, includes one piece'
+        },
+        couples: {
+          label: 'Couples',
+          title: 'Two guests',
+          text: 'A shared session for two, each designing and fitting their own piece.',
+          note: 'Concept price, includes two pieces'
+        },
+        friends: {
+          label: 'Friends',
+          title: 'Up to 4 guests',
+          text: 'For a group in Rio who want this on the itinerary: one hosted class, a fitting for each guest, and a piece for each.',
+          note: 'Concept price, includes up to four pieces'
+        }
+      },
+      foot: 'Concept site. This experience is not bookable yet.',
+      bundle: {
+        shortName: 'Beach day',
+        label: 'Proposed bundle',
+        title: 'Fitting + beach day',
+        lede: 'Pair the custom fitting with a hosted beach day with a local, and save a little on both.',
+        separate: 'Booked separately',
+        bundlePrice: 'Bundle price',
+        save: 'Save {amount}',
+        note: 'Proposed concept prices. Bundles are not bookable yet.'
+      }
     },
   },
   stepper: {

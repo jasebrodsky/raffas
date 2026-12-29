@@ -9,6 +9,7 @@ import RioIcon from './RioIcons'
 import { useHomepageParallax } from './parallax'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
 import DesignerVisit from './DesignerVisit'
+import BeachDay from './BeachDay'
 
 const rioPrints = prints.filter((p) => p.image)
 
@@ -622,6 +623,9 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* PROPOSED: Beach day with a local (draft) */}
+      <BeachDay />
 
       {/* Rio Color Palette Bar crowning the footer */}
       <div className="rio-footer-ribbon" aria-hidden="true">

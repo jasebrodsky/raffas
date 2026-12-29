@@ -1,0 +1,191 @@
+{
+  "status": "proposed",
+  "name": {
+    "en": "Beach day with a local",
+    "pt": "Dia de praia com um local",
+    "es": "Día de playa con un local",
+    "fr": "Journée de plage avec un local",
+    "it": "Giornata in spiaggia con un local",
+    "de": "Strandtag mit einem Local"
+  },
+  "durationHours": "3–4",
+  "tiers": [
+    {
+      "id": "beach-one",
+      "guests": "1",
+      "priceBrl": 390,
+      "allSetPriceBrl": 520
+    },
+    {
+      "id": "beach-couple",
+      "guests": "2",
+      "priceBrl": 640,
+      "allSetPriceBrl": 860
+    },
+    {
+      "id": "beach-friends",
+      "guests": "up to 4",
+      "priceBrl": 990,
+      "allSetPriceBrl": 1390
+    }
+  ],
+  "bundles": [
+    {
+      "id": "gift-one",
+      "priceBrl": 1050
+    },
+    {
+      "id": "couples",
+      "priceBrl": 1820
+    },
+    {
+      "id": "friends",
+      "priceBrl": 3120
+    }
+  ],
+  "fairPriceGuide": [
+    {
+      "id": "chair",
+      "item": {
+        "en": "Beach chair (cadeira)",
+        "pt": "Cadeira de praia",
+        "es": "Silla de playa (cadeira)",
+        "fr": "Chaise de plage (cadeira)",
+        "it": "Sedia da spiaggia (cadeira)",
+        "de": "Strandstuhl (cadeira)"
+      },
+      "lowBrl": 15,
+      "highBrl": 20
+    },
+    {
+      "id": "umbrella",
+      "item": {
+        "en": "Umbrella (guarda-sol)",
+        "pt": "Guarda-sol",
+        "es": "Sombrilla (guarda-sol)",
+        "fr": "Parasol (guarda-sol)",
+        "it": "Ombrellone (guarda-sol)",
+        "de": "Sonnenschirm (guarda-sol)"
+      },
+      "lowBrl": 25,
+      "highBrl": 50
+    },
+    {
+      "id": "mate",
+      "item": {
+        "en": "Mate with lime",
+        "pt": "Mate com limão",
+        "es": "Mate con limón",
+        "fr": "Maté au citron vert",
+        "it": "Mate con lime",
+        "de": "Mate mit Limette"
+      },
+      "lowBrl": 5,
+      "highBrl": 8
+    },
+    {
+      "id": "globo",
+      "item": {
+        "en": "Biscoito Globo",
+        "pt": "Biscoito Globo",
+        "es": "Biscoito Globo",
+        "fr": "Biscoito Globo",
+        "it": "Biscoito Globo",
+        "de": "Biscoito Globo"
+      },
+      "lowBrl": 8,
+      "highBrl": 10
+    },
+    {
+      "id": "coalho",
+      "item": {
+        "en": "Grilled queijo coalho",
+        "pt": "Queijo coalho grelhado",
+        "es": "Queijo coalho a la parrilla",
+        "fr": "Queijo coalho grillé",
+        "it": "Queijo coalho alla griglia",
+        "de": "Gegrillter Queijo coalho"
+      },
+      "lowBrl": 10,
+      "highBrl": 15
+    },
+    {
+      "id": "coco",
+      "item": {
+        "en": "Coconut water",
+        "pt": "Água de coco",
+        "es": "Agua de coco",
+        "fr": "Eau de coco",
+        "it": "Acqua di cocco",
+        "de": "Kokoswasser"
+      },
+      "lowBrl": 10,
+      "highBrl": 15
+    },
+    {
+      "id": "beer",
+      "item": {
+        "en": "Beer, can",
+        "pt": "Cerveja, lata",
+        "es": "Cerveza, lata",
+        "fr": "Bière, canette",
+        "it": "Birra, lattina",
+        "de": "Bier, Dose"
+      },
+      "lowBrl": 8,
+      "highBrl": 12
+    },
+    {
+      "id": "caipirinha",
+      "item": {
+        "en": "Caipirinha, on the sand",
+        "pt": "Caipirinha, na areia",
+        "es": "Caipiriña, en la arena",
+        "fr": "Caïpirinha, sur le sable",
+        "it": "Caipirinha, sulla sabbia",
+        "de": "Caipirinha, im Sand"
+      },
+      "lowBrl": 20,
+      "highBrl": 35
+    },
+    {
+      "id": "acai",
+      "item": {
+        "en": "Açaí",
+        "pt": "Açaí",
+        "es": "Açaí",
+        "fr": "Açaí",
+        "it": "Açaí",
+        "de": "Açaí"
+      },
+      "lowBrl": 20,
+      "highBrl": 35
+    },
+    {
+      "id": "sandwich",
+      "item": {
+        "en": "Sanduíche natural",
+        "pt": "Sanduíche natural",
+        "es": "Sanduíche natural",
+        "fr": "Sanduíche natural",
+        "it": "Sanduíche natural",
+        "de": "Sanduíche natural"
+      },
+      "lowBrl": 15,
+      "highBrl": 30
+    },
+    {
+      "id": "corn",
+      "item": {
+        "en": "Boiled corn (milho)",
+        "pt": "Milho cozido",
+        "es": "Mazorca cocida (milho)",
+        "fr": "Maïs bouilli (milho)",
+        "it": "Mais bollito (milho)",
+        "de": "Gekochter Mais (milho)"
+      },
+      "lowBrl": 10,
+      "highBrl": 12
+    }
+  ]
+}

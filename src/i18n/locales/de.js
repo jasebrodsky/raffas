@@ -1,10 +1,10 @@
 export default {
   meta: {
-    homeTitle: "Raffa's — Ein Beachwear-Erlebnis nach Maß mit einer Designerin aus Rio",
+    homeTitle: "Raffa's — Rio-Strandleben, lokal erlebt",
     designTitle: "Gestalte deins · Raffa's",
   },
   header: {
-    wordmarkSub: 'Feito no Rio · Lokales Erlebnis',
+    wordmarkSub: 'Rio-Strandleben · lokal erlebt",
     wordmarkAria: "Raffa's, nach oben",
     skipToHow: 'Zu So funktioniert es springen',
     skipToStudio: 'Zum Designstudio springen',
@@ -15,6 +15,7 @@ export default {
       prints: 'Muster',
       designer: 'Die Designerin',
       fitting: 'Anprobe mit Raffa',
+      beachDay: 'Strandtag',
     },
     designCta: 'Gestalte deins',
     openMenu: 'Menü öffnen',
@@ -23,7 +24,7 @@ export default {
     chooseLanguage: 'Sprache und Währung wählen',
   },
   footer: {
-    tagline: 'Made in Rio, mit einer Carioca-Designerin.',
+    tagline: 'Rio-Strandleben, lokal erlebt.',
     instagramLabel: 'Instagram',
     comingSoon: 'Demnächst',
     whereLabel: 'Wo',
@@ -40,9 +41,9 @@ export default {
       ariaLabel: 'Einleitung',
       badge: 'Konzeptvorschau',
       eyebrow: "Raffa’s · Made in Rio · Rio de Janeiro",
-      titleLine1: 'Ein Beachwear-Erlebnis',
-      titleLine2: 'nach Maß.',
-      lede: 'Ein Beachwear-Erlebnis nach Maß mit einer lokalen Designerin aus Rio und einer persönlichen Anprobe für die beste Passform. Online zu gestalten ist der einfache Einstieg: Wähle Biquíni, Sunga, Shorts de banho oder Canga, suche dir ein originales Rio-Muster aus und veredle die Accessoires live.',
+      titleLine1: 'Rio-Strandleben,',
+      titleLine2: 'lokal erlebt.',
+      lede: 'Maßgefertigte Beachwear von einer lokalen Designerin aus Rio, mit Anproben, die zu dir kommen, und Strandtagen mit einem Local. Starte online: Wähle Biquíni, Sunga, Shorts de banho oder Canga, suche dir ein originales Rio-Muster aus und veredle die Accessoires live.',
       madeInRioLine: 'Jedes Stück ist Feito no Rio — in Rio entworfen und vollendet, nie von der Stange.',
       ctaDesign: 'Online gestalten',
       ctaPieces: 'Stück wählen',
@@ -199,7 +200,7 @@ export default {
       eyebrow: 'Das Erlebnis',
       titleLine1: 'Kein Souvenir.',
       titleLine2: 'Made in Rio, für dich gemacht.',
-      lede: 'Die meisten Reisenden kaufen Bademode von der Stange oder bringen sie von zu Hause mit. Bei Raffa’s beginnt jedes Stück mit einer typischen Carioca-Silhouette, erwacht durch originale Rio-Muster und Accessoires zum Leben und ist Feito no Rio.',
+      lede: 'Rio-Strandleben, lokal erlebt. Jedes Stück beginnt mit einer typischen Carioca-Silhouette, wird durch originale Rio-Muster und Accessoires lebendig und ist Feito no Rio, um diesen Ort mit nach Hause zu nehmen.',
       process: {
         choice: 'Die Rio-Musterbibliothek',
         details: 'Details & Stickerei',
@@ -270,6 +271,127 @@ visit: {
       save: 'Spare {amount}',
       note: 'Konzeptpreise in Euro, umgerechnet aus brasilianischen Real. Umgerechnete Preise sind ungefähre Werte. Dies ist eine Konzeptvorschau, und der Checkout ist noch nicht geöffnet.',
       cta: 'Gestalte deins →',
+    },
+    beachDay: {
+      eyebrow: 'Stranderlebnisse · Vorschlag',
+      titleLine1: 'Ein Strandtag in Rio,',
+      titleLine2: 'wie ihn die Locals verbringen.',
+      duration: '{hours} Stunden · mit Gastgeber',
+      lede: 'Ein lokaler Gastgeber trifft dich am Strand, stellt Stühle und Sonnenschirm zum echten Preis auf, bestellt das beste Strandessen und zeigt dir die schönsten Abschnitte, vom Posto 9 bis zum Sonnenuntergang am Arpoador. Ohne Rätselraten, ohne Touristenpreise.',
+      bundleLink: 'Zu einem Geschenkerlebnis hinzufügen →',
+      images: {
+        chairsAlt: 'Zwei gestreifte Strandstühle aus Stoff unter einem cremefarbenen Sonnenschirm im Sand, mit einer grünen Kokosnuss auf einem kleinen Tisch und den zwei Gipfeln des Dois Irmãos jenseits der Bucht.',
+        chairsCaption: 'Dein Platz im Sand, für dich vorbereitet.',
+        hostAlt: 'Eine lächelnde lokale Gastgeberin im cremefarbenen Kleid reicht einem Gast unter einem Sonnenschirm eine kühle grüne Kokosnuss.',
+        hostCaption: 'Ein lokaler Gastgeber, von der ersten Kokosnuss an.',
+        foodAlt: 'Ein gekühlter Becher Mate mit Limette, ringförmige Maniok-Kekse, Spieße mit gegrilltem Queijo coalho und eine grüne Kokosnuss auf einem kleinen Strandtisch.',
+        foodCaption: 'Mate, Biscoito Globo, Queijo coalho und Coco gelado.'
+      },
+      includedTitle: 'Was dein Gastgeber macht',
+      included: [
+        {
+          title: 'Trifft dich und wählt den Platz',
+          text: 'Dein Gastgeber trifft dich im Hotel oder am Strand und wählt den Abschnitt, der zu deinem Tag passt: lebhaft, ruhig oder familienfreundlich.'
+        },
+        {
+          title: 'Richtet alles zum echten Preis ein',
+          text: 'Stühle und Sonnenschirm von einer Barraca mit sichtbarer Preisliste, der Preis wird vereinbart, bevor du dich setzt.'
+        },
+        {
+          title: 'Bestellt das beste Strandessen',
+          text: 'Mate mit Biscoito Globo, frisch gegrillter Queijo coalho, Coco gelado und Açaí, für dich zum Preis bestellt, den Locals zahlen.'
+        },
+        {
+          title: 'Zeigt dir den Strand wie ein Carioca',
+          text: 'Postos, Barracas, der Applaus beim Sonnenuntergang am Arpoador und einfache Tipps zum Bezahlen, Schwimmen und Aufpassen auf deine Sachen.'
+        },
+        {
+          title: 'Gibt dir einen Guide mit fairen Preisen',
+          text: 'Einen gedruckten und digitalen Guide mit typischen Strandpreisen, damit auch der Rest deiner Reise entspannt bleibt.'
+        }
+      ],
+      guideTitle: 'Guide für faire Strandpreise',
+      guideLede: 'Typische Preise an den Stränden der Zona Sul, damit du weißt, was Locals zahlen.',
+      guideItem: 'Artikel',
+      guideRange: 'Typische Spanne',
+      guideNote: 'Typische Spannen, erfasst 2025–2026. Die Preise unterscheiden sich je nach Strand, Posto, Saison und Tag, und in Leblon sind sie oft höher. Frage immer vor dem Bestellen nach dem Preis und prüfe den Betrag auf dem Kartenterminal.',
+      spotsTitle: 'Wo die Locals hingehen',
+      spots: [
+        {
+          place: 'Posto 9 · Ipanema',
+          text: 'Einer der belebtesten und vielseitigsten Abschnitte von Ipanema, mit jüngerem Publikum und Party-Stimmung am Tag.'
+        },
+        {
+          place: 'Arpoador · Sonnenuntergang',
+          text: 'Die Felsnase zwischen Ipanema und Copacabana, wo sich die Menschen versammeln, um die Sonne hinter dem Dois Irmãos untergehen zu sehen und zu applaudieren.'
+        },
+        {
+          place: 'Leblon · Posto 11',
+          text: 'Bekannt für Familien mit Babys und kleinen Kindern, an einem gepflegten Abschnitt mit dem Dois Irmãos im Hintergrund.'
+        }
+      ],
+      tiersTitle: 'Vorgeschlagene Preise',
+      hostedLabel: 'Mit Gastgeber',
+      hostedText: 'Das Honorar des Gastgebers. Stühle, Sonnenschirm, Essen und Getränke zahlst du am Strand selbst, zum echten Preis.',
+      allSetLabel: 'Rundum-Paket',
+      allSetText: 'Das Honorar des Gastgebers plus Stühle, einen Sonnenschirm und eine Runde Strandklassiker (Mate, Biscoito Globo, Queijo coalho und Kokoswasser), von deinem Gastgeber bezahlt.',
+      tiers: {
+        'beach-one': {
+          label: 'Allein',
+          title: 'Ein Gast',
+          text: 'Ein privater Strandtag mit deinem lokalen Gastgeber.'
+        },
+        'beach-couple': {
+          label: 'Paar',
+          title: 'Zwei Gäste',
+          text: 'Ein gemeinsamer Strandtag zu zweit.'
+        },
+        'beach-friends': {
+          label: 'Freunde',
+          title: 'Bis zu 4 Gäste',
+          text: 'Ein Gastgeber für deine Gruppe, mit Platz für alle unter dem Sonnenschirm.'
+        }
+      },
+      conceptPrice: 'Vorgeschlagener Konzeptpreis',
+      costNote: 'Bei „Mit Gastgeber“ zahlst du alles, was du am Strand bestellst, direkt an die Barraca oder die Verkäufer, zum Preis auf ihrer Liste.',
+      conceptNote: 'Konzeptvorschau. Vorgeschlagene Preise, noch nicht freigegeben. Strandtage können noch nicht gebucht werden.'
+    },
+    experienceOffer: {
+      eyebrow: 'Ein Geschenk und ein lokales Erlebnis',
+      titleLine1: 'Verschenke ein Beachwear-Erlebnis',
+      titleLine2: 'nach Maß in Rio.',
+      lede: 'Ein Kurs mit einer lokalen Designerin aus Rio: Wähle das Stück und das Muster, erfahre, wie eine Passform nach Maß entsteht, und nimm Beachwear mit, die für die Person angepasst ist, die sie trägt. Für dich selbst oder zum Verschenken.',
+      cards: {
+        'gift-one': {
+          label: 'Geschenk für eine Person',
+          title: 'Ein Gast',
+          text: 'Eine private Session: Entwirf das Stück, probiere die Passform und nimm ein maßgefertigtes Beachwear-Stück mit.',
+          note: 'Konzeptpreis, inklusive einem Stück'
+        },
+        couples: {
+          label: 'Paare',
+          title: 'Zwei Gäste',
+          text: 'Eine gemeinsame Session zu zweit, jeder entwirft und probiert sein eigenes Stück.',
+          note: 'Konzeptpreis, inklusive zwei Stücken'
+        },
+        friends: {
+          label: 'Freunde',
+          title: 'Bis zu 4 Gäste',
+          text: 'Für eine Gruppe in Rio, die das aufs Programm setzen möchte: ein Kurs, eine Anprobe für jeden Gast und ein Stück für jeden.',
+          note: 'Konzeptpreis, inklusive bis zu vier Stücken'
+        }
+      },
+      foot: 'Konzeptseite. Dieses Erlebnis kann noch nicht gebucht werden.',
+      bundle: {
+        shortName: 'Strandtag',
+        label: 'Vorgeschlagenes Paket',
+        title: 'Anprobe + Strandtag',
+        lede: 'Kombiniere die Anprobe nach Maß mit einem Strandtag mit einem Local und spare ein wenig bei beidem.',
+        separate: 'Einzeln gebucht',
+        bundlePrice: 'Paketpreis',
+        save: 'Spare {amount}',
+        note: 'Vorgeschlagene Konzeptpreise. Pakete können noch nicht gebucht werden.'
+      }
     },
   },
   stepper: {

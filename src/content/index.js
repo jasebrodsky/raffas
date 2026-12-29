@@ -11,6 +11,7 @@ import productsJson from './products.json'
 import setsJson from './sets.json'
 import experiencesJson from './experiences.json'
 import printsJson from './prints.json'
+import beachDayJson from './beach-day.json'
 
 export const CONTENT_LANGS = ['en', 'pt', 'es', 'fr', 'it', 'de']
 
@@ -125,3 +126,16 @@ export function applyContentToTranslations(translations) {
   }
   return translations
 }
+
+// Beach day with a local (PROPOSED prices, draft only). Prices live in
+// src/content/beach-day.json. Bundle savings are computed, never entered by hand:
+// the gift package price plus the matching beach-day tier, minus the bundle price.
+export const beachDay = beachDayJson
+export const beachDayTiers = beachDayJson.tiers
+export const beachDayBundles = beachDayJson.bundles.map((b, i) => {
+  const packagePrice = experiencePrice[b.id] || 0
+  const beachPrice = beachDayJson.tiers[i]?.priceBrl || 0
+  const separate = packagePrice + beachPrice
+  return { id: b.id, packagePrice, beachPrice, separate, bundle: b.priceBrl, save: separate - b.priceBrl }
+})
+export const fairPriceGuide = beachDayJson.fairPriceGuide
