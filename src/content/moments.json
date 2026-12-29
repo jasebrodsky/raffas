@@ -1,46 +1,5 @@
 {
-  "status": "proposed",
-  "name": {
-    "en": "Beach day with a local",
-    "pt": "Dia de praia com um local",
-    "es": "Día de playa con un local",
-    "fr": "Journée de plage avec un local",
-    "it": "Giornata in spiaggia con un local",
-    "de": "Strandtag mit einem Local"
-  },
-  "durationHours": "3–4",
-  "included": "all-inclusive: local host, chairs, umbrella and a generous spread of beach food and drinks, all bought by the host at real local prices",
-  "tiers": [
-    {
-      "id": "beach-one",
-      "guests": "1",
-      "priceBrl": 600
-    },
-    {
-      "id": "beach-couple",
-      "guests": "2",
-      "priceBrl": 1020
-    },
-    {
-      "id": "beach-friends",
-      "guests": "up to 4",
-      "priceBrl": 1750
-    }
-  ],
-  "bundles": [
-    {
-      "id": "gift-one",
-      "priceBrl": 1240
-    },
-    {
-      "id": "couples",
-      "priceBrl": 2170
-    },
-    {
-      "id": "friends",
-      "priceBrl": 3810
-    }
-  ],
+  "discountRate": 0.1,
   "fairPriceGuide": [
     {
       "id": "chair",
@@ -121,19 +80,6 @@
       "highBrl": 15
     },
     {
-      "id": "beer",
-      "item": {
-        "en": "Beer, can",
-        "pt": "Cerveja, lata",
-        "es": "Cerveza, lata",
-        "fr": "Bière, canette",
-        "it": "Birra, lattina",
-        "de": "Bier, Dose"
-      },
-      "lowBrl": 8,
-      "highBrl": 12
-    },
-    {
       "id": "caipirinha",
       "item": {
         "en": "Caipirinha, on the sand",
@@ -171,19 +117,99 @@
       },
       "lowBrl": 15,
       "highBrl": 30
+    }
+  ],
+  "moments": [
+    {
+      "id": "beach",
+      "number": "01",
+      "featured": true,
+      "durationHours": 4,
+      "printIds": [
+        "calcadao",
+        "arpoador"
+      ],
+      "designHref": "#/design?print=calcadao&piece=bikini",
+      "heroImage": "beach-day-chairs",
+      "secondaryImage": "product-copacabana",
+      "experiencePerPersonBrl": 520,
+      "pieces": [
+        {
+          "id": "sunga",
+          "priceBrl": 340,
+          "fullMomentPerPersonBrl": 770
+        },
+        {
+          "id": "shorts",
+          "priceBrl": 380,
+          "fullMomentPerPersonBrl": 810
+        },
+        {
+          "id": "bikini",
+          "priceBrl": 420,
+          "fullMomentPerPersonBrl": 850
+        }
+      ],
+      "addon": {
+        "id": "canga",
+        "priceBrl": 240
+      }
     },
     {
-      "id": "corn",
-      "item": {
-        "en": "Boiled corn (milho)",
-        "pt": "Milho cozido",
-        "es": "Mazorca cocida (milho)",
-        "fr": "Maïs bouilli (milho)",
-        "it": "Mais bollito (milho)",
-        "de": "Gekochter Mais (milho)"
-      },
-      "lowBrl": 10,
-      "highBrl": 12
+      "id": "samba",
+      "number": "02",
+      "featured": false,
+      "durationHours": 3.5,
+      "printIds": [
+        "samba"
+      ],
+      "designHref": "#/design?print=samba&piece=dress",
+      "heroImage": "rio-nights-samba",
+      "secondaryImage": "rio-nights-samba-capsule",
+      "experiencePerPersonBrl": 580,
+      "pieces": [
+        {
+          "id": "samba-shirt",
+          "kind": "shirt",
+          "priceBrl": 480,
+          "fullMomentPerPersonBrl": 950
+        },
+        {
+          "id": "samba-dress",
+          "kind": "dress",
+          "priceBrl": 620,
+          "fullMomentPerPersonBrl": 1080
+        }
+      ],
+      "addon": null
+    },
+    {
+      "id": "lapa",
+      "number": "03",
+      "featured": false,
+      "durationHours": 4,
+      "printIds": [
+        "lapa"
+      ],
+      "designHref": "#/design?print=lapa&piece=dress",
+      "heroImage": "rio-nights-lapa",
+      "secondaryImage": "rio-nights-lapa-capsule",
+      "experiencePerPersonBrl": 660,
+      "pieces": [
+        {
+          "id": "lapa-shirt",
+          "kind": "shirt",
+          "priceBrl": 480,
+          "fullMomentPerPersonBrl": 1030
+        },
+        {
+          "id": "lapa-dress",
+          "kind": "dress",
+          "priceBrl": 680,
+          "fullMomentPerPersonBrl": 1210
+        }
+      ],
+      "addon": null
     }
   ]
 }

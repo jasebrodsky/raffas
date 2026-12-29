@@ -1,18 +1,10 @@
-// Editable site content for Pages CMS (.pages.yml at the repo root).
-// Jason or Raffa edit the JSON files in this folder through the Pages CMS forms;
-// the app reads them here. Prices are plain numbers in Brazilian reais (BRL) and
-// are converted for display by src/pricing.js, exactly as before.
-//
-// Image values may be written by Pages CMS as public paths such as
-// "/raffas/images/shorts-gen-1400.webp". They are normalised back to the
-// relative paths the site has always used, so the rendered markup is unchanged.
+// Editable site content (src/content/*.json).
+// Prices are plain numbers in Brazilian reais (BRL) and are converted for display
+// by src/pricing.js.
 
 import productsJson from './products.json'
-import setsJson from './sets.json'
-import experiencesJson from './experiences.json'
 import printsJson from './prints.json'
-import beachDayJson from './beach-day.json'
-import rioNightsJson from './rio-nights.json'
+import momentsJson from './moments.json'
 
 export const CONTENT_LANGS = ['en', 'pt', 'es', 'fr', 'it', 'de']
 
@@ -25,9 +17,6 @@ export function toRelativeAsset(value) {
   return value
 }
 
-// A homepage photo is stored as one file of its responsive set, e.g.
-// "/raffas/images/shorts-gen-1400.webp" (or "shorts-gen"); the Photo component
-// builds the -800/-1400/-2000 variants from the base name.
 export function toPhotoName(value) {
   if (typeof value !== 'string') return value
   const file = value.split('/').pop() || ''
@@ -51,32 +40,18 @@ export const productById = Object.fromEntries(products.map((p) => [p.id, p]))
 
 export const piecePrices = Object.fromEntries(products.map((p) => [p.id, p.priceBrl]))
 
-// Sets: the "bought separately" price is the sum of the pieces' prices, and the
-// saving is that total minus the set price. Neither is entered by hand.
-export const beachSets = setsJson.map((s) => {
-  const separate = s.pieces.reduce((sum, id) => sum + (productById[id]?.priceBrl || 0), 0)
-  return {
-    id: s.id,
-    pieceIds: s.pieces,
-    pieces: s.pieces.map((id) => productById[id]?.name || id),
-    separate,
-    set: s.setPriceBrl,
-    save: separate - s.setPriceBrl,
-  }
-})
-
-export const experiencePackages = experiencesJson
-export const experiencePrice = Object.fromEntries(experiencesJson.map((e) => [e.id, e.priceBrl]))
-
 export const prints = printsJson.map((p) => ({
   id: p.id,
   pt: p.name,
   en: p.englishName,
+  subtitle: p.subtitle,
   story: p.story?.en,
   image: toRelativeAsset(p.patternImage),
   accent: p.accent,
   mood: p.mood,
 }))
+
+export const printById = Object.fromEntries(prints.map((p) => [p.id, p]))
 
 // Story photo file names -> "./inspiration/stories/<name>.webp"
 export const storyPhotos = Object.fromEntries(
@@ -90,24 +65,19 @@ export const storyPhotos = Object.fromEntries(
   ]),
 )
 
-// Copy the editable product and print text into the translation objects, so every
-// component keeps reading t.home.pieces.cards, t.stepper.pieceStep.pieces,
-// t.home.prints.printMeta and t.inspiration.stories exactly as before.
+// Copy editable product and print text into translation objects.
 export function applyContentToTranslations(translations) {
   for (const lang of CONTENT_LANGS) {
     const t = translations[lang]
     if (!t) continue
     for (const p of productsJson) {
-      const card = t.home?.pieces?.cards?.[p.id]
-      if (card) {
-        card.cut = pick(p.cardCut, lang)
-        card.customize = pick(p.cardCustomize, lang)
-      }
-      const step = t.stepper?.pieceStep?.pieces?.[p.id]
-      if (step) {
-        step.who = pick(p.who, lang)
-        step.cutNote = pick(p.cutNote, lang)
-        step.text = pick(p.description, lang)
+      if (t.stepper?.pieceStep?.pieces) {
+        t.stepper.pieceStep.pieces[p.id] = {
+          ...(t.stepper.pieceStep.pieces[p.id] || {}),
+          who: pick(p.who, lang),
+          cutNote: pick(p.cutNote, lang),
+          text: pick(p.description, lang),
+        }
       }
     }
     for (const p of printsJson) {
@@ -128,40 +98,30 @@ export function applyContentToTranslations(translations) {
   return translations
 }
 
-// Beach day with a local (PROPOSED prices, draft only). Prices live in
-// src/content/beach-day.json. Bundle savings are computed, never entered by hand:
-// the gift package price plus the matching beach-day tier, minus the bundle price.
-export const beachDay = beachDayJson
-export const beachDayTiers = beachDayJson.tiers
-export const beachDayBundles = beachDayJson.bundles.map((b, i) => {
-  const packagePrice = experiencePrice[b.id] || 0
-  const beachPrice = beachDayJson.tiers[i]?.priceBrl || 0
-  const separate = packagePrice + beachPrice
-  return { id: b.id, packagePrice, beachPrice, separate, bundle: b.priceBrl, save: separate - b.priceBrl }
-})
-export const fairPriceGuide = beachDayJson.fairPriceGuide
+// Rio moments (PROPOSED concept prices, draft only).
+// Each moment pairs a real Rio place, its original print(s), made-to-measure piece(s)
+// (with Raffa's fitting always included), and an all-inclusive day or night with a local.
+// Full moment per person = piece + experience per person with ~10% off.
+export const fairPriceGuide = momentsJson.fairPriceGuide
 
-// Rio nights: each guest picks ONE made-to-measure piece, a dress or a shirt, in the night's print.
-// Full package = one piece per guest + fitting & styling with Raffa + the all-inclusive night, ~10% off
-// buying separately. Shown as a "from" price (every guest in a shirt) and a price with dresses.
-export const rioNightsFitting = rioNightsJson.fittingBrl
-export const rioNights = rioNightsJson.nights.map((n) => {
-  const shirt = n.capsule.find((g) => g.kind === 'shirt')?.priceBrl || 0
-  const dress = n.capsule.find((g) => g.kind === 'dress')?.priceBrl || 0
+export const moments = momentsJson.moments.map((m) => {
+  const pieces = m.pieces.map((pc) => {
+    const separateBrl = pc.priceBrl + m.experiencePerPersonBrl
+    return {
+      ...pc,
+      separateBrl,
+      savingsBrl: Math.max(0, separateBrl - pc.fullMomentPerPersonBrl),
+    }
+  })
+  const pieceFromBrl = Math.min(...pieces.map((pc) => pc.priceBrl))
+  const fullMomentFromBrl = Math.min(...pieces.map((pc) => pc.fullMomentPerPersonBrl))
+  const minPiece = pieces.find((pc) => pc.fullMomentPerPersonBrl === fullMomentFromBrl) || pieces[0]
   return {
-    ...n,
-    tiers: n.tiers.map((t) => {
-      const fitting = rioNightsJson.fittingBrl[t.id] || 0
-      const separateShirtsBrl = t.guests * shirt + fitting + t.nightBrl
-      const separateDressesBrl = t.guests * dress + fitting + t.nightBrl
-      return {
-        ...t,
-        fittingBrl: fitting,
-        separateShirtsBrl,
-        separateDressesBrl,
-        savingsShirtsBrl: Math.max(0, separateShirtsBrl - t.packageShirtsBrl),
-        savingsDressesBrl: Math.max(0, separateDressesBrl - t.packageDressesBrl),
-      }
-    }),
+    ...m,
+    pieces,
+    pieceFromBrl,
+    fullMomentFromBrl,
+    fullMomentSavingsFromBrl: minPiece ? minPiece.savingsBrl : 0,
+    prints: m.printIds.map((id) => printById[id]).filter(Boolean),
   }
 })

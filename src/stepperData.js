@@ -86,6 +86,30 @@ export const accessoryGroups = {
       ],
     },
   ],
+  dress: [
+    {
+      key: 'silhouette',
+      pt: 'Modelagem',
+      en: 'Cut',
+      hint: 'Tailored to your measurements at your fitting with Raffa.',
+      options: [
+        { id: 'midi', pt: 'Midi fluido', en: 'Flowy midi' },
+        { id: 'slip', pt: 'Slip dress', en: 'Bias-cut slip' },
+      ],
+    },
+  ],
+  shirt: [
+    {
+      key: 'buttons',
+      pt: 'Botões',
+      en: 'Buttons',
+      hint: 'Natural finishing details for breezy Rio nights.',
+      options: [
+        { id: 'motherofpearl', pt: 'Madrepérola', en: 'Mother-of-pearl' },
+        { id: 'coconut', pt: 'Coco natural', en: 'Natural coconut' },
+      ],
+    },
+  ],
 }
 
 export const embroideryPresets = [

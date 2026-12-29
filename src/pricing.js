@@ -1,5 +1,5 @@
 // Concept pricing. Prices are stored as numbers in Brazilian reais (BRL),
-// the approved concept prices. The market selector (the language picker) chooses
+// the proposed concept prices. The market selector (the language picker) chooses
 // the display currency: Português shows BRL, English shows USD, and Español,
 // Français, Italiano and Deutsch show EUR.
 // Concept prices only: the site is a concept preview and checkout is not open.
@@ -58,5 +58,4 @@ export function formatPrice(amountBrl, lang) {
   }).format(value)
 }
 
-// Piece prices and beach sets now live in editable content files (src/content/*.json).
-export { piecePrices, beachSets } from './content'
+export { piecePrices } from './content'

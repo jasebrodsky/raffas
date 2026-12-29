@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import Home from './Home'
-import ExperienceOffer from './ExperienceOffer'
 import Stepper from './Stepper'
 import { Layout } from './ui'
 
@@ -25,7 +24,6 @@ export default function App() {
   useEffect(() => {
     if (route.page !== 'home') return
     if (route.anchor) {
-      // wait a frame so the home sections exist
       requestAnimationFrame(() => {
         const el = document.getElementById(route.anchor)
         if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' })
@@ -40,7 +38,7 @@ export default function App() {
 
   return (
     <Layout page={onDesign ? 'design' : 'home'}>
-      {onDesign ? <Stepper key={window.location.hash} /> : <><Home /><ExperienceOffer /></>}
+      {onDesign ? <Stepper key={window.location.hash} /> : <Home />}
     </Layout>
   )
 }

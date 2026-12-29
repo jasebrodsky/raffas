@@ -209,5 +209,67 @@
       "it": "Taglia unica · 1,15 × 1,75 m",
       "de": "Einheitsgröße · 1,15 × 1,75 m"
     }
+  },
+  {
+    "id": "dress",
+    "name": "Vestido",
+    "priceBrl": 620,
+    "designerImage": "/raffas/images/rio-nights-samba-capsule-1400.webp",
+    "homeImages": [],
+    "who": {
+      "en": "Rio nights · For her",
+      "pt": "Noites no Rio · Para ela",
+      "es": "Noches en Río · Para ella",
+      "fr": "Nuits à Rio · Pour elle",
+      "it": "Notti a Rio · Per lei",
+      "de": "Rio-Nächte · Für sie"
+    },
+    "cutNote": {
+      "en": "Made to measure · Samba R$620 / Lapa R$680",
+      "pt": "Sob medida · Samba R$620 / Lapa R$680",
+      "es": "A medida · Samba / Lapa",
+      "fr": "Sur mesure · Samba / Lapa",
+      "it": "Su misura · Samba / Lapa",
+      "de": "Nach Maß · Samba / Lapa"
+    },
+    "description": {
+      "en": "Flowy midi or slip dress cut for Rio nights, tailored in any Rio print at your fitting.",
+      "pt": "Vestido midi fluido ou slip dress para as noites do Rio, feito sob medida em qualquer estampa.",
+      "es": "Vestido midi fluido o lencero para las noches de Río, confeccionado a medida en cualquier estampado.",
+      "fr": "Robe midi fluide ou nuisette pour les nuits de Rio, taillée sur mesure dans l'imprimé de votre choix.",
+      "it": "Abito midi fluido o sottoveste per le notti di Rio, realizzato su misura nella stampa che preferisci.",
+      "de": "Fließendes Midi- oder Slip-Kleid für Rio-Nächte, nach Maß in jedem Rio-Print gefertigt."
+    }
+  },
+  {
+    "id": "shirt",
+    "name": "Camisa",
+    "priceBrl": 480,
+    "designerImage": "/raffas/images/rio-nights-lapa-capsule-1400.webp",
+    "homeImages": [],
+    "who": {
+      "en": "Rio nights · For him",
+      "pt": "Noites no Rio · Para ele",
+      "es": "Noches en Río · Para él",
+      "fr": "Nuits à Rio · Pour lui",
+      "it": "Notti a Rio · Per lui",
+      "de": "Rio-Nächte · Für ihn"
+    },
+    "cutNote": {
+      "en": "Made to measure · Linen / camp collar",
+      "pt": "Sob medida · Linho / gola camp",
+      "es": "A medida · Lino / cuello camp",
+      "fr": "Sur mesure · Lin / col cubain",
+      "it": "Su misura · Lino / colletto camp",
+      "de": "Nach Maß · Leinen / Camp-Kragen"
+    },
+    "description": {
+      "en": "Breezy camp-collar or linen shirt for Samba and Lapa nights, tailored in any Rio print.",
+      "pt": "Camisa leve de linho ou gola camp para noites de samba e Lapa, feita sob medida em qualquer estampa.",
+      "es": "Camisa ligera de lino o cuello camp para noches de samba y Lapa, hecha a medida en cualquier estampado.",
+      "fr": "Chemise légère en lin ou col cubain pour les nuits de samba et Lapa, taillée dans l'imprimé de votre choix.",
+      "it": "Camicia leggera in lino o colletto camp per le notti di samba e Lapa, su misura nella stampa scelta.",
+      "de": "Luftiges Leinen- oder Camp-Kragen-Hemd für Samba- und Lapa-Nächte, nach Maß in jedem Rio-Print."
+    }
   }
 ]

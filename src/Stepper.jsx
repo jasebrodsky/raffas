@@ -29,6 +29,7 @@ import './vibe-lookbook.css'
 const STORAGE_KEY = 'raffas.design.v4'
 
 const STEP_IDS = ['vibe', 'piece', 'pattern', 'accessories']
+const HAS_LIVE_PREVIEW = new Set(['bikini', 'sunga', 'shorts', 'canga'])
 const PIECE_INDEX = STEP_IDS.indexOf('piece')
 // Bumped when the Rio vibe step was added in front, so older saved step numbers shift by one.
 const FLOW_VERSION = 4
@@ -557,6 +558,13 @@ export default function Stepper() {
                       </span>
                     </p>
                   )}
+                  {(d.print === 'samba' || d.print === 'lapa') && s.pieceStep.nightTailoredNote && (
+                    <p className="moment-tailored-note" role="status">
+                      {format(s.pieceStep.nightTailoredNote, {
+                        print: (find(prints, d.print) || prints[0]).pt,
+                      })}
+                    </p>
+                  )}
                 </header>
 
                 <div className="piece-grid" role="radiogroup" aria-label={s.pieceStep.radiogroupAria}>
@@ -573,12 +581,26 @@ export default function Stepper() {
                         onClick={() => choosePiece(p.id)}
                       >
                         <div className="piece-card-media">
-                          <PiecePatternThumb
-                            pieceId={p.id}
-                            patternSrc={d.vibeChosen ? activePrint.image : null}
-                            fallbackSrc={p.thumb}
-                            alt={p.pt}
-                          />
+                          {HAS_LIVE_PREVIEW.has(p.id) ? (
+                            <PiecePatternThumb
+                              pieceId={p.id}
+                              patternSrc={d.vibeChosen ? activePrint.image : null}
+                              fallbackSrc={p.thumb}
+                              alt={p.pt}
+                            />
+                          ) : (
+                            <div className="piece-flatlay">
+                              <img
+                                src={d.print === 'lapa' ? './images/rio-nights-lapa-capsule-1400.webp' : p.thumb}
+                                alt={p.pt}
+                                loading="eager"
+                              />
+                              <span className="piece-flatlay-swatch" title={activePrint.pt}>
+                                <img src={activePrint.image} alt="" />
+                                <span>{activePrint.pt}</span>
+                              </span>
+                            </div>
+                          )}
                           {selected && (
                             <span className="card-check" aria-hidden="true">
                               ✓
@@ -1139,13 +1161,30 @@ export default function Stepper() {
                 </span>
               </div>
 
-              <PhotoCustomizer
-                d={{ ...d, piece: previewPiece }}
-                zoomed={isZoomed}
-                focusGroup={focusGroup}
-                showZoomToggle={isAccessories && !d.requested}
-                onToggleZoom={() => setFullView((v) => !v)}
-              />
+              {HAS_LIVE_PREVIEW.has(previewPiece) ? (
+                <PhotoCustomizer
+                  d={{ ...d, piece: previewPiece }}
+                  zoomed={isZoomed}
+                  focusGroup={focusGroup}
+                  showZoomToggle={isAccessories && !d.requested}
+                  onToggleZoom={() => setFullView((v) => !v)}
+                />
+              ) : (
+                <div className="tailored-preview">
+                  <img
+                    className="tailored-preview-photo"
+                    src={d.print === 'lapa' ? './images/rio-nights-lapa-capsule-1400.webp' : (find(pieces, previewPiece)?.thumb || './images/rio-nights-samba-capsule-1400.webp')}
+                    alt={activePieceObj.pt}
+                  />
+                  <div className="tailored-preview-swatch">
+                    <img src={activePrint.image} alt={activePrint.pt} />
+                    <div>
+                      <strong lang="pt-BR">{activePrint.pt}</strong>
+                      <span>{s.pieceStep.tailoredPreviewNote || 'Tailored to measure in your chosen Rio print at Raffa’s fitting.'}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="preview-summary">
                 <ul className="design-chips">
