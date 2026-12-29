@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
 import { beaches, beachByPrintId } from './content'
-import { accessoryGroups, pieces, standardSizes } from './stepperData'
+import { accessoryGroups, embroideryPresets, embroideryThreads, pieces, sanitizeDetails, standardSizes } from './stepperData'
 import { computeMood, find, pieceName } from './stepperShared'
 import PhotoCustomizer from './customizer/PhotoCustomizer'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
 import PiecePatternThumb from './PiecePatternThumb'
+import PatternBackdrop from './PatternBackdrop'
 import { moments } from './content'
 import './beaches.css'
 
@@ -16,7 +17,10 @@ import './beaches.css'
 //             #/design?piece=<beachwear> preselects the piece.
 const BEACH_DAY_BRL = (moments.find((m) => m.id === 'beach') || {}).experiencePerPersonBrl || 520
 const STORAGE_KEY = 'raffas.beaches.design.v1'
-const STEPS = ['beach', 'piece', 'accessories']
+const STEPS = ['beach', 'piece', 'accessories', 'beachday']
+const LAST = STEPS.length - 1
+// Version C inspiration photos: shared prints keep their own C files (see InspirationModal).
+const cPhoto = (printId) => './inspiration/' + (['calcadao', 'arpoador', 'praia'].includes(printId) ? 'c-' : '') + printId + '-1400.webp'
 const BEACH_PIECES = ['bikini', 'sunga', 'shorts', 'canga']
 
 const defaultAccessories = (pieceId) => {
@@ -57,11 +61,17 @@ function loadDraft() {
     piece: null,
     details: defaultAccessories('bikini'),
     size: null,
+    embroidery: '',
+    embroideryThread: 'offwhite',
     beachDay: false,
+    beachDayChoice: null,
+    guests: 1,
     ...(saved && typeof saved === 'object' ? saved : {}),
   }
   if (draft.print && !beachByPrintId[draft.print]) draft.print = null
   if (draft.piece && !BEACH_PIECES.includes(draft.piece)) draft.piece = null
+  if (typeof draft.embroidery !== 'string') draft.embroidery = ''
+  if (!embroideryThreads.some((th) => th.id === draft.embroideryThread)) draft.embroideryThread = 'offwhite'
   const intent = readIntent()
   if (intent.print) draft.print = intent.print
   if (intent.piece) {
@@ -70,9 +80,13 @@ function loadDraft() {
   }
   if (intent.print) draft.step = draft.piece && intent.piece ? 2 : 1
   else if (intent.piece) draft.step = draft.print ? 2 : 0
-  draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(2, draft.step)) : 0
+  draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(LAST, draft.step)) : 0
   if (draft.step >= 1 && !draft.print) draft.step = 0
-  if (draft.step === 2 && !draft.piece) draft.step = 1
+  if (draft.step >= 2 && !draft.piece) draft.step = 1
+  draft.guests = Number.isInteger(draft.guests) ? Math.max(1, Math.min(8, draft.guests)) : 1
+  if (draft.beachDayChoice !== 'add' && draft.beachDayChoice !== 'skip') draft.beachDayChoice = draft.beachDay ? 'add' : null
+  draft.beachDay = draft.beachDayChoice === 'add'
+  draft.details = sanitizeDetails(draft.piece || 'bikini', draft.details)
   return { draft }
 }
 
@@ -111,9 +125,9 @@ export default function BeachesWizard() {
   }, [step])
 
   const go = (n) => {
-    let target = Math.max(0, Math.min(2, n))
+    let target = Math.max(0, Math.min(LAST, n))
     if (target >= 1 && !d.print) target = 0
-    if (target === 2 && !d.piece) target = 1
+    if (target >= 2 && !d.piece) target = 1
     set({ step: target, requested: false })
   }
 
@@ -133,8 +147,11 @@ export default function BeachesWizard() {
   const mood = computeMood({ print: d.print || 'calcadao' })
   const price = (v) => formatPrice(v, lang)
   const pieceBrl = d.piece ? piecePrices[d.piece] || 0 : 0
-  const totalBrl = pieceBrl + (d.beachDay ? BEACH_DAY_BRL : 0)
+  const guests = d.guests || 1
+  const beachDayBrl = d.beachDay ? BEACH_DAY_BRL * guests : 0
+  const totalBrl = pieceBrl + beachDayBrl
   const isCanga = previewPiece === 'canga'
+  const activeThread = embroideryThreads.find((th) => th.id === d.embroideryThread) || embroideryThreads[0]
   const beachPieces = BEACH_PIECES.map((id) => find(pieces, id)).filter(Boolean)
 
   const totalBlock = (
@@ -150,8 +167,8 @@ export default function BeachesWizard() {
         )}
         {d.beachDay && (
           <div>
-            <dt>{w.total.beachDay}</dt>
-            <dd>{price(BEACH_DAY_BRL)}</dd>
+            <dt>{w.total.beachDay}{guests > 1 ? ' · ' + format(w.beachDayStep.guestCount, { count: guests }) : ''}</dt>
+            <dd>{price(beachDayBrl)}</dd>
           </div>
         )}
         <div className="bw-total-sum">
@@ -171,11 +188,7 @@ export default function BeachesWizard() {
     >
       <div className="stepper-backdrop" aria-hidden="true">
         <div className="stepper-backdrop-wash" />
-        {d.print && (
-          <div className="stepper-backdrop-patterns">
-            <div className="bw-backdrop-pattern" style={{ backgroundImage: 'url(' + beach.image + ')' }} />
-          </div>
-        )}
+        <PatternBackdrop image={d.print && beach ? beach.image : null} />
         <div className="stepper-backdrop-vignette" />
       </div>
 
@@ -199,7 +212,7 @@ export default function BeachesWizard() {
               {STEPS.map((stepId, i) => {
                 const done = i < d.step
                 const current = i === d.step
-                const canJump = i === 0 || (i === 1 && !!d.print) || (i === 2 && !!d.print && !!d.piece)
+                const canJump = i === 0 || (i === 1 && !!d.print) || (i >= 2 && !!d.print && !!d.piece)
                 return (
                   <li key={stepId} className={'progress-item' + (current ? ' is-current' : '') + (done ? ' is-done' : '')}>
                     <button type="button" disabled={!canJump} aria-current={current ? 'step' : undefined} onClick={() => canJump && go(i)}>
@@ -213,10 +226,10 @@ export default function BeachesWizard() {
               })}
             </ol>
             <div className="progress-bar" aria-hidden="true">
-              <span style={{ width: (d.step / 2) * 100 + '%' }} />
+              <span style={{ width: (d.step / LAST) * 100 + '%' }} />
             </div>
             <div className="progress-mobile" aria-live="polite">
-              <span className="progress-mobile-count">{d.step + 1} / 3</span>
+              <span className="progress-mobile-count">{d.step + 1} / {STEPS.length}</span>
               <span className="progress-mobile-name">{w.steps[step]}</span>
             </div>
           </nav>
@@ -321,17 +334,7 @@ export default function BeachesWizard() {
                   <p className="step-lede">{w.accessoriesStep.lede}</p>
                 </header>
 
-                {d.requested ? (
-                  <div className="requested-box" role="status">
-                    <h2>{w.total.requestedTitle}</h2>
-                    <p>{w.total.requestedBody}</p>
-                    {totalBlock}
-                    <div className="requested-actions">
-                      <button type="button" className="btn btn-outline" onClick={() => set({ requested: false })}>{w.total.edit}</button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="step-stack">
+                <div className="step-stack">
                     {(accessoryGroups[previewPiece] || []).map((g) => {
                       const groupCopy = s.accessoriesStep.groups[previewPiece + '_' + g.key]
                       return (
@@ -365,6 +368,86 @@ export default function BeachesWizard() {
                       )
                     })}
 
+                    {/* Optional custom embroidery, available for every beachwear piece */}
+                    <div className="embroidery-card">
+                      <div className="opt-group-head">
+                        <h2>
+                          {s.embroidery.title}
+                          <span className="h2-en">{s.embroidery.subtitle}</span>
+                        </h2>
+                        <p className="opt-group-hint">{s.embroidery.hint}</p>
+                      </div>
+                      <div className="preset-row" aria-label={s.embroidery.presetsAria}>
+                        {embroideryPresets.map((p) => {
+                          const active = (d.embroidery || '').trim().toLowerCase() === p.text.toLowerCase()
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              className={'preset-chip' + (active ? ' is-selected' : '')}
+                              onClick={() => set({ embroidery: active ? '' : p.text })}
+                            >
+                              {p.label}
+                            </button>
+                          )
+                        })}
+                        {d.embroidery && (
+                          <button type="button" className="preset-chip is-clear" onClick={() => set({ embroidery: '' })}>
+                            {s.embroidery.clear}
+                          </button>
+                        )}
+                      </div>
+                      <div className="embroidery-input-row">
+                        <label className="field">
+                          <span className="field-label">{s.embroidery.inputLabel}</span>
+                          <input
+                            type="text"
+                            maxLength={18}
+                            value={d.embroidery || ''}
+                            placeholder={s.embroidery.inputPlaceholder}
+                            onChange={(e) => set({ embroidery: e.target.value })}
+                          />
+                        </label>
+                        {(d.embroidery || '').trim() && (
+                          <div className="embroidery-preview" aria-label={s.embroidery.previewAria}>
+                            <span className="embroidery-preview-eyebrow">{s.embroidery.previewLabel}</span>
+                            <span
+                              className="embroidery-stitch"
+                              style={{
+                                color: activeThread.id === 'offwhite' ? '#F4EFE6' : activeThread.hex,
+                                background: activeThread.id === 'offwhite' ? '#30231F' : 'rgba(244, 239, 230, 0.92)',
+                              }}
+                            >
+                              {d.embroidery.trim()}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      {(d.embroidery || '').trim() && (
+                        <div className="thread-row">
+                          <span className="field-label">{s.embroidery.threadLabel}</span>
+                          <div className="thread-pills" role="radiogroup" aria-label={s.embroidery.threadAria}>
+                            {embroideryThreads.map((th) => {
+                              const selected = d.embroideryThread === th.id
+                              return (
+                                <button
+                                  key={th.id}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={selected}
+                                  className={'thread-pill' + (selected ? ' is-selected' : '')}
+                                  onClick={() => set({ embroideryThread: th.id })}
+                                >
+                                  <span className="thread-dot" style={{ background: th.hex }} aria-hidden="true" />
+                                  <span>{s.embroidery.threads[th.id] || th.name}</span>
+                                </button>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
                     <div className="finish-card">
                       <div className="finish-card-section">
                         <div className="opt-group-head">
@@ -392,7 +475,6 @@ export default function BeachesWizard() {
                                   onClick={() => set({ size: sz.id })}
                                 >
                                   <strong>{s.size.primaryIsBr ? sz.pt : sz.en}</strong>
-                                  <span>{s.size.primaryIsBr ? sz.en : 'BR ' + sz.pt}</span>
                                 </button>
                               )
                             })}
@@ -401,28 +483,91 @@ export default function BeachesWizard() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={d.beachDay}
-                      className={'bw-addon-toggle' + (d.beachDay ? ' is-on' : '')}
-                      onClick={() => set({ beachDay: !d.beachDay })}
-                    >
-                      <span className="bw-addon-switch" aria-hidden="true"><span /></span>
-                      <span className="bw-addon-copy">
-                        <strong>{beach ? format(w.addon.title, { beach: beachName }) : w.addon.titleNoBeach}</strong>
-                        <span>{w.addon.text}</span>
-                      </span>
-                      <span className="bw-addon-price">{format(w.addon.perPerson, { price: price(BEACH_DAY_BRL) })}</span>
-                    </button>
+                  </div>
+              </section>
+            )}
 
-                    <div className="bw-total-card">
-                      {totalBlock}
-                      <p className="review-disclaimer">{w.total.concept}</p>
-                      <button type="button" className="btn btn-terracotta bw-request" onClick={() => set({ requested: true })} disabled={!d.piece}>
-                        {w.total.request}
+            {step === 'beachday' && (
+              <section className="step bw-beachday-step">
+                <header className="step-head">
+                  <h1 ref={headingRef} tabIndex={-1}>{w.beachDayStep.title}</h1>
+                  <p className="step-lede">{w.beachDayStep.lede}</p>
+                </header>
+
+                {d.requested ? (
+                  <div className="requested-box" role="status">
+                    <h2>{w.total.requestedTitle}</h2>
+                    <p>{w.total.requestedBody}</p>
+                    {totalBlock}
+                    <div className="requested-actions">
+                      <button type="button" className="btn btn-outline" onClick={() => set({ requested: false })}>{w.total.edit}</button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="step-stack">
+                    <div className="bw-day-card">
+                      {beach && (
+                        <div className="bw-day-photo">
+                          <img src={cPhoto(beach.printId)} alt="" />
+                          <span className="bw-day-photo-name" lang="pt-BR">{beach.name}</span>
+                        </div>
+                      )}
+                      <div className="bw-day-copy">
+                        <p className="eyebrow">{w.beachDayStep.eyebrow}</p>
+                        <h2>{beach ? format(w.beachDayStep.cardTitle, { beach: beachName }) : w.beachDayStep.cardTitleNoBeach}</h2>
+                        <p>{w.beachDayStep.text}</p>
+                        <details className="beach-addon-details bw-day-included">
+                          <summary>{t.home.beaches.addon.details}</summary>
+                          <ul>
+                            {t.home.beaches.addon.included.map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
+                        </details>
+                        <div className="bw-day-meta">
+                          <div className="bw-day-guests" role="group" aria-label={w.beachDayStep.guestsAria}>
+                            <span className="bw-day-guests-label">{w.beachDayStep.guestsLabel}</span>
+                            <button type="button" className="bw-day-guest-btn" onClick={() => set({ guests: Math.max(1, guests - 1) })} disabled={guests <= 1} aria-label={w.beachDayStep.fewerGuests}>−</button>
+                            <span className="bw-day-guest-count" aria-live="polite">{guests}</span>
+                            <button type="button" className="bw-day-guest-btn" onClick={() => set({ guests: Math.min(8, guests + 1) })} disabled={guests >= 8} aria-label={w.beachDayStep.moreGuests}>+</button>
+                          </div>
+                          <p className="bw-day-price">{format(w.addon.perPerson, { price: price(BEACH_DAY_BRL) })}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bw-day-choices" role="radiogroup" aria-label={w.beachDayStep.choicesAria}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={d.beachDayChoice === 'add'}
+                        className={'bw-day-choice' + (d.beachDayChoice === 'add' ? ' is-selected' : '')}
+                        onClick={() => set({ beachDayChoice: 'add', beachDay: true })}
+                      >
+                        <strong>{w.beachDayStep.add}</strong>
+                        <span>{format(w.beachDayStep.addNote, { price: price(BEACH_DAY_BRL * guests) })}</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={d.beachDayChoice === 'skip'}
+                        className={'bw-day-choice' + (d.beachDayChoice === 'skip' ? ' is-selected' : '')}
+                        onClick={() => set({ beachDayChoice: 'skip', beachDay: false })}
+                      >
+                        <strong>{w.beachDayStep.skip}</strong>
+                        <span>{w.beachDayStep.skipNote}</span>
                       </button>
                     </div>
+
+                    {d.beachDayChoice && (
+                      <div className="bw-total-card">
+                        {totalBlock}
+                        <p className="review-disclaimer">{w.total.concept}</p>
+                        <button type="button" className="btn btn-terracotta bw-request" onClick={() => set({ requested: true })} disabled={!d.piece}>
+                          {w.total.request}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </section>
@@ -434,7 +579,7 @@ export default function BeachesWizard() {
               ) : (
                 <span className="step-actions-spacer" aria-hidden="true" />
               )}
-              {d.step < 2 && (
+              {d.step < LAST && (
                 <button
                   type="button"
                   className="btn btn-terracotta"
@@ -453,7 +598,7 @@ export default function BeachesWizard() {
                 <span className="eyebrow">{s.preview.liveEyebrow}</span>
                 <span className="preview-piece-tag">{d.piece ? pieceName(d.piece) : s.preview.choosePieceTag}</span>
               </div>
-              <PhotoCustomizer d={{ piece: previewPiece, print: previewPrint, details: d.details, embroidery: '', embroideryThread: 'offwhite' }} />
+              <PhotoCustomizer d={{ piece: previewPiece, print: previewPrint, details: d.details, embroidery: d.embroidery || '', embroideryThread: d.embroideryThread || 'offwhite' }} />
               <div className="preview-summary">
                 <ul className="design-chips">
                   {beach && (
@@ -479,7 +624,7 @@ export default function BeachesWizard() {
         </div>
       </div>
 
-      {step === 'accessories' && !d.requested && (
+      {step === 'beachday' && !d.requested && d.beachDayChoice && (
         <div className="bw-mobile-bar" aria-live="polite">
           <span>
             <span className="bw-mobile-bar-label">{w.total.label}</span>

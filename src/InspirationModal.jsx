@@ -4,6 +4,7 @@ import { prints } from './stepperData'
 import { beachPrints } from './content'
 import { storyPhotos } from './content'
 import { useI18n } from './i18n'
+import { useVersion } from './version'
 
 // "See the inspiration" control + modal.
 // The control never selects a pattern: clicks and keys are stopped before they
@@ -35,6 +36,15 @@ export function InspirationButton({ printId, onOpen, className = '' }) {
       <span>{t.inspiration.see}</span>
     </button>
   )
+}
+
+
+// Version C · Beaches uses generated concept photos. Copacabana, Arpoador and Ipanema share
+// their prints (calcadao, arpoador, praia) with versions A/B, so C keeps its own photo files
+// (c-<printId>) and A/B keep the original photographs.
+const C_SHARED_PRINTS = new Set(['calcadao', 'arpoador', 'praia'])
+function inspirationStem(printId, version) {
+  return version === 'c' && C_SHARED_PRINTS.has(printId) ? 'c-' + printId : printId
 }
 
 // Story photos per print come from src/content/prints.json (inspirationStory.photos).
@@ -73,6 +83,7 @@ const STORY_CREDITS = {
 
 export function InspirationCorner({ printId, onOpen }) {
   const { t } = useI18n()
+  const version = useVersion()
   const print = [...prints, ...beachPrints].find((p) => p.id === printId)
   const open = (e) => {
     e.preventDefault()
@@ -93,7 +104,7 @@ export function InspirationCorner({ printId, onOpen }) {
       }}
       onKeyUp={(e) => e.stopPropagation()}
     >
-      <img src={`./inspiration/${printId}-800.webp`} alt="" loading="lazy" />
+      <img src={`./inspiration/${inspirationStem(printId, version)}-800.webp`} alt="" loading="lazy" />
     </button>
   )
 }
@@ -106,7 +117,10 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
   const meta = print ? t.home.prints.printMeta[print.id] : null
   const story = print ? t.inspiration.stories?.[print.id] : null
   const photos = print ? STORY_PHOTOS[print.id] || [] : []
-  const credits = print ? STORY_CREDITS[print.id] || [] : []
+  const version = useVersion()
+  const isC = version === 'c'
+  const credits = print && !isC ? STORY_CREDITS[print.id] || [] : []
+  const stem = print ? inspirationStem(print.id, version) : ''
 
   useEffect(() => {
     if (!printId) return undefined
@@ -180,8 +194,8 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
           <figure>
             <div className="inspiration-modal-media">
               <img
-                src={`./inspiration/${print.id}-1400.webp`}
-                srcSet={`./inspiration/${print.id}-800.webp 800w, ./inspiration/${print.id}-1400.webp 1152w`}
+                src={`./inspiration/${stem}-1400.webp`}
+                srcSet={`./inspiration/${stem}-800.webp 800w, ./inspiration/${stem}-1400.webp 1152w`}
                 sizes="(min-width: 760px) 40vw, 90vw"
                 alt={meta.inspiration}
               />
@@ -199,7 +213,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
               {story.place}
             </p>
             <p className="inspiration-story-text">{story.text}</p>
-            {photos.length > 0 && (
+            {photos.length > 0 && !isC && (
               <div className={`inspiration-story-photos${photos.length === 1 ? ' is-single' : ''}`}>
                 {photos.map((name, i) => (
                   <figure key={name}>
@@ -209,6 +223,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
                 ))}
               </div>
             )}
+            {isC && t.inspiration.generatedNote && <p className="inspiration-generated-note">{t.inspiration.generatedNote}</p>}
             {credits.length > 0 && (
               <details className="inspiration-credits">
                 <summary>{t.inspiration.creditsLabel}</summary>

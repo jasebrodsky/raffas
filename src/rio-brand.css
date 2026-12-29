@@ -1976,3 +1976,10 @@ button.inspiration-corner:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+.inspiration-generated-note {
+  margin: 0.85rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  color: rgba(48, 35, 31, 0.62);
+}

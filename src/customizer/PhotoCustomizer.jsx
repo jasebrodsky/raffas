@@ -41,6 +41,7 @@ const ZOOM_TARGETS = {
     // Image-space frames, with headroom above the waistband so the drawcord sits below the zoom buttons
     default: { frame: { x0: 0.24, y0: 0.15, x1: 0.76, y1: 0.66 }, label: 'Cintura & ponteiras · Waistband & tips' },
     hardware: { frame: { x0: 0.24, y0: 0.15, x1: 0.76, y1: 0.66 }, label: 'Cordão & ponteiras · Drawcord & tips' },
+    sideDetail: { frame: { x0: 0.04, y0: 0.2, x1: 0.96, y1: 0.78 }, label: 'Detalhe lateral · Side detail' },
     embroidery: { frame: { x0: 0.42, y0: 0.15, x1: 0.92, y1: 0.62 }, label: 'Bordado · Embroidery' },
   },
   shorts: {
@@ -380,6 +381,13 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
       {/* ==================== SUNGA ACCESSORIES ==================== */}
       {piece === 'sunga' && (
         <g>
+          {/* Side detail: contrast piping along both side seams (never a zip) */}
+          {details.sideDetail === 'piping' && (
+            <g filter={`url(#${shadowId})`}>
+              <path d="M 112 352 C 104 420, 96 500, 92 566" fill="none" stroke="#B86F55" strokeWidth="9" strokeLinecap="round" opacity="0.92" />
+              <path d="M 788 352 C 796 420, 804 500, 808 566" fill="none" stroke="#B86F55" strokeWidth="9" strokeLinecap="round" opacity="0.92" />
+            </g>
+          )}
           {hardware !== 'none' && (
             <g filter={`url(#${shadowId})`}>
               {/* Two salt-resistant waistband grommets */}

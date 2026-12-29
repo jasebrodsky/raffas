@@ -49,6 +49,16 @@ export const accessoryGroups = {
         { id: 'none', pt: 'Sem metal', en: 'No metal' },
       ],
     },
+    {
+      key: 'sideDetail',
+      pt: 'Detalhe lateral',
+      en: 'Side detail',
+      hint: 'The finish along the sides of the Sunga. No zip.',
+      options: [
+        { id: 'plain', pt: 'Lateral lisa', en: 'Clean side' },
+        { id: 'piping', pt: 'Vivo contrastante', en: 'Contrast piping' },
+      ],
+    },
   ],
   shorts: [
     {
@@ -110,6 +120,19 @@ export const accessoryGroups = {
       ],
     },
   ],
+}
+
+// Keep only the accessory choices that exist for this piece, and only valid option ids.
+// Older saved drafts (or drafts from another piece) can carry removed or foreign keys.
+export function sanitizeDetails(pieceId, details) {
+  const groups = accessoryGroups[pieceId] || []
+  const src = details && typeof details === 'object' ? details : {}
+  const out = {}
+  for (const g of groups) {
+    const v = src[g.key]
+    out[g.key] = g.options.some((o) => o.id === v) ? v : g.options[0]?.id
+  }
+  return out
 }
 
 export const embroideryPresets = [

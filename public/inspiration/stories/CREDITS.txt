@@ -38,38 +38,11 @@ Arpoador — sunset
 - "Banhistas assistindo o Pôr do Sol.jpg" by DiegoL569, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Banhistas_assistindo_o_P%C3%B4r_do_Sol.jpg
 
-Version C · Beaches — inspiration photos for the beach prints (Wikimedia Commons)
+Version C · Beaches — inspiration photos for the 11 beach prints
 
-Flamengo
-- "Praia do Flamengo - Rio.jpg" by VinnyWiki, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Praia_do_Flamengo_-_Rio.jpg
-
-Botafogo
-- "20 Botafogo & Pão de Açúcar (50700568102).jpg" by Cornelius Kibelka, CC BY-SA 2.0
-  https://commons.wikimedia.org/wiki/File:20_Botafogo_%26_P%C3%A3o_de_A%C3%A7%C3%BAcar_(50700568102).jpg
-
-Urca / Praia Vermelha
-- "Praia da Urca (1).jpg" by André Gomes de Melo, CC BY 2.0 BR
-  https://commons.wikimedia.org/wiki/File:Praia_da_Urca_(1).jpg
-
-Leme
-- "Pescador na Praia do Leme.jpg" by Tânia Rêgo / Agência Brasil, CC BY 3.0 BR
-  https://commons.wikimedia.org/wiki/File:Pescador_na_Praia_do_Leme.jpg
-
-Praia do Diabo
-- "Arpoador - Praia do Diabo RJ.jpg" by Viviane Marques dos Reis, CC BY-SA 3.0
-  https://commons.wikimedia.org/wiki/File:Arpoador_-_Praia_do_Diabo_RJ.jpg
-
-Farme de Amoedo (Ipanema Posto 8)
-- "Gay Beach-Ipanema-Rio de Janeiro Brazil.jpg" by Jeff Belmonte, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Gay_Beach-Ipanema-Rio_de_Janeiro_Brazil.jpg
-
-Leblon
-- "Praialeblon.jpg" by Letsshootaround, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Praialeblon.jpg
-
-São Conrado
-- "Asa Delta pousando em São Conrado.JPG" by Halley Pacheco de Oliveira, CC BY-SA 3.0
-  https://commons.wikimedia.org/wiki/File:Asa_Delta_pousando_em_S%C3%A3o_Conrado.JPG
-
-Copacabana, Arpoador and Ipanema (Posto 9) reuse the existing Calçadão, Arpoador and Praia photos credited above.
+The beach inspiration photos in version C (the small corner photo on each beach
+print card and the photo in the "See the inspiration" modal) are AI-generated
+concept imagery. They are not photographs and need no photo attribution.
+Copacabana, Arpoador and Ipanema (Posto 9) use version C's own files
+(c-calcadao, c-arpoador, c-praia); versions A and B keep the original
+photographs credited above.

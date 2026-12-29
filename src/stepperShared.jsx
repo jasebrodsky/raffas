@@ -51,7 +51,7 @@ export function sizeSummary(d, t) {
   if (d.piece === 'canga') return t.stepper.size.oneSizeSummary
   const sz = find(standardSizes, d.size)
   if (!sz) return t.stepper.size.toSelect
-  return t.stepper.size.primaryIsBr ? `${sz.pt} (${sz.en})` : `${sz.en} (BR ${sz.pt})`
+  return t.stepper.size.primaryIsBr ? sz.pt : sz.en
 }
 
 // Compute immersive page mood wash from the selected Rio pattern.

@@ -78,15 +78,15 @@ export default {
       "cards": {
         "bikini": {
           "cut": "Top a triangolo classico di Rio con slip brasiliano con laccetti.",
-          "customize": "Stampa di Rio, dettagli metallici, terminali dei laccetti e ricamo opzionale · Taglie XS–XL (BR PP–GG)."
+          "customize": "Stampa di Rio, dettagli metallici, terminali dei laccetti e ricamo opzionale · Taglie XS–XL."
         },
         "sunga": {
           "cut": "L’iconico slip da mare brasiliano nel nostro taglio a vita media.",
-          "customize": "Stampa di Rio, coulisse e terminali, più ricamo opzionale · Taglie XS–XL (BR PP–GG)."
+          "customize": "Stampa di Rio, coulisse e terminali, più ricamo opzionale · Taglie XS–XL."
         },
         "shorts": {
           "cut": "Pantaloncini da mare sopra il ginocchio con coulisse e retina interna.",
-          "customize": "Stampa di Rio, terminali della coulisse, dettaglio tasca e ricamo opzionale · Taglie XS–XL (BR PP–GG)."
+          "customize": "Stampa di Rio, terminali della coulisse, dettaglio tasca e ricamo opzionale · Taglie XS–XL."
         },
         "canga": {
           "cut": "Ampio pareo e telo mare carioca da 1,15 × 1,75 m.",
@@ -112,7 +112,7 @@ export default {
         },
         {
           "title": "Taglie standard",
-          "text": "Cinque taglie standard comuni (XS–XL / BR PP–GG), con una guida alle taglie online per aiutarti."
+          "text": "Cinque taglie standard comuni (XS–XL), con una guida alle taglie online per aiutarti."
         }
       ],
       "designNote": "Ogni capo è Feito no Rio e arriva con scheda di cura, packaging dedicato e ricamo opzionale. Le opzioni mostrate sono un’anteprima concept."
@@ -719,6 +719,11 @@ export default {
           "shortTitle": "Coulisse",
           "hint": "Occhielli, terminali e barretta laterale resistenti alla salsedine."
         },
+        "sunga_sideDetail": {
+          "title": "Dettaglio laterale",
+          "shortTitle": "Dettaglio laterale",
+          "hint": "La rifinitura sui lati della Sunga."
+        },
         "shorts_hardware": {
           "title": "Terminali della coulisse",
           "shortTitle": "Terminali",
@@ -756,6 +761,8 @@ export default {
         "eyelet": "Occhiello drenante classico",
         "fringe": "Frange in cotone",
         "pompoms": "Pompon",
+        "plain": "Lato pulito",
+        "piping": "Profilo a contrasto",
         "hem": "Orlo pulito",
         "midi": "Midi fluido",
         "slip": "Sottoveste tagliata in sbieco",
@@ -789,10 +796,10 @@ export default {
       "oneSizeBadge": "Taglia unica",
       "oneSizeDetail": "1,15 × 1,75 m · Classico pareo e telo mare di Rio",
       "standardTitle": "Taglia standard",
-      "standardSubtitle": "XS–XL (BR PP–GG)",
+      "standardSubtitle": "XS–XL",
       "standardHint": "Scegli una taglia standard con la guida alle misure online.",
       "radiogroupAria": "Taglia standard",
-      "guideSummary": "Vedi guida alle taglie (XS–XL)",
+      "guideSummary": "Vedi guida alle taglie",
       "tableSizeCol": "Taglia",
       "columns": {
         "bust": "Seno",
@@ -891,6 +898,7 @@ export default {
     "sceneLabel": "La scena di Rio",
     "storyLabel": "La storia",
     "creditsLabel": "Crediti fotografici",
+    "generatedNote": "Immagine concettuale, generata con IA per questa anteprima.",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -998,7 +1006,8 @@ export default {
     "steps": {
       "beach": "Spiaggia",
       "piece": "Capo",
-      "accessories": "Accessori"
+      "accessories": "Accessori",
+      "beachday": "Indossalo sulla tua spiaggia",
     },
     "beachStep": {
       "title": "Qual è la tua spiaggia?",
@@ -1013,7 +1022,26 @@ export default {
     },
     "accessoriesStep": {
       "title": "Tocchi finali",
-      "lede": "Scegli accessori e taglia, poi aggiungi una giornata in spiaggia con host se vuoi."
+      "lede": "Scegli gli accessori, il ricamo facoltativo e la taglia."
+    },
+    "beachDayStep": {
+      "title": "Indossalo sulla tua spiaggia",
+      "lede": "Facoltativo. Aggiungi una giornata in spiaggia con host sulla tua spiaggia, o tieni solo il tuo capo.",
+      "eyebrow": "Extra facoltativo",
+      "cardTitle": "Una giornata in spiaggia con host a {beach}",
+      "cardTitleNoBeach": "Una giornata in spiaggia con host sulla tua spiaggia",
+      "text": "Un host locale compra sedie, ombrellone, cibo e bevande ai prezzi reali, così tu puoi solo rilassarti.",
+      "guestsLabel": "Persone",
+      "guestsAria": "Numero di persone",
+      "fewerGuests": "Meno persone",
+      "moreGuests": "Più persone",
+      "guestOne": "{count} persona",
+      "guestCount": "{count} persone",
+      "choicesAria": "Scelta sulla giornata in spiaggia",
+      "add": "Aggiungi la giornata in spiaggia",
+      "addNote": "+ {price} per il tuo gruppo",
+      "skip": "Solo il capo",
+      "skipNote": "Il tuo beachwear, fatto su misura"
     },
     "addon": {
       "title": "Aggiungi una giornata in spiaggia con host a {beach}",

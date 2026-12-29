@@ -78,15 +78,15 @@ export default {
       "cards": {
         "bikini": {
           "cut": "Classic Rio triangle top with tie-side Brazilian bottom.",
-          "customize": "Rio print, hardware, tie ends & optional embroidery · Sizes XS–XL (BR PP–GG)."
+          "customize": "Rio print, hardware, tie ends & optional embroidery · Sizes XS–XL."
         },
         "sunga": {
           "cut": "Iconic Brazilian swim brief in our tailored mid-rise cut.",
-          "customize": "Rio print, drawcord & tips, plus optional embroidery · Sizes XS–XL (BR PP–GG)."
+          "customize": "Rio print, drawcord & tips, plus optional embroidery · Sizes XS–XL."
         },
         "shorts": {
           "cut": "Tailored above-the-knee swim shorts with drawstring and mesh liner.",
-          "customize": "Rio print, drawstring tips, pocket detail & optional embroidery · Sizes XS–XL (BR PP–GG)."
+          "customize": "Rio print, drawstring tips, pocket detail & optional embroidery · Sizes XS–XL."
         },
         "canga": {
           "cut": "Generous 1.15 × 1.75 m Rio beach wrap & towel.",
@@ -112,7 +112,7 @@ export default {
         },
         {
           "title": "Standard Sizes",
-          "text": "Five common standard sizes (XS–XL / BR PP–GG), with an online size guide to help you choose."
+          "text": "Five common standard sizes (XS–XL), with an online size guide to help you choose."
         }
       ],
       "designNote": "Every piece is Feito no Rio and comes with a care card, signature packaging, and optional custom embroidery. Options shown are a concept preview."
@@ -719,6 +719,11 @@ export default {
           "shortTitle": "Drawcord",
           "hint": "Salt-resistant eyelets, cord tips and hip bar."
         },
+        "sunga_sideDetail": {
+          "title": "Side detail",
+          "shortTitle": "Side detail",
+          "hint": "The finish along the sides of the Sunga."
+        },
         "shorts_hardware": {
           "title": "Drawstring tips",
           "shortTitle": "Tips",
@@ -756,6 +761,8 @@ export default {
         "eyelet": "Classic drain eyelet",
         "fringe": "Cotton fringe",
         "pompoms": "Pom-pom trim",
+        "plain": "Clean side",
+        "piping": "Contrast piping",
         "hem": "Clean rolled hem",
         "midi": "Flowy midi",
         "slip": "Bias-cut slip",
@@ -789,10 +796,10 @@ export default {
       "oneSizeBadge": "One size",
       "oneSizeDetail": "1.15 × 1.75 m · Classic Rio beach wrap & towel",
       "standardTitle": "Standard size",
-      "standardSubtitle": "XS–XL (BR PP–GG)",
+      "standardSubtitle": "XS–XL",
       "standardHint": "Choose a standard size with the online size guide.",
       "radiogroupAria": "Standard size",
-      "guideSummary": "View size chart (XS–XL)",
+      "guideSummary": "View size chart",
       "tableSizeCol": "Size",
       "columns": {
         "bust": "Bust",
@@ -891,6 +898,7 @@ export default {
     "sceneLabel": "The Rio scene",
     "storyLabel": "The story",
     "creditsLabel": "Photo credits",
+    "generatedNote": "Concept image, AI-generated for this preview.",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -998,7 +1006,8 @@ export default {
     "steps": {
       "beach": "Beach",
       "piece": "Piece",
-      "accessories": "Accessories"
+      "accessories": "Accessories",
+      "beachday": "Wear it at your beach",
     },
     "beachStep": {
       "title": "Which beach is yours?",
@@ -1013,7 +1022,26 @@ export default {
     },
     "accessoriesStep": {
       "title": "Finishing touches",
-      "lede": "Choose accessories and size, then add a hosted beach day if you like."
+      "lede": "Choose accessories, optional embroidery and size."
+    },
+    "beachDayStep": {
+      "title": "Wear it at your beach",
+      "lede": "Optional. Add a hosted beach day at your beach, or keep just your piece.",
+      "eyebrow": "Optional add-on",
+      "cardTitle": "A hosted beach day at {beach}",
+      "cardTitleNoBeach": "A hosted beach day at your beach",
+      "text": "A local host buys your chairs, umbrella, food and drinks at real local prices, so you just relax.",
+      "guestsLabel": "Guests",
+      "guestsAria": "Number of guests",
+      "fewerGuests": "Fewer guests",
+      "moreGuests": "More guests",
+      "guestOne": "{count} guest",
+      "guestCount": "{count} guests",
+      "choicesAria": "Beach day choice",
+      "add": "Add the beach day",
+      "addNote": "+ {price} for your group",
+      "skip": "Just the piece",
+      "skipNote": "Your beachwear, made to measure"
     },
     "addon": {
       "title": "Add a hosted beach day at {beach}",

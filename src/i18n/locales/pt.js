@@ -719,6 +719,11 @@ export default {
           "shortTitle": "Cordão",
           "hint": "Ilhós, ponteiras e barra lateral resistentes ao sal."
         },
+        "sunga_sideDetail": {
+          "title": "Detalhe lateral",
+          "shortTitle": "Detalhe lateral",
+          "hint": "O acabamento nas laterais da Sunga."
+        },
         "shorts_hardware": {
           "title": "Ponteiras do cordão",
           "shortTitle": "Ponteiras",
@@ -756,6 +761,8 @@ export default {
         "eyelet": "Clássico com ilhós",
         "fringe": "Franjas de algodão",
         "pompoms": "Pompons",
+        "plain": "Lateral lisa",
+        "piping": "Vivo contrastante",
         "hem": "Barra simples",
         "midi": "Midi fluido",
         "slip": "Slip dress enviesado",
@@ -789,7 +796,7 @@ export default {
       "oneSizeBadge": "Tamanho único",
       "oneSizeDetail": "1,15 × 1,75 m · Clássica canga carioca de praia",
       "standardTitle": "Tamanho padrão",
-      "standardSubtitle": "PP–GG (XS–XL)",
+      "standardSubtitle": "PP–GG",
       "standardHint": "Escolha um tamanho padrão com a ajuda do guia de medidas online.",
       "radiogroupAria": "Tamanho padrão",
       "guideSummary": "Ver guia de medidas (PP–GG)",
@@ -891,6 +898,7 @@ export default {
     "sceneLabel": "A cena do Rio",
     "storyLabel": "A história",
     "creditsLabel": "Créditos das fotos",
+    "generatedNote": "Imagem conceitual, gerada por IA para esta prévia.",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -998,7 +1006,8 @@ export default {
     "steps": {
       "beach": "Praia",
       "piece": "Peça",
-      "accessories": "Acessórios"
+      "accessories": "Acessórios",
+      "beachday": "Vista na sua praia",
     },
     "beachStep": {
       "title": "Qual é a sua praia?",
@@ -1013,7 +1022,26 @@ export default {
     },
     "accessoriesStep": {
       "title": "Toques finais",
-      "lede": "Escolha acessórios e tamanho e, se quiser, adicione um dia de praia com anfitrião."
+      "lede": "Escolha os acessórios, o bordado opcional e o tamanho."
+    },
+    "beachDayStep": {
+      "title": "Vista na sua praia",
+      "lede": "Opcional. Adicione um dia de praia com anfitrião na sua praia, ou fique só com a sua peça.",
+      "eyebrow": "Adicional opcional",
+      "cardTitle": "Um dia de praia com anfitrião em {beach}",
+      "cardTitleNoBeach": "Um dia de praia com anfitrião na sua praia",
+      "text": "Um anfitrião local compra suas cadeiras, guarda-sol, comida e bebidas pelos preços reais, para você só relaxar.",
+      "guestsLabel": "Pessoas",
+      "guestsAria": "Número de pessoas",
+      "fewerGuests": "Menos pessoas",
+      "moreGuests": "Mais pessoas",
+      "guestOne": "{count} pessoa",
+      "guestCount": "{count} pessoas",
+      "choicesAria": "Escolha sobre o dia de praia",
+      "add": "Adicionar o dia de praia",
+      "addNote": "+ {price} para o seu grupo",
+      "skip": "Só a peça",
+      "skipNote": "Sua moda praia, feita sob medida"
     },
     "addon": {
       "title": "Adicionar um dia de praia com anfitrião em {beach}",

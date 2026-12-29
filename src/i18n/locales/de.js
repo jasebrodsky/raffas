@@ -78,15 +78,15 @@ export default {
       "cards": {
         "bikini": {
           "cut": "Klassisches Rio-Triangel-Top mit brasilianischem Schnür-Slip.",
-          "customize": "Rio-Muster, Metalldetails, Schnurenden & optionale Stickerei · Größen XS–XL (BR PP–GG)."
+          "customize": "Rio-Muster, Metalldetails, Schnurenden & optionale Stickerei · Größen XS–XL."
         },
         "sunga": {
           "cut": "Der ikonische brasilianische Badeslip in unserem mittelhohen Schnitt.",
-          "customize": "Rio-Muster, Kordel & Endstücke sowie optionale Stickerei · Größen XS–XL (BR PP–GG)."
+          "customize": "Rio-Muster, Kordel & Endstücke sowie optionale Stickerei · Größen XS–XL."
         },
         "shorts": {
           "cut": "Knieumspielende Badeshorts mit Kordelzug und Mesh-Innenhose.",
-          "customize": "Rio-Muster, Kordelenden, Taschendetail & optionale Stickerei · Größen XS–XL (BR PP–GG)."
+          "customize": "Rio-Muster, Kordelenden, Taschendetail & optionale Stickerei · Größen XS–XL."
         },
         "canga": {
           "cut": "Großzügiges 1,15 × 1,75 m Strandtuch & Wickeltuch aus Rio.",
@@ -112,7 +112,7 @@ export default {
         },
         {
           "title": "Standardgrößen",
-          "text": "Fünf gängige Standardgrößen (XS–XL / BR PP–GG), mit einer Online-Größentabelle zur Orientierung."
+          "text": "Fünf gängige Standardgrößen (XS–XL), mit einer Online-Größentabelle zur Orientierung."
         }
       ],
       "designNote": "Jedes Stück ist Feito no Rio und kommt mit Pflegekarte, Signature-Verpackung und optionaler Stickerei. Die gezeigten Optionen sind eine Konzeptvorschau."
@@ -719,6 +719,11 @@ export default {
           "shortTitle": "Kordel",
           "hint": "Salzwasserbeständige Ösen, Kordelenden und Seitenriegel."
         },
+        "sunga_sideDetail": {
+          "title": "Seitendetail",
+          "shortTitle": "Seitendetail",
+          "hint": "Die Verarbeitung an den Seiten der Sunga."
+        },
         "shorts_hardware": {
           "title": "Kordelenden",
           "shortTitle": "Endstücke",
@@ -756,6 +761,8 @@ export default {
         "eyelet": "Klassische Ablauföse",
         "fringe": "Baumwollfransen",
         "pompoms": "Pompon-Borte",
+        "plain": "Schlichte Seite",
+        "piping": "Kontrastpaspel",
         "hem": "Schlichter Rollsaum",
         "midi": "Fließendes Midi",
         "slip": "Schräg geschnittenes Slip-Kleid",
@@ -789,10 +796,10 @@ export default {
       "oneSizeBadge": "Einheitsgröße",
       "oneSizeDetail": "1,15 × 1,75 m · Klassisches Rio-Strandtuch & Wickeltuch",
       "standardTitle": "Standardgröße",
-      "standardSubtitle": "XS–XL (BR PP–GG)",
+      "standardSubtitle": "XS–XL",
       "standardHint": "Wähle eine Standardgröße mithilfe der Online-Größentabelle.",
       "radiogroupAria": "Standardgröße",
-      "guideSummary": "Größentabelle anzeigen (XS–XL)",
+      "guideSummary": "Größentabelle anzeigen",
       "tableSizeCol": "Größe",
       "columns": {
         "bust": "Brust",
@@ -891,6 +898,7 @@ export default {
     "sceneLabel": "Die Rio-Szene",
     "storyLabel": "Die Geschichte",
     "creditsLabel": "Bildnachweise",
+    "generatedNote": "Konzeptbild, KI-generiert für diese Vorschau.",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -998,7 +1006,8 @@ export default {
     "steps": {
       "beach": "Strand",
       "piece": "Teil",
-      "accessories": "Accessoires"
+      "accessories": "Accessoires",
+      "beachday": "Trag es an deinem Strand",
     },
     "beachStep": {
       "title": "Welcher ist dein Strand?",
@@ -1013,7 +1022,26 @@ export default {
     },
     "accessoriesStep": {
       "title": "Letzte Details",
-      "lede": "Wähle Accessoires und Größe und füge auf Wunsch einen betreuten Strandtag hinzu."
+      "lede": "Wähle Accessoires, optionale Stickerei und Größe."
+    },
+    "beachDayStep": {
+      "title": "Trag es an deinem Strand",
+      "lede": "Optional. Füge einen betreuten Strandtag an deinem Strand hinzu oder behalte nur dein Teil.",
+      "eyebrow": "Optionales Extra",
+      "cardTitle": "Ein betreuter Strandtag an {beach}",
+      "cardTitleNoBeach": "Ein betreuter Strandtag an deinem Strand",
+      "text": "Ein lokaler Gastgeber kauft Stühle, Sonnenschirm, Essen und Getränke zu echten lokalen Preisen, damit du einfach entspannst.",
+      "guestsLabel": "Personen",
+      "guestsAria": "Anzahl der Personen",
+      "fewerGuests": "Weniger Personen",
+      "moreGuests": "Mehr Personen",
+      "guestOne": "{count} Person",
+      "guestCount": "{count} Personen",
+      "choicesAria": "Wahl zum Strandtag",
+      "add": "Strandtag hinzufügen",
+      "addNote": "+ {price} für deine Gruppe",
+      "skip": "Nur das Teil",
+      "skipNote": "Deine Bademode, nach Maß gefertigt"
     },
     "addon": {
       "title": "Betreuten Strandtag in {beach} hinzufügen",

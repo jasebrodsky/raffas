@@ -78,15 +78,15 @@ export default {
       "cards": {
         "bikini": {
           "cut": "Top triángulo clásico de Río con parte inferior brasileña de lazos.",
-          "customize": "Estampado de Río, herrajes, puntas de los lazos y bordado opcional · Tallas XS–XL (BR PP–GG)."
+          "customize": "Estampado de Río, herrajes, puntas de los lazos y bordado opcional · Tallas XS–XL."
         },
         "sunga": {
           "cut": "El icónico traje de baño brasileño en nuestro corte de tiro medio.",
-          "customize": "Estampado de Río, cordón y puntas, más bordado opcional · Tallas XS–XL (BR PP–GG)."
+          "customize": "Estampado de Río, cordón y puntas, más bordado opcional · Tallas XS–XL."
         },
         "shorts": {
           "cut": "Shorts de baño por encima de la rodilla con cordón y forro de malla.",
-          "customize": "Estampado de Río, puntas del cordón, detalle del bolsillo y bordado opcional · Tallas XS–XL (BR PP–GG)."
+          "customize": "Estampado de Río, puntas del cordón, detalle del bolsillo y bordado opcional · Tallas XS–XL."
         },
         "canga": {
           "cut": "Amplio pareo y toalla de playa carioca de 1,15 × 1,75 m.",
@@ -112,7 +112,7 @@ export default {
         },
         {
           "title": "Tallas estándar",
-          "text": "Cinco tallas estándar habituales (XS–XL / BR PP–GG), con guía de medidas online para ayudarte a elegir."
+          "text": "Cinco tallas estándar habituales (XS–XL), con guía de medidas online para ayudarte a elegir."
         }
       ],
       "designNote": "Cada pieza es Feito no Rio e incluye tarjeta de cuidados, empaque exclusivo y bordado opcional. Las opciones mostradas son una vista previa concepto."
@@ -719,6 +719,11 @@ export default {
           "shortTitle": "Cordón",
           "hint": "Ojales, puntas de cordón y barra lateral resistentes a la sal."
         },
+        "sunga_sideDetail": {
+          "title": "Detalle lateral",
+          "shortTitle": "Detalle lateral",
+          "hint": "El acabado en los laterales de la Sunga."
+        },
         "shorts_hardware": {
           "title": "Puntas del cordón",
           "shortTitle": "Puntas",
@@ -756,6 +761,8 @@ export default {
         "eyelet": "Ojal clásico de drenaje",
         "fringe": "Flecos de algodón",
         "pompoms": "Pompones",
+        "plain": "Lateral liso",
+        "piping": "Vivo contrastante",
         "hem": "Dobladillo limpio",
         "midi": "Midi fluido",
         "slip": "Slip dress al bies",
@@ -789,10 +796,10 @@ export default {
       "oneSizeBadge": "Talla única",
       "oneSizeDetail": "1,15 × 1,75 m · Clásico pareo y toalla de playa carioca",
       "standardTitle": "Talla estándar",
-      "standardSubtitle": "XS–XL (BR PP–GG)",
+      "standardSubtitle": "XS–XL",
       "standardHint": "Elige una talla estándar con la guía de medidas online.",
       "radiogroupAria": "Talla estándar",
-      "guideSummary": "Ver guía de tallas (XS–XL)",
+      "guideSummary": "Ver guía de tallas",
       "tableSizeCol": "Talla",
       "columns": {
         "bust": "Busto",
@@ -891,6 +898,7 @@ export default {
     "sceneLabel": "La escena de Río",
     "storyLabel": "La historia",
     "creditsLabel": "Créditos de las fotos",
+    "generatedNote": "Imagen conceptual, generada por IA para esta vista previa.",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -998,7 +1006,8 @@ export default {
     "steps": {
       "beach": "Playa",
       "piece": "Prenda",
-      "accessories": "Accesorios"
+      "accessories": "Accesorios",
+      "beachday": "Llévalo a tu playa",
     },
     "beachStep": {
       "title": "¿Cuál es tu playa?",
@@ -1013,7 +1022,26 @@ export default {
     },
     "accessoriesStep": {
       "title": "Toques finales",
-      "lede": "Elige accesorios y talla y, si quieres, añade un día de playa con anfitrión."
+      "lede": "Elige los accesorios, el bordado opcional y la talla."
+    },
+    "beachDayStep": {
+      "title": "Llévalo a tu playa",
+      "lede": "Opcional. Añade un día de playa con anfitrión en tu playa, o quédate solo con tu prenda.",
+      "eyebrow": "Complemento opcional",
+      "cardTitle": "Un día de playa con anfitrión en {beach}",
+      "cardTitleNoBeach": "Un día de playa con anfitrión en tu playa",
+      "text": "Un anfitrión local compra tus sillas, sombrilla, comida y bebidas a precios reales, para que solo te relajes.",
+      "guestsLabel": "Personas",
+      "guestsAria": "Número de personas",
+      "fewerGuests": "Menos personas",
+      "moreGuests": "Más personas",
+      "guestOne": "{count} persona",
+      "guestCount": "{count} personas",
+      "choicesAria": "Elección sobre el día de playa",
+      "add": "Añadir el día de playa",
+      "addNote": "+ {price} para tu grupo",
+      "skip": "Solo la prenda",
+      "skipNote": "Tu ropa de playa, hecha a medida"
     },
     "addon": {
       "title": "Añadir un día de playa con anfitrión en {beach}",

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
 import RioIcon from './RioIcons'
+import PatternBackdrop, { BACKDROP_FADE_MS } from './PatternBackdrop'
 import {
   accessoryGroups,
+  sanitizeDetails,
   embroideryPresets,
   embroideryThreads,
   pieces,
@@ -143,7 +145,7 @@ function loadDraft() {
   }
   draft.flowVersion = FLOW_VERSION
   draft.step = Number.isInteger(draft.step) ? Math.max(0, Math.min(STEP_IDS.length - 1, draft.step)) : 0
-  draft.details = { ...defaultAccessories(draft.piece || 'bikini'), ...(saved?.details || {}) }
+  draft.details = sanitizeDetails(draft.piece || 'bikini', { ...defaultAccessories(draft.piece || 'bikini'), ...(saved?.details || {}) })
   draft.requested = false
 
   if (intent.piece) {
@@ -208,67 +210,11 @@ function loadDraft() {
   return draft
 }
 
-const BACKDROP_FADE_MS = 650
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-// Crossfading pattern layers for the wizard backdrop.
-// `image` is the chosen pattern's image, or null while no pattern is chosen (plain cream).
-// When it changes, the outgoing layer fades out while the incoming one fades in.
-// The fades are CSS animations that start as soon as a layer is inserted or marked leaving,
-// so both run together even if the main thread is busy.
-// Layers live inside .stepper-backdrop-patterns, which carries the settled opacity and
-// multiply blend, so the two patterns dissolve into each other instead of stacking darker.
-function PatternBackdrop({ image }) {
-  const idRef = useRef(0)
-  const [layers, setLayers] = useState(() =>
-    image ? [{ id: 0, image, phase: prefersReducedMotion() ? 'settled' : 'in' }] : [],
-  )
-  const currentRef = useRef(image)
-
-  useEffect(() => {
-    if (currentRef.current === image) return
-    currentRef.current = image
-    const reduce = prefersReducedMotion()
-    setLayers((prev) => {
-      const outgoing = reduce
-        ? []
-        : prev.filter((l) => l.phase !== 'out').map((l) => ({ ...l, phase: 'out' }))
-      if (!image) return outgoing
-      idRef.current += 1
-      return [...outgoing, { id: idRef.current, image, phase: reduce ? 'settled' : 'in' }]
-    })
-  }, [image])
-
-  // Once a fade-in ends, settle the layer; once a fade-out ends, drop the layer.
-  const animating = layers.some((l) => l.phase === 'in' || l.phase === 'out')
-  useEffect(() => {
-    if (!animating) return
-    const t = setTimeout(() => {
-      setLayers((prev) =>
-        prev
-          .filter((l) => l.phase !== 'out')
-          .map((l) => (l.phase === 'in' ? { ...l, phase: 'settled' } : l)),
-      )
-    }, BACKDROP_FADE_MS + 80)
-    return () => clearTimeout(t)
-  }, [animating, layers])
-
-  return (
-    <div className={`stepper-backdrop-patterns${layers.length ? ' is-visible' : ''}`}>
-      {layers.map((l) => (
-        <div
-          key={l.id}
-          className={`stepper-backdrop-pattern has-pattern is-${l.phase}`}
-          style={{ backgroundImage: `url(${l.image})` }}
-        />
-      ))}
-    </div>
-  )
-}
 
 export default function Stepper() {
   const { t, lang } = useI18n()
@@ -1102,7 +1048,6 @@ export default function Stepper() {
                                     onClick={() => set({ size: sz.id })}
                                   >
                                     <strong>{s.size.primaryIsBr ? sz.pt : sz.en}</strong>
-                                    <span>{s.size.primaryIsBr ? sz.en : `BR ${sz.pt}`}</span>
                                   </button>
                                 )
                               })}
@@ -1138,7 +1083,6 @@ export default function Stepper() {
                                               aria-pressed={selected}
                                             >
                                               <strong>{s.size.primaryIsBr ? ptSize : enSize}</strong>
-                                              <span>{s.size.primaryIsBr ? enSize : `BR ${ptSize}`}</span>
                                             </button>
                                           </td>
                                           {vals.map((v, idx) => (

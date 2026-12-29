@@ -2368,3 +2368,55 @@ body:has(.stepper:not(:has(.vibe-step))) .site-footer {
     display: none;
   }
 }
+
+/* ---------- Backdrop pattern change: crossfade + settle (transform/opacity only) ---------- */
+@keyframes stepper-backdrop-settle-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translate3d(1.4%, -0.9%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepper-backdrop-settle-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985) translate3d(-0.6%, 0.4%, 0);
+  }
+}
+
+@keyframes stepper-backdrop-reduced-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern {
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-in {
+  animation: stepper-backdrop-settle-in 800ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-out {
+  animation: stepper-backdrop-settle-out 800ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* !important beats the global reduced-motion rule that zeroes animation durations,
+     so the backdrop still gets a plain short fade (opacity only, no movement). */
+  .stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-in {
+    animation: stepper-backdrop-reduced-in 220ms linear both !important;
+  }
+  .stepper .stepper-backdrop-patterns .stepper-backdrop-pattern.has-pattern.is-out {
+    animation: stepper-backdrop-fade-out 220ms linear both !important;
+  }
+}

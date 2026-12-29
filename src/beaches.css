@@ -598,3 +598,155 @@
     font-size: 0.6rem;
   }
 }
+
+/* ---------- Version C wizard: step 4, "Wear it at your beach" ---------- */
+.bw-progress {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bw-day-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(48, 35, 31, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 252, 246, 0.86);
+}
+
+.bw-day-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  background: var(--sand, #d8c8b4);
+}
+
+.bw-day-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.88) sepia(0.08) brightness(1.02);
+}
+
+.bw-day-photo-name {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.92);
+  color: #30231f;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+}
+
+.bw-day-copy h2 {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.bw-day-copy > p {
+  margin: 0 0 0.6rem;
+}
+
+.bw-day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.bw-day-guests {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bw-day-guests-label {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  margin-right: 0.25rem;
+}
+
+.bw-day-guest-btn {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 35, 31, 0.25);
+  background: transparent;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+
+.bw-day-guest-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.bw-day-guest-count {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.bw-day-price {
+  margin: 0;
+  font-weight: 600;
+}
+
+.bw-day-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.bw-day-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(48, 35, 31, 0.22);
+  background: rgba(255, 252, 246, 0.9);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.bw-day-choice:hover {
+  border-color: rgba(184, 111, 85, 0.7);
+}
+
+.bw-day-choice.is-selected {
+  border-color: #b86f55;
+  box-shadow: 0 0 0 2px rgba(184, 111, 85, 0.25);
+  background: #fffaf3;
+}
+
+.bw-day-choice strong {
+  font-size: 1.05rem;
+}
+
+.bw-day-choice span {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 760px) {
+  .bw-day-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bw-day-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -78,15 +78,15 @@ export default {
       "cards": {
         "bikini": {
           "cut": "Haut triangle classique de Rio avec bas brésilien à nouer.",
-          "customize": "Imprimé de Rio, finitions métalliques, embouts des liens et broderie optionnelle · Tailles XS–XL (BR PP–GG)."
+          "customize": "Imprimé de Rio, finitions métalliques, embouts des liens et broderie optionnelle · Tailles XS–XL."
         },
         "sunga": {
           "cut": "L’iconique slip de bain brésilien dans notre coupe taille mi-haute.",
-          "customize": "Imprimé de Rio, cordon et embouts, plus broderie optionnelle · Tailles XS–XL (BR PP–GG)."
+          "customize": "Imprimé de Rio, cordon et embouts, plus broderie optionnelle · Tailles XS–XL."
         },
         "shorts": {
           "cut": "Short de bain au-dessus du genou avec cordon et doublure en filet.",
-          "customize": "Imprimé de Rio, embouts de cordon, détail de poche et broderie optionnelle · Tailles XS–XL (BR PP–GG)."
+          "customize": "Imprimé de Rio, embouts de cordon, détail de poche et broderie optionnelle · Tailles XS–XL."
         },
         "canga": {
           "cut": "Généreux paréo et drap de plage carioca de 1,15 × 1,75 m.",
@@ -112,7 +112,7 @@ export default {
         },
         {
           "title": "Tailles standard",
-          "text": "Cinq tailles standard courantes (XS–XL / BR PP–GG), avec un guide des tailles en ligne pour vous aider."
+          "text": "Cinq tailles standard courantes (XS–XL), avec un guide des tailles en ligne pour vous aider."
         }
       ],
       "designNote": "Chaque pièce est Feito no Rio et livrée avec sa carte d’entretien, son emballage signature et une broderie optionnelle. Les options présentées sont un aperçu concept."
@@ -719,6 +719,11 @@ export default {
           "shortTitle": "Cordon",
           "hint": "Œillets, embouts de cordon et barrette latérale résistants au sel."
         },
+        "sunga_sideDetail": {
+          "title": "Détail latéral",
+          "shortTitle": "Détail latéral",
+          "hint": "La finition sur les côtés du Sunga."
+        },
         "shorts_hardware": {
           "title": "Embouts du cordon",
           "shortTitle": "Embouts",
@@ -756,6 +761,8 @@ export default {
         "eyelet": "Œillet d’évacuation classique",
         "fringe": "Franges en coton",
         "pompoms": "Pompons",
+        "plain": "Côté uni",
+        "piping": "Passepoil contrastant",
         "hem": "Ourlet roulotté simple",
         "midi": "Midi fluide",
         "slip": "Robe nuisette coupée en biais",
@@ -789,10 +796,10 @@ export default {
       "oneSizeBadge": "Taille unique",
       "oneSizeDetail": "1,15 × 1,75 m · Paréo et drap de plage classique de Rio",
       "standardTitle": "Taille standard",
-      "standardSubtitle": "XS–XL (BR PP–GG)",
+      "standardSubtitle": "XS–XL",
       "standardHint": "Choisissez une taille standard grâce au guide des tailles en ligne.",
       "radiogroupAria": "Taille standard",
-      "guideSummary": "Voir le guide des tailles (XS–XL)",
+      "guideSummary": "Voir le guide des tailles",
       "tableSizeCol": "Taille",
       "columns": {
         "bust": "Poitrine",
@@ -891,6 +898,7 @@ export default {
     "sceneLabel": "La scène de Rio",
     "storyLabel": "L’histoire",
     "creditsLabel": "Crédits photo",
+    "generatedNote": "Image conceptuelle, générée par IA pour cet aperçu.",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -998,7 +1006,8 @@ export default {
     "steps": {
       "beach": "Plage",
       "piece": "Pièce",
-      "accessories": "Accessoires"
+      "accessories": "Accessoires",
+      "beachday": "Portez-le sur votre plage",
     },
     "beachStep": {
       "title": "Quelle est votre plage ?",
@@ -1013,7 +1022,26 @@ export default {
     },
     "accessoriesStep": {
       "title": "Touches finales",
-      "lede": "Choisissez accessoires et taille, puis ajoutez une journée de plage avec hôte si vous le souhaitez."
+      "lede": "Choisissez les accessoires, la broderie en option et la taille."
+    },
+    "beachDayStep": {
+      "title": "Portez-le sur votre plage",
+      "lede": "En option. Ajoutez une journée de plage avec hôte sur votre plage, ou gardez seulement votre pièce.",
+      "eyebrow": "Option facultative",
+      "cardTitle": "Une journée de plage avec hôte à {beach}",
+      "cardTitleNoBeach": "Une journée de plage avec hôte sur votre plage",
+      "text": "Un hôte local achète vos chaises, votre parasol, à manger et à boire aux vrais prix locaux, pour que vous n’ayez qu’à vous détendre.",
+      "guestsLabel": "Personnes",
+      "guestsAria": "Nombre de personnes",
+      "fewerGuests": "Moins de personnes",
+      "moreGuests": "Plus de personnes",
+      "guestOne": "{count} personne",
+      "guestCount": "{count} personnes",
+      "choicesAria": "Choix pour la journée de plage",
+      "add": "Ajouter la journée de plage",
+      "addNote": "+ {price} pour votre groupe",
+      "skip": "Seulement la pièce",
+      "skipNote": "Votre tenue de plage, faite sur mesure"
     },
     "addon": {
       "title": "Ajouter une journée de plage avec hôte à {beach}",
