@@ -277,7 +277,7 @@ visit: {
       titleLine1: 'Un día de playa en Río,',
       titleLine2: 'como lo viven los locales.',
       duration: '{hours} horas · con anfitrión',
-      lede: 'Un anfitrión local te recibe en la arena, te prepara sillas y sombrilla al precio real, pide lo mejor de la comida de playa y te lleva a los mejores tramos, del Posto 9 a la puesta de sol en Arpoador. Sin dudas y sin precios de turista.',
+      lede: 'Un anfitrión local te recibe, elige el mejor tramo de arena y compra todo para ti al precio real: sillas, sombrilla y una selección generosa de la mejor comida y bebida de playa. Tú solo te relajas. Precio local, nunca precio de turista.',
       bundleLink: 'Añádelo a una experiencia de regalo →',
       images: {
         chairsAlt: 'Dos sillas de playa de lona a rayas bajo una sombrilla crema en la arena, con un coco verde en una mesita y los picos de Dois Irmãos al otro lado de la bahía.',
@@ -294,27 +294,27 @@ visit: {
           text: 'Tu anfitrión te recibe en el hotel o en la playa y elige el tramo que mejor va con tu día: animado, tranquilo o familiar.'
         },
         {
-          title: 'Lo prepara todo al precio real',
-          text: 'Sillas y sombrilla de un barraca con la lista de precios a la vista, con el precio acordado antes de sentarte.'
+          title: 'Sillas y sombrilla, preparadas para ti',
+          text: 'Tu anfitrión compra sillas y sombrilla en una barraca con la lista de precios a la vista, al precio real, y deja tu lugar preparado antes de que llegues.'
         },
         {
-          title: 'Pide lo mejor de la playa',
-          text: 'Mate con biscoito Globo, queijo coalho recién hecho, coco gelado y açaí, pedidos para ti al precio que pagan los locales.'
+          title: 'Compra para ti lo mejor de la comida y la bebida de playa',
+          text: 'Mate con biscoito Globo, queijo coalho recién hecho, coco gelado, açaí, un sanduíche natural, una caipiriña o una cerveza fría, y agua. Tu anfitrión lo compra todo al precio real, y todo está incluido.'
         },
         {
           title: 'Te enseña la playa como un carioca',
-          text: 'Postos, barracas, el aplauso a la puesta de sol en Arpoador y consejos sencillos para pagar, nadar y cuidar tus cosas.'
+          text: 'Postos, barracas, el aplauso a la puesta de sol en Arpoador y consejos sencillos para nadar y cuidar tus cosas.'
         },
         {
           title: 'Te deja una guía de precios justos',
           text: 'Una guía impresa y digital con los precios típicos de la playa, para que el resto del viaje también sea fácil.'
-        }
+        },
       ],
       guideTitle: 'Guía de precios justos en la playa',
-      guideLede: 'Precios típicos en las playas de la Zona Sul, para que sepas lo que pagan los locales.',
+      guideLede: 'Precios típicos en las playas de la Zona Sul. Es lo que tu anfitrión paga por tus sillas, sombrilla, comida y bebidas, para que veas los precios reales detrás de tu día de playa.',
       guideItem: 'Artículo',
       guideRange: 'Rango típico',
-      guideNote: 'Rangos típicos registrados en 2025–2026. Los precios varían según la playa, el posto, la temporada y el día, y en Leblon suelen ser más altos. Pregunta siempre el precio antes de pedir y revisa el importe en el datáfono.',
+      guideNote: 'Rangos típicos registrados en 2025–2026. Los precios varían según la playa, el posto, la temporada y el día, y en Leblon suelen ser más altos. Tu anfitrión conoce los precios habituales y revisa cada importe, para que tú no tengas que hacerlo.',
       spotsTitle: 'Adónde van los locales',
       spots: [
         {
@@ -330,30 +330,28 @@ visit: {
           text: 'Conocido por las familias con bebés y niños pequeños, en un tramo cuidado con Dois Irmãos al fondo.'
         }
       ],
-      tiersTitle: 'Precios propuestos',
-      hostedLabel: 'Con anfitrión',
-      hostedText: 'La tarifa del anfitrión. Las sillas, la sombrilla, la comida y las bebidas las pagas tú en la playa, al precio real.',
-      allSetLabel: 'Todo incluido',
-      allSetText: 'La tarifa del anfitrión más sillas, sombrilla y una ronda de clásicos de playa (mate, biscoito Globo, queijo coalho y agua de coco), pagados por tu anfitrión.',
+      tiersTitle: 'Todo incluido · precios propuestos',
+      allIncludedLabel: 'Todo incluido',
+      allIncludedText: 'Un solo precio lo cubre todo: tu anfitrión local, sillas, sombrilla y una selección generosa de la mejor comida y bebida de playa. Mate con biscoito Globo, queijo coalho, agua de coco, açaí, un sanduíche natural, una caipiriña o una cerveza fría, y agua. Tu anfitrión lo compra todo para ti al precio real. Tú solo te relajas.',
       tiers: {
         'beach-one': {
           label: 'Individual',
           title: 'Un invitado',
-          text: 'Un día de playa privado con tu anfitrión local.'
+          text: 'Un día de playa privado con tu anfitrión local, con todo incluido.'
         },
         'beach-couple': {
           label: 'Pareja',
           title: 'Dos invitados',
-          text: 'Un día de playa compartido para dos.'
+          text: 'Un día de playa compartido para dos, con todo incluido.'
         },
         'beach-friends': {
           label: 'Amigos',
           title: 'Hasta 4 invitados',
-          text: 'Un anfitrión para tu grupo, con sitio para todos bajo la sombrilla.'
+          text: 'Un anfitrión para tu grupo, con sitio para todos bajo dos sombrillas y todo incluido.'
         }
       },
       conceptPrice: 'Precio conceptual propuesto',
-      costNote: 'Con la opción Con anfitrión, todo lo que pidas en la playa se paga directamente al barraca o a los vendedores, al precio de su lista.',
+      costNote: 'Todo está incluido: anfitrión, sillas, sombrilla y toda la comida y las bebidas, comprados para ti al precio real.',
       conceptNote: 'Vista previa conceptual. Precios propuestos, aún no aprobados. Los días de playa todavía no se pueden reservar.'
     },
     experienceOffer: {

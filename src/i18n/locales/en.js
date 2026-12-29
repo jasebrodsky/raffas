@@ -277,7 +277,7 @@ visit: {
       titleLine1: 'A beach day in Rio,',
       titleLine2: 'the way locals do it.',
       duration: '{hours} hours · hosted',
-      lede: 'A local host meets you on the sand, sets you up with chairs and an umbrella at real local prices, orders the beach classics worth eating, and shows you the best stretches, from Posto 9 to the Arpoador sunset. No guesswork, no tourist prices.',
+      lede: 'A local host meets you, picks the best stretch of sand, and buys everything for you at real local prices: chairs, an umbrella, and a generous spread of the best beach food and drinks. You just relax. Real local prices, never tourist prices.',
       bundleLink: 'Add it to a gift experience →',
       images: {
         chairsAlt: 'Two striped canvas beach chairs under a cream umbrella on the sand, with a green coconut on a small table and the twin peaks of Dois Irmãos across the bay.',
@@ -294,27 +294,27 @@ visit: {
           text: 'Your host meets you at your hotel or on the beach and chooses the stretch that fits your day, whether lively, calm or family-friendly.'
         },
         {
-          title: 'Sets up at real local prices',
-          text: 'Chairs and umbrella from a barraca with its price list on display, with the price agreed before you sit down.'
+          title: 'Chairs and an umbrella, set up for you',
+          text: 'Your host buys chairs and an umbrella from a barraca with its price list on display, at the real local price, and sets up your spot before you arrive.'
         },
         {
-          title: 'Orders the best beach food',
-          text: 'Mate with biscoito Globo, queijo coalho fresh off the grill, coco gelado and açaí, ordered for you at the going local price.'
+          title: 'Buys the best beach food and drinks for you',
+          text: 'Mate with biscoito Globo, queijo coalho fresh off the grill, coco gelado, açaí, a sanduíche natural, a caipirinha or a cold beer, and water. Your host buys it all at real local prices, and it’s all included.'
         },
         {
           title: 'Shows you the beach like a carioca',
-          text: 'Postos, barracas, the sunset applause at Arpoador, and simple tips on paying, swimming and keeping your things safe.'
+          text: 'Postos, barracas, the sunset applause at Arpoador, and simple tips on swimming and keeping your things safe.'
         },
         {
           title: 'Leaves you a fair-price guide',
           text: 'A printed and digital guide to typical beach prices, so the rest of your trip is easy too.'
-        }
+        },
       ],
       guideTitle: 'Fair beach price guide',
-      guideLede: 'Typical prices on the Zona Sul beaches, so you know what locals pay.',
+      guideLede: 'Typical prices on the Zona Sul beaches. This is what your host pays for your chairs, umbrella, food and drinks, so you can see the real local prices behind your beach day.',
       guideItem: 'Item',
       guideRange: 'Typical range',
-      guideNote: 'Typical ranges reported in 2025–2026. Prices vary by beach, posto, season and day, and Leblon often runs higher. Always ask the price before you order, and check the amount on the card machine.',
+      guideNote: 'Typical ranges reported in 2025–2026. Prices vary by beach, posto, season and day, and Leblon often runs higher. Your host knows the going rates and checks every price, so you never have to.',
       spotsTitle: 'Where locals go',
       spots: [
         {
@@ -330,30 +330,28 @@ visit: {
           text: 'Known for families with babies and small children, on a polished stretch backed by Dois Irmãos.'
         }
       ],
-      tiersTitle: 'Proposed prices',
-      hostedLabel: 'Hosted',
-      hostedText: 'The host fee. Chairs, umbrella, food and drinks are paid by you at the beach, at real local prices.',
-      allSetLabel: 'All set',
-      allSetText: 'The host fee plus chairs, an umbrella and a round of beach classics (mate, biscoito Globo, queijo coalho and coconut water), settled by your host.',
+      tiersTitle: 'All-inclusive · proposed prices',
+      allIncludedLabel: 'All-inclusive',
+      allIncludedText: 'One price covers everything: your local host, chairs, an umbrella, and a generous spread of the best beach food and drinks. Mate with biscoito Globo, queijo coalho, coconut water, açaí, a sanduíche natural, a caipirinha or a cold beer, and water. Your host buys it all for you at real local prices. You just relax.',
       tiers: {
         'beach-one': {
           label: 'Solo',
           title: 'One guest',
-          text: 'A private beach day with your local host.'
+          text: 'A private beach day with your local host, with everything included.'
         },
         'beach-couple': {
           label: 'Couple',
           title: 'Two guests',
-          text: 'A shared beach day for two.'
+          text: 'A shared beach day for two, with everything included.'
         },
         'beach-friends': {
           label: 'Friends',
           title: 'Up to 4 guests',
-          text: 'One host for your group, with room for everyone under the umbrella.'
+          text: 'One host for your group, with room for everyone under two umbrellas and everything included.'
         }
       },
       conceptPrice: 'Proposed concept price',
-      costNote: 'With Hosted, anything you order at the beach is paid directly to the barraca or vendors, at the price on their list.',
+      costNote: 'Everything is included: your host, chairs, umbrella, and all the food and drinks, bought for you at real local prices.',
       conceptNote: 'Concept preview. Proposed prices, not yet approved. Beach days are not bookable yet.'
     },
     experienceOffer: {

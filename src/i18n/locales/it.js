@@ -277,7 +277,7 @@ visit: {
       titleLine1: 'Una giornata in spiaggia a Rio,',
       titleLine2: 'come la vivono i local.',
       duration: '{hours} ore · con host',
-      lede: 'Un host locale ti incontra sulla sabbia, ti sistema sedie e ombrellone al prezzo reale, ordina il meglio del cibo da spiaggia e ti porta nei tratti migliori, dal Posto 9 al tramonto all’Arpoador. Senza dubbi e senza prezzi da turista.',
+      lede: 'Un host locale ti incontra, sceglie il tratto di sabbia migliore e compra tutto per te al prezzo reale: sedie, ombrellone e una selezione generosa del miglior cibo e delle migliori bevande da spiaggia. Tu ti rilassi e basta. Prezzo reale dei local, mai prezzo da turista.',
       bundleLink: 'Aggiungila a un’esperienza regalo →',
       images: {
         chairsAlt: 'Due sedie da spiaggia in tela a righe sotto un ombrellone color crema sulla sabbia, con una noce di cocco verde su un tavolino e le due cime del Dois Irmãos dall’altra parte della baia.',
@@ -294,27 +294,27 @@ visit: {
           text: 'Il tuo host ti incontra in hotel o in spiaggia e sceglie il tratto adatto alla tua giornata: vivace, tranquillo o per famiglie.'
         },
         {
-          title: 'Sistema tutto al prezzo reale',
-          text: 'Sedie e ombrellone da una barraca con il listino prezzi in vista, con il prezzo concordato prima di sederti.'
+          title: 'Sedie e ombrellone, preparati per te',
+          text: 'Il tuo host compra sedie e ombrellone da una barraca con il listino prezzi in vista, al prezzo reale, e prepara il tuo posto prima del tuo arrivo.'
         },
         {
-          title: 'Ordina il meglio della spiaggia',
-          text: 'Mate con biscoito Globo, queijo coalho appena grigliato, coco gelado e açaí, ordinati per te al prezzo pagato dai local.'
+          title: 'Compra per te il meglio del cibo e delle bevande da spiaggia',
+          text: 'Mate con biscoito Globo, queijo coalho appena grigliato, coco gelado, açaí, un sanduíche natural, una caipirinha o una birra fredda, e acqua. Il tuo host compra tutto al prezzo reale, ed è tutto incluso.'
         },
         {
           title: 'Ti mostra la spiaggia come un carioca',
-          text: 'Postos, barracas, l’applauso al tramonto all’Arpoador e semplici consigli per pagare, nuotare e tenere al sicuro le tue cose.'
+          text: 'Postos, barracas, l’applauso al tramonto all’Arpoador e semplici consigli per nuotare e tenere al sicuro le tue cose.'
         },
         {
           title: 'Ti lascia una guida ai prezzi giusti',
           text: 'Una guida stampata e digitale ai prezzi tipici in spiaggia, così anche il resto del viaggio sarà semplice.'
-        }
+        },
       ],
       guideTitle: 'Guida ai prezzi giusti in spiaggia',
-      guideLede: 'Prezzi tipici sulle spiagge della Zona Sul, per sapere quanto pagano i local.',
+      guideLede: 'Prezzi tipici sulle spiagge della Zona Sul. È quanto il tuo host paga per sedie, ombrellone, cibo e bevande, così puoi vedere i prezzi reali dietro la tua giornata in spiaggia.',
       guideItem: 'Articolo',
       guideRange: 'Fascia tipica',
-      guideNote: 'Fasce tipiche rilevate nel 2025–2026. I prezzi variano in base a spiaggia, posto, stagione e giorno, e a Leblon sono spesso più alti. Chiedi sempre il prezzo prima di ordinare e controlla l’importo sul POS.',
+      guideNote: 'Fasce tipiche rilevate nel 2025–2026. I prezzi variano in base a spiaggia, posto, stagione e giorno, e a Leblon sono spesso più alti. Il tuo host conosce i prezzi correnti e controlla ogni importo, così non devi pensarci tu.',
       spotsTitle: 'Dove vanno i local',
       spots: [
         {
@@ -330,30 +330,28 @@ visit: {
           text: 'Noto per le famiglie con neonati e bambini piccoli, su un tratto curato con il Dois Irmãos sullo sfondo.'
         }
       ],
-      tiersTitle: 'Prezzi proposti',
-      hostedLabel: 'Con host',
-      hostedText: 'Il compenso dell’host. Sedie, ombrellone, cibo e bevande li paghi tu in spiaggia, al prezzo reale.',
-      allSetLabel: 'Tutto incluso',
-      allSetText: 'Il compenso dell’host più sedie, ombrellone e un giro di classici da spiaggia (mate, biscoito Globo, queijo coalho e acqua di cocco), saldati dal tuo host.',
+      tiersTitle: 'Tutto incluso · prezzi proposti',
+      allIncludedLabel: 'Tutto incluso',
+      allIncludedText: 'Un unico prezzo copre tutto: il tuo host locale, sedie, ombrellone e una selezione generosa del miglior cibo e delle migliori bevande da spiaggia. Mate con biscoito Globo, queijo coalho, acqua di cocco, açaí, un sanduíche natural, una caipirinha o una birra fredda, e acqua. Il tuo host compra tutto per te al prezzo reale. Tu ti rilassi e basta.',
       tiers: {
         'beach-one': {
           label: 'Singolo',
           title: 'Un ospite',
-          text: 'Una giornata in spiaggia privata con il tuo host locale.'
+          text: 'Una giornata in spiaggia privata con il tuo host locale, tutto incluso.'
         },
         'beach-couple': {
           label: 'Coppia',
           title: 'Due ospiti',
-          text: 'Una giornata in spiaggia in due.'
+          text: 'Una giornata in spiaggia in due, tutto incluso.'
         },
         'beach-friends': {
           label: 'Amici',
           title: 'Fino a 4 ospiti',
-          text: 'Un host per il tuo gruppo, con posto per tutti sotto l’ombrellone.'
+          text: 'Un host per il tuo gruppo, con posto per tutti sotto due ombrelloni e tutto incluso.'
         }
       },
       conceptPrice: 'Prezzo concept proposto',
-      costNote: 'Con l’opzione Con host, tutto ciò che ordini in spiaggia si paga direttamente alla barraca o ai venditori, al prezzo del loro listino.',
+      costNote: 'È tutto incluso: host, sedie, ombrellone e tutto il cibo e le bevande, comprati per te al prezzo reale.',
       conceptNote: 'Anteprima concept. Prezzi proposti, non ancora approvati. Le giornate in spiaggia non sono ancora prenotabili.'
     },
     experienceOffer: {

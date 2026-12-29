@@ -6,6 +6,8 @@ import { useI18n, format } from './i18n'
 import './beach-day.css'
 
 // PROPOSED product (draft only): "Beach day with a local" / "Dia de praia com um local".
+// All-inclusive: one price per tier covers the host, chairs, umbrella and a generous
+// spread of beach food and drinks, all bought by the host at real local prices.
 // Prices, tier prices and the fair-price guide live in src/content/beach-day.json.
 // Concept preview: nothing here is bookable and checkout is not open.
 export default function BeachDay() {
@@ -116,16 +118,12 @@ export default function BeachDay() {
 
       <div className="beach-day-pricing">
         <Reveal as="h3" className="beach-day-pricing-title">{c.tiersTitle}</Reveal>
-        <div className="beach-day-options">
-          <Reveal className="beach-day-option">
-            <p className="pillar-label">{c.hostedLabel}</p>
-            <p>{c.hostedText}</p>
-          </Reveal>
-          <Reveal className="beach-day-option" delay={60}>
-            <p className="pillar-label">{c.allSetLabel}</p>
-            <p>{c.allSetText}</p>
-          </Reveal>
-        </div>
+        <Reveal className="beach-day-options">
+          <div className="beach-day-option">
+            <p className="pillar-label">{c.allIncludedLabel}</p>
+            <p>{c.allIncludedText}</p>
+          </div>
+        </Reveal>
         <ul className="beach-day-tiers">
           {beachDayTiers.map((tier, i) => {
             const copy = c.tiers[tier.id]
@@ -136,12 +134,8 @@ export default function BeachDay() {
                 <p className="beach-day-tier-text">{copy.text}</p>
                 <dl className="beach-day-tier-prices">
                   <div>
-                    <dt>{c.hostedLabel}</dt>
+                    <dt>{c.allIncludedLabel}</dt>
                     <dd>{price(tier.priceBrl)}</dd>
-                  </div>
-                  <div className="beach-day-tier-allset">
-                    <dt>{c.allSetLabel}</dt>
-                    <dd>{price(tier.allSetPriceBrl)}</dd>
                   </div>
                 </dl>
                 <p className="beach-day-tier-note">{c.conceptPrice}</p>

@@ -277,7 +277,7 @@ visit: {
       titleLine1: 'Um dia de praia no Rio,',
       titleLine2: 'como os cariocas fazem.',
       duration: '{hours} horas · com anfitrião',
-      lede: 'Um anfitrião local encontra você na areia, monta cadeiras e guarda-sol pelo preço real, pede as delícias de praia que valem a pena e leva você aos melhores trechos, do Posto 9 ao pôr do sol no Arpoador. Sem dúvidas e sem preço de turista.',
+      lede: 'Um anfitrião local encontra você, escolhe o melhor trecho de areia e compra tudo para você pelo preço real: cadeiras, guarda-sol e uma seleção generosa do melhor da comida e das bebidas de praia. Você só relaxa. Preço de local, nunca preço de turista.',
       bundleLink: 'Adicione a uma experiência para presente →',
       images: {
         chairsAlt: 'Duas cadeiras de praia de lona listrada sob um guarda-sol creme na areia, com um coco verde numa mesinha e os Dois Irmãos do outro lado da enseada.',
@@ -294,27 +294,27 @@ visit: {
           text: 'Seu anfitrião encontra você no hotel ou na praia e escolhe o trecho que combina com o seu dia: animado, tranquilo ou para famílias.'
         },
         {
-          title: 'Monta tudo pelo preço real',
-          text: 'Cadeiras e guarda-sol de uma barraca com a tabela de preços à vista, com o valor combinado antes de você sentar.'
+          title: 'Cadeiras e guarda-sol, montados para você',
+          text: 'Seu anfitrião compra cadeiras e guarda-sol numa barraca com a tabela de preços à vista, pelo preço real, e deixa seu lugar montado antes de você chegar.'
         },
         {
-          title: 'Pede o melhor da praia',
-          text: 'Mate com biscoito Globo, queijo coalho na hora, coco gelado e açaí, pedidos para você pelo preço praticado pelos locais.'
+          title: 'Compra o melhor da comida e das bebidas de praia para você',
+          text: 'Mate com biscoito Globo, queijo coalho na hora, coco gelado, açaí, um sanduíche natural, uma caipirinha ou uma cerveja gelada e água. Seu anfitrião compra tudo pelo preço real, e está tudo incluso.'
         },
         {
           title: 'Mostra a praia como um carioca',
-          text: 'Postos, barracas, o aplauso ao pôr do sol no Arpoador e dicas simples para pagar, nadar e cuidar dos seus pertences.'
+          text: 'Postos, barracas, o aplauso ao pôr do sol no Arpoador e dicas simples para nadar e cuidar dos seus pertences.'
         },
         {
           title: 'Deixa um guia de preços justos',
           text: 'Um guia impresso e digital com os preços típicos da praia, para o resto da viagem também ficar fácil.'
-        }
+        },
       ],
       guideTitle: 'Guia de preços justos na praia',
-      guideLede: 'Preços típicos nas praias da Zona Sul, para você saber quanto os locais pagam.',
+      guideLede: 'Preços típicos nas praias da Zona Sul. É o que o seu anfitrião paga pelas suas cadeiras, guarda-sol, comida e bebidas, para você ver os preços reais por trás do seu dia de praia.',
       guideItem: 'Item',
       guideRange: 'Faixa típica',
-      guideNote: 'Faixas típicas registradas em 2025–2026. Os preços variam conforme a praia, o posto, a estação e o dia, e o Leblon costuma ser mais caro. Sempre pergunte o preço antes de pedir e confira o valor na maquininha.',
+      guideNote: 'Faixas típicas registradas em 2025–2026. Os preços variam conforme a praia, o posto, a estação e o dia, e o Leblon costuma ser mais caro. Seu anfitrião conhece os preços praticados e confere cada valor, para você não precisar se preocupar.',
       spotsTitle: 'Onde os cariocas ficam',
       spots: [
         {
@@ -330,30 +330,28 @@ visit: {
           text: 'Conhecido pelas famílias com bebês e crianças pequenas, num trecho bem cuidado com os Dois Irmãos ao fundo.'
         }
       ],
-      tiersTitle: 'Preços propostos',
-      hostedLabel: 'Com anfitrião',
-      hostedText: 'O valor do anfitrião. Cadeiras, guarda-sol, comida e bebidas são pagos por você na praia, pelo preço real.',
-      allSetLabel: 'Tudo incluso',
-      allSetText: 'O valor do anfitrião mais cadeiras, guarda-sol e uma rodada de clássicos da praia (mate, biscoito Globo, queijo coalho e água de coco), acertados pelo seu anfitrião.',
+      tiersTitle: 'Tudo incluso · preços propostos',
+      allIncludedLabel: 'Tudo incluso',
+      allIncludedText: 'Um único preço cobre tudo: seu anfitrião local, cadeiras, guarda-sol e uma seleção generosa do melhor da comida e das bebidas de praia. Mate com biscoito Globo, queijo coalho, água de coco, açaí, um sanduíche natural, uma caipirinha ou uma cerveja gelada e água. Seu anfitrião compra tudo para você pelo preço real. Você só relaxa.',
       tiers: {
         'beach-one': {
           label: 'Sozinho',
           title: 'Um convidado',
-          text: 'Um dia de praia privativo com seu anfitrião local.'
+          text: 'Um dia de praia privativo com seu anfitrião local, com tudo incluso.'
         },
         'beach-couple': {
           label: 'Casal',
           title: 'Dois convidados',
-          text: 'Um dia de praia a dois.'
+          text: 'Um dia de praia a dois, com tudo incluso.'
         },
         'beach-friends': {
           label: 'Amigos',
           title: 'Até 4 convidados',
-          text: 'Um anfitrião para o grupo, com espaço para todos sob o guarda-sol.'
+          text: 'Um anfitrião para o grupo, com espaço para todos sob dois guarda-sóis e tudo incluso.'
         }
       },
       conceptPrice: 'Preço conceitual proposto',
-      costNote: 'Na opção Com anfitrião, tudo o que você pedir na praia é pago diretamente à barraca ou aos ambulantes, pelo preço da tabela.',
+      costNote: 'Está tudo incluso: anfitrião, cadeiras, guarda-sol e toda a comida e as bebidas, comprados para você pelo preço real.',
       conceptNote: 'Prévia conceitual. Preços propostos, ainda não aprovados. Os dias de praia ainda não podem ser reservados.'
     },
     experienceOffer: {

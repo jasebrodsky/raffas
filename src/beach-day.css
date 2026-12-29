@@ -318,10 +318,6 @@
   white-space: nowrap;
 }
 
-.beach-day-tier-allset dd {
-  font-size: 1.35rem;
-  color: #30231f;
-}
 
 .beach-day-tier-note {
   margin: 0;
@@ -447,8 +443,7 @@
 }
 
 @media (min-width: 800px) {
-  .beach-day-photos,
-  .beach-day-options {
+  .beach-day-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .beach-day-spots ul,

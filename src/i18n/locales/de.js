@@ -277,7 +277,7 @@ visit: {
       titleLine1: 'Ein Strandtag in Rio,',
       titleLine2: 'wie ihn die Locals verbringen.',
       duration: '{hours} Stunden · mit Gastgeber',
-      lede: 'Ein lokaler Gastgeber trifft dich am Strand, stellt Stühle und Sonnenschirm zum echten Preis auf, bestellt das beste Strandessen und zeigt dir die schönsten Abschnitte, vom Posto 9 bis zum Sonnenuntergang am Arpoador. Ohne Rätselraten, ohne Touristenpreise.',
+      lede: 'Ein lokaler Gastgeber trifft dich, wählt den schönsten Strandabschnitt und kauft alles für dich zum echten Preis: Stühle, Sonnenschirm und eine großzügige Auswahl des besten Strandessens und der besten Getränke. Du lehnst dich einfach zurück. Echte lokale Preise, nie Touristenpreise.',
       bundleLink: 'Zu einem Geschenkerlebnis hinzufügen →',
       images: {
         chairsAlt: 'Zwei gestreifte Strandstühle aus Stoff unter einem cremefarbenen Sonnenschirm im Sand, mit einer grünen Kokosnuss auf einem kleinen Tisch und den zwei Gipfeln des Dois Irmãos jenseits der Bucht.',
@@ -294,27 +294,27 @@ visit: {
           text: 'Dein Gastgeber trifft dich im Hotel oder am Strand und wählt den Abschnitt, der zu deinem Tag passt: lebhaft, ruhig oder familienfreundlich.'
         },
         {
-          title: 'Richtet alles zum echten Preis ein',
-          text: 'Stühle und Sonnenschirm von einer Barraca mit sichtbarer Preisliste, der Preis wird vereinbart, bevor du dich setzt.'
+          title: 'Stühle und Sonnenschirm, für dich aufgestellt',
+          text: 'Dein Gastgeber kauft Stühle und Sonnenschirm bei einer Barraca mit sichtbarer Preisliste, zum echten Preis, und richtet deinen Platz ein, bevor du ankommst.'
         },
         {
-          title: 'Bestellt das beste Strandessen',
-          text: 'Mate mit Biscoito Globo, frisch gegrillter Queijo coalho, Coco gelado und Açaí, für dich zum Preis bestellt, den Locals zahlen.'
+          title: 'Kauft das beste Strandessen und die besten Getränke für dich',
+          text: 'Mate mit Biscoito Globo, frisch gegrillter Queijo coalho, Coco gelado, Açaí, ein Sanduíche natural, eine Caipirinha oder ein kaltes Bier und Wasser. Dein Gastgeber kauft alles zum echten Preis, und alles ist inklusive.'
         },
         {
           title: 'Zeigt dir den Strand wie ein Carioca',
-          text: 'Postos, Barracas, der Applaus beim Sonnenuntergang am Arpoador und einfache Tipps zum Bezahlen, Schwimmen und Aufpassen auf deine Sachen.'
+          text: 'Postos, Barracas, der Applaus beim Sonnenuntergang am Arpoador und einfache Tipps zum Schwimmen und Aufpassen auf deine Sachen.'
         },
         {
           title: 'Gibt dir einen Guide mit fairen Preisen',
           text: 'Einen gedruckten und digitalen Guide mit typischen Strandpreisen, damit auch der Rest deiner Reise entspannt bleibt.'
-        }
+        },
       ],
       guideTitle: 'Guide für faire Strandpreise',
-      guideLede: 'Typische Preise an den Stränden der Zona Sul, damit du weißt, was Locals zahlen.',
+      guideLede: 'Typische Preise an den Stränden der Zona Sul. So viel zahlt dein Gastgeber für deine Stühle, den Sonnenschirm, Essen und Getränke, damit du die echten lokalen Preise hinter deinem Strandtag siehst.',
       guideItem: 'Artikel',
       guideRange: 'Typische Spanne',
-      guideNote: 'Typische Spannen, erfasst 2025–2026. Die Preise unterscheiden sich je nach Strand, Posto, Saison und Tag, und in Leblon sind sie oft höher. Frage immer vor dem Bestellen nach dem Preis und prüfe den Betrag auf dem Kartenterminal.',
+      guideNote: 'Typische Spannen, erfasst 2025–2026. Die Preise unterscheiden sich je nach Strand, Posto, Saison und Tag, und in Leblon sind sie oft höher. Dein Gastgeber kennt die üblichen Preise und prüft jeden Betrag, du musst dich darum nicht kümmern.',
       spotsTitle: 'Wo die Locals hingehen',
       spots: [
         {
@@ -330,30 +330,28 @@ visit: {
           text: 'Bekannt für Familien mit Babys und kleinen Kindern, an einem gepflegten Abschnitt mit dem Dois Irmãos im Hintergrund.'
         }
       ],
-      tiersTitle: 'Vorgeschlagene Preise',
-      hostedLabel: 'Mit Gastgeber',
-      hostedText: 'Das Honorar des Gastgebers. Stühle, Sonnenschirm, Essen und Getränke zahlst du am Strand selbst, zum echten Preis.',
-      allSetLabel: 'Rundum-Paket',
-      allSetText: 'Das Honorar des Gastgebers plus Stühle, einen Sonnenschirm und eine Runde Strandklassiker (Mate, Biscoito Globo, Queijo coalho und Kokoswasser), von deinem Gastgeber bezahlt.',
+      tiersTitle: 'Alles inklusive · vorgeschlagene Preise',
+      allIncludedLabel: 'Alles inklusive',
+      allIncludedText: 'Ein Preis deckt alles ab: deinen lokalen Gastgeber, Stühle, einen Sonnenschirm und eine großzügige Auswahl des besten Strandessens und der besten Getränke. Mate mit Biscoito Globo, Queijo coalho, Kokoswasser, Açaí, ein Sanduíche natural, eine Caipirinha oder ein kaltes Bier und Wasser. Dein Gastgeber kauft alles für dich zum echten Preis. Du lehnst dich einfach zurück.',
       tiers: {
         'beach-one': {
           label: 'Allein',
           title: 'Ein Gast',
-          text: 'Ein privater Strandtag mit deinem lokalen Gastgeber.'
+          text: 'Ein privater Strandtag mit deinem lokalen Gastgeber, alles inklusive.'
         },
         'beach-couple': {
           label: 'Paar',
           title: 'Zwei Gäste',
-          text: 'Ein gemeinsamer Strandtag zu zweit.'
+          text: 'Ein gemeinsamer Strandtag zu zweit, alles inklusive.'
         },
         'beach-friends': {
           label: 'Freunde',
           title: 'Bis zu 4 Gäste',
-          text: 'Ein Gastgeber für deine Gruppe, mit Platz für alle unter dem Sonnenschirm.'
+          text: 'Ein Gastgeber für deine Gruppe, mit Platz für alle unter zwei Sonnenschirmen, alles inklusive.'
         }
       },
       conceptPrice: 'Vorgeschlagener Konzeptpreis',
-      costNote: 'Bei „Mit Gastgeber“ zahlst du alles, was du am Strand bestellst, direkt an die Barraca oder die Verkäufer, zum Preis auf ihrer Liste.',
+      costNote: 'Alles ist inklusive: Gastgeber, Stühle, Sonnenschirm sowie das gesamte Essen und alle Getränke, für dich zum echten Preis gekauft.',
       conceptNote: 'Konzeptvorschau. Vorgeschlagene Preise, noch nicht freigegeben. Strandtage können noch nicht gebucht werden.'
     },
     experienceOffer: {

@@ -9,38 +9,36 @@
     "de": "Strandtag mit einem Local"
   },
   "durationHours": "3–4",
+  "included": "all-inclusive: local host, chairs, umbrella and a generous spread of beach food and drinks, all bought by the host at real local prices",
   "tiers": [
     {
       "id": "beach-one",
       "guests": "1",
-      "priceBrl": 390,
-      "allSetPriceBrl": 520
+      "priceBrl": 600
     },
     {
       "id": "beach-couple",
       "guests": "2",
-      "priceBrl": 640,
-      "allSetPriceBrl": 860
+      "priceBrl": 1020
     },
     {
       "id": "beach-friends",
       "guests": "up to 4",
-      "priceBrl": 990,
-      "allSetPriceBrl": 1390
+      "priceBrl": 1750
     }
   ],
   "bundles": [
     {
       "id": "gift-one",
-      "priceBrl": 1050
+      "priceBrl": 1240
     },
     {
       "id": "couples",
-      "priceBrl": 1820
+      "priceBrl": 2170
     },
     {
       "id": "friends",
-      "priceBrl": 3120
+      "priceBrl": 3810
     }
   ],
   "fairPriceGuide": [

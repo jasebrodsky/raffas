@@ -277,7 +277,7 @@ visit: {
       titleLine1: 'Une journée de plage à Rio,',
       titleLine2: 'comme les locaux.',
       duration: '{hours} heures · avec un hôte',
-      lede: 'Un hôte local vous retrouve sur le sable, installe chaises et parasol au vrai prix, commande les incontournables de la plage et vous emmène sur les plus beaux coins, du Posto 9 au coucher de soleil à Arpoador. Sans hésitation, sans prix touriste.',
+      lede: 'Un hôte local vous retrouve, choisit le plus beau coin de sable et achète tout pour vous au vrai prix local : chaises, parasol et une généreuse sélection des meilleurs plats et boissons de plage. Vous n’avez qu’à vous détendre. Le vrai prix local, jamais le prix touriste.',
       bundleLink: 'À ajouter à une expérience cadeau →',
       images: {
         chairsAlt: 'Deux chaises de plage en toile rayée sous un parasol crème sur le sable, avec une noix de coco verte sur une petite table et les deux pics de Dois Irmãos de l’autre côté de la baie.',
@@ -294,27 +294,27 @@ visit: {
           text: 'Votre hôte vous retrouve à l’hôtel ou sur la plage et choisit le coin qui correspond à votre journée : animé, calme ou familial.'
         },
         {
-          title: 'Il installe tout au vrai prix',
-          text: 'Chaises et parasol auprès d’une barraca dont les prix sont affichés, avec le tarif convenu avant que vous vous installiez.'
+          title: 'Chaises et parasol, installés pour vous',
+          text: 'Votre hôte achète chaises et parasol auprès d’une barraca dont les prix sont affichés, au vrai prix local, et installe votre place avant votre arrivée.'
         },
         {
-          title: 'Il commande le meilleur de la plage',
-          text: 'Maté et biscoito Globo, queijo coalho tout juste grillé, coco gelado et açaí, commandés pour vous au prix pratiqué par les locaux.'
+          title: 'Il achète pour vous le meilleur de la plage, plats et boissons',
+          text: 'Maté et biscoito Globo, queijo coalho tout juste grillé, coco gelado, açaí, un sanduíche natural, une caïpirinha ou une bière fraîche, et de l’eau. Votre hôte achète tout au vrai prix local, et tout est compris.'
         },
         {
           title: 'Il vous montre la plage comme un carioca',
-          text: 'Les postos, les barracas, les applaudissements au coucher du soleil à Arpoador, et des conseils simples pour payer, nager et garder vos affaires en sécurité.'
+          text: 'Les postos, les barracas, les applaudissements au coucher du soleil à Arpoador, et des conseils simples pour nager et garder vos affaires en sécurité.'
         },
         {
           title: 'Il vous laisse un guide des prix justes',
           text: 'Un guide imprimé et numérique des prix habituels sur la plage, pour profiter facilement du reste de votre séjour.'
-        }
+        },
       ],
       guideTitle: 'Guide des prix justes sur la plage',
-      guideLede: 'Les prix habituels sur les plages de la Zona Sul, pour savoir ce que paient les locaux.',
+      guideLede: 'Les prix habituels sur les plages de la Zona Sul. C’est ce que votre hôte paie pour vos chaises, votre parasol, vos plats et vos boissons, pour que vous voyiez les vrais prix locaux derrière votre journée de plage.',
       guideItem: 'Article',
       guideRange: 'Fourchette habituelle',
-      guideNote: 'Fourchettes habituelles relevées en 2025–2026. Les prix varient selon la plage, le posto, la saison et le jour, et Leblon est souvent plus cher. Demandez toujours le prix avant de commander et vérifiez le montant sur le terminal de paiement.',
+      guideNote: 'Fourchettes habituelles relevées en 2025–2026. Les prix varient selon la plage, le posto, la saison et le jour, et Leblon est souvent plus cher. Votre hôte connaît les tarifs pratiqués et vérifie chaque prix, vous n’avez pas à vous en soucier.',
       spotsTitle: 'Où vont les locaux',
       spots: [
         {
@@ -330,30 +330,28 @@ visit: {
           text: 'Connu pour les familles avec bébés et jeunes enfants, sur un coin soigné avec Dois Irmãos en toile de fond.'
         }
       ],
-      tiersTitle: 'Prix proposés',
-      hostedLabel: 'Avec hôte',
-      hostedText: 'Les honoraires de l’hôte. Chaises, parasol, nourriture et boissons sont payés par vous sur la plage, au vrai prix local.',
-      allSetLabel: 'Tout compris',
-      allSetText: 'Les honoraires de l’hôte, plus les chaises, un parasol et une tournée de classiques de plage (maté, biscoito Globo, queijo coalho et eau de coco), réglés par votre hôte.',
+      tiersTitle: 'Tout compris · prix proposés',
+      allIncludedLabel: 'Tout compris',
+      allIncludedText: 'Un seul prix couvre tout : votre hôte local, les chaises, un parasol et une généreuse sélection des meilleurs plats et boissons de plage. Maté et biscoito Globo, queijo coalho, eau de coco, açaí, un sanduíche natural, une caïpirinha ou une bière fraîche, et de l’eau. Votre hôte achète tout pour vous au vrai prix local. Vous n’avez qu’à vous détendre.',
       tiers: {
         'beach-one': {
           label: 'Solo',
           title: 'Un invité',
-          text: 'Une journée de plage privée avec votre hôte local.'
+          text: 'Une journée de plage privée avec votre hôte local, tout compris.'
         },
         'beach-couple': {
           label: 'Couple',
           title: 'Deux invités',
-          text: 'Une journée de plage à deux.'
+          text: 'Une journée de plage à deux, tout compris.'
         },
         'beach-friends': {
           label: 'Amis',
           title: 'Jusqu’à 4 invités',
-          text: 'Un hôte pour votre groupe, avec de la place pour tous sous le parasol.'
+          text: 'Un hôte pour votre groupe, avec de la place pour tous sous deux parasols, tout compris.'
         }
       },
       conceptPrice: 'Prix concept proposé',
-      costNote: 'Avec la formule Avec hôte, tout ce que vous commandez sur la plage est payé directement à la barraca ou aux vendeurs, au prix affiché.',
+      costNote: 'Tout est compris : l’hôte, les chaises, le parasol et tous les plats et boissons, achetés pour vous au vrai prix local.',
       conceptNote: 'Aperçu concept. Prix proposés, pas encore validés. Les journées de plage ne peuvent pas encore être réservées.'
     },
     experienceOffer: {
