@@ -492,7 +492,6 @@ export default function Stepper() {
                 </span>
               )}
             </div>
-            <p className="stepper-concept">{s.conceptNotice}</p>
           </div>
 
           <nav className="progress-wrap" aria-label={s.stepsAria}>
@@ -1192,7 +1191,6 @@ export default function Stepper() {
                           </p>
                         )}
 
-                        <p className="review-disclaimer">{s.summary.disclaimer}</p>
 
                       </div>
                     </div>

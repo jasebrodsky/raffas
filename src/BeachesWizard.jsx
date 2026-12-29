@@ -40,7 +40,8 @@ function readIntent() {
     const params = new URLSearchParams(hash.slice(q + 1))
     const print = params.get('print')
     const piece = params.get('piece')
-    if (print && beachByPrintId[print]) intent.print = print
+    const wanted = print === 'amoedo' ? 'leme' : print
+    if (wanted && beachByPrintId[wanted]) intent.print = wanted
     if (piece && BEACH_PIECES.includes(piece)) intent.piece = piece
   } catch {
     /* ignore */
@@ -68,6 +69,8 @@ function loadDraft() {
     guests: 1,
     ...(saved && typeof saved === 'object' ? saved : {}),
   }
+  // The former Farme de Amoedo print is now Leme's print; other retired beaches fall back to the beach step.
+  if (draft.print === 'amoedo') draft.print = 'leme'
   if (draft.print && !beachByPrintId[draft.print]) draft.print = null
   if (draft.piece && !BEACH_PIECES.includes(draft.piece)) draft.piece = null
   if (typeof draft.embroidery !== 'string') draft.embroidery = ''
@@ -204,7 +207,6 @@ export default function BeachesWizard() {
                 </span>
               )}
             </div>
-            <p className="stepper-concept">{s.conceptNotice}</p>
           </div>
 
           <nav className="progress-wrap" aria-label={s.stepsAria}>
@@ -497,7 +499,7 @@ export default function BeachesWizard() {
                 {d.requested ? (
                   <div className="requested-box" role="status">
                     <h2>{w.total.requestedTitle}</h2>
-                    <p>{w.total.requestedBody}</p>
+                    <p>{d.beachDayChoice === 'add' && w.total.requestedBodyDay ? w.total.requestedBodyDay : w.total.requestedBody}</p>
                     {totalBlock}
                     <div className="requested-actions">
                       <button type="button" className="btn btn-outline" onClick={() => set({ requested: false })}>{w.total.edit}</button>
@@ -562,9 +564,8 @@ export default function BeachesWizard() {
                     {d.beachDayChoice && (
                       <div className="bw-total-card">
                         {totalBlock}
-                        <p className="review-disclaimer">{w.total.concept}</p>
                         <button type="button" className="btn btn-terracotta bw-request" onClick={() => set({ requested: true })} disabled={!d.piece}>
-                          {w.total.request}
+                          {d.beachDayChoice === 'add' ? w.total.requestDay : w.total.request}
                         </button>
                       </div>
                     )}
@@ -631,7 +632,7 @@ export default function BeachesWizard() {
             <strong>{d.piece || d.beachDay ? price(totalBrl) : '—'}</strong>
           </span>
           <button type="button" className="btn btn-terracotta" onClick={() => set({ requested: true })} disabled={!d.piece}>
-            {w.total.request}
+            {d.beachDayChoice === 'add' ? w.total.requestDay : w.total.request}
           </button>
         </div>
       )}

@@ -98,7 +98,7 @@ export default function BeachesHome() {
                   </div>
                   <div className="beach-piece-body">
                     <h3 lang="pt-BR">{p.name}</h3>
-                    <p>{copy.cutNote || copy.text}</p>
+                    <p>{(b.pieces.items && b.pieces.items[p.id]) || copy.cutNote || copy.text}</p>
                     <p className="beach-piece-foot">
                       <strong>{price(p.priceBrl)}</strong>
                       <span>{b.pieces.cta}</span>

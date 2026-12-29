@@ -46,7 +46,6 @@ export default function DesignerVisit() {
       <button type="submit" className="btn btn-primary" disabled={!ready}>
         {copy.submit}
       </button>
-      <p className="designer-visit-note">{copy.note}</p>
     </form>
   )
 }

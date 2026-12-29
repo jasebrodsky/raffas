@@ -38,11 +38,11 @@ Arpoador — sunset
 - "Banhistas assistindo o Pôr do Sol.jpg" by DiegoL569, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Banhistas_assistindo_o_P%C3%B4r_do_Sol.jpg
 
-Version C · Beaches — inspiration photos for the 11 beach prints
+Version C · Beaches — inspiration photos for the 9 beach prints
 
 The beach inspiration photos in version C (the small corner photo on each beach
 print card and the photo in the "See the inspiration" modal) are AI-generated
-concept imagery. They are not photographs and need no photo attribution.
-Copacabana, Arpoador and Ipanema (Posto 9) use version C's own files
-(c-calcadao, c-arpoador, c-praia); versions A and B keep the original
+images, made with real photographs of each beach as references. They need no
+photo attribution. Copacabana, Arpoador and Ipanema (Posto 9) use version C's
+own files (c-calcadao, c-arpoador, c-praia); versions A and B keep the original
 photographs credited above.

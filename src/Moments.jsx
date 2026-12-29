@@ -77,8 +77,6 @@ export default function Moments() {
           )
         })}
       </div>
-
-      <p className="moments-concept-note">{c.conceptNote}</p>
     </section>
   )
 }

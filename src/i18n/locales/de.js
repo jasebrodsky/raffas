@@ -34,15 +34,15 @@ export default {
     "whereLabel": "Wo",
     "whereValue": "Rio de Janeiro, Brasilien",
     "noteLabel": "Hinweis",
-    "noteValue": "Konzeptseite. Buchungen und Bestellungen sind noch nicht geöffnet.",
-    "copyright": "© 2026 Raffa’s · Konzept",
+    "noteValue": "",
+    "copyright": "© 2026 Raffa’s",
     "photography": "Fotografie",
     "creditsNote": "Archivfotos unter kostenloser kommerzieller Pexels-Lizenz, hier mit Dank eingebunden. Die Fotos dienen der Illustration und zeigen weder die Designerin noch eine echte Anprobe."
   },
   "home": {
     "hero": {
       "ariaLabel": "Einleitung",
-      "badge": "Konzeptvorschau",
+      "badge": "",
       "eyebrow": "Raffa’s · Made in Rio · Rio de Janeiro",
       "titleLine1": "Dein Rio-Moment,",
       "titleLine2": "nach Maß und mit einem Local erlebt.",
@@ -74,7 +74,7 @@ export default {
       "oneSizeLabel": "Einheitsgröße",
       "customizeLabel": "Gestalten",
       "cardCta": "Dieses Stück gestalten →",
-      "conceptPriceLabel": "Konzeptpreis",
+      "conceptPriceLabel": "Preis",
       "cards": {
         "bikini": {
           "cut": "Klassisches Rio-Triangel-Top mit brasilianischem Schnür-Slip.",
@@ -115,7 +115,7 @@ export default {
           "text": "Fünf gängige Standardgrößen (XS–XL), mit einer Online-Größentabelle zur Orientierung."
         }
       ],
-      "designNote": "Jedes Stück ist Feito no Rio und kommt mit Pflegekarte, Signature-Verpackung und optionaler Stickerei. Die gezeigten Optionen sind eine Konzeptvorschau."
+      "designNote": "Jedes Stück ist Feito no Rio und kommt mit Pflegekarte, Signature-Verpackung und optionaler Stickerei."
     },
     "steps": {
       "eyebrow": "So funktioniert es",
@@ -210,35 +210,25 @@ export default {
           "story": "Eine ordentliche Wiederholung von Rümpfen und Segeln in Marineblau, Weiß und Sand.",
           "inspiration": "Inspiriert von den Segelbooten der Bucht von Botafogo vor dem Zuckerhut"
         },
-        "urca": {
-          "subtitle": "Seilbahn und rote Bucht",
-          "story": "Seilbahnlinien und die Silhouette des Zuckerhuts in Rotsand und Rost.",
-          "inspiration": "Inspiriert von Praia Vermelha, der kleinen Bucht unter dem Zuckerhut"
-        },
         "leme": {
-          "subtitle": "Fischernetze",
-          "story": "Handgezeichnete Fische, Netze und die Pedra do Leme in sanftem Blau und verblasstem Terrakotta.",
-          "inspiration": "Inspiriert von den Fischern von Leme und der Pedra do Leme"
-        },
-        "diabo": {
-          "subtitle": "Surfwellen",
-          "story": "Rohe, tuscheartige Wellenkämme in Anthrazit und Schaumweiß.",
-          "inspiration": "Inspiriert vom Surf an der Praia do Diabo"
-        },
-        "amoedo": {
           "subtitle": "Regenbogen-Schirme",
-          "story": "Eine fröhliche Regenbogen-Abstraktion aus Schirm- und Flaggenformen.",
-          "inspiration": "Inspiriert von Farme de Amoedo, Rios LGBTQ+-Strand am Ipanema Posto 8"
+          "story": "Ein fröhlicher Regenbogen aus Schirm- und Flaggenformen.",
+          "inspiration": "Inspiriert von Leme, bunt, stolz und gesellig"
         },
         "leblon": {
           "subtitle": "Dois-Irmãos-Geometrie",
           "story": "Eine minimale Geometrie der Dois-Irmãos-Berge in Sand, Oliv und Gold.",
           "inspiration": "Inspiriert vom Morro Dois Irmãos am Ende des Strandes von Leblon"
         },
-        "saoconrado": {
-          "subtitle": "Drachenflieger-Flügel",
-          "story": "Verstreute Drachenflieger-Flügel in leuchtenden Segelfarben auf Himmelblau.",
-          "inspiration": "Inspiriert von Drachenfliegern, die von der Pedra Bonita in São Conrado landen"
+        "barra": {
+          "subtitle": "Kites und Windlinien",
+          "story": "Kites und schwungvolle diagonale Windlinien in elektrischem Türkis und Limette.",
+          "inspiration": "Inspiriert von den Kitesurfern von Barra da Tijuca"
+        },
+        "recreio": {
+          "subtitle": "Retro-Surfstreifen",
+          "story": "Wellige Surfstreifen im 70er-Stil mit dem Pontal-Felsen als kleinem Emblem.",
+          "inspiration": "Inspiriert vom Surf in Recreio und dem Pontal-Felsen"
         }
       }
     },
@@ -266,7 +256,7 @@ export default {
       "day": "Tag",
       "time": "Uhrzeit",
       "submit": "Diesen Besuch anfragen",
-      "note": "Nur Konzept. Besuchsanfragen werden noch nicht gesendet."
+      "note": "Sag uns, wo wir uns in Rio treffen sollen, und wir bestätigen die Uhrzeit."
     },
     "visit": {
       "eyebrow": "Eine Anprobe ist enthalten",
@@ -286,12 +276,12 @@ export default {
         "takeHomeLabel": "Du nimmst mit",
         "takeHomeValue": "Biquíni, Sunga, Shorts de banho oder Canga — Feito no Rio mit deinem Muster & Stickerei",
         "priceLabel": "Preis",
-        "priceValue": "Konzeptpreise: Canga {canga} · Sunga {sunga} · Shorts de banho {shorts} · Biquíni {bikini}. Strand-Sets ab {from}.",
+        "priceValue": "",
         "priceLink": "Strand-Sets ansehen →"
       },
       "ctaDesign": "Online gestalten",
       "ctaFittingSoon": "Ort und Uhrzeit in Rio wählen",
-      "conceptNote": "Konzeptseite. Buchungen und Bestellungen sind hier noch nicht möglich.",
+      "conceptNote": "",
       "mediaCaption": "Ipanema an einem sonnigen Tag."
     },
     "packages": {
@@ -302,7 +292,7 @@ export default {
       "separately": "Einzeln gekauft",
       "setPrice": "Setpreis",
       "save": "Spare {amount}",
-      "note": "Konzeptpreise in Euro, umgerechnet aus brasilianischen Real. Umgerechnete Preise sind ungefähre Werte. Dies ist eine Konzeptvorschau, und der Checkout ist noch nicht geöffnet.",
+      "note": "Umgerechnete Preise sind ungefähre Werte.",
       "cta": "Gestalte deins →"
     },
     "experienceOffer": {
@@ -315,22 +305,22 @@ export default {
           "label": "Geschenk für eine Person",
           "title": "Ein Gast",
           "text": "Eine private Session: Entwirf das Stück, probiere die Passform und nimm ein maßgefertigtes Beachwear-Stück mit.",
-          "note": "Konzeptpreis, inklusive einem Stück"
+          "note": ""
         },
         "couples": {
           "label": "Paare",
           "title": "Zwei Gäste",
           "text": "Eine gemeinsame Session zu zweit, jeder entwirft und probiert sein eigenes Stück.",
-          "note": "Konzeptpreis, inklusive zwei Stücken"
+          "note": ""
         },
         "friends": {
           "label": "Freunde",
           "title": "Bis zu 4 Gäste",
           "text": "Für eine Gruppe in Rio, die das aufs Programm setzen möchte: ein Kurs, eine Anprobe für jeden Gast und ein Stück für jeden.",
-          "note": "Konzeptpreis, inklusive bis zu vier Stücken"
+          "note": ""
         }
       },
-      "foot": "Konzeptseite. Dieses Erlebnis kann noch nicht gebucht werden.",
+      "foot": "",
       "bundle": {
         "shortName": "Strandtag",
         "label": "Vorgeschlagenes Paket",
@@ -339,7 +329,7 @@ export default {
         "separate": "Einzeln gebucht",
         "bundlePrice": "Paketpreis",
         "save": "Spare {amount}",
-        "note": "Vorgeschlagene Konzeptpreise. Pakete können noch nicht gebucht werden."
+        "note": ""
       }
     },
     "moments": {
@@ -382,8 +372,8 @@ export default {
       "designCta": "Mein Stück gestalten →",
       "giftCta": "Diesen Moment verschenken",
       "giftNoteTitle": "Diesen Moment verschenken:",
-      "giftNoteBody": "Für jeden Moment als digitaler Gutschein — die beschenkte Person wählt Stück, Rio-Print, Anprobe-Ort und Termin in Rio. Konzeptvorschau; Gutscheine sind noch nicht aktiv.",
-      "conceptNote": "Vorgeschlagene Konzeptpreise pro Person. Buchungen, Gutscheine und Checkout sind noch nicht geöffnet.",
+      "giftNoteBody": "Für jeden Moment als digitaler Gutschein — die beschenkte Person wählt Stück, Rio-Print, Anprobe-Ort und Termin in Rio.",
+      "conceptNote": "",
       "builder": {
         "cardCta": "Diesen Moment gestalten →",
         "backToMoments": "Alle Momente",
@@ -416,8 +406,8 @@ export default {
         "summaryAria": "Zusammenfassung deines Moments",
         "choosePieceHint": "Wähle dein Teil, um den Preis zu sehen.",
         "requestCta": "Diesen Moment anfragen",
-        "conceptNotice": "Konzeptvorschau — Anfragen werden noch nicht gesendet.",
-        "requestedNote": "Danke! Dies ist eine Konzeptvorschau, Anfragen werden noch nicht gesendet. Es wurde nichts gebucht oder berechnet."
+        "conceptNotice": "",
+        "requestedNote": "Danke! Raffa meldet sich, um deinen Moment zu planen."
       },
       "items": {
         "beach": {
@@ -506,110 +496,117 @@ export default {
     },
     "beaches": {
       "hero": {
-        "eyebrow": "Raffa’s · Rio-Bademode · Zona Sul",
-        "titleLine1": "Jeder Strand in Rio hat seine eigene Persönlichkeit.",
+        "eyebrow": "Raffa’s · Bademode aus Rio, nach Maß",
+        "titleLine1": "Jeder Strand in Rio hat eine Persönlichkeit.",
         "titleLine2": "Trag deinen.",
-        "lede": "Elf Strände von Flamengo bis São Conrado, jeder mit eigenem Print. Wähl deinen Strand und dann deine Bademode, von Raffa nach Maß gefertigt.",
-        "ctaBeaches": "Wähl deinen Strand",
-        "ctaDesign": "Gestalte dein Teil"
+        "lede": "Neun Strände, neun Prints, vom Aterro bis Recreio. Wähl den, der zu dir passt, und Raffa fertigt deine Bademode nach Maß.",
+        "ctaBeaches": "Finde deinen Strand",
+        "ctaDesign": "Gestalte deins"
       },
       "marquee": [
-        "Jeder Rio-Strand, sein eigener Print",
-        "Bademode nach Maß · Feito no Rio"
+        "Trag deinen Strand",
+        "Neun Strände · Neun Prints · Feito no Rio"
       ],
       "nav": "Strände",
       "choose": {
-        "eyebrow": "Entlang der Küste · Flamengo → São Conrado",
-        "titleLine1": "Wähl deinen Strand.",
-        "titleLine2": "Jeder ist ein Print.",
-        "lede": "Tippe auf einen Strand, um dein Teil in seinem Print zu beginnen.",
+        "eyebrow": "Entlang der Küste · Flamengo → Recreio",
+        "titleLine1": "Welcher Strand",
+        "titleLine2": "bist du?",
+        "lede": "Jeder Strand hat seinen eigenen Print. Tipp auf deinen und leg los.",
         "cardCta": "Diesen Strand tragen →",
         "inspiration": "Inspiriert von {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "São Conrado"
+        "coastEnd": "Recreio"
       },
       "items": {
         "flamengo": {
-          "vibe": "Parkstrand in Burle Marx’ Aterro-Gärten, Jogger und Blick auf den Zuckerhut."
+          "vibe": "Für Frühaufsteher. Die Palmen des Aterro, der Morgenlauf und der Zuckerhut am Ende des Wegs."
         },
         "botafogo": {
-          "vibe": "Segelboote wie auf einer Postkarte vor dem Zuckerhut."
-        },
-        "urca": {
-          "vibe": "Eine kleine Bucht unter dem Zuckerhut, Feierabendbier auf der Mureta."
+          "vibe": "Für Romantiker. Segelboote in der Bucht, der Zuckerhut dahinter, goldene Stunde inklusive."
         },
         "leme": {
-          "vibe": "Das ruhige Ende des alten Rio, Fischer auf dem Felsen."
+          "vibe": "Bunt, stolz und die beste Party im Sand."
         },
         "copacabana": {
-          "vibe": "Ikonisch, belebt und festlich, an der Wellen-Promenade."
-        },
-        "diabo": {
-          "vibe": "Ein versteckter Surfstrand zwischen Copacabana und Arpoador."
+          "vibe": "Für Ikonen. Die Wellen-Promenade, ein kaltes Getränk vom Strandverkäufer, die ganze Welt läuft vorbei."
         },
         "arpoador": {
-          "vibe": "Der Sonnenuntergangsfelsen, auf dem alle applaudieren."
+          "vibe": "Für Sonnenuntergangsjäger. Such dir einen Platz auf dem Felsen und applaudier, wenn die Sonne sinkt."
         },
         "ipanema": {
-          "vibe": "Cool, kreativ und entspannt, mit Bossa nova im Ohr."
-        },
-        "amoedo": {
-          "vibe": "Rios LGBTQ+-Strand: gesellig, fröhlich und stolz."
+          "vibe": "Für die Entspannten. Posto 9, ein Mate und nirgends hinmüssen."
         },
         "leblon": {
-          "vibe": "Gepflegt und gehoben, mit dem Dois Irmãos am Ende."
+          "vibe": "Wer’s weiß, weiß es. Der Dois Irmãos am Ende und überhaupt keine Eile."
         },
-        "saoconrado": {
-          "vibe": "Drachenflieger von der Pedra Bonita landen im Sand."
+        "barra": {
+          "vibe": "Für die Sportlichen. Langer, offener Sand, Kites am Himmel, ein Strandtag, der mit einem Lauf beginnt."
+        },
+        "recreio": {
+          "vibe": "Für die entspannten Locals. Surf, Familiensonntage und der Pontal-Felsen vor der Küste. Raffas Heimatstrand."
         }
       },
       "pieces": {
         "eyebrow": "Die Bademode",
         "titleLine1": "Vier Teile,",
-        "titleLine2": "jeder Strand-Print.",
-        "lede": "Nach Maß gefertigt, mit Raffas Anprobe inklusive.",
-        "cta": "Dieses Teil gestalten →"
+        "titleLine2": "dein Strand auf jedem.",
+        "lede": "Nach Maß für dich gefertigt, mit Anprobe bei Raffa inklusive.",
+        "cta": "Dieses Teil gestalten →",
+        "items": {
+          "bikini": "Der klassische Rio-Triangel-Bikini mit Bindehöschen. Klein in der Tasche, groß am Strand.",
+          "sunga": "Die Rio-Badehose, mittlere Taille nach Maß. Selbstbewusst, klar, sehr carioca.",
+          "shorts": "Badeshorts über dem Knie, mit Kordelzug und schnelltrocknendem Innenfutter. Vom Sand an die Bar.",
+          "canga": "Das Strandtuch, das auch als Handtuch dient, groß genug für den ganzen Print."
+        }
       },
       "addon": {
-        "eyebrow": "Optionales Extra",
-        "title": "Ein betreuter Strandtag an deinem Strand",
-        "text": "Ein lokaler Gastgeber stellt deine Stühle und den Schirm auf und kauft Essen und Getränke zum echten Preis, damit du einfach entspannen kannst.",
+        "eyebrow": "Optional",
+        "title": "Mach einen ganzen Tag an deinem Strand daraus",
+        "text": "Ein lokaler Host hält dir mit Stühlen und Schirm einen Platz frei und bringt Mate, Biscoito Globo und kalte Getränke, alles zu echten lokalen Preisen. Du musst nur kommen.",
         "price": "{price} / Person",
-        "cta": "Beim Gestalten hinzufügen →",
+        "cta": "Im letzten Schritt hinzufügen →",
         "details": "Was enthalten ist",
         "included": [
-          "Stühle und Schirm an deinem Strand aufgestellt",
-          "Essen und Getränke vom Gastgeber zum echten Preis gekauft",
-          "Die besten Plätze und der Strandalltag, gezeigt von einem Carioca"
+          "Stühle und Schirm warten an deinem Strand",
+          "Mate, Biscoito Globo, Essen und Getränke, vom Host zu echten lokalen Preisen gekauft",
+          "Der beste Platz im Sand und die lokalen Gewohnheiten, mit einem Carioca"
         ]
       },
       "howItWorks": {
-        "titleLine2": "an Sand und Meer.",
-        "lede": "Kein Ladenbesuch, kein Rätselraten. Wähle deinen Strand, gestalte deine Bademode online und Raffa kommt in Rio zu dir.",
+        "titleLine2": "zu deinem Strandtag.",
+        "lede": "Wähl deinen Strand, mach ihn zu deinem und trag ihn dort, wo er herkommt.",
         "steps": [
           {
-            "title": "Wähle deinen Strand",
-            "text": "Wähle einen der 11 Strände der Zona Sul, jeder mit eigenem Print, inspiriert von seiner Persönlichkeit."
+            "title": "Wähl deinen Strand",
+            "text": "Neun Strände, jeder mit einem Print, der zu seiner Persönlichkeit passt."
           },
           {
-            "title": "Gestalte deine Bademode online",
-            "text": "Wähle Biquíni, Sunga, Shorts de banho oder Canga im Print deines Strandes, mit Details und Größe."
+            "title": "Mach es zu deinem",
+            "text": "Wähl dein Teil, dann Beschläge, Details, optionale Stickerei und deine Größe."
           },
           {
-            "title": "Raffa passt es bei dir an",
-            "text": "Raffa bringt Stoffmuster und Maßband ins Hotel, Airbnb oder Café in Rio und fertigt dein Stück vor Ort."
+            "title": "Raffa probiert es dir an",
+            "text": "Raffa kommt mit Stoffmustern und Maßband in dein Hotel, Airbnb oder ein Café in Rio und stellt dein Teil hier fertig."
           },
           {
-            "title": "Erlebe es an deinem Strand",
-            "text": "Trage dein Stück an dem Strand, der es inspiriert hat. Füge auf Wunsch einen betreuten Strandtag hinzu: dein Host regelt Stühle, Schirm, Essen und Drinks zu echten Preisen."
+            "title": "Trag es an deinem Strand",
+            "text": "Komm in deinem Print. Füg einen betreuten Strandtag hinzu, wenn du das volle lokale Programm willst."
           }
-        ]
-      }
+        ],
+        "titleLine1": "Von deinem Strand"
+      },
+      "designer": {
+        "eyebrow": "Lerne Raffa kennen",
+        "madeInRioNote": "Jeder Print beginnt mit einem Strand, den Raffa in- und auswendig kennt, und jedes Teil wird in Rio fertiggestellt, an dir."
+      },
+      "footerTagline": "Trag deinen Strand. Bademode aus Rio, nach Maß von Raffa.",
+      "metaTitle": "Raffa’s — Trag deinen Strand · Bademode aus Rio nach Maß"
     }
   },
   "stepper": {
     "eyebrow": "Gestalte deins · Made in Rio",
-    "conceptNotice": "Konzeptvorschau — es werden noch keine Anfragen gesendet.",
+    "conceptNotice": "",
     "stepsAria": "Designschritte",
     "steps": {
       "vibe": "Rio-Vibe",
@@ -622,7 +619,7 @@ export default {
       "choosePiece": "Wähle ein Stück, um fortzufahren.",
       "choosePattern": "Wähle ein Rio-Muster, um fortzufahren.",
       "chooseMoment": "Wähle deinen Rio-Moment, um fortzufahren.",
-      "chooseSize": "Wähle eine Standardgröße, um deine Vorschau abzuschließen."
+      "chooseSize": "Wähle eine Standardgröße, um fortzufahren."
     },
     "vibeStep": {
       "title": "Was ist dein Rio-Vibe?",
@@ -836,18 +833,18 @@ export default {
         "embroidery": "Stickerei",
         "size": "Größe",
         "receive": "Übergabe",
-        "conceptPrice": "Konzeptpreis"
+        "conceptPrice": "Preis"
       },
       "madeInRioNote": "Feito no Rio — nach deinen Wünschen in Rio vollendet.",
-      "disclaimer": "Konzeptvorschau — es wird noch keine Zahlung oder Nachricht gesendet.",
+      "disclaimer": "",
       "back": "← Zurück",
       "continue": "Weiter →",
-      "finish": "Vorschau abschließen →"
+      "finish": "Anprobe anfragen →"
     },
     "confirmed": {
-      "eyebrow": "Konzeptvorschau",
-      "title": "Dein Design ist bereit",
-      "body": "Dies ist eine Konzeptvorschau, daher wurde keine Anfrage gesendet und nichts berechnet. Deine Auswahl bleibt in diesem Browser gespeichert, falls du weiter anpassen möchtest.",
+      "eyebrow": "Anfrage erhalten",
+      "title": "Danke — dein Design ist angekommen",
+      "body": "Raffa meldet sich, um deine Anprobe zu vereinbaren. Deine Auswahl bleibt in diesem Browser gespeichert, falls du weiter anpassen möchtest.",
       "nextEyebrow": "Wie es weitergeht",
       "nextBase": "Dein Stück ist Feito no Rio und kann in Ipanema abgeholt, in ein Hotel in Rio geliefert oder nach Hause versendet werden.",
       "nextFittingYes": "Du hast Interesse an einer Anprobe mit Raffa in Ipanema für die beste Passform angegeben.",
@@ -898,7 +895,7 @@ export default {
     "sceneLabel": "Die Rio-Szene",
     "storyLabel": "Die Geschichte",
     "creditsLabel": "Bildnachweise",
-    "generatedNote": "Konzeptbild, KI-generiert für diese Vorschau.",
+    "generatedNote": "",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -962,75 +959,65 @@ export default {
       },
       "flamengo": {
         "place": "Praia do Flamengo",
-        "text": "Ein ruhiger Strand entlang des von Burle Marx gestalteten Parks Aterro do Flamengo, mit Joggern auf den Wegen und dem Zuckerhut auf der anderen Seite der Bucht.",
+        "text": "Der Aterro do Flamengo, Burle Marx’ Park an der Bucht: Königspalmen, Jogger am Morgen und der Zuckerhut in der Ferne.",
         "captions": []
       },
       "botafogo": {
         "place": "Enseada de Botafogo",
-        "text": "Der Postkartenblick: Segelboote in der Bucht, dahinter der Zuckerhut.",
-        "captions": []
-      },
-      "urca": {
-        "place": "Praia Vermelha, Urca",
-        "text": "Eine kleine Bucht unter dem Zuckerhut, über der die Seilbahn hinauffährt, wo sich Freunde zum Feierabendbier auf der Mureta treffen.",
+        "text": "Das Postkartenmotiv: Segelboote in der Bucht von Botafogo, dahinter der Zuckerhut.",
         "captions": []
       },
       "leme": {
         "place": "Praia do Leme",
-        "text": "Das ruhige, alte Ende von Copacabana, wo Fischer ihre Boote noch neben dem Felsen an Land ziehen.",
-        "captions": []
-      },
-      "diabo": {
-        "place": "Praia do Diabo",
-        "text": "Ein kleiner, versteckter Surfstrand zwischen Copacabana und Arpoador, mit kräftigen Wellen an den Felsen.",
-        "captions": []
-      },
-      "amoedo": {
-        "place": "Farme de Amoedo, Ipanema Posto 8",
-        "text": "Rios LGBTQ+-Strand, markiert von Regenbogenflaggen: gesellig, einladend und stolz.",
+        "text": "Das östliche Ende der Copacabana-Bucht, unter dem Morro do Leme. Regenbogenflaggen, bunte Schirme und die fröhlichste Menge im Sand.",
         "captions": []
       },
       "leblon": {
         "place": "Praia do Leblon",
-        "text": "Rios gepflegtester Strand, der an den zwei Gipfeln des Dois Irmãos endet.",
+        "text": "Rios elegantestes Stück Sand, das direkt unter den zwei Gipfeln des Dois Irmãos endet.",
         "captions": []
       },
-      "saoconrado": {
-        "place": "Praia de São Conrado",
-        "text": "Drachenflieger starten von der Pedra Bonita und landen im Sand von São Conrado, ihre bunten Flügel ziehen über den Himmel.",
-        "captions": []
+      "barra": {
+        "place": "Barra da Tijuca",
+        "captions": [],
+        "text": "Kilometerlanger, gerader, offener Strand, Kitesurfer am Himmel und die Pedra da Gávea hinter der Skyline."
+      },
+      "recreio": {
+        "place": "Recreio dos Bandeirantes",
+        "captions": [],
+        "text": "Entspannter Surf und Familiensonntage, mit dem Pontal-Felsen direkt vor der Küste. Raffas Heimatstrand."
       }
     }
   },
   "beachesWizard": {
     "steps": {
-      "beach": "Strand",
-      "piece": "Teil",
-      "accessories": "Accessoires",
-      "beachday": "Trag es an deinem Strand",
+      "beach": "Dein Strand",
+      "piece": "Dein Teil",
+      "accessories": "Deine Details",
+      "beachday": "Trag es an deinem Strand"
     },
     "beachStep": {
-      "title": "Welcher ist dein Strand?",
-      "lede": "Jeder Strand ist ein Print, inspiriert von seiner Persönlichkeit. Wähl einen, um fortzufahren.",
+      "title": "Welcher Strand bist du?",
+      "lede": "Jeder Strand hat seine Persönlichkeit und seinen Print. Wähl deinen.",
       "radiogroupAria": "Wähle den Print deines Strandes"
     },
     "pieceStep": {
       "title": "Wähl dein Teil",
-      "lede": "Nur Bademode, nach Maß im Print deines Strandes.",
-      "arrival": "Dein Strand: {beach}. Wähl jetzt dein Teil.",
+      "lede": "Vier Bademoden-Teile, alle nach Maß in deinem Strand-Print.",
+      "arrival": "{beach}, gute Wahl. Jetzt wähl dein Teil.",
       "radiogroupAria": "Wähle dein Bademoden-Teil"
     },
     "accessoriesStep": {
-      "title": "Letzte Details",
-      "lede": "Wähle Accessoires, optionale Stickerei und Größe."
+      "title": "Mach es zu deinem",
+      "lede": "Beschläge, Details, optionale Stickerei und deine Größe."
     },
     "beachDayStep": {
       "title": "Trag es an deinem Strand",
-      "lede": "Optional. Füge einen betreuten Strandtag an deinem Strand hinzu oder behalte nur dein Teil.",
-      "eyebrow": "Optionales Extra",
-      "cardTitle": "Ein betreuter Strandtag an {beach}",
+      "lede": "Lust auf den vollen lokalen Strandtag? Füg ihn hinzu oder bleib nur bei deinem Teil.",
+      "eyebrow": "Optional",
+      "cardTitle": "Ein betreuter Strandtag in {beach}",
       "cardTitleNoBeach": "Ein betreuter Strandtag an deinem Strand",
-      "text": "Ein lokaler Gastgeber kauft Stühle, Sonnenschirm, Essen und Getränke zu echten lokalen Preisen, damit du einfach entspannst.",
+      "text": "Dein lokaler Host hält dir mit Stühlen und Schirm einen Platz frei und bringt Mate, Biscoito Globo und kalte Getränke, alles zu echten Preisen.",
       "guestsLabel": "Personen",
       "guestsAria": "Anzahl der Personen",
       "fewerGuests": "Weniger Personen",
@@ -1041,7 +1028,7 @@ export default {
       "add": "Strandtag hinzufügen",
       "addNote": "+ {price} für deine Gruppe",
       "skip": "Nur das Teil",
-      "skipNote": "Deine Bademode, nach Maß gefertigt"
+      "skipNote": "Deine Bademode, nach Maß"
     },
     "addon": {
       "title": "Betreuten Strandtag in {beach} hinzufügen",
@@ -1054,10 +1041,12 @@ export default {
       "piece": "Teil",
       "beachDay": "Betreuter Strandtag",
       "choosePiece": "Wähle ein Teil, um die Summe zu sehen",
-      "request": "Dieses Design anfragen",
-      "concept": "Konzeptvorschau — Anfragen werden noch nicht gesendet.",
-      "requestedTitle": "Danke — dies ist eine Konzeptvorschau",
-      "requestedBody": "Anfragen werden noch nicht gesendet. Deine Auswahl bleibt hier, damit du weiter stöbern kannst.",
+      "request": "Anprobe anfragen",
+      "requestDay": "Anprobe + Strandtag buchen",
+      "concept": "",
+      "requestedTitle": "Danke — deine Anfrage ist angekommen",
+      "requestedBody": "Raffa meldet sich, um deine Anprobe zu vereinbaren.",
+      "requestedBodyDay": "Raffa meldet sich, um deine Anprobe und deinen Strandtag zu vereinbaren.",
       "edit": "Mein Design bearbeiten"
     },
     "back": "Zurück",

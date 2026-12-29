@@ -410,7 +410,6 @@ export default function MomentBuilder({ momentId }) {
               ) : (
                 <p className="mb-summary-pp">{b.choosePieceHint}</p>
               )}
-              <p className="mb-summary-concept">{b.conceptNotice}</p>
             </div>
             <button
               type="button"

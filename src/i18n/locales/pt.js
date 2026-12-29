@@ -34,15 +34,15 @@ export default {
     "whereLabel": "Onde",
     "whereValue": "Rio de Janeiro, Brasil",
     "noteLabel": "Nota",
-    "noteValue": "Site conceito. A experiência ainda não está disponível para reserva.",
-    "copyright": "© 2026 Raffa’s · Conceito",
+    "noteValue": "",
+    "copyright": "© 2026 Raffa’s",
     "photography": "Fotografia",
     "creditsNote": "Imagens de acervo sob licença Pexels, de uso comercial livre, hospedadas aqui com agradecimento. As fotos são ilustrativas e não mostram a designer nem uma sessão real."
   },
   "home": {
     "hero": {
       "ariaLabel": "Introdução",
-      "badge": "Prévia conceito",
+      "badge": "",
       "eyebrow": "Raffa’s · Feito no Rio · Rio de Janeiro",
       "titleLine1": "Seu momento no Rio,",
       "titleLine2": "sob medida e vivido com um local.",
@@ -74,7 +74,7 @@ export default {
       "oneSizeLabel": "Tamanho único",
       "customizeLabel": "Personalize",
       "cardCta": "Desenhar esta peça →",
-      "conceptPriceLabel": "Preço conceito",
+      "conceptPriceLabel": "Preço",
       "cards": {
         "bikini": {
           "cut": "Top triângulo carioca clássico com calcinha de lacinho.",
@@ -115,7 +115,7 @@ export default {
           "text": "Cinco tamanhos padrão (PP–GG), com guia de medidas online para ajudar na escolha."
         }
       ],
-      "designNote": "Cada peça é Feito no Rio e acompanha cartão de cuidados, embalagem assinatura e bordado opcional. As opções exibidas são uma prévia conceito."
+      "designNote": "Cada peça é Feito no Rio e acompanha cartão de cuidados, embalagem assinatura e bordado opcional."
     },
     "steps": {
       "eyebrow": "Como funciona",
@@ -210,35 +210,25 @@ export default {
           "story": "Uma repetição organizada de cascos e velas em azul-marinho, branco e areia.",
           "inspiration": "Inspirado nos veleiros da Enseada de Botafogo em frente ao Pão de Açúcar"
         },
-        "urca": {
-          "subtitle": "Bondinho e enseada vermelha",
-          "story": "Os cabos do bondinho e a silhueta do Pão de Açúcar em areia vermelha e ferrugem.",
-          "inspiration": "Inspirado na Praia Vermelha, a pequena enseada sob o Pão de Açúcar"
-        },
         "leme": {
-          "subtitle": "Redes de pescador",
-          "story": "Peixes desenhados à mão, redes e a Pedra do Leme em azuis suaves e terracota desbotado.",
-          "inspiration": "Inspirado nos pescadores do Leme e na Pedra do Leme"
-        },
-        "diabo": {
-          "subtitle": "Ondas de surf",
-          "story": "Ondas cruas e nanquim em carvão e branco espuma.",
-          "inspiration": "Inspirado no surf da Praia do Diabo"
-        },
-        "amoedo": {
           "subtitle": "Guarda-sóis arco-íris",
-          "story": "Uma abstração alegre em arco-íris de formas de guarda-sol e bandeira.",
-          "inspiration": "Inspirado na Farme de Amoedo, a praia LGBTQ+ do Rio no Posto 8 de Ipanema"
+          "story": "Um arco-íris alegre de formas de guarda-sol e bandeira.",
+          "inspiration": "Inspirado no Leme, colorido, orgulhoso e social"
         },
         "leblon": {
           "subtitle": "Geometria do Dois Irmãos",
           "story": "Uma geometria mínima dos morros Dois Irmãos em areia, oliva e dourado.",
           "inspiration": "Inspirado no Morro Dois Irmãos, no fim da praia do Leblon"
         },
-        "saoconrado": {
-          "subtitle": "Asas de asa-delta",
-          "story": "Asas de asa-delta espalhadas em cores vivas de vela sobre azul-céu.",
-          "inspiration": "Inspirado nas asas-deltas que pousam em São Conrado vindas da Pedra Bonita"
+        "barra": {
+          "subtitle": "Kites e linhas de vento",
+          "story": "Kites e linhas de vento diagonais em turquesa elétrico e lima.",
+          "inspiration": "Inspirado nos kitesurfistas da Barra da Tijuca"
+        },
+        "recreio": {
+          "subtitle": "Listras surf retrô",
+          "story": "Listras surf onduladas dos anos 70 com a Pedra do Pontal como pequeno emblema.",
+          "inspiration": "Inspirado no surf do Recreio e na Pedra do Pontal"
         }
       }
     },
@@ -266,7 +256,7 @@ export default {
       "day": "Dia",
       "time": "Horário",
       "submit": "Pedir esta visita",
-      "note": "Apenas conceito. Os pedidos de visita ainda não são enviados."
+      "note": "Diga onde no Rio quer nos encontrar e confirmamos o horário."
     },
     "visit": {
       "eyebrow": "A prova está incluída",
@@ -286,12 +276,12 @@ export default {
         "takeHomeLabel": "Você leva",
         "takeHomeValue": "Biquíni, Sunga, Shorts de banho ou Canga — Feito no Rio com sua estampa e bordado",
         "priceLabel": "Valor",
-        "priceValue": "Preços conceito: Canga {canga} · Sunga {sunga} · Shorts de banho {shorts} · Biquíni {bikini}. Conjuntos de praia a partir de {from}.",
+        "priceValue": "Canga {canga} · Sunga {sunga} · Shorts de banho {shorts} · Biquíni {bikini}. Conjuntos de praia a partir de {from}.",
         "priceLink": "Ver conjuntos de praia →"
       },
       "ctaDesign": "Desenhe o seu online",
       "ctaFittingSoon": "Escolha um local e um horário no Rio",
-      "conceptNote": "Site conceito. Ainda não é possível reservar ou finalizar pedidos por aqui.",
+      "conceptNote": "",
       "mediaCaption": "Ipanema, um dia de sol."
     },
     "packages": {
@@ -302,7 +292,7 @@ export default {
       "separately": "Compradas separadamente",
       "setPrice": "Preço do conjunto",
       "save": "Economize {amount}",
-      "note": "Preços conceito em reais. Esta é uma prévia do conceito, e o checkout ainda não está aberto.",
+      "note": "",
       "cta": "Desenhe o seu →"
     },
     "experienceOffer": {
@@ -315,22 +305,22 @@ export default {
           "label": "Presente para um",
           "title": "Um convidado",
           "text": "Uma sessão privativa: desenhe a peça, experimente o caimento e leve para casa uma peça de moda praia sob medida.",
-          "note": "Preço conceitual, inclui uma peça"
+          "note": ""
         },
         "couples": {
           "label": "Casais",
           "title": "Dois convidados",
           "text": "Uma sessão a dois, cada um desenhando e provando a sua própria peça.",
-          "note": "Preço conceitual, inclui duas peças"
+          "note": ""
         },
         "friends": {
           "label": "Amigos",
           "title": "Até 4 convidados",
           "text": "Para um grupo no Rio que quer incluir isso no roteiro: uma aula, uma prova para cada convidado e uma peça para cada um.",
-          "note": "Preço conceitual, inclui até quatro peças"
+          "note": ""
         }
       },
-      "foot": "Site conceitual. Esta experiência ainda não pode ser reservada.",
+      "foot": "",
       "bundle": {
         "shortName": "Dia de praia",
         "label": "Combo proposto",
@@ -339,7 +329,7 @@ export default {
         "separate": "Reservados separadamente",
         "bundlePrice": "Preço do combo",
         "save": "Economize {amount}",
-        "note": "Preços conceituais propostos. Os combos ainda não podem ser reservados."
+        "note": ""
       }
     },
     "moments": {
@@ -382,8 +372,8 @@ export default {
       "designCta": "Criar minha peça →",
       "giftCta": "Presentear este momento",
       "giftNoteTitle": "Presenteie este momento:",
-      "giftNoteBody": "Disponível em qualquer momento como vale digital — quem recebe escolhe a peça, a estampa do Rio, o local da prova e a data. Prévia conceitual; presentes ainda não estão abertos.",
-      "conceptNote": "Preços conceituais propostos por pessoa. Reservas, presentes e checkout ainda não estão abertos.",
+      "giftNoteBody": "Disponível em qualquer momento como vale digital — quem recebe escolhe a peça, a estampa do Rio, o local da prova e a data.",
+      "conceptNote": "",
       "builder": {
         "cardCta": "Montar este momento →",
         "backToMoments": "Todos os momentos",
@@ -416,8 +406,8 @@ export default {
         "summaryAria": "Resumo do seu momento",
         "choosePieceHint": "Escolha sua peça para ver o preço.",
         "requestCta": "Pedir este momento",
-        "conceptNotice": "Prévia conceitual — os pedidos ainda não são enviados.",
-        "requestedNote": "Obrigado! Esta é uma prévia conceitual, então os pedidos ainda não são enviados. Nada foi reservado ou cobrado."
+        "conceptNotice": "",
+        "requestedNote": "Obrigado! A Raffa vai entrar em contato para planejar seu momento."
       },
       "items": {
         "beach": {
@@ -506,110 +496,117 @@ export default {
     },
     "beaches": {
       "hero": {
-        "eyebrow": "Raffa’s · Moda praia do Rio · Zona Sul",
-        "titleLine1": "Cada praia do Rio tem sua personalidade.",
+        "eyebrow": "Raffa’s · Moda praia do Rio, sob medida",
+        "titleLine1": "Cada praia do Rio tem uma personalidade.",
         "titleLine2": "Vista a sua.",
-        "lede": "Onze praias, do Flamengo a São Conrado, cada uma com sua estampa. Escolha sua praia e depois sua moda praia, feita sob medida pela Raffa.",
-        "ctaBeaches": "Escolha sua praia",
+        "lede": "Nove praias, nove estampas, do Aterro ao Recreio. Escolha a que tem a sua cara e a Raffa faz sua moda praia sob medida.",
+        "ctaBeaches": "Ache sua praia",
         "ctaDesign": "Crie a sua"
       },
       "marquee": [
-        "Cada praia do Rio, sua estampa",
-        "Moda praia sob medida · Feito no Rio"
+        "Vista a sua praia",
+        "Nove praias · Nove estampas · Feito no Rio"
       ],
       "nav": "Praias",
       "choose": {
-        "eyebrow": "Pela orla · Flamengo → São Conrado",
-        "titleLine1": "Escolha sua praia.",
-        "titleLine2": "Cada uma é uma estampa.",
-        "lede": "Toque numa praia para começar sua peça na estampa dela.",
+        "eyebrow": "Pela orla · Flamengo → Recreio",
+        "titleLine1": "Qual praia",
+        "titleLine2": "é a sua cara?",
+        "lede": "Cada praia vem com a sua própria estampa. Toque na sua para começar.",
         "cardCta": "Vista esta praia →",
         "inspiration": "Inspirado em {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "São Conrado"
+        "coastEnd": "Recreio"
       },
       "items": {
         "flamengo": {
-          "vibe": "Praia de parque nos jardins do Aterro de Burle Marx, com corredores e vista para o Pão de Açúcar."
+          "vibe": "Para quem acorda cedo. As palmeiras do Aterro, a corrida da manhã e o Pão de Açúcar no fim do caminho."
         },
         "botafogo": {
-          "vibe": "Veleiros de cartão-postal ancorados em frente ao Pão de Açúcar."
-        },
-        "urca": {
-          "vibe": "Uma pequena enseada sob o Pão de Açúcar, cerveja no pôr do sol na Mureta."
+          "vibe": "Para os românticos. Veleiros na enseada, o Pão de Açúcar atrás e o fim de tarde garantido."
         },
         "leme": {
-          "vibe": "O canto tranquilo do Rio antigo, com pescadores na pedra."
+          "vibe": "Colorida, orgulhosa e com a melhor festa da areia."
         },
         "copacabana": {
-          "vibe": "Icônica, movimentada e festiva, no calçadão de ondas."
-        },
-        "diabo": {
-          "vibe": "Uma praia de surf escondida entre Copacabana e o Arpoador."
+          "vibe": "Para quem é ícone. O calçadão de ondas, uma gelada do ambulante e o mundo inteiro passando."
         },
         "arpoador": {
-          "vibe": "A pedra do pôr do sol onde todo mundo aplaude."
+          "vibe": "Para quem caça o pôr do sol. Garanta seu lugar na pedra e aplauda quando o sol se põe."
         },
         "ipanema": {
-          "vibe": "Descolada, criativa e tranquila, com trilha de bossa nova."
-        },
-        "amoedo": {
-          "vibe": "A praia LGBTQ+ do Rio: social, alegre e orgulhosa."
+          "vibe": "Para quem é de boa. Posto 9, um mate e nenhum lugar pra ir."
         },
         "leblon": {
-          "vibe": "Elegante e sofisticada, com o Dois Irmãos no fim."
+          "vibe": "Quem sabe, sabe. O Dois Irmãos no fim da praia e zero pressa."
         },
-        "saoconrado": {
-          "vibe": "Asas-deltas pousando na areia vindas da Pedra Bonita."
+        "barra": {
+          "vibe": "Para os esportistas. Areia longa e aberta, pipa de kite no céu e dia de praia que começa correndo."
+        },
+        "recreio": {
+          "vibe": "Para os locais de boa. Surf, domingo em família e a Pedra do Pontal lá fora. A praia da Raffa."
         }
       },
       "pieces": {
         "eyebrow": "A moda praia",
         "titleLine1": "Quatro peças,",
-        "titleLine2": "qualquer estampa de praia.",
-        "lede": "Feitas sob medida, com a prova da Raffa incluída.",
-        "cta": "Crie esta peça →"
+        "titleLine2": "sua praia em todas.",
+        "lede": "Feitas sob medida pra você, com a prova com a Raffa incluída.",
+        "cta": "Crie esta peça →",
+        "items": {
+          "bikini": "O biquíni cortininha clássico do Rio, com calcinha de lacinho. Pequeno na bolsa, gigante na areia.",
+          "sunga": "A sunga do Rio, cintura média sob medida. Segura, limpa, bem carioca.",
+          "shorts": "Shorts de banho acima do joelho, com cordão e forro de secagem rápida. Da areia ao bar.",
+          "canga": "A canga que também é toalha, grande o bastante pra mostrar a estampa inteira."
+        }
       },
       "addon": {
-        "eyebrow": "Adicional opcional",
-        "title": "Um dia de praia com anfitrião na sua praia",
-        "text": "Um anfitrião local monta suas cadeiras e o guarda-sol e compra comida e bebidas pelo preço real, para você só relaxar.",
+        "eyebrow": "Opcional",
+        "title": "Passe o dia na sua praia",
+        "text": "Um anfitrião local guarda seu lugar com cadeiras e guarda-sol e leva mate, Biscoito Globo e bebida gelada, tudo pelo preço real da praia. Você só chega.",
         "price": "{price} / pessoa",
-        "cta": "Adicione ao criar sua peça →",
+        "cta": "Adicione no último passo →",
         "details": "O que está incluído",
         "included": [
-          "Cadeiras e guarda-sol montados na sua praia",
-          "Comida e bebidas compradas pelo anfitrião pelo preço real",
-          "Os melhores pontos e a rotina da praia, mostrados por um carioca"
+          "Cadeiras e guarda-sol esperando na sua praia",
+          "Mate, Biscoito Globo, comida e bebida, comprados pelo anfitrião pelo preço real",
+          "O melhor ponto da areia e a rotina local, com um carioca"
         ]
       },
       "howItWorks": {
-        "titleLine2": "até a areia e o mar.",
-        "lede": "Sem precisar ir a uma loja, sem cair em armadilhas de turista. Escolha sua praia, crie sua moda praia online e a Raffa vai até você no Rio.",
+        "titleLine2": "pro seu dia de praia.",
+        "lede": "Escolha sua praia, deixe com a sua cara e vista onde tudo começou.",
         "steps": [
           {
             "title": "Escolha sua praia",
-            "text": "Escolha uma das 11 praias da Zona Sul, cada uma com sua estampa inspirada na sua personalidade."
+            "text": "Nove praias, cada uma com uma estampa com a personalidade dela."
           },
           {
-            "title": "Crie sua moda praia online",
-            "text": "Escolha Biquíni, Sunga, Shorts de banho ou Canga na estampa da sua praia, com metais, acabamentos e tamanho."
+            "title": "Deixe com a sua cara",
+            "text": "Escolha a peça e depois metais, acabamentos, bordado opcional e seu tamanho."
           },
           {
-            "title": "A Raffa ajusta onde você está",
-            "text": "A Raffa leva tecidos e fita métrica até seu hotel, Airbnb ou café na Zona Sul, e finaliza sua peça no Rio."
+            "title": "A Raffa prova em você",
+            "text": "A Raffa vai até seu hotel, Airbnb ou um café no Rio com tecidos e fita métrica, e finaliza sua peça aqui."
           },
           {
-            "title": "Viva na sua praia",
-            "text": "Use sua peça na praia que a inspirou. Se quiser, adicione um dia de praia com anfitrião: ele resolve cadeiras, guarda-sol, comida e bebidas pelo preço real."
+            "title": "Vista na sua praia",
+            "text": "Chegue com a sua estampa. Se quiser o tratamento local completo, adicione um dia de praia com anfitrião."
           }
-        ]
-      }
+        ],
+        "titleLine1": "Da sua praia"
+      },
+      "designer": {
+        "eyebrow": "Conheça a Raffa",
+        "madeInRioNote": "Cada estampa nasce de uma praia que a Raffa conhece de cor, e cada peça é finalizada no Rio, em você."
+      },
+      "footerTagline": "Vista a sua praia. Moda praia do Rio, sob medida pela Raffa.",
+      "metaTitle": "Raffa’s — Vista a sua praia · Moda praia do Rio sob medida"
     }
   },
   "stepper": {
     "eyebrow": "Desenhe o seu · Feito no Rio",
-    "conceptNotice": "Prévia conceito — os pedidos ainda não são enviados.",
+    "conceptNotice": "",
     "stepsAria": "Etapas de criação",
     "steps": {
       "vibe": "Vibe do Rio",
@@ -622,7 +619,7 @@ export default {
       "choosePiece": "Escolha uma peça para continuar.",
       "choosePattern": "Escolha uma estampa do Rio para continuar.",
       "chooseMoment": "Escolha seu momento no Rio para continuar.",
-      "chooseSize": "Escolha um tamanho padrão (PP–GG) para finalizar a prévia."
+      "chooseSize": "Escolha um tamanho padrão (PP–GG) para continuar."
     },
     "vibeStep": {
       "title": "Qual é a sua vibe do Rio?",
@@ -836,18 +833,18 @@ export default {
         "embroidery": "Bordado",
         "size": "Tamanho",
         "receive": "Recebimento",
-        "conceptPrice": "Preço conceito"
+        "conceptPrice": "Preço"
       },
       "madeInRioNote": "Feito no Rio — finalizado no Rio segundo as suas escolhas.",
-      "disclaimer": "Prévia conceito — nenhum pagamento ou pedido é enviado ainda.",
+      "disclaimer": "",
       "back": "← Voltar",
       "continue": "Continuar →",
-      "finish": "Finalizar prévia →"
+      "finish": "Pedir minha prova →"
     },
     "confirmed": {
-      "eyebrow": "Prévia conceito",
-      "title": "Seu desenho está pronto",
-      "body": "Esta é uma prévia conceito, então nenhum pedido foi enviado e nada foi cobrado. Suas escolhas ficam salvas neste navegador se quiser continuar ajustando.",
+      "eyebrow": "Pedido recebido",
+      "title": "Obrigado — recebemos seu design",
+      "body": "A Raffa vai entrar em contato para marcar sua prova. Suas escolhas ficam salvas neste navegador se quiser continuar ajustando.",
       "nextEyebrow": "O próximo passo",
       "nextBase": "Sua peça é Feito no Rio e pode ser retirada em Ipanema, entregue em um hotel no Rio ou enviada para casa.",
       "nextFittingYes": "Você marcou interesse em uma prova com a Raffa em Ipanema, para o melhor caimento sob medida.",
@@ -898,7 +895,7 @@ export default {
     "sceneLabel": "A cena do Rio",
     "storyLabel": "A história",
     "creditsLabel": "Créditos das fotos",
-    "generatedNote": "Imagem conceitual, gerada por IA para esta prévia.",
+    "generatedNote": "",
     "stories": {
       "calcadao": {
         "place": "Calçadão de Copacabana",
@@ -962,75 +959,65 @@ export default {
       },
       "flamengo": {
         "place": "Praia do Flamengo",
-        "text": "Uma praia tranquila ao longo do parque do Aterro do Flamengo, projetado por Burle Marx, com corredores nas pistas e o Pão de Açúcar do outro lado da baía.",
+        "text": "O Aterro do Flamengo, o parque do Burle Marx à beira da baía: palmeiras-imperiais, corredores de manhã e o Pão de Açúcar ao longe.",
         "captions": []
       },
       "botafogo": {
         "place": "Enseada de Botafogo",
-        "text": "A vista de cartão-postal: veleiros ancorados na enseada, com o Pão de Açúcar ao fundo.",
-        "captions": []
-      },
-      "urca": {
-        "place": "Praia Vermelha, Urca",
-        "text": "Uma pequena enseada sob o Pão de Açúcar, com o bondinho subindo lá em cima, onde os amigos se encontram para uma cerveja no pôr do sol na Mureta.",
+        "text": "O cartão-postal: veleiros ancorados na enseada de Botafogo, com o Pão de Açúcar atrás.",
         "captions": []
       },
       "leme": {
         "place": "Praia do Leme",
-        "text": "O canto tranquilo e antigo de Copacabana, onde pescadores ainda puxam seus barcos junto à pedra.",
-        "captions": []
-      },
-      "diabo": {
-        "place": "Praia do Diabo",
-        "text": "Uma pequena praia de surf escondida entre Copacabana e o Arpoador, com ondas fortes nas pedras.",
-        "captions": []
-      },
-      "amoedo": {
-        "place": "Farme de Amoedo, Posto 8 de Ipanema",
-        "text": "A praia LGBTQ+ do Rio, marcada pelas bandeiras arco-íris: social, acolhedora e orgulhosa.",
+        "text": "O fim leste da orla de Copacabana, embaixo do Morro do Leme. Bandeiras arco-íris, guarda-sóis coloridos e a galera mais animada da areia.",
         "captions": []
       },
       "leblon": {
         "place": "Praia do Leblon",
-        "text": "A praia mais sofisticada do Rio, que termina nos dois picos do Dois Irmãos.",
+        "text": "A faixa de areia mais elegante do Rio, que termina bem embaixo dos dois picos do Dois Irmãos.",
         "captions": []
       },
-      "saoconrado": {
-        "place": "Praia de São Conrado",
-        "text": "As asas-deltas decolam da Pedra Bonita e pousam na areia de São Conrado, com suas asas coloridas cruzando o céu.",
-        "captions": []
+      "barra": {
+        "place": "Barra da Tijuca",
+        "captions": [],
+        "text": "Quilômetros de praia reta e aberta, kitesurfistas no céu e a Pedra da Gávea atrás dos prédios."
+      },
+      "recreio": {
+        "place": "Recreio dos Bandeirantes",
+        "captions": [],
+        "text": "Surf tranquilo e domingo em família, com a Pedra do Pontal logo ali na água. A praia da Raffa."
       }
     }
   },
   "beachesWizard": {
     "steps": {
-      "beach": "Praia",
-      "piece": "Peça",
-      "accessories": "Acessórios",
-      "beachday": "Vista na sua praia",
+      "beach": "Sua praia",
+      "piece": "Sua peça",
+      "accessories": "Seus detalhes",
+      "beachday": "Vista na sua praia"
     },
     "beachStep": {
-      "title": "Qual é a sua praia?",
-      "lede": "Cada praia é uma estampa, inspirada na sua personalidade. Escolha uma para continuar.",
+      "title": "Qual praia é a sua cara?",
+      "lede": "Cada praia tem sua personalidade e sua estampa. Escolha a sua.",
       "radiogroupAria": "Escolha a estampa da sua praia"
     },
     "pieceStep": {
       "title": "Escolha sua peça",
-      "lede": "Só moda praia, feita sob medida na estampa da sua praia.",
-      "arrival": "Sua praia: {beach}. Agora escolha sua peça.",
+      "lede": "Quatro peças de moda praia, todas sob medida na estampa da sua praia.",
+      "arrival": "{beach}, então. Agora escolha sua peça.",
       "radiogroupAria": "Escolha sua peça de moda praia"
     },
     "accessoriesStep": {
-      "title": "Toques finais",
-      "lede": "Escolha os acessórios, o bordado opcional e o tamanho."
+      "title": "Deixe com a sua cara",
+      "lede": "Metais, acabamentos, bordado opcional e seu tamanho."
     },
     "beachDayStep": {
       "title": "Vista na sua praia",
-      "lede": "Opcional. Adicione um dia de praia com anfitrião na sua praia, ou fique só com a sua peça.",
-      "eyebrow": "Adicional opcional",
+      "lede": "Quer o dia de praia local completo? Adicione, ou fique só com a sua peça.",
+      "eyebrow": "Opcional",
       "cardTitle": "Um dia de praia com anfitrião em {beach}",
       "cardTitleNoBeach": "Um dia de praia com anfitrião na sua praia",
-      "text": "Um anfitrião local compra suas cadeiras, guarda-sol, comida e bebidas pelos preços reais, para você só relaxar.",
+      "text": "Seu anfitrião local guarda seu lugar com cadeiras e guarda-sol e leva mate, Biscoito Globo e bebida gelada, tudo pelo preço real.",
       "guestsLabel": "Pessoas",
       "guestsAria": "Número de pessoas",
       "fewerGuests": "Menos pessoas",
@@ -1041,7 +1028,7 @@ export default {
       "add": "Adicionar o dia de praia",
       "addNote": "+ {price} para o seu grupo",
       "skip": "Só a peça",
-      "skipNote": "Sua moda praia, feita sob medida"
+      "skipNote": "Sua moda praia, sob medida"
     },
     "addon": {
       "title": "Adicionar um dia de praia com anfitrião em {beach}",
@@ -1054,10 +1041,12 @@ export default {
       "piece": "Peça",
       "beachDay": "Dia de praia com anfitrião",
       "choosePiece": "Escolha uma peça para ver o total",
-      "request": "Pedir este design",
-      "concept": "Prévia conceitual — os pedidos ainda não são enviados.",
-      "requestedTitle": "Obrigado — esta é uma prévia conceitual",
-      "requestedBody": "Os pedidos ainda não são enviados. Suas escolhas ficam aqui para você continuar explorando.",
+      "request": "Pedir minha prova",
+      "requestDay": "Reservar prova + dia de praia",
+      "concept": "",
+      "requestedTitle": "Obrigado — recebemos seu pedido",
+      "requestedBody": "A Raffa vai entrar em contato para marcar sua prova.",
+      "requestedBodyDay": "A Raffa vai entrar em contato para marcar sua prova e seu dia de praia.",
       "edit": "Editar meu design"
     },
     "back": "Voltar",

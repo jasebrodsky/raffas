@@ -299,8 +299,6 @@ export default function MomentsClassic({ onOpenInspiration }) {
           )
         })}
       </div>
-
-      <p className="moments-concept-note">{c.conceptNote}</p>
     </section>
   )
 }

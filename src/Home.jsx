@@ -22,11 +22,19 @@ export default function Home() {
   }, [])
   const closeInspiration = useCallback(() => setInspirationId(null), [])
   const isC = version === 'c'
-  const h = isC ? { ...t.home, hero: { ...t.home.hero, ...t.home.beaches.hero }, marquee: t.home.beaches.marquee, howItWorks: { ...t.home.howItWorks, ...t.home.beaches.howItWorks } } : t.home
+  const h = isC
+    ? {
+        ...t.home,
+        hero: { ...t.home.hero, ...t.home.beaches.hero },
+        marquee: t.home.beaches.marquee,
+        howItWorks: { ...t.home.howItWorks, ...t.home.beaches.howItWorks },
+        designer: { ...t.home.designer, ...(t.home.beaches.designer || {}) },
+      }
+    : t.home
 
   useEffect(() => {
-    document.title = t.meta.homeTitle
-  }, [t.meta.homeTitle])
+    document.title = isC && t.home.beaches.metaTitle ? t.home.beaches.metaTitle : t.meta.homeTitle
+  }, [t.meta.homeTitle, isC, t.home.beaches.metaTitle])
 
   return (
     <main className="home-rio">
@@ -42,10 +50,6 @@ export default function Home() {
             eager
             objectPos="center 58%"
           />
-          <p className="hero-badge">
-            <span className="hero-badge-dot" aria-hidden="true" />
-            {h.hero.badge}
-          </p>
         </div>
         <div className="hero-content">
           <div className="hero-copy">

@@ -128,9 +128,9 @@ export const moments = momentsJson.moments.map((m) => {
   }
 })
 
-// Version C · Beaches: the 11 Zona Sul beaches in coastal order (Flamengo -> São Conrado).
+// Version C · Beaches: the 9 best-known beaches in coastal order (Flamengo -> Recreio).
 // Each beach is a print. Copacabana, Arpoador and Ipanema reuse existing prints
-// (calcadao, arpoador, praia); the other eight prints are new.
+// (calcadao, arpoador, praia); Leme uses the rainbow print (formerly amoedo); Barra and Recreio have new prints.
 export const beaches = beachesJson.map((b) => ({ ...b, image: toRelativeAsset(b.patternImage) }))
 export const beachByPrintId = Object.fromEntries(beaches.map((b) => [b.printId, b]))
 export const beachPrints = beaches

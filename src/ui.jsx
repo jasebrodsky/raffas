@@ -327,7 +327,7 @@ export function Layout({ children, page = 'home' }) {
       <footer className="site-footer" id="credits">
         <div className="footer-top">
           <Wordmark />
-          <p className="footer-tag">{t.footer.tagline}</p>
+          <p className="footer-tag">{version === 'c' && t.home.beaches?.footerTagline ? t.home.beaches.footerTagline : t.footer.tagline}</p>
         </div>
         <div className="footer-meta">
           <p>
@@ -337,10 +337,6 @@ export function Layout({ children, page = 'home' }) {
           <p>
             <span className="footer-label">{t.footer.whereLabel}</span>
             <span>{t.footer.whereValue}</span>
-          </p>
-          <p>
-            <span className="footer-label">{t.footer.noteLabel}</span>
-            <span>{t.footer.noteValue}</span>
           </p>
         </div>
         <div className="footer-bottom">

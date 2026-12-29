@@ -73,12 +73,8 @@ const STORY_CREDITS = {
   ],
   flamengo: [{ who: 'VinnyWiki', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Praia_do_Flamengo_-_Rio.jpg' }],
   botafogo: [{ who: 'Cornelius Kibelka', license: 'CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:20_Botafogo_%26_P%C3%A3o_de_A%C3%A7%C3%BAcar_(50700568102).jpg' }],
-  urca: [{ who: 'André Gomes de Melo', license: 'CC BY 2.0 BR', href: 'https://commons.wikimedia.org/wiki/File:Praia_da_Urca_(1).jpg' }],
   leme: [{ who: 'Tânia Rêgo / Agência Brasil', license: 'CC BY 3.0 BR', href: 'https://commons.wikimedia.org/wiki/File:Pescador_na_Praia_do_Leme.jpg' }],
-  diabo: [{ who: 'Viviane Marques dos Reis', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Arpoador_-_Praia_do_Diabo_RJ.jpg' }],
-  amoedo: [{ who: 'Jeff Belmonte', license: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Gay_Beach-Ipanema-Rio_de_Janeiro_Brazil.jpg' }],
   leblon: [{ who: 'Letsshootaround', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Praialeblon.jpg' }],
-  saoconrado: [{ who: 'Halley Pacheco de Oliveira', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Asa_Delta_pousando_em_S%C3%A3o_Conrado.JPG' }],
 }
 
 export function InspirationCorner({ printId, onOpen }) {
@@ -223,7 +219,6 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
                 ))}
               </div>
             )}
-            {isC && t.inspiration.generatedNote && <p className="inspiration-generated-note">{t.inspiration.generatedNote}</p>}
             {credits.length > 0 && (
               <details className="inspiration-credits">
                 <summary>{t.inspiration.creditsLabel}</summary>
