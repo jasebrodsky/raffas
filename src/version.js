@@ -1,0 +1,88 @@
+import { useSyncExternalStore } from 'react'
+
+// Site version for comparing the two home moments experiences:
+//   a = the live version (0c46985): three-column price cards per moment (default)
+//   b = the moment builder: photo cards + #/moment/<id> builder
+// Priority: ?v=a|b in the URL (before or inside the hash) > localStorage > 'a'.
+const KEY = 'raffas.version'
+const listeners = new Set()
+
+function fromParams(search) {
+  const v = new URLSearchParams(search).get('v')
+  return v === 'a' || v === 'b' ? v : null
+}
+
+function urlVersion() {
+  const fromSearch = fromParams(window.location.search)
+  if (fromSearch) return fromSearch
+  const hash = window.location.hash
+  const q = hash.indexOf('?')
+  return q >= 0 ? fromParams(hash.slice(q + 1)) : null
+}
+
+function stored() {
+  try {
+    const v = localStorage.getItem(KEY)
+    return v === 'a' || v === 'b' ? v : null
+  } catch {
+    return null
+  }
+}
+
+function store(v) {
+  try {
+    localStorage.setItem(KEY, v)
+  } catch {
+    /* ignore */
+  }
+}
+
+let current = (() => {
+  const u = urlVersion()
+  if (u) store(u)
+  return u || stored() || 'a'
+})()
+
+function emit() {
+  listeners.forEach((fn) => fn())
+}
+
+function syncFromUrl() {
+  const u = urlVersion()
+  if (u && u !== current) {
+    current = u
+    store(u)
+    emit()
+  }
+}
+window.addEventListener('hashchange', syncFromUrl)
+window.addEventListener('popstate', syncFromUrl)
+
+export function setVersion(v) {
+  if (v !== 'a' && v !== 'b') return
+  current = v
+  store(v)
+  // Keep the address bar shareable: reflect the choice in ?v=
+  const url = new URL(window.location.href)
+  url.searchParams.set('v', v)
+  const hash = url.hash
+  const q = hash.indexOf('?')
+  if (q >= 0) {
+    const hp = new URLSearchParams(hash.slice(q + 1))
+    if (hp.has('v')) {
+      hp.set('v', v)
+      url.hash = `${hash.slice(0, q)}?${hp.toString()}`
+    }
+  }
+  history.replaceState(history.state, '', url.toString())
+  emit()
+}
+
+function subscribe(fn) {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+
+export function useVersion() {
+  return useSyncExternalStore(subscribe, () => current, () => 'a')
+}

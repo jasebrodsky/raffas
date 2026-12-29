@@ -3,6 +3,8 @@ import { credits, navLinks } from './data'
 import { useI18n } from './i18n'
 import MarketFlag from './Flags'
 import { currencyForLang } from './pricing'
+import { useVersion, setVersion } from './version'
+import './version-switch.css'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
@@ -198,6 +200,37 @@ function MobileLanguagePicker({ onSelect }) {
   )
 }
 
+
+// Segmented control to compare Version A (live moments) and Version B (moment builder).
+function VersionSwitch({ mobile = false }) {
+  const { t } = useI18n()
+  const version = useVersion()
+  const v = t.header.version
+  return (
+    <div className={`version-switch${mobile ? ' is-mobile' : ''}`} role="group" aria-label={v.aria}>
+      {mobile && <span className="version-switch-label">{v.label}</span>}
+      <div className="version-switch-options">
+        {['a', 'b'].map((id) => (
+          <button
+            key={id}
+            type="button"
+            className={`version-switch-btn${version === id ? ' is-active' : ''}`}
+            aria-pressed={version === id}
+            aria-label={v[id]}
+            title={v[id]}
+            onClick={() => setVersion(id)}
+          >
+            <span className="version-switch-full">{v[id]}</span>
+            <span className="version-switch-short" aria-hidden="true">
+              {id.toUpperCase()}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function Layout({ children, page = 'home' }) {
   const { t } = useI18n()
   const [navSolid, setNavSolid] = useState(false)
@@ -250,6 +283,7 @@ export function Layout({ children, page = 'home' }) {
                 {t.header.nav[link.key]}
               </a>
             ))}
+            <VersionSwitch />
             <LanguagePicker />
             <a
               className={`nav-cta nav-design-cta${page === 'design' ? ' is-current' : ''}`}
@@ -281,6 +315,7 @@ export function Layout({ children, page = 'home' }) {
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
               {t.header.designCta}
             </a>
+            <VersionSwitch mobile />
             <MobileLanguagePicker onSelect={closeMenu} />
           </nav>
         </div>

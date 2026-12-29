@@ -4,6 +4,12 @@ export default {
     "designTitle": "Desenhe o seu · Raffa's"
   },
   "header": {
+    "version": {
+      "label": "Versão",
+      "a": "A · Momentos",
+      "b": "B · Montagem",
+      "aria": "Comparar versões"
+    },
     "wordmarkSub": "Vida de praia no Rio · do jeito local",
     "wordmarkAria": "Raffa's, voltar ao topo",
     "skipToHow": "Ir para como funciona",
@@ -296,6 +302,19 @@ export default {
       }
     },
     "moments": {
+      "classic": {
+        "titleLine1": "Três lugares.",
+        "titleLine2": "Três formas de viver cada um.",
+        "lede": "Cada momento une um lugar real do Rio ao seu formato de peça — moda praia para a areia, vestido ou camisa para a noite — personalizável em qualquer uma das nossas estampas do Rio. Escolha só a peça, só a experiência ou o momento completo.",
+        "wayPieceTitle": "01 · A peça",
+        "wayPieceText": "Feita sob medida em qualquer estampa do Rio, com a prova da Raffa onde você estiver sempre incluída.",
+        "wayExpTitle": "02 · A experiência",
+        "wayExpText": "Um dia ou noite all-inclusive com um anfitrião local que compra tudo a preços reais.",
+        "wayFullTitle": "03 · O momento completo",
+        "wayFullText": "Sua peça sob medida, prova com a Raffa e o dia ou noite com anfitrião — cerca de 10% a menos.",
+        "guestsLabel": "Pessoas",
+        "guestsAria": "Escolher número de pessoas"
+      },
       "eyebrow": "Momentos no Rio",
       "titleLine1": "Três momentos do Rio.",
       "titleLine2": "Cada um é o produto.",

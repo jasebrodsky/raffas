@@ -4,6 +4,12 @@ export default {
     "designTitle": "Gestalte deins · Raffa's"
   },
   "header": {
+    "version": {
+      "label": "Version",
+      "a": "A · Momente",
+      "b": "B · Builder",
+      "aria": "Versionen vergleichen"
+    },
     "wordmarkSub": "Rio-Strandleben · lokal erlebt",
     "wordmarkAria": "Raffa's, nach oben",
     "skipToHow": "Zu So funktioniert es springen",
@@ -296,6 +302,19 @@ export default {
       }
     },
     "moments": {
+      "classic": {
+        "titleLine1": "Drei Orte.",
+        "titleLine2": "Drei Wege, sie zu erleben.",
+        "lede": "Jeder Moment verbindet einen echten Ort in Rio mit seiner Kleidungsform — Bademode für den Strand, Kleid oder Hemd für die Nacht — frei kombinierbar mit jedem unserer Rio-Prints. Wähle nur das Stück, nur das Erlebnis oder den kompletten Moment.",
+        "wayPieceTitle": "01 · Das Stück",
+        "wayPieceText": "Nach Maß in jedem Rio-Print, inklusive Raffas Anprobe direkt bei deiner Unterkunft.",
+        "wayExpTitle": "02 · Das Erlebnis",
+        "wayExpText": "Ein All-inclusive-Tag oder -Abend mit einem Local, der alles zu echten Preisen bezahlt.",
+        "wayFullTitle": "03 · Der volle Moment",
+        "wayFullText": "Dein Maßstück, Anprobe und gehosteter Tag oder Abend zusammen — rund 10 % günstiger.",
+        "guestsLabel": "Gäste",
+        "guestsAria": "Anzahl der Gäste wählen"
+      },
       "eyebrow": "Rio-Momente",
       "titleLine1": "Drei Rio-Momente.",
       "titleLine2": "Jeder ist das Produkt.",

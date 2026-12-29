@@ -4,6 +4,12 @@ export default {
     "designTitle": "Créez le vôtre · Raffa's"
   },
   "header": {
+    "version": {
+      "label": "Version",
+      "a": "A · Moments",
+      "b": "B · Atelier",
+      "aria": "Comparer les versions"
+    },
     "wordmarkSub": "La vie de plage à Rio · version locale",
     "wordmarkAria": "Raffa's, retour en haut",
     "skipToHow": "Aller à comment ça marche",
@@ -296,6 +302,19 @@ export default {
       }
     },
     "moments": {
+      "classic": {
+        "titleLine1": "Trois lieux.",
+        "titleLine2": "Trois façons de les vivre.",
+        "lede": "Chaque moment associe un vrai lieu de Rio à sa coupe — maillot pour la plage, robe ou chemise pour le soir — personnalisable dans n’importe lequel de nos imprimés de Rio. Choisissez la pièce seule, l’expérience seule ou le moment complet.",
+        "wayPieceTitle": "01 · La pièce",
+        "wayPieceText": "Sur mesure dans l’imprimé de Rio de votre choix, essayage avec Raffa toujours inclus.",
+        "wayExpTitle": "02 · L’expérience",
+        "wayExpText": "Une journée ou soirée tout compris avec un hôte local qui règle tout aux vrais prix.",
+        "wayFullTitle": "03 · Le moment complet",
+        "wayFullText": "Votre pièce sur mesure, l’essayage et la sortie avec hôte — environ 10 % de réduction.",
+        "guestsLabel": "Personnes",
+        "guestsAria": "Choisir le nombre de personnes"
+      },
       "eyebrow": "Moments à Rio",
       "titleLine1": "Trois moments de Rio.",
       "titleLine2": "Chacun est le produit.",

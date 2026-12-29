@@ -4,6 +4,12 @@ export default {
     "designTitle": "Design yours · Raffa's"
   },
   "header": {
+    "version": {
+      "label": "Version",
+      "a": "A · Moments",
+      "b": "B · Builder",
+      "aria": "Compare versions"
+    },
     "wordmarkSub": "Rio beach life · Made local",
     "wordmarkAria": "Raffa's, back to top",
     "skipToHow": "Skip to how it works",
@@ -296,6 +302,19 @@ export default {
       }
     },
     "moments": {
+      "classic": {
+        "titleLine1": "Three places.",
+        "titleLine2": "Three ways to make them yours.",
+        "lede": "Each moment pairs a real Rio place with its piece form — swimwear for the beach, a dress or shirt for Rio nights — customizable in any of our Rio prints. Take the piece alone, the hosted experience alone, or the full moment together.",
+        "wayPieceTitle": "01 · The piece",
+        "wayPieceText": "Made to measure in any Rio print, with Raffa’s fitting where you’re staying always included.",
+        "wayExpTitle": "02 · The experience",
+        "wayExpText": "An all-inclusive day or night with a local host who buys everything at real local prices.",
+        "wayFullTitle": "03 · The full moment",
+        "wayFullText": "Your made-to-measure piece, fitting, and hosted day or night together — about 10% off.",
+        "guestsLabel": "Guests",
+        "guestsAria": "Choose number of guests"
+      },
       "eyebrow": "Rio moments",
       "titleLine1": "Three Rio moments.",
       "titleLine2": "Each one is the product.",

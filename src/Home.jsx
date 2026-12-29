@@ -5,10 +5,13 @@ import RioIcon from './RioIcons'
 import { useHomepageParallax } from './parallax'
 import InspirationModal from './InspirationModal'
 import Moments from './Moments'
+import MomentsClassic from './MomentsClassic'
+import { useVersion } from './version'
 import DesignerVisit from './DesignerVisit'
 
 export default function Home() {
   const { t } = useI18n()
+  const version = useVersion()
   useHomepageParallax()
   const [inspirationId, setInspirationId] = useState(null)
   const inspirationReturnRef = useRef(null)
@@ -81,7 +84,11 @@ export default function Home() {
       </div>
 
       {/* The three Rio moments */}
-      <Moments onOpenInspiration={openInspiration} />
+      {version === 'b' ? (
+        <Moments />
+      ) : (
+        <MomentsClassic onOpenInspiration={openInspiration} />
+      )}
 
       {/* How it works + Designer comes to you fitting */}
       <section className="how-moments" id="como-funciona" aria-labelledby="how-title">

@@ -1,0 +1,87 @@
+/* Version switch (A · Moments / B · Builder) in the header and mobile menu */
+.version-switch {
+  display: inline-flex;
+  align-items: center;
+}
+
+.version-switch-options {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid rgba(48, 35, 31, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.6);
+}
+
+.version-switch-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--espresso);
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.38rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.version-switch-btn.is-active {
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.version-switch-btn:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.version-switch.is-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1rem 0 0.4rem;
+}
+
+.version-switch-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.version-switch.is-mobile .version-switch-btn {
+  font-size: 0.78rem;
+  padding: 0.6rem 0.95rem;
+}
+
+@media (max-width: 1180px) and (min-width: 960px) {
+  .version-switch-btn {
+    padding: 0.34rem 0.45rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.version-switch-short {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .version-switch:not(.is-mobile) .version-switch-full {
+    display: none;
+  }
+
+  .version-switch:not(.is-mobile) .version-switch-short {
+    display: inline;
+  }
+
+  .version-switch:not(.is-mobile) .version-switch-btn {
+    min-width: 2rem;
+    padding: 0.38rem 0.55rem;
+  }
+}
