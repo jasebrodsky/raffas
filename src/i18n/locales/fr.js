@@ -516,7 +516,54 @@ export default {
         "cardCta": "Porter cette plage →",
         "inspiration": "Inspiré par {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "Recreio"
+        "coastEnd": "Recreio",
+        "quiz": {
+          "link": "Vous hésitez ? Trouvez votre plage",
+          "eyebrow": "Trouvez votre plage",
+          "progress": "Question {n} sur {total}",
+          "back": "← Retour",
+          "close": "Fermer",
+          "resultLabel": "Votre plage",
+          "anotherLabel": "Une autre plage pour vous",
+          "another": "Voir une autre plage",
+          "vibe": {
+            "title": "Quel est votre style de plage ?",
+            "chill": "Décontracté — maté, ombre, nulle part où aller",
+            "glam": "Glamour — soigné, pour voir et être vu",
+            "proud": "Fier et sociable — couleurs, musique, tout le monde bienvenu",
+            "sporty": "Sportif — course, surf, kite, et on recommence",
+            "local": "Local et classique — le Rio que tout le monde connaît"
+          },
+          "crowd": {
+            "title": "Comment aimez-vous le sable ?",
+            "lively": "Animé — effervescence, vendeurs, du monde partout",
+            "calm": "Calme — de l’espace pour respirer"
+          },
+          "time": {
+            "title": "C’est quand, votre heure de plage ?",
+            "morning": "Lever du soleil ou matin",
+            "sunset": "Coucher du soleil"
+          },
+          "reasons": {
+            "flamengo": "Flamengo : vous êtes matinal, l’Aterro est calme et le Pain de Sucre vous attend au bout du chemin.",
+            "botafogo": "Botafogo : une anse tranquille, des voiliers et le Pain de Sucre pour compagnie.",
+            "leme": "Leme : colorée, fière, et la meilleure fête sur le sable.",
+            "copacabana": "Copacabana : vous aimez l’animation — la calçadão en vagues et le monde entier qui passe.",
+            "arpoador": "Arpoador : vous êtes là pour les applaudissements du coucher du soleil.",
+            "ipanema": "Ipanema : Posto 9, un maté, et nulle part où aller.",
+            "leblon": "Leblon : qui sait, sait.",
+            "barra": "Barra : un long sable ouvert, des kites dans le ciel et une matinée qui commence en courant.",
+            "recreio": "Recreio : surf au coucher du soleil, locaux décontractés et la Pedra do Pontal au large."
+          }
+        },
+        "map": {
+          "aria": "Carte illustrée de la côte de Rio, de Flamengo à Recreio",
+          "landmarks": {
+            "sugarloaf": "Pain de Sucre",
+            "doisirmaos": "Dois Irmãos",
+            "pontal": "Pontal"
+          }
+        }
       },
       "items": {
         "flamengo": {

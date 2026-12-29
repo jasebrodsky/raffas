@@ -4,6 +4,7 @@ import { useI18n } from './i18n'
 import MarketFlag from './Flags'
 import { currencyForLang } from './pricing'
 import { useVersion, setVersion } from './version'
+import { ArpoadorR } from './BrandMarks'
 import './version-switch.css'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -79,26 +80,16 @@ export function Reveal({ as: Tag = 'div', className = '', delay = 0, children, .
 
 export function Wordmark({ onClick, className = '', href = '#top' }) {
   const { t } = useI18n()
+  const version = useVersion()
+  const sub = version === 'c' && t.home.beaches?.marquee?.[0] ? t.home.beaches.marquee[0] : t.header.wordmarkSub
   return (
     <a className={`wordmark${className ? ` ${className}` : ''}`} href={href} onClick={onClick} aria-label={t.header.wordmarkAria}>
-      <svg className="wordmark-crown" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="90" cy="16" r="5" />
-          <path d="M56 30h68" />
-          <path d="M90 22v20" />
-          <path d="M82 42h16" />
-          <path d="M60 116 C62 88 69 64 80 50 C84 45 87 43 90 43 C93 43 96 45 100 50 C111 64 118 88 120 116" />
-          <path d="M38 118 C22 100 22 76 36 66 C48 58 60 68 64 86" />
-          <path d="M142 118 C158 100 158 76 144 66 C132 58 120 68 116 86" />
-          <path d="M36 118 C62 132 118 132 144 118" />
-          <path d="M46 134 C68 146 112 146 134 134" />
-        </g>
-      </svg>
+      <ArpoadorR className="wordmark-mark" />
       <span className="wordmark-text">
         <span className="wordmark-name">
           Raffa<span className="wordmark-apos">&#8217;</span>s
         </span>
-        <span className="wordmark-sub">{t.header.wordmarkSub}</span>
+        <span className="wordmark-sub">{sub}</span>
       </span>
     </a>
   )

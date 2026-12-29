@@ -5,6 +5,7 @@ import BeachesWizard from './BeachesWizard'
 import { useVersion } from './version'
 import MomentBuilder from './MomentBuilder'
 import { Layout } from './ui'
+import IntroAnimation from './IntroAnimation'
 
 // Routes (hash-based so deep links work on GitHub Pages without server rewrites):
 //   #/design            -> the design stepper
@@ -46,6 +47,8 @@ export default function App() {
   const onMoment = route.page === 'moment' && !isC
 
   return (
+    <>
+    <IntroAnimation />
     <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
       {onDesign ? (
         isC ? <BeachesWizard key={window.location.hash} /> : <Stepper key={window.location.hash} />
@@ -55,5 +58,6 @@ export default function App() {
         <Home />
       )}
     </Layout>
+    </>
   )
 }

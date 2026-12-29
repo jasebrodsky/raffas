@@ -20,7 +20,7 @@ function Flag({ children, id, className = '' }) {
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>{children}</g>
-      <rect x="0.4" y="0.4" width="23.2" height="15.2" rx="1.8" fill="none" stroke="rgba(48,35,31,0.28)" strokeWidth="0.8" />
+      <rect x="0.4" y="0.4" width="23.2" height="15.2" rx="1.8" fill="none" stroke="rgba(30, 26, 24,0.28)" strokeWidth="0.8" />
     </svg>
   )
 }

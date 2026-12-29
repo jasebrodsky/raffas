@@ -1,3 +1,4 @@
+import { RioCrestSeal } from './BrandMarks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
@@ -803,6 +804,7 @@ export default function Stepper() {
 
                 {d.requested ? (
                   <div className="requested-box" role="status">
+                    <RioCrestSeal className="requested-seal" />
                     <span className="eyebrow">{s.confirmed.eyebrow}</span>
                     <h2>{s.confirmed.title}</h2>
                     <p>{s.confirmed.body}</p>
@@ -968,9 +970,9 @@ export default function Stepper() {
                             <span
                               className="embroidery-stitch"
                               style={{
-                                color: activeThread.id === 'offwhite' ? '#F4EFE6' : activeThread.hex,
+                                color: activeThread.id === 'offwhite' ? '#f5efe4' : activeThread.hex,
                                 background:
-                                  activeThread.id === 'offwhite' ? '#30231F' : 'rgba(244, 239, 230, 0.92)',
+                                  activeThread.id === 'offwhite' ? '#1e1a18' : 'rgba(245, 239, 228, 0.92)',
                               }}
                             >
                               {d.embroidery.trim()}

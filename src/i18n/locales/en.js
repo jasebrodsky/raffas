@@ -516,7 +516,54 @@ export default {
         "cardCta": "Wear this beach →",
         "inspiration": "Inspired by {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "Recreio"
+        "coastEnd": "Recreio",
+        "quiz": {
+          "link": "Not sure? Find your beach",
+          "eyebrow": "Find your beach",
+          "progress": "Question {n} of {total}",
+          "back": "← Back",
+          "close": "Close",
+          "resultLabel": "Your beach",
+          "anotherLabel": "Another match",
+          "another": "See another match",
+          "vibe": {
+            "title": "What kind of beach person are you?",
+            "chill": "Chill — mate, shade, nowhere to be",
+            "glam": "Glam — polished, a little see-and-be-seen",
+            "proud": "Proud & social — color, music, everyone welcome",
+            "sporty": "Sporty — run, surf, kite, repeat",
+            "local": "Local & classic — the Rio everyone knows"
+          },
+          "crowd": {
+            "title": "How do you like the sand?",
+            "lively": "Lively — buzz, vendors, people everywhere",
+            "calm": "Calm — room to breathe"
+          },
+          "time": {
+            "title": "When is your beach time?",
+            "morning": "Sunrise or morning",
+            "sunset": "Sunset"
+          },
+          "reasons": {
+            "flamengo": "Flamengo: you’re up early, the Aterro is quiet, and Sugarloaf is waiting at the end of the path.",
+            "botafogo": "Botafogo: a calm cove, sailboats, and Sugarloaf for company.",
+            "leme": "Leme: colorful, proud, and the best party on the sand.",
+            "copacabana": "Copacabana: you like the buzz — the wave calçadão and the whole world walking by.",
+            "arpoador": "Arpoador: you’re here for the sunset applause.",
+            "ipanema": "Ipanema: Posto 9, a mate, and nowhere to be.",
+            "leblon": "Leblon: if you know, you know.",
+            "barra": "Barra: long open sand, kites in the sky, and a morning that starts with a run.",
+            "recreio": "Recreio: sunset surf, laid-back locals and the Pontal rock offshore."
+          }
+        },
+        "map": {
+          "aria": "Illustrated map of Rio’s coast, from Flamengo to Recreio",
+          "landmarks": {
+            "sugarloaf": "Sugarloaf",
+            "doisirmaos": "Dois Irmãos",
+            "pontal": "Pontal"
+          }
+        }
       },
       "items": {
         "flamengo": {

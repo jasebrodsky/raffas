@@ -1,11 +1,128 @@
 [
-  { "id": "flamengo", "printId": "flamengo", "name": "Flamengo", "patternImage": "/raffas/patterns/flamengo.webp", "accent": "#5E7A4A", "mood": { "washA": "#D6DCC4", "washB": "#EAE6D6", "glow": "#5E7A4A", "badge": "#3F5532" } },
-  { "id": "botafogo", "printId": "botafogo", "name": "Botafogo", "patternImage": "/raffas/patterns/botafogo.webp", "accent": "#2C3E5D", "mood": { "washA": "#D3D8DF", "washB": "#E9E4D8", "glow": "#2C3E5D", "badge": "#22304A" } },
-  { "id": "leme", "printId": "leme", "name": "Leme", "patternImage": "/raffas/patterns/leme.webp", "accent": "#D9557A", "mood": { "washA": "#EBD3D6", "washB": "#F2E7DA", "glow": "#D9557A", "badge": "#A63C5C" } },
-  { "id": "copacabana", "printId": "calcadao", "name": "Copacabana", "patternImage": "/raffas/patterns/calcadao.webp", "accent": "#2B2320", "mood": { "washA": "#D9CEBE", "washB": "#EAE2D5", "glow": "#3B302B", "badge": "#2B2320" } },
-  { "id": "arpoador", "printId": "arpoador", "name": "Arpoador", "patternImage": "/raffas/patterns/arpoador.webp", "accent": "#C8703F", "mood": { "washA": "#E8CDB4", "washB": "#F1E3D2", "glow": "#C8703F", "badge": "#8E4B28" } },
-  { "id": "ipanema", "printId": "praia", "name": "Ipanema · Posto 9", "patternImage": "/raffas/patterns/praia.webp", "accent": "#3E8C9E", "mood": { "washA": "#CFE0DF", "washB": "#EDE4D3", "glow": "#3E8C9E", "badge": "#2C6776" } },
-  { "id": "leblon", "printId": "leblon", "name": "Leblon", "patternImage": "/raffas/patterns/leblon.webp", "accent": "#6E6D52", "mood": { "washA": "#E0D5BE", "washB": "#EEE6D6", "glow": "#6E6D52", "badge": "#55543E" } },
-  { "id": "barra", "printId": "barra", "name": "Barra da Tijuca", "patternImage": "/raffas/patterns/barra.webp", "accent": "#1FA7B8", "mood": { "washA": "#CDE9EA", "washB": "#EAF1E4", "glow": "#1FA7B8", "badge": "#167A87" } },
-  { "id": "recreio", "printId": "recreio", "name": "Recreio", "patternImage": "/raffas/patterns/recreio.webp", "accent": "#C8703A", "mood": { "washA": "#EBCFB0", "washB": "#F1E4CF", "glow": "#C8703A", "badge": "#8E4C25" } }
+  {
+    "id": "flamengo",
+    "printId": "flamengo",
+    "name": "Flamengo",
+    "patternImage": "/raffas/patterns/flamengo.webp",
+    "accent": "#5E7A4A",
+    "mood": {
+      "washA": "#D6DCC4",
+      "washB": "#EAE6D6",
+      "glow": "#5E7A4A",
+      "badge": "#3F5532"
+    },
+    "coords": "22°55′41″S 43°10′15″W"
+  },
+  {
+    "id": "botafogo",
+    "printId": "botafogo",
+    "name": "Botafogo",
+    "patternImage": "/raffas/patterns/botafogo.webp",
+    "accent": "#2C3E5D",
+    "mood": {
+      "washA": "#D3D8DF",
+      "washB": "#E9E4D8",
+      "glow": "#2C3E5D",
+      "badge": "#22304A"
+    },
+    "coords": "22°56′43″S 43°10′51″W"
+  },
+  {
+    "id": "leme",
+    "printId": "leme",
+    "name": "Leme",
+    "patternImage": "/raffas/patterns/leme.webp",
+    "accent": "#D9557A",
+    "mood": {
+      "washA": "#EBD3D6",
+      "washB": "#F2E7DA",
+      "glow": "#D9557A",
+      "badge": "#A63C5C"
+    },
+    "coords": "22°57′52″S 43°10′11″W"
+  },
+  {
+    "id": "copacabana",
+    "printId": "calcadao",
+    "name": "Copacabana",
+    "patternImage": "/raffas/patterns/calcadao.webp",
+    "accent": "#2B2320",
+    "mood": {
+      "washA": "#D9CEBE",
+      "washB": "#EAE2D5",
+      "glow": "#3B302B",
+      "badge": "#2B2320"
+    },
+    "coords": "22°58′33″S 43°11′12″W"
+  },
+  {
+    "id": "arpoador",
+    "printId": "arpoador",
+    "name": "Arpoador",
+    "patternImage": "/raffas/patterns/arpoador.webp",
+    "accent": "#C8703F",
+    "mood": {
+      "washA": "#E8CDB4",
+      "washB": "#F1E3D2",
+      "glow": "#C8703F",
+      "badge": "#8E4B28"
+    },
+    "coords": "22°59′26″S 43°11′30″W"
+  },
+  {
+    "id": "ipanema",
+    "printId": "praia",
+    "name": "Ipanema · Posto 9",
+    "patternImage": "/raffas/patterns/praia.webp",
+    "accent": "#3E8C9E",
+    "mood": {
+      "washA": "#CFE0DF",
+      "washB": "#EDE4D3",
+      "glow": "#3E8C9E",
+      "badge": "#2C6776"
+    },
+    "coords": "22°59′12″S 43°12′15″W"
+  },
+  {
+    "id": "leblon",
+    "printId": "leblon",
+    "name": "Leblon",
+    "patternImage": "/raffas/patterns/leblon.webp",
+    "accent": "#6E6D52",
+    "mood": {
+      "washA": "#E0D5BE",
+      "washB": "#EEE6D6",
+      "glow": "#6E6D52",
+      "badge": "#55543E"
+    },
+    "coords": "22°59′16″S 43°13′28″W"
+  },
+  {
+    "id": "barra",
+    "printId": "barra",
+    "name": "Barra da Tijuca",
+    "patternImage": "/raffas/patterns/barra.webp",
+    "accent": "#1FA7B8",
+    "mood": {
+      "washA": "#CDE9EA",
+      "washB": "#EAF1E4",
+      "glow": "#1FA7B8",
+      "badge": "#167A87"
+    },
+    "coords": "23°00′48″S 43°19′11″W"
+  },
+  {
+    "id": "recreio",
+    "printId": "recreio",
+    "name": "Recreio",
+    "patternImage": "/raffas/patterns/recreio.webp",
+    "accent": "#C8703A",
+    "mood": {
+      "washA": "#EBCFB0",
+      "washB": "#F1E4CF",
+      "glow": "#C8703A",
+      "badge": "#8E4C25"
+    },
+    "coords": "23°01′42″S 43°27′51″W"
+  }
 ]

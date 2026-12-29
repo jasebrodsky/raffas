@@ -1,7 +1,7 @@
 
 .btn-terracotta {
-  background: var(--terracotta);
-  border: 1px solid var(--terracotta);
+  background: var(--terracotta-deep);
+  border: 1px solid var(--terracotta-deep);
   color: var(--cream);
   transition: background 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.22s var(--ease), box-shadow 0.28s var(--ease);
 }
@@ -12,12 +12,12 @@
   border-color: var(--espresso);
   color: var(--cream);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(48, 35, 31, 0.16);
+  box-shadow: 0 8px 20px rgba(30, 26, 24, 0.16);
 }
 
 /* ---------- Shared site utilities (used on Home & Stepper) ---------- */
 .btn-outline {
-  border: 1px solid rgba(48, 35, 31, 0.42);
+  border: 1px solid rgba(30, 26, 24, 0.42);
   color: var(--espresso);
   background: rgba(252, 249, 243, 0.65);
   transition: background 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.22s var(--ease);
@@ -31,12 +31,12 @@
 }
 
 .hero .btn-outline {
-  border-color: rgba(48, 35, 31, 0.5);
+  border-color: rgba(30, 26, 24, 0.5);
   background: transparent;
 }
 
 .nav-desktop .nav-design {
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .nav-desktop .nav-design.is-current::after {
@@ -44,14 +44,14 @@
 }
 
 .nav-mobile .nav-mobile-design {
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .design-online {
   max-width: 1400px;
   margin: clamp(2.5rem, 5vw, 4rem) auto 0;
   padding: 1.4rem 1.5rem;
-  border: 1px solid rgba(48, 35, 31, 0.14);
+  border: 1px solid rgba(30, 26, 24, 0.14);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -120,10 +120,10 @@
 .stepper {
   --mood-a: #d9cebe;
   --mood-b: #eae2d5;
-  --mood-accent: #b86f55;
+  --mood-accent: #c0664a;
   --card-bg: rgba(252, 249, 243, 0.86);
   --card-bg-strong: rgba(255, 253, 249, 0.95);
-  --card-border: rgba(48, 35, 31, 0.13);
+  --card-border: rgba(30, 26, 24, 0.13);
 
   position: relative;
   padding-top: calc(var(--header-h) + 1.4rem);
@@ -229,10 +229,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(244, 239, 230, 0.55) 0%,
-    rgba(244, 239, 230, 0.14) 24%,
-    rgba(244, 239, 230, 0.18) 80%,
-    rgba(244, 239, 230, 0.68) 100%
+    rgba(245, 239, 228, 0.55) 0%,
+    rgba(245, 239, 228, 0.14) 24%,
+    rgba(245, 239, 228, 0.18) 80%,
+    rgba(245, 239, 228, 0.68) 100%
   );
 }
 
@@ -271,7 +271,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ocean);
+  color: var(--teal);
 }
 
 .mood-pill {
@@ -281,7 +281,7 @@
   padding: 0.24rem 0.68rem;
   border-radius: 999px;
   background: var(--card-bg);
-  border: 1px solid color-mix(in srgb, var(--mood-accent) 28%, rgba(48, 35, 31, 0.12));
+  border: 1px solid color-mix(in srgb, var(--mood-accent) 28%, rgba(30, 26, 24, 0.12));
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--espresso);
@@ -293,14 +293,14 @@
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  border: 1px solid rgba(48, 35, 31, 0.18);
+  border: 1px solid rgba(30, 26, 24, 0.18);
   transition: background 0.45s var(--ease);
 }
 
 .stepper-concept {
   margin: 0;
   font-size: 0.76rem;
-  color: rgba(48, 35, 31, 0.7);
+  color: rgba(30, 26, 24, 0.7);
 }
 
 .progress-wrap {
@@ -308,7 +308,7 @@
   padding: 0.85rem 1.15rem 0.9rem;
   border-radius: 1.15rem;
   background: rgba(252, 249, 243, 0.74);
-  border: 1px solid rgba(48, 35, 31, 0.1);
+  border: 1px solid rgba(30, 26, 24, 0.1);
   backdrop-filter: blur(12px);
 }
 
@@ -328,7 +328,7 @@
   gap: 0.6rem;
   padding: 0.2rem 0.15rem;
   text-align: left;
-  color: rgba(48, 35, 31, 0.48);
+  color: rgba(30, 26, 24, 0.48);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -348,7 +348,7 @@
   height: 1.75rem;
   flex: none;
   border-radius: 50%;
-  border: 1.5px solid rgba(48, 35, 31, 0.2);
+  border: 1.5px solid rgba(30, 26, 24, 0.2);
   background: rgba(255, 253, 249, 0.7);
   display: inline-flex;
   align-items: center;
@@ -376,7 +376,7 @@
 .progress-en {
   font-size: 0.66rem;
   font-weight: 500;
-  color: rgba(48, 35, 31, 0.56);
+  color: rgba(30, 26, 24, 0.56);
   line-height: 1.15;
 }
 
@@ -395,21 +395,21 @@
 }
 
 .progress-item.is-current .progress-n {
-  background: var(--terracotta);
-  border-color: var(--terracotta);
+  background: var(--terracotta-deep);
+  border-color: var(--terracotta-deep);
   color: #fff;
-  box-shadow: 0 0 0 4px rgba(184, 111, 85, 0.18);
+  box-shadow: 0 0 0 4px rgba(192, 102, 74, 0.18);
 }
 
 .progress-item.is-current .progress-label > span:first-child {
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .progress-bar {
   margin-top: 0.7rem;
   height: 3px;
   border-radius: 999px;
-  background: rgba(48, 35, 31, 0.1);
+  background: rgba(30, 26, 24, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -485,7 +485,7 @@
   margin-top: 0.25rem;
   font-style: italic;
   font-size: clamp(1.35rem, 2.5vw, 1.95rem);
-  color: rgba(48, 35, 31, 0.72);
+  color: rgba(30, 26, 24, 0.72);
 }
 
 .step-lede {
@@ -493,7 +493,7 @@
   max-width: 39rem;
   font-size: 0.92rem;
   line-height: 1.55;
-  color: rgba(48, 35, 31, 0.76);
+  color: rgba(30, 26, 24, 0.76);
 }
 
 .step-stack {
@@ -534,14 +534,14 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .opt-group-hint {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: rgba(48, 35, 31, 0.7);
+  color: rgba(30, 26, 24, 0.7);
 }
 
 /* Shared selected check badge */
@@ -558,7 +558,7 @@
   place-items: center;
   font-size: 0.78rem;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(48, 35, 31, 0.28);
+  box-shadow: 0 6px 16px rgba(30, 26, 24, 0.28);
 }
 
 /* ---------- Step 1: Piece Cards ---------- */
@@ -586,20 +586,20 @@
 
 .piece-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(48, 35, 31, 0.36);
-  box-shadow: 0 14px 30px rgba(48, 35, 31, 0.08);
+  border-color: rgba(30, 26, 24, 0.36);
+  box-shadow: 0 14px 30px rgba(30, 26, 24, 0.08);
 }
 
 .piece-card.is-selected {
   background: var(--card-bg-strong);
   border-color: var(--espresso);
-  box-shadow: 0 0 0 2px var(--espresso), 0 16px 32px rgba(48, 35, 31, 0.12);
+  box-shadow: 0 0 0 2px var(--espresso), 0 16px 32px rgba(30, 26, 24, 0.12);
 }
 
 .piece-card-media {
   position: relative;
   aspect-ratio: 4 / 3.9;
-  background: #f4efe6;
+  background: #f5efe4;
   overflow: hidden;
 }
 
@@ -628,7 +628,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .piece-card-titles {
@@ -652,14 +652,14 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(48, 35, 31, 0.54);
+  color: rgba(30, 26, 24, 0.54);
 }
 
 .piece-card-body p {
   margin: 0.2rem 0 0;
   font-size: 0.81rem;
   line-height: 1.44;
-  color: rgba(48, 35, 31, 0.74);
+  color: rgba(30, 26, 24, 0.74);
 }
 
 .piece-card-cut {
@@ -667,7 +667,7 @@
   padding-top: 0.55rem;
   font-size: 0.71rem;
   font-weight: 600;
-  color: var(--ocean);
+  color: var(--teal);
 }
 
 /* ---------- Step 2: Big Rio Vibe Pattern Cards & Swatches ---------- */
@@ -695,14 +695,14 @@
 
 .rio-vibe-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(48, 35, 31, 0.38);
-  box-shadow: 0 14px 30px rgba(48, 35, 31, 0.09);
+  border-color: rgba(30, 26, 24, 0.38);
+  box-shadow: 0 14px 30px rgba(30, 26, 24, 0.09);
 }
 
 .rio-vibe-card.is-selected {
   background: var(--card-bg-strong);
   border-color: var(--espresso);
-  box-shadow: 0 0 0 2px var(--espresso), 0 16px 34px rgba(48, 35, 31, 0.14);
+  box-shadow: 0 0 0 2px var(--espresso), 0 16px 34px rgba(30, 26, 24, 0.14);
 }
 
 .rio-vibe-art {
@@ -710,7 +710,7 @@
   aspect-ratio: 4 / 3;
   width: 100%;
   overflow: hidden;
-  background: #e8d9c4;
+  background: #d9c7ae;
 }
 
 .rio-vibe-art img {
@@ -740,7 +740,7 @@
   gap: 0.35rem;
   padding: 0.35rem 0.55rem;
   border-radius: 999px;
-  background: rgba(244, 239, 230, 0.9);
+  background: rgba(245, 239, 228, 0.9);
   backdrop-filter: blur(6px);
 }
 
@@ -748,7 +748,7 @@
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 50%;
-  border: 1px solid rgba(48, 35, 31, 0.15);
+  border: 1px solid rgba(30, 26, 24, 0.15);
 }
 
 .rio-vibe-copy {
@@ -779,14 +779,14 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .rio-vibe-story {
   margin: 0;
   font-size: 0.79rem;
   line-height: 1.42;
-  color: rgba(48, 35, 31, 0.74);
+  color: rgba(30, 26, 24, 0.74);
 }
 
 .rio-refine-panel {
@@ -823,13 +823,13 @@
 
 .rio-swatch:hover {
   transform: translateY(-1px);
-  border-color: rgba(48, 35, 31, 0.36);
+  border-color: rgba(30, 26, 24, 0.36);
 }
 
 .rio-swatch.is-selected {
   border-color: var(--espresso);
   background: #fffdf9;
-  box-shadow: 0 0 0 1.5px var(--espresso), 0 6px 16px rgba(48, 35, 31, 0.08);
+  box-shadow: 0 0 0 1.5px var(--espresso), 0 6px 16px rgba(30, 26, 24, 0.08);
 }
 
 .rio-swatch-chip {
@@ -837,7 +837,7 @@
   height: 2.05rem;
   flex: none;
   border-radius: 0.62rem;
-  border: 1px solid rgba(48, 35, 31, 0.18);
+  border: 1px solid rgba(30, 26, 24, 0.18);
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
 }
 
@@ -862,7 +862,7 @@
 .rio-swatch-text span {
   font-size: 0.66rem;
   line-height: 1.15;
-  color: rgba(48, 35, 31, 0.6);
+  color: rgba(30, 26, 24, 0.6);
 }
 
 .rio-controls-row {
@@ -911,14 +911,14 @@
 
 .opt-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(48, 35, 31, 0.36);
+  border-color: rgba(30, 26, 24, 0.36);
   background: var(--card-bg-strong);
 }
 
 .opt-btn.is-selected {
   background: var(--card-bg-strong);
   border-color: var(--espresso);
-  box-shadow: 0 0 0 1.5px var(--espresso), 0 8px 20px rgba(48, 35, 31, 0.08);
+  box-shadow: 0 0 0 1.5px var(--espresso), 0 8px 20px rgba(30, 26, 24, 0.08);
 }
 
 .opt-btn strong {
@@ -931,7 +931,7 @@
 .opt-btn span {
   font-size: 0.73rem;
   line-height: 1.25;
-  color: rgba(48, 35, 31, 0.62);
+  color: rgba(30, 26, 24, 0.62);
 }
 
 /* ---------- Step 3: Custom Embroidery Card ---------- */
@@ -956,7 +956,7 @@
 .preset-chip {
   padding: 0.44rem 0.88rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(48, 35, 31, 0.16);
+  border: 1.5px solid rgba(30, 26, 24, 0.16);
   background: rgba(255, 253, 249, 0.82);
   color: var(--espresso);
   font-size: 0.78rem;
@@ -967,7 +967,7 @@
 
 .preset-chip:hover {
   transform: translateY(-1px);
-  border-color: rgba(48, 35, 31, 0.4);
+  border-color: rgba(30, 26, 24, 0.4);
 }
 
 .preset-chip.is-selected {
@@ -978,7 +978,7 @@
 
 .preset-chip.is-clear {
   border-style: dashed;
-  color: rgba(48, 35, 31, 0.65);
+  color: rgba(30, 26, 24, 0.65);
 }
 
 .embroidery-input-row {
@@ -1005,7 +1005,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(48, 35, 31, 0.58);
+  color: rgba(30, 26, 24, 0.58);
 }
 
 .embroidery-stitch {
@@ -1015,7 +1015,7 @@
   min-width: 8.5rem;
   padding: 0.62rem 1.05rem;
   border-radius: 0.85rem;
-  border: 1px dashed rgba(48, 35, 31, 0.24);
+  border: 1px dashed rgba(30, 26, 24, 0.24);
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.2rem;
@@ -1059,7 +1059,7 @@
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 50%;
-  border: 1px solid rgba(48, 35, 31, 0.22);
+  border: 1px solid rgba(30, 26, 24, 0.22);
 }
 
 /* ---------- Form Fields (Steps 3, 4, 5) ---------- */
@@ -1080,7 +1080,7 @@
 .field-label {
   font-size: 0.76rem;
   font-weight: 600;
-  color: rgba(48, 35, 31, 0.82);
+  color: rgba(30, 26, 24, 0.82);
 }
 
 .field input[type='text'],
@@ -1088,7 +1088,7 @@
   width: 100%;
   padding: 0.8rem 0.95rem;
   border-radius: 0.9rem;
-  border: 1.5px solid rgba(48, 35, 31, 0.18);
+  border: 1.5px solid rgba(30, 26, 24, 0.18);
   background: rgba(255, 253, 249, 0.92);
   color: var(--espresso);
   font-family: var(--sans);
@@ -1099,7 +1099,7 @@
 .field input:focus {
   outline: none;
   border-color: var(--terracotta);
-  box-shadow: 0 0 0 3px rgba(184, 111, 85, 0.16);
+  box-shadow: 0 0 0 3px rgba(192, 102, 74, 0.16);
 }
 
 /* ---------- Step 4: Standard Size & Canga One-Size ---------- */
@@ -1167,14 +1167,14 @@
 
 .fit-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(48, 35, 31, 0.36);
+  border-color: rgba(30, 26, 24, 0.36);
   background: var(--card-bg-strong);
 }
 
 .fit-card.is-selected {
   background: var(--card-bg-strong);
   border-color: var(--espresso);
-  box-shadow: 0 0 0 2px var(--espresso), 0 12px 26px rgba(48, 35, 31, 0.1);
+  box-shadow: 0 0 0 2px var(--espresso), 0 12px 26px rgba(30, 26, 24, 0.1);
 }
 
 .fit-card-top {
@@ -1211,14 +1211,14 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .fit-card p {
   margin: 0.25rem 0 0;
   font-size: 0.81rem;
   line-height: 1.48;
-  color: rgba(48, 35, 31, 0.74);
+  color: rgba(30, 26, 24, 0.74);
 }
 
 .fit-panel {
@@ -1256,14 +1256,14 @@
 
 .size-pill:hover {
   transform: translateY(-1px);
-  border-color: rgba(48, 35, 31, 0.38);
+  border-color: rgba(30, 26, 24, 0.38);
 }
 
 .size-pill.is-selected {
   background: var(--espresso);
   border-color: var(--espresso);
   color: var(--cream);
-  box-shadow: 0 8px 18px rgba(48, 35, 31, 0.18);
+  box-shadow: 0 8px 18px rgba(30, 26, 24, 0.18);
 }
 
 .size-pill strong {
@@ -1284,7 +1284,7 @@
 .size-table-wrap {
   overflow-x: auto;
   border-radius: 0.95rem;
-  border: 1px solid rgba(48, 35, 31, 0.1);
+  border: 1px solid rgba(30, 26, 24, 0.1);
   background: rgba(255, 253, 249, 0.72);
 }
 
@@ -1301,15 +1301,15 @@
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--terracotta);
-  border-bottom: 1px solid rgba(48, 35, 31, 0.1);
+  color: var(--terracotta-deep);
+  border-bottom: 1px solid rgba(30, 26, 24, 0.1);
   white-space: nowrap;
 }
 
 .size-table td {
   padding: 0.65rem 0.85rem;
-  border-bottom: 1px solid rgba(48, 35, 31, 0.07);
-  color: rgba(48, 35, 31, 0.82);
+  border-bottom: 1px solid rgba(30, 26, 24, 0.07);
+  color: rgba(30, 26, 24, 0.82);
   white-space: nowrap;
 }
 
@@ -1323,11 +1323,11 @@
 }
 
 .size-table tbody tr:hover {
-  background: rgba(48, 35, 31, 0.04);
+  background: rgba(30, 26, 24, 0.04);
 }
 
 .size-table tbody tr.is-selected {
-  background: rgba(184, 111, 85, 0.14);
+  background: rgba(192, 102, 74, 0.14);
 }
 
 .size-row-btn {
@@ -1347,7 +1347,7 @@
 
 .size-row-btn span {
   font-size: 0.7rem;
-  color: rgba(48, 35, 31, 0.56);
+  color: rgba(30, 26, 24, 0.56);
 }
 
 /* ---------- Step 5: Review ---------- */
@@ -1379,7 +1379,7 @@
   gap: 0.75rem;
   padding-bottom: 0.7rem;
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(48, 35, 31, 0.09);
+  border-bottom: 1px solid rgba(30, 26, 24, 0.09);
 }
 
 .review-block-head h3 {
@@ -1393,9 +1393,9 @@
 .review-edit {
   padding: 0.3rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(184, 111, 85, 0.35);
-  background: rgba(184, 111, 85, 0.08);
-  color: var(--terracotta);
+  border: 1px solid rgba(192, 102, 74, 0.35);
+  background: rgba(192, 102, 74, 0.08);
+  color: var(--terracotta-deep);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1406,7 +1406,7 @@
 }
 
 .review-edit:hover {
-  background: var(--terracotta);
+  background: var(--terracotta-deep);
   color: #fff;
 }
 
@@ -1419,7 +1419,7 @@
 
 .review-sub {
   font-weight: 400;
-  color: rgba(48, 35, 31, 0.66);
+  color: rgba(30, 26, 24, 0.66);
 }
 
 .review-dl {
@@ -1439,7 +1439,7 @@
 .review-dl dt {
   font-size: 0.74rem;
   font-weight: 600;
-  color: rgba(48, 35, 31, 0.6);
+  color: rgba(30, 26, 24, 0.6);
 }
 
 .review-dl dd {
@@ -1458,7 +1458,7 @@
 .review-disclaimer {
   margin: 0;
   font-size: 0.78rem;
-  color: rgba(48, 35, 31, 0.68);
+  color: rgba(30, 26, 24, 0.68);
 }
 
 .requested-box {
@@ -1475,7 +1475,7 @@
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.55;
-  color: rgba(48, 35, 31, 0.78);
+  color: rgba(30, 26, 24, 0.78);
 }
 
 .requested-actions {
@@ -1491,8 +1491,8 @@
   margin: 1.25rem 0 0;
   padding: 0.75rem 1rem;
   border-radius: 0.9rem;
-  background: rgba(184, 111, 85, 0.14);
-  border: 1px solid rgba(184, 111, 85, 0.42);
+  background: rgba(192, 102, 74, 0.14);
+  border: 1px solid rgba(192, 102, 74, 0.42);
   color: #7c3822;
   font-size: 0.84rem;
   font-weight: 600;
@@ -1501,7 +1501,7 @@
 .step-actions {
   margin-top: 2.25rem;
   padding-top: 1.35rem;
-  border-top: 1px solid rgba(48, 35, 31, 0.12);
+  border-top: 1px solid rgba(30, 26, 24, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1525,14 +1525,14 @@
 
 .preview-card {
   background: var(--card-bg);
-  border: 1px solid color-mix(in srgb, var(--mood-accent) 24%, rgba(48, 35, 31, 0.12));
+  border: 1px solid color-mix(in srgb, var(--mood-accent) 24%, rgba(30, 26, 24, 0.12));
   border-radius: 1.5rem;
   padding: 1.05rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
   backdrop-filter: blur(16px);
-  box-shadow: 0 18px 44px color-mix(in srgb, var(--mood-accent) 12%, rgba(48, 35, 31, 0.06));
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--mood-accent) 12%, rgba(30, 26, 24, 0.06));
   transition: border-color 0.55s var(--ease), box-shadow 0.55s var(--ease);
 }
 
@@ -1550,7 +1550,7 @@
   text-transform: uppercase;
   padding: 0.25rem 0.68rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--mood-accent) 14%, rgba(48, 35, 31, 0.07));
+  background: color-mix(in srgb, var(--mood-accent) 14%, rgba(30, 26, 24, 0.07));
   color: var(--espresso);
 }
 
@@ -1566,8 +1566,8 @@
   aspect-ratio: 3 / 4;
   border-radius: 1.15rem;
   overflow: hidden;
-  background: #f4efe6;
-  box-shadow: inset 0 0 0 1px rgba(48, 35, 31, 0.08);
+  background: #f5efe4;
+  box-shadow: inset 0 0 0 1px rgba(30, 26, 24, 0.08);
 }
 
 .photo-customizer-canvas,
@@ -1595,7 +1595,7 @@
   justify-content: space-between;
   gap: 0.25rem 0.65rem;
   font-size: 0.76rem;
-  color: rgba(48, 35, 31, 0.76);
+  color: rgba(30, 26, 24, 0.76);
   padding: 0 0.15rem;
 }
 
@@ -1606,7 +1606,7 @@
 
 .photo-customizer-tag {
   font-weight: 400;
-  color: rgba(48, 35, 31, 0.62);
+  color: rgba(30, 26, 24, 0.62);
 }
 
 .photo-customizer-finish {
@@ -1620,7 +1620,7 @@
   width: 0.68rem;
   height: 0.68rem;
   border-radius: 50%;
-  border: 1px solid rgba(48, 35, 31, 0.2);
+  border: 1px solid rgba(30, 26, 24, 0.2);
 }
 
 .review-preview-mobile {
@@ -1643,8 +1643,8 @@
   gap: 0.32rem;
   padding: 0.28rem 0.58rem;
   border-radius: 999px;
-  background: rgba(244, 239, 230, 0.85);
-  border: 1px solid rgba(48, 35, 31, 0.11);
+  background: rgba(245, 239, 228, 0.85);
+  border: 1px solid rgba(30, 26, 24, 0.11);
   font-size: 0.72rem;
   color: var(--espresso);
 }
@@ -1654,7 +1654,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(48, 35, 31, 0.54);
+  color: rgba(30, 26, 24, 0.54);
 }
 
 .chip-value {
@@ -1665,7 +1665,7 @@
   width: 0.64rem;
   height: 0.64rem;
   border-radius: 50%;
-  border: 1px solid rgba(48, 35, 31, 0.2);
+  border: 1px solid rgba(30, 26, 24, 0.2);
   align-self: center;
 }
 
@@ -1721,7 +1721,7 @@
   .progress-mobile-count {
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: var(--terracotta);
+    color: var(--terracotta-deep);
   }
 
   .progress-mobile-name {
@@ -1762,8 +1762,8 @@
     margin: 0;
     padding: 0.75rem 0.85rem;
     border-radius: 1.15rem;
-    border: 1px solid rgba(48, 35, 31, 0.13);
-    box-shadow: 0 8px 22px rgba(48, 35, 31, 0.06);
+    border: 1px solid rgba(30, 26, 24, 0.13);
+    box-shadow: 0 8px 22px rgba(30, 26, 24, 0.06);
     transition: background 0.5s var(--ease);
   }
 
@@ -1918,13 +1918,13 @@
   gap: 0.4rem;
   padding: 0.32rem 0.68rem;
   border-radius: 999px;
-  background: rgba(48, 35, 31, 0.84);
-  color: #F4EFE6;
+  background: rgba(30, 26, 24, 0.84);
+  color: #f5efe4;
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(48, 35, 31, 0.22);
+  box-shadow: 0 4px 14px rgba(30, 26, 24, 0.22);
 }
 
 .zoom-dot {
@@ -1940,7 +1940,7 @@
   margin-left: auto;
   padding: 0.34rem 0.72rem;
   border-radius: 999px;
-  border: 1px solid rgba(48, 35, 31, 0.2);
+  border: 1px solid rgba(30, 26, 24, 0.2);
   background: rgba(252, 249, 243, 0.94);
   color: var(--espresso);
   font-size: 0.65rem;
@@ -1948,7 +1948,7 @@
   letter-spacing: 0.05em;
   cursor: pointer;
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(48, 35, 31, 0.14);
+  box-shadow: 0 4px 14px rgba(30, 26, 24, 0.14);
   transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
@@ -1962,14 +1962,14 @@
 
 .finish-card {
   background: var(--card-bg);
-  border: 1px solid rgba(48, 35, 31, 0.12);
+  border: 1px solid rgba(30, 26, 24, 0.12);
   border-radius: 1.35rem;
   padding: 1.4rem 1.45rem;
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 30px rgba(48, 35, 31, 0.05);
+  box-shadow: 0 12px 30px rgba(30, 26, 24, 0.05);
 }
 
 .finish-card-section {
@@ -1980,7 +1980,7 @@
 
 .finish-card-section + .finish-card-section {
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(48, 35, 31, 0.1);
+  border-top: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 .canga-size-inline {
@@ -1989,13 +1989,13 @@
   align-items: center;
   gap: 0.55rem 0.85rem;
   font-size: 0.84rem;
-  color: rgba(48, 35, 31, 0.78);
+  color: rgba(30, 26, 24, 0.78);
 }
 
 .size-guide-disclosure {
   border-radius: 0.9rem;
-  border: 1px solid rgba(48, 35, 31, 0.11);
-  background: rgba(244, 239, 230, 0.55);
+  border: 1px solid rgba(30, 26, 24, 0.11);
+  background: rgba(245, 239, 228, 0.55);
   padding: 0.65rem 0.9rem;
 }
 
@@ -2014,7 +2014,7 @@
   content: '+';
   font-size: 1rem;
   font-weight: 500;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .size-guide-disclosure[open] summary::after {
@@ -2043,8 +2043,8 @@
   gap: 0.45rem;
   padding: 0.9rem 1rem;
   border-radius: 0.95rem;
-  background: rgba(244, 239, 230, 0.72);
-  border: 1px solid rgba(48, 35, 31, 0.09);
+  background: rgba(245, 239, 228, 0.72);
+  border: 1px solid rgba(30, 26, 24, 0.09);
   font-size: 0.82rem;
 }
 
@@ -2065,7 +2065,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(48, 35, 31, 0.58);
+  color: rgba(30, 26, 24, 0.58);
 }
 
 .finish-summary-dl dd {
@@ -2152,10 +2152,10 @@
 .stepper.has-chosen-pattern .stepper-backdrop-vignette {
   background: linear-gradient(
     180deg,
-    rgba(244, 239, 230, 0.5) 0%,
-    rgba(244, 239, 230, 0.3) 30%,
-    rgba(244, 239, 230, 0.3) 75%,
-    rgba(244, 239, 230, 0.55) 100%
+    rgba(245, 239, 228, 0.5) 0%,
+    rgba(245, 239, 228, 0.3) 30%,
+    rgba(245, 239, 228, 0.3) 75%,
+    rgba(245, 239, 228, 0.55) 100%
   );
 }
 
@@ -2249,11 +2249,11 @@
   z-index: 30;
   margin: 0;
   padding: 0.7rem var(--pad, 1rem) calc(0.7rem + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid rgba(48, 35, 31, 0.1);
-  background: rgba(244, 239, 230, 0.97);
+  border-top: 1px solid rgba(30, 26, 24, 0.1);
+  background: rgba(245, 239, 228, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 -10px 24px rgba(48, 35, 31, 0.08);
+  box-shadow: 0 -10px 24px rgba(30, 26, 24, 0.08);
 }
 
 .stepper:not(:has(.vibe-step)) {
@@ -2270,7 +2270,7 @@ body:has(.stepper:not(:has(.vibe-step))) .site-footer {
   padding: 1rem 1.15rem 1.1rem;
   border-radius: 1.1rem;
   background: rgba(255, 252, 246, 0.78);
-  border: 1px solid rgba(48, 35, 31, 0.12);
+  border: 1px solid rgba(30, 26, 24, 0.12);
   backdrop-filter: blur(8px);
 }
 
@@ -2287,12 +2287,12 @@ body:has(.stepper:not(:has(.vibe-step))) .site-footer {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .moment-picker-hint {
   font-size: 0.82rem;
-  color: rgba(48, 35, 31, 0.7);
+  color: rgba(30, 26, 24, 0.7);
 }
 
 .moment-picker-options {
@@ -2308,7 +2308,7 @@ body:has(.stepper:not(:has(.vibe-step))) .site-footer {
   gap: 0.15rem;
   padding: 0.7rem 0.9rem;
   border-radius: 0.85rem;
-  border: 1.5px solid rgba(48, 35, 31, 0.16);
+  border: 1.5px solid rgba(30, 26, 24, 0.16);
   background: rgba(255, 255, 255, 0.55);
   color: var(--espresso);
   text-align: left;
@@ -2317,7 +2317,7 @@ body:has(.stepper:not(:has(.vibe-step))) .site-footer {
 }
 
 .moment-pill:hover {
-  border-color: rgba(48, 35, 31, 0.4);
+  border-color: rgba(30, 26, 24, 0.4);
 }
 
 .moment-pill.is-selected {
@@ -2334,7 +2334,7 @@ body:has(.stepper:not(:has(.vibe-step))) .site-footer {
 .moment-pill span,
 .moment-picker-fixed span {
   font-size: 0.78rem;
-  color: rgba(48, 35, 31, 0.68);
+  color: rgba(30, 26, 24, 0.68);
 }
 
 .moment-picker-fixed {

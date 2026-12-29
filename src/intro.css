@@ -1,0 +1,234 @@
+/* First-load brand intro: waves draw, sun rises, R settles, mark glides into the header. */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--cream, #f5efe4);
+  display: grid;
+  place-items: center;
+  color: var(--espresso, #1e1a18);
+}
+.intro-overlay.is-gliding {
+  animation: intro-hide 1ms linear 640ms forwards;
+}
+@keyframes intro-hide {
+  to {
+    visibility: hidden;
+  }
+}
+/* The cream veil fades on its own layer so the mark stays solid while it glides home. */
+.intro-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cream, #f5efe4);
+  animation: intro-overlay-out 520ms cubic-bezier(0.4, 0, 0.2, 1) 1120ms forwards;
+}
+.intro-overlay {
+  background: transparent;
+}
+.intro-stage {
+  position: relative;
+}
+.intro-stage {
+  width: min(46vw, 300px);
+}
+.intro-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.intro-overlay.is-gliding .intro-mark {
+  animation:
+    intro-glide 600ms cubic-bezier(0.65, 0, 0.2, 1) forwards,
+    intro-mark-land 140ms ease 500ms forwards;
+}
+@keyframes intro-mark-land {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-glide {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(var(--s, 0.2));
+  }
+}
+@keyframes intro-overlay-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Waves: stroke centre-lines draw in, then the filled wave bands take over. */
+.intro-wave {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 560ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+.intro-wave-upper {
+  animation-delay: 120ms;
+}
+.intro-wave-lower {
+  animation-delay: 260ms;
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.intro-waves-line {
+  animation: intro-fade-out 220ms ease 760ms forwards;
+}
+.intro-waves-fill {
+  opacity: 0;
+  animation: intro-fade-in 240ms ease 740ms forwards;
+}
+@keyframes intro-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sun rises from behind the waves (clipped at the wave line). */
+.intro-sun {
+  transform: translateY(24px);
+  animation: intro-sun-rise 520ms cubic-bezier(0.22, 0.61, 0.36, 1) 380ms forwards;
+}
+@keyframes intro-sun-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* R fades in and settles. */
+.intro-letter {
+  opacity: 0;
+  transform: translateY(5px) scale(1.035);
+  transform-origin: 30px 48px;
+  transform-box: view-box;
+  animation: intro-letter-in 420ms cubic-bezier(0.22, 0.61, 0.36, 1) 640ms forwards;
+}
+@keyframes intro-letter-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Page stays hidden under the cream screen, then fades up as the mark glides home. */
+html.intro-active body > #root {
+  opacity: 0;
+}
+html.intro-active.intro-reveal body > #root {
+  opacity: 1;
+  transition: opacity 560ms cubic-bezier(0.22, 0.61, 0.36, 1) 60ms;
+}
+html.intro-active .site-header .wordmark-mark,
+html.intro-active .site-header .wordmark-text {
+  opacity: 0;
+}
+html.intro-active.intro-reveal .site-header .wordmark-mark {
+  animation: intro-fade-in 140ms ease 500ms forwards;
+}
+html.intro-active.intro-reveal .site-header .wordmark-text {
+  animation: intro-fade-in 380ms ease 560ms forwards;
+}
+
+/* Tap to skip: quick fade. */
+.intro-overlay.is-skipped {
+  animation: intro-overlay-out 240ms ease forwards !important;
+}
+
+/* Reduced motion: a short fade only. */
+.intro-overlay.is-reduced {
+  animation: intro-overlay-out 200ms ease 200ms forwards !important;
+}
+.intro-overlay.is-reduced .intro-wave,
+.intro-overlay.is-reduced .intro-waves-line,
+.intro-overlay.is-reduced .intro-waves-fill,
+.intro-overlay.is-reduced .intro-sun,
+.intro-overlay.is-reduced .intro-letter,
+.intro-overlay.is-reduced .intro-mark {
+  animation: none !important;
+}
+.intro-overlay.is-reduced .intro-wave {
+  stroke-dashoffset: 0;
+}
+.intro-overlay.is-reduced .intro-waves-line {
+  opacity: 0;
+}
+.intro-overlay.is-reduced .intro-waves-fill,
+.intro-overlay.is-reduced .intro-letter {
+  opacity: 1;
+  transform: none;
+}
+.intro-overlay.is-reduced .intro-sun {
+  transform: none;
+}
+html.intro-active.intro-reveal body > #root {
+  transition-duration: 560ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.intro-active body > #root {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-stage {
+    width: min(58vw, 240px);
+  }
+}
+
+/* Hero entrance: gentle staggered rise, held until the intro has revealed the page. */
+.hero-enter > * {
+  animation: hero-rise 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.hero-enter > *:nth-child(1) { animation-delay: 80ms; }
+.hero-enter > *:nth-child(2) { animation-delay: 180ms; }
+.hero-enter > *:nth-child(3) { animation-delay: 280ms; }
+.hero-enter > *:nth-child(4) { animation-delay: 360ms; }
+.hero-side.hero-enter > *:nth-child(1) { animation-delay: 300ms; }
+.hero-side.hero-enter > *:nth-child(2) { animation-delay: 400ms; }
+html.intro-active .hero-enter > * {
+  animation-play-state: paused;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Beach cards: slightly longer, calmer reveal. */
+.beach-card.reveal {
+  transform: translateY(18px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0ms),
+    transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0ms);
+}
+.beach-card.reveal.is-in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter > * {
+    animation: none !important;
+  }
+}

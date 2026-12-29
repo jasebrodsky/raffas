@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
 import { beaches, beachByPrintId } from './content'
+import { RioCrestSeal } from './BrandMarks'
+import BeachCoords from './BeachCoords'
 import { accessoryGroups, embroideryPresets, embroideryThreads, pieces, sanitizeDetails, standardSizes } from './stepperData'
 import { computeMood, find, pieceName } from './stepperShared'
 import PhotoCustomizer from './customizer/PhotoCustomizer'
@@ -274,6 +276,7 @@ export default function BeachesWizard() {
                         <div className="bw-beach-copy">
                           <strong lang="pt-BR">{bch.name}</strong>
                           <span>{t.home.beaches.items[bch.id].vibe}</span>
+                          <BeachCoords id={bch.id} />
                           <InspirationButton printId={bch.printId} onOpen={setInspirationId} />
                         </div>
                       </div>
@@ -416,8 +419,8 @@ export default function BeachesWizard() {
                             <span
                               className="embroidery-stitch"
                               style={{
-                                color: activeThread.id === 'offwhite' ? '#F4EFE6' : activeThread.hex,
-                                background: activeThread.id === 'offwhite' ? '#30231F' : 'rgba(244, 239, 230, 0.92)',
+                                color: activeThread.id === 'offwhite' ? '#f5efe4' : activeThread.hex,
+                                background: activeThread.id === 'offwhite' ? '#1e1a18' : 'rgba(245, 239, 228, 0.92)',
                               }}
                             >
                               {d.embroidery.trim()}
@@ -498,6 +501,7 @@ export default function BeachesWizard() {
 
                 {d.requested ? (
                   <div className="requested-box" role="status">
+                    <RioCrestSeal className="requested-seal" />
                     <h2>{w.total.requestedTitle}</h2>
                     <p>{d.beachDayChoice === 'add' && w.total.requestedBodyDay ? w.total.requestedBodyDay : w.total.requestedBody}</p>
                     {totalBlock}

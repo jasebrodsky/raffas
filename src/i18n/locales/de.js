@@ -516,7 +516,54 @@ export default {
         "cardCta": "Diesen Strand tragen →",
         "inspiration": "Inspiriert von {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "Recreio"
+        "coastEnd": "Recreio",
+        "quiz": {
+          "link": "Unsicher? Finde deinen Strand",
+          "eyebrow": "Finde deinen Strand",
+          "progress": "Frage {n} von {total}",
+          "back": "← Zurück",
+          "close": "Schließen",
+          "resultLabel": "Dein Strand",
+          "anotherLabel": "Noch ein Strand für dich",
+          "another": "Anderen Strand zeigen",
+          "vibe": {
+            "title": "Welcher Strandtyp bist du?",
+            "chill": "Entspannt — Mate, Schatten, nirgends hinmüssen",
+            "glam": "Glamourös — gepflegt, sehen und gesehen werden",
+            "proud": "Stolz und gesellig — Farbe, Musik, alle willkommen",
+            "sporty": "Sportlich — laufen, surfen, Kiten, wiederholen",
+            "local": "Lokal und klassisch — das Rio, das alle kennen"
+          },
+          "crowd": {
+            "title": "Wie magst du den Sand?",
+            "lively": "Lebhaft — Trubel, Verkäufer, überall Leute",
+            "calm": "Ruhig — Platz zum Durchatmen"
+          },
+          "time": {
+            "title": "Wann ist deine Strandzeit?",
+            "morning": "Sonnenaufgang oder Morgen",
+            "sunset": "Sonnenuntergang"
+          },
+          "reasons": {
+            "flamengo": "Flamengo: Du bist früh wach, der Aterro ist still und der Zuckerhut wartet am Ende des Wegs.",
+            "botafogo": "Botafogo: eine ruhige Bucht, Segelboote und der Zuckerhut als Gesellschaft.",
+            "leme": "Leme: bunt, stolz und die beste Party im Sand.",
+            "copacabana": "Copacabana: Du magst den Trubel — das Wellenmosaik und die ganze Welt, die vorbeizieht.",
+            "arpoador": "Arpoador: Du bist für den Applaus beim Sonnenuntergang hier.",
+            "ipanema": "Ipanema: Posto 9, ein Mate und nirgends hinmüssen.",
+            "leblon": "Leblon: Wer es weiß, weiß es.",
+            "barra": "Barra: langer, offener Sand, Kites am Himmel und ein Morgen, der mit Laufen beginnt.",
+            "recreio": "Recreio: Surfen bei Sonnenuntergang, entspannte Locals und der Pontal-Felsen vor der Küste."
+          }
+        },
+        "map": {
+          "aria": "Illustrierte Karte der Küste Rios, von Flamengo bis Recreio",
+          "landmarks": {
+            "sugarloaf": "Zuckerhut",
+            "doisirmaos": "Dois Irmãos",
+            "pontal": "Pontal"
+          }
+        }
       },
       "items": {
         "flamengo": {

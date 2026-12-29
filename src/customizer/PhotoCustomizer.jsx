@@ -188,7 +188,7 @@ function getMatteFinishTexture() {
   ctx.fillRect(0, 0, 64, 64)
   for (let y = 0; y < 64; y += 4) {
     for (let x = 0; x < 64; x += 4) {
-      ctx.fillStyle = (x + y) % 8 === 0 ? 'rgba(48, 35, 31, 0.06)' : 'rgba(48, 35, 31, 0.02)'
+      ctx.fillStyle = (x + y) % 8 === 0 ? 'rgba(30, 26, 24, 0.06)' : 'rgba(30, 26, 24, 0.02)'
       ctx.fillRect(x, y, 2, 2)
     }
   }
@@ -345,11 +345,11 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                     height="30"
                     rx="5"
                     fill={`url(#${tipGradId})`}
-                    stroke="rgba(48,35,31,0.22)"
+                    stroke="rgba(30, 26, 24,0.22)"
                     strokeWidth="1"
                   />
                   <rect x="-4" y="-12" width="3" height="24" rx="1.5" fill="rgba(255,255,255,0.48)" />
-                  <line x1="-6" y1="-6" x2="6" y2="-6" stroke="rgba(48,35,31,0.25)" strokeWidth="1.2" />
+                  <line x1="-6" y1="-6" x2="6" y2="-6" stroke="rgba(30, 26, 24,0.25)" strokeWidth="1.2" />
                 </g>
               ))}
             </g>
@@ -369,8 +369,8 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                   <ellipse cx="-2" cy="-15.5" rx="2.5" ry="1.5" fill="rgba(255,255,255,0.45)" />
                   <ellipse cx="0" cy="-4" rx="8.5" ry="6" fill="#D96B52" stroke="#9C4330" strokeWidth="1" />
                   <ellipse cx="-2.2" cy="-5.5" rx="2.6" ry="1.6" fill="rgba(255,255,255,0.4)" />
-                  <ellipse cx="0" cy="6.5" rx="7.5" ry="5.5" fill="#F4EFE6" stroke="#BEB19B" strokeWidth="1" />
-                  <circle cx="0" cy="15.5" r="5" fill={`url(#${tipGradId})`} stroke="rgba(48,35,31,0.25)" strokeWidth="0.9" />
+                  <ellipse cx="0" cy="6.5" rx="7.5" ry="5.5" fill="#f5efe4" stroke="#BEB19B" strokeWidth="1" />
+                  <circle cx="0" cy="15.5" r="5" fill={`url(#${tipGradId})`} stroke="rgba(30, 26, 24,0.25)" strokeWidth="0.9" />
                 </g>
               ))}
             </g>
@@ -384,8 +384,8 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           {/* Side detail: contrast piping along both side seams (never a zip) */}
           {details.sideDetail === 'piping' && (
             <g filter={`url(#${shadowId})`}>
-              <path d="M 112 352 C 104 420, 96 500, 92 566" fill="none" stroke="#B86F55" strokeWidth="9" strokeLinecap="round" opacity="0.92" />
-              <path d="M 788 352 C 796 420, 804 500, 808 566" fill="none" stroke="#B86F55" strokeWidth="9" strokeLinecap="round" opacity="0.92" />
+              <path d="M 112 352 C 104 420, 96 500, 92 566" fill="none" stroke="#c0664a" strokeWidth="9" strokeLinecap="round" opacity="0.92" />
+              <path d="M 788 352 C 796 420, 804 500, 808 566" fill="none" stroke="#c0664a" strokeWidth="9" strokeLinecap="round" opacity="0.92" />
             </g>
           )}
           {hardware !== 'none' && (
@@ -393,7 +393,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
               {/* Two salt-resistant waistband grommets */}
               {[428, 472].map((cx, i) => (
                 <g key={i}>
-                  <circle cx={cx} cy="390" r="10.5" fill={`url(#${metalGradId})`} stroke="rgba(48,35,31,0.28)" strokeWidth="1.2" />
+                  <circle cx={cx} cy="390" r="10.5" fill={`url(#${metalGradId})`} stroke="rgba(30, 26, 24,0.28)" strokeWidth="1.2" />
                   <circle cx={cx} cy="390" r="4.6" fill="#3B312B" />
                 </g>
               ))}
@@ -445,7 +445,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                     height="29"
                     rx="4.5"
                     fill={`url(#${metalGradId})`}
-                    stroke="rgba(48,35,31,0.25)"
+                    stroke="rgba(30, 26, 24,0.25)"
                     strokeWidth="1"
                   />
                   <rect x="-3.5" y="-11" width="2.8" height="23" rx="1.4" fill="rgba(255,255,255,0.5)" />
@@ -461,7 +461,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                   height="11"
                   rx="3.5"
                   fill={`url(#${metalGradId})`}
-                  stroke="rgba(48,35,31,0.26)"
+                  stroke="rgba(30, 26, 24,0.26)"
                   strokeWidth="1"
                 />
                 <rect x="-16" y="-3.2" width="32" height="2.2" rx="1" fill="rgba(255,255,255,0.45)" />
@@ -480,7 +480,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
               {/* Waistband eyelets flanking the knot */}
               {[430, 470].map((cx, i) => (
                 <g key={i}>
-                  <circle cx={cx} cy="322" r="8.5" fill={`url(#${metalGradId})`} stroke="rgba(48,35,31,0.28)" strokeWidth="1" />
+                  <circle cx={cx} cy="322" r="8.5" fill={`url(#${metalGradId})`} stroke="rgba(30, 26, 24,0.28)" strokeWidth="1" />
                   <circle cx={cx} cy="322" r="3.6" fill="#3B312B" />
                 </g>
               ))}
@@ -498,11 +498,11 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                     height="32"
                     rx="4.5"
                     fill={`url(#${metalGradId})`}
-                    stroke="rgba(48,35,31,0.26)"
+                    stroke="rgba(30, 26, 24,0.26)"
                     strokeWidth="1"
                   />
                   <rect x="-4" y="-13" width="3" height="26" rx="1.5" fill="rgba(255,255,255,0.52)" />
-                  <line x1="-6" y1="-7" x2="6" y2="-7" stroke="rgba(48,35,31,0.28)" strokeWidth="1.2" />
+                  <line x1="-6" y1="-7" x2="6" y2="-7" stroke="rgba(30, 26, 24,0.28)" strokeWidth="1.2" />
                 </g>
               ))}
             </g>
@@ -514,13 +514,13 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
               {/* Concealed tonal zipper track along right pocket seam */}
               <path
                 d="M 678 368 L 705 478"
-                stroke="rgba(48,35,31,0.52)"
+                stroke="rgba(30, 26, 24,0.52)"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
               <path
                 d="M 678 368 L 705 478"
-                stroke="rgba(244,239,230,0.68)"
+                stroke="rgba(245, 239, 228,0.68)"
                 strokeWidth="2"
                 strokeDasharray="3 4"
                 strokeLinecap="round"
@@ -534,7 +534,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                   height="13"
                   rx="3"
                   fill={`url(#${tipGradId})`}
-                  stroke="rgba(48,35,31,0.3)"
+                  stroke="rgba(30, 26, 24,0.3)"
                   strokeWidth="1"
                 />
                 <rect
@@ -544,10 +544,10 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                   height="22"
                   rx="4"
                   fill={`url(#${tipGradId})`}
-                  stroke="rgba(48,35,31,0.3)"
+                  stroke="rgba(30, 26, 24,0.3)"
                   strokeWidth="1"
                 />
-                <circle cx="0" cy="19" r="2" fill="rgba(48,35,31,0.35)" />
+                <circle cx="0" cy="19" r="2" fill="rgba(30, 26, 24,0.35)" />
               </g>
             </g>
           )}
@@ -557,7 +557,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
               {/* Classic stitched pocket seam + metallic water-drain eyelet */}
               <path
                 d="M 678 368 L 705 478"
-                stroke="rgba(48,35,31,0.22)"
+                stroke="rgba(30, 26, 24,0.22)"
                 strokeWidth="2"
                 strokeDasharray="5 4"
               />
@@ -566,7 +566,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 cy="468"
                 r="13.5"
                 fill="none"
-                stroke="rgba(244,239,230,0.6)"
+                stroke="rgba(245, 239, 228,0.6)"
                 strokeWidth="2.5"
                 strokeDasharray="3 3"
               />
@@ -575,7 +575,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 cy="468"
                 r="10.5"
                 fill={`url(#${tipGradId})`}
-                stroke="rgba(48,35,31,0.32)"
+                stroke="rgba(30, 26, 24,0.32)"
                 strokeWidth="1.2"
               />
               <circle cx="694" cy="468" r="4.6" fill="#3B312B" />
@@ -590,18 +590,18 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           {/* Pom-pom trim: cleanly masks base fringe and renders soft cotton pom-poms on top & bottom */}
           {edge === 'pompoms' && (
             <g>
-              <rect x="160" y="96" width="580" height="53" fill="#F4EFE6" />
-              <rect x="160" y="1028" width="580" height="58" fill="#F4EFE6" />
+              <rect x="160" y="96" width="580" height="53" fill="#f5efe4" />
+              <rect x="160" y="1028" width="580" height="58" fill="#f5efe4" />
               {/* Woven trim band */}
-              <rect x="184" y="143" width="532" height="7" rx="2" fill="#EFE8D9" stroke="rgba(48,35,31,0.14)" strokeWidth="1" />
-              <rect x="184" y="1024" width="532" height="7" rx="2" fill="#EFE8D9" stroke="rgba(48,35,31,0.14)" strokeWidth="1" />
+              <rect x="184" y="143" width="532" height="7" rx="2" fill="#EFE8D9" stroke="rgba(30, 26, 24,0.14)" strokeWidth="1" />
+              <rect x="184" y="1024" width="532" height="7" rx="2" fill="#EFE8D9" stroke="rgba(30, 26, 24,0.14)" strokeWidth="1" />
               <g filter={`url(#${shadowId})`}>
                 {pomXs.map((cx, i) => (
                   <g key={i}>
                     <line x1={cx} y1="143" x2={cx} y2="134" stroke="#D8CCB7" strokeWidth="2.5" />
-                    <circle cx={cx} cy="128" r="10.5" fill={`url(#pom-cream-${uid})`} stroke="rgba(48,35,31,0.14)" strokeWidth="1" />
+                    <circle cx={cx} cy="128" r="10.5" fill={`url(#pom-cream-${uid})`} stroke="rgba(30, 26, 24,0.14)" strokeWidth="1" />
                     <line x1={cx} y1="1031" x2={cx} y2="1040" stroke="#D8CCB7" strokeWidth="2.5" />
-                    <circle cx={cx} cy="1047" r="10.5" fill={`url(#pom-cream-${uid})`} stroke="rgba(48,35,31,0.14)" strokeWidth="1" />
+                    <circle cx={cx} cy="1047" r="10.5" fill={`url(#pom-cream-${uid})`} stroke="rgba(30, 26, 24,0.14)" strokeWidth="1" />
                   </g>
                 ))}
               </g>
@@ -611,18 +611,18 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           {/* Clean rolled hem: cleanly masks base fringe and draws double-stitched tailored hem */}
           {edge === 'hem' && (
             <g>
-              <rect x="160" y="96" width="580" height="53" fill="#F4EFE6" />
-              <rect x="160" y="1028" width="580" height="58" fill="#F4EFE6" />
+              <rect x="160" y="96" width="580" height="53" fill="#f5efe4" />
+              <rect x="160" y="1028" width="580" height="58" fill="#f5efe4" />
               {/* Soft edge contact shadow */}
-              <line x1="184" y1="149" x2="716" y2="149" stroke="rgba(48,35,31,0.18)" strokeWidth="2.5" />
-              <line x1="184" y1="1028" x2="716" y2="1028" stroke="rgba(48,35,31,0.22)" strokeWidth="3" />
+              <line x1="184" y1="149" x2="716" y2="149" stroke="rgba(30, 26, 24,0.18)" strokeWidth="2.5" />
+              <line x1="184" y1="1028" x2="716" y2="1028" stroke="rgba(30, 26, 24,0.22)" strokeWidth="3" />
               {/* Double topstitching */}
               <line
                 x1="188"
                 y1="160"
                 x2="712"
                 y2="160"
-                stroke="rgba(244,239,230,0.82)"
+                stroke="rgba(245, 239, 228,0.82)"
                 strokeWidth="2.2"
                 strokeDasharray="6 5"
               />
@@ -631,7 +631,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 y1="1016"
                 x2="712"
                 y2="1016"
-                stroke="rgba(244,239,230,0.82)"
+                stroke="rgba(245, 239, 228,0.82)"
                 strokeWidth="2.2"
                 strokeDasharray="6 5"
               />
@@ -651,7 +651,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 width="136"
                 height="28"
                 rx="14"
-                fill="rgba(48,35,31,0.34)"
+                fill="rgba(30, 26, 24,0.34)"
               />
               <text
                 x="0"
@@ -676,7 +676,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 width="140"
                 height="28"
                 rx="14"
-                fill="rgba(48,35,31,0.36)"
+                fill="rgba(30, 26, 24,0.36)"
               />
               <text
                 x="0"
@@ -701,7 +701,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 width="144"
                 height="28"
                 rx="14"
-                fill="rgba(48,35,31,0.36)"
+                fill="rgba(30, 26, 24,0.36)"
               />
               <text
                 x="0"
@@ -726,7 +726,7 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
                 width="152"
                 height="30"
                 rx="15"
-                fill="rgba(48,35,31,0.38)"
+                fill="rgba(30, 26, 24,0.38)"
               />
               <text
                 x="0"

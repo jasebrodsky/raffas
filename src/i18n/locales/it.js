@@ -516,7 +516,54 @@ export default {
         "cardCta": "Indossa questa spiaggia →",
         "inspiration": "Ispirato a {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "Recreio"
+        "coastEnd": "Recreio",
+        "quiz": {
+          "link": "Non sai quale? Trova la tua spiaggia",
+          "eyebrow": "Trova la tua spiaggia",
+          "progress": "Domanda {n} di {total}",
+          "back": "← Indietro",
+          "close": "Chiudi",
+          "resultLabel": "La tua spiaggia",
+          "anotherLabel": "Un’altra spiaggia per te",
+          "another": "Vedi un’altra spiaggia",
+          "vibe": {
+            "title": "Che tipo da spiaggia sei?",
+            "chill": "Rilassato — mate, ombra e nessun posto dove andare",
+            "glam": "Glam — curato, per vedere ed essere visti",
+            "proud": "Orgoglioso e socievole — colori, musica e tutti benvenuti",
+            "sporty": "Sportivo — corsa, surf, kite e si ripete",
+            "local": "Locale e classico — la Rio che tutti conoscono"
+          },
+          "crowd": {
+            "title": "Come ti piace la sabbia?",
+            "lively": "Vivace — brusio, venditori, gente ovunque",
+            "calm": "Tranquilla — spazio per respirare"
+          },
+          "time": {
+            "title": "Qual è la tua ora di spiaggia?",
+            "morning": "Alba o mattina",
+            "sunset": "Tramonto"
+          },
+          "reasons": {
+            "flamengo": "Flamengo: ti alzi presto, l’Aterro è quieto e il Pan di Zucchero ti aspetta in fondo al viale.",
+            "botafogo": "Botafogo: un’insenatura tranquilla, barche a vela e il Pan di Zucchero in compagnia.",
+            "leme": "Leme: colorata, orgogliosa e la festa più bella sulla sabbia.",
+            "copacabana": "Copacabana: ti piace il movimento — il calçadão a onde e il mondo intero che passa.",
+            "arpoador": "Arpoador: sei qui per l’applauso del tramonto.",
+            "ipanema": "Ipanema: Posto 9, un mate e nessun posto dove andare.",
+            "leblon": "Leblon: chi sa, sa.",
+            "barra": "Barra: sabbia lunga e aperta, aquiloni nel cielo e una mattina che inizia di corsa.",
+            "recreio": "Recreio: surf al tramonto, gente del posto rilassata e la Pedra do Pontal al largo."
+          }
+        },
+        "map": {
+          "aria": "Mappa illustrata della costa di Rio, da Flamengo a Recreio",
+          "landmarks": {
+            "sugarloaf": "Pan di Zucchero",
+            "doisirmaos": "Dois Irmãos",
+            "pontal": "Pontal"
+          }
+        }
       },
       "items": {
         "flamengo": {

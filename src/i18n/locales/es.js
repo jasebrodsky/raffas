@@ -516,7 +516,54 @@ export default {
         "cardCta": "Lleva esta playa →",
         "inspiration": "Inspirado en {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "Recreio"
+        "coastEnd": "Recreio",
+        "quiz": {
+          "link": "¿No sabes cuál? Encuentra tu playa",
+          "eyebrow": "Encuentra tu playa",
+          "progress": "Pregunta {n} de {total}",
+          "back": "← Atrás",
+          "close": "Cerrar",
+          "resultLabel": "Tu playa",
+          "anotherLabel": "Otra opción para ti",
+          "another": "Ver otra opción",
+          "vibe": {
+            "title": "¿Qué tipo de persona de playa eres?",
+            "chill": "Tranquila — mate, sombra y ningún lugar adonde ir",
+            "glam": "Glam — impecable, para ver y ser visto",
+            "proud": "Orgullosa y social — color, música y todos bienvenidos",
+            "sporty": "Deportiva — correr, surf, kite y repetir",
+            "local": "Local y clásica — el Río que todos conocen"
+          },
+          "crowd": {
+            "title": "¿Cómo te gusta la arena?",
+            "lively": "Animada — bullicio, vendedores, gente por todas partes",
+            "calm": "Tranquila — espacio para respirar"
+          },
+          "time": {
+            "title": "¿Cuál es tu hora de playa?",
+            "morning": "Amanecer o mañana",
+            "sunset": "Atardecer"
+          },
+          "reasons": {
+            "flamengo": "Flamengo: madrugas, el Aterro está en calma y el Pan de Azúcar te espera al final del camino.",
+            "botafogo": "Botafogo: una ensenada tranquila, veleros y el Pan de Azúcar de compañía.",
+            "leme": "Leme: colorida, orgullosa y la mejor fiesta en la arena.",
+            "copacabana": "Copacabana: te gusta el ambiente — el calçadão de olas y el mundo entero pasando.",
+            "arpoador": "Arpoador: viniste por el aplauso del atardecer.",
+            "ipanema": "Ipanema: Posto 9, un mate y ningún lugar adonde ir.",
+            "leblon": "Leblon: quien sabe, sabe.",
+            "barra": "Barra: arena larga y abierta, kites en el cielo y una mañana que empieza corriendo.",
+            "recreio": "Recreio: surf al atardecer, locales relajados y la Pedra do Pontal mar adentro."
+          }
+        },
+        "map": {
+          "aria": "Mapa ilustrado de la costa de Río, de Flamengo a Recreio",
+          "landmarks": {
+            "sugarloaf": "Pan de Azúcar",
+            "doisirmaos": "Dois Irmãos",
+            "pontal": "Pontal"
+          }
+        }
       },
       "items": {
         "flamengo": {

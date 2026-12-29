@@ -1,11 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Photo, Reveal } from './ui'
 import RioIcon from './RioIcons'
 import { beaches, products, moments } from './content'
 import { formatPrice } from './pricing'
 import { useI18n, format } from './i18n'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
+import CoastMap from './CoastMap'
+import BeachCoords from './BeachCoords'
+import PatternBackdrop from './PatternBackdrop'
+import BeachQuiz, { BeachQuizLink } from './BeachQuiz'
 import './beaches.css'
+
+// The line-map coastline picker is hidden until a new design direction is chosen.
+const SHOW_COAST_MAP = false
 
 const BEACH_PIECES = ['bikini', 'sunga', 'shorts', 'canga']
 const beachDay = moments.find((m) => m.id === 'beach')
@@ -20,12 +27,75 @@ export default function BeachesHome() {
   const { t, lang } = useI18n()
   const b = t.home.beaches
   const [inspirationId, setInspirationId] = useState(null)
+  // Coast map: `selectedId` is set by tap/click only; `previewId` is a hover/focus/scroll highlight.
+  const [selectedId, setSelectedId] = useState(null)
+  const [previewId, setPreviewId] = useState(null)
+  const [quizOpen, setQuizOpen] = useState(false)
+  const gridRef = useRef(null)
+  const activeId = previewId || selectedId
+  const activeBeach = beaches.find((x) => x.id === activeId) || null
+  const stripRef = useRef(null)
+  useEffect(() => {
+    const strip = stripRef.current
+    if (!strip || !activeId || strip.scrollWidth <= strip.clientWidth) return
+    const pin = strip.querySelector('.coast-pin.is-active')
+    if (!pin) return
+    const pr = pin.getBoundingClientRect()
+    const sr = strip.getBoundingClientRect()
+    strip.scrollTo({ left: strip.scrollLeft + pr.left + pr.width / 2 - sr.left - sr.width / 2, behavior: 'smooth' })
+  }, [activeId])
+
+
+  // Mobile: the card nearest the middle of the viewport highlights its pin.
+  useEffect(() => {
+    if (!gridRef.current) return
+    const cards = [...gridRef.current.querySelectorAll('.beach-card')]
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const mid = window.innerHeight * 0.55
+        let best = null
+        let bestDist = Infinity
+        cards.forEach((el, i) => {
+          const r = el.getBoundingClientRect()
+          if (r.bottom < 80 || r.top > window.innerHeight) return
+          const dist = Math.abs(r.top + r.height / 2 - mid)
+          if (dist < bestDist) {
+            bestDist = dist
+            best = i
+          }
+        })
+        if (best !== null) setPreviewId(beaches[best].id)
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  const selectBeach = (id) => {
+    setSelectedId(id)
+    setPreviewId(null)
+    const idx = beaches.findIndex((x) => x.id === id)
+    const card = gridRef.current?.querySelectorAll('.beach-card')[idx]
+    if (card && window.matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
   const price = (v) => formatPrice(v, lang)
   const pieceList = BEACH_PIECES.map((id) => products.find((p) => p.id === id)).filter(Boolean)
 
   return (
     <>
-      <section className="beaches" id="momentos" aria-labelledby="beaches-title">
+      <section
+        className={'beaches' + (activeBeach ? ' has-beach-bg' : '')}
+        id="momentos"
+        aria-labelledby="beaches-title"
+      >
+        <div className="beaches-bg" aria-hidden="true">
+          <PatternBackdrop image={activeBeach ? activeBeach.image : null} />
+        </div>
         <div className="beaches-header">
           <Reveal as="p" className="eyebrow">
             <RioIcon name="calcadao" className="rio-icon-eyebrow" />
@@ -40,18 +110,41 @@ export default function BeachesHome() {
           </Reveal>
         </div>
 
-        <div className="beach-coast" aria-hidden="true">
-          <span>{b.choose.coastStart}</span>
-          <span className="beach-coast-line" />
-          <span>{b.choose.coastEnd}</span>
+        {SHOW_COAST_MAP && <div className="coast-map-wrap" ref={stripRef}>
+          <CoastMap
+            beaches={beaches}
+            activeId={activeId}
+            selectedId={selectedId}
+            onSelect={selectBeach}
+            onPreview={(id) => setPreviewId(id)}
+            labelFor={(beach) => beach.name}
+            ariaLabel={b.choose.map?.aria || b.choose.eyebrow}
+            landmarkLabels={b.choose.map?.landmarks || {}}
+            orientation="horizontal"
+          />
+        </div>}
+
+        <div className="beach-quiz-cta-row">
+          <BeachQuizLink onOpen={() => setQuizOpen(true)} label={b.choose.quiz?.link || ''} />
         </div>
 
-        <ol className="beach-grid">
+        <ol className="beach-grid" ref={gridRef}>
           {beaches.map((beach, idx) => {
             const item = b.items[beach.id]
             const meta = t.home.prints.printMeta[beach.printId]
             return (
-              <Reveal as="li" className="beach-card" delay={(idx % 4) * 60} key={beach.id}>
+              <Reveal
+                as="li"
+                className={'beach-card' + (activeId === beach.id ? ' is-map-active' : '') + (selectedId === beach.id ? ' is-map-selected' : '')}
+                delay={(idx % 3) * 90}
+                key={beach.id}
+                data-beach={beach.id}
+                onMouseEnter={() => setPreviewId(beach.id)}
+                onMouseLeave={() => setPreviewId(null)}
+                onFocus={() => setPreviewId(beach.id)}
+                onBlur={() => setPreviewId(null)}
+                onClick={() => setSelectedId(beach.id)}
+              >
                 <div className="beach-card-art">
                   <a href={beachDesignHref(beach.printId)} className="beach-card-swatch" aria-label={beach.name + ' — ' + b.choose.cardCta}>
                     <img src={beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
@@ -62,6 +155,7 @@ export default function BeachesHome() {
                 <div className="beach-card-body">
                   <h3 className="beach-card-name" lang="pt-BR">{beach.name}</h3>
                   <p className="beach-card-vibe">{item.vibe}</p>
+                  <BeachCoords id={beach.id} />
                   <div className="beach-card-foot">
                     <InspirationButton printId={beach.printId} onOpen={setInspirationId} />
                     <a className="beach-card-cta" href={beachDesignHref(beach.printId)}>{b.choose.cardCta}</a>
@@ -137,6 +231,16 @@ export default function BeachesHome() {
       </section>
 
       <InspirationModal printId={inspirationId} onClose={() => setInspirationId(null)} />
+      <BeachQuiz
+        key={quizOpen ? 'open' : 'closed'}
+        open={quizOpen}
+        onClose={() => setQuizOpen(false)}
+        onHighlight={(id) => {
+          setSelectedId(id)
+          setPreviewId(null)
+        }}
+        designHref={beachDesignHref}
+      />
     </>
   )
 }

@@ -4,7 +4,7 @@
   padding: clamp(4.5rem, 8vw, 7rem) var(--pad);
   background: var(--cream);
   color: var(--espresso);
-  border-top: 1px solid rgba(48, 35, 31, 0.1);
+  border-top: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 .moments-classic .moments-header {
@@ -20,13 +20,13 @@
   margin-top: 1.1rem;
   font-size: 1.02rem;
   line-height: 1.7;
-  color: rgba(48, 35, 31, 0.84);
+  color: rgba(30, 26, 24, 0.84);
   max-width: 54ch;
 }
 
 .moments-classic .moments-ways-card {
   background: var(--cream-soft);
-  border: 1px solid rgba(48, 35, 31, 0.14);
+  border: 1px solid rgba(30, 26, 24, 0.14);
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
   display: flex;
   flex-direction: column;
@@ -42,7 +42,7 @@
 .moments-classic .moments-way-item p:not(.pillar-label) {
   font-size: 0.9rem;
   line-height: 1.55;
-  color: rgba(48, 35, 31, 0.82);
+  color: rgba(30, 26, 24, 0.82);
   margin-top: 0.25rem;
 }
 
@@ -53,7 +53,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-top: 0.95rem;
-  border-top: 1px solid rgba(48, 35, 31, 0.12);
+  border-top: 1px solid rgba(30, 26, 24, 0.12);
 }
 
 .moments-classic .moments-guests-label {
@@ -73,7 +73,7 @@
   min-width: 2.35rem;
   height: 2.15rem;
   padding: 0 0.65rem;
-  border: 1px solid rgba(48, 35, 31, 0.24);
+  border: 1px solid rgba(30, 26, 24, 0.24);
   background: var(--cream);
   color: var(--espresso);
   font-size: 0.84rem;
@@ -105,7 +105,7 @@
 
 .moments-classic .moment-card {
   background: var(--cream-soft);
-  border: 1px solid rgba(48, 35, 31, 0.14);
+  border: 1px solid rgba(30, 26, 24, 0.14);
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
   display: flex;
   flex-direction: column;
@@ -113,8 +113,8 @@
 }
 
 .moments-classic .moment-card.is-featured {
-  border-color: rgba(184, 111, 85, 0.45);
-  box-shadow: 0 18px 44px rgba(48, 35, 31, 0.06);
+  border-color: rgba(192, 102, 74, 0.45);
+  box-shadow: 0 18px 44px rgba(30, 26, 24, 0.06);
 }
 
 .moments-classic .moment-top {
@@ -140,16 +140,16 @@
   font-family: var(--serif);
   font-size: 1.05rem;
   font-style: italic;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
   letter-spacing: 0.04em;
 }
 
 .moments-classic .moment-badge {
   display: inline-block;
   padding: 0.14rem 0.55rem;
-  background: rgba(184, 111, 85, 0.14);
-  color: var(--terracotta);
-  border: 1px solid rgba(184, 111, 85, 0.35);
+  background: rgba(192, 102, 74, 0.14);
+  color: var(--terracotta-deep);
+  border: 1px solid rgba(192, 102, 74, 0.35);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
 }
@@ -171,7 +171,7 @@
   margin-top: 0.75rem;
   font-size: 0.98rem;
   line-height: 1.65;
-  color: rgba(48, 35, 31, 0.84);
+  color: rgba(30, 26, 24, 0.84);
   max-width: 58ch;
 }
 
@@ -204,7 +204,7 @@
   gap: 0.7rem;
   padding: 0.45rem 0.85rem 0.45rem 0.45rem;
   background: var(--cream);
-  border: 1px solid rgba(48, 35, 31, 0.18);
+  border: 1px solid rgba(30, 26, 24, 0.18);
   text-align: left;
   transition:
     border-color 0.2s var(--ease),
@@ -220,7 +220,7 @@
   width: 2.6rem;
   height: 2.6rem;
   object-fit: cover;
-  border: 1px solid rgba(48, 35, 31, 0.16);
+  border: 1px solid rgba(30, 26, 24, 0.16);
   flex-shrink: 0;
 }
 
@@ -264,7 +264,7 @@
   object-fit: cover;
   filter: saturate(0.84) sepia(0.12) hue-rotate(-8deg) brightness(1.035)
     contrast(0.98);
-  border: 1px solid rgba(48, 35, 31, 0.1);
+  border: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 .moments-classic .moment-photo-side img {
@@ -282,7 +282,7 @@
 
 .moments-classic .moment-option {
   background: var(--cream);
-  border: 1px solid rgba(48, 35, 31, 0.14);
+  border: 1px solid rgba(30, 26, 24, 0.14);
   padding: clamp(1.15rem, 2.2vw, 1.5rem);
   display: flex;
   flex-direction: column;
@@ -292,10 +292,10 @@
 .moments-classic .moment-option.is-full {
   background: linear-gradient(
     180deg,
-    rgba(184, 111, 85, 0.08) 0%,
-    rgba(244, 239, 230, 0.95) 100%
+    rgba(192, 102, 74, 0.08) 0%,
+    rgba(245, 239, 228, 0.95) 100%
   );
-  border-color: rgba(184, 111, 85, 0.38);
+  border-color: rgba(192, 102, 74, 0.38);
 }
 
 .moments-classic .moment-option-head {
@@ -305,7 +305,7 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(48, 35, 31, 0.1);
+  border-bottom: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 .moments-classic .moment-option-tag {
@@ -323,7 +323,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   padding: 0.12rem 0.45rem;
-  background: var(--terracotta);
+  background: var(--terracotta-deep);
   color: var(--cream);
   font-weight: 600;
 }
@@ -349,7 +349,7 @@
 .moments-classic .moment-option-desc {
   font-size: 0.92rem;
   line-height: 1.6;
-  color: rgba(48, 35, 31, 0.84);
+  color: rgba(30, 26, 24, 0.84);
 }
 
 .moments-classic .moment-piece-list,
@@ -370,7 +370,7 @@
   gap: 0.75rem;
   font-size: 0.88rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px dashed rgba(48, 35, 31, 0.14);
+  border-bottom: 1px dashed rgba(30, 26, 24, 0.14);
 }
 
 .moments-classic .moment-piece-list li:last-child,
@@ -389,7 +389,7 @@
 }
 
 .moments-classic .moment-group-total {
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
   font-weight: 600;
 }
 
@@ -403,7 +403,7 @@
 
 /* Compact fair-price guide on Beach day */
 .moments-classic .moment-fair-guide {
-  border: 1px solid rgba(48, 35, 31, 0.14);
+  border: 1px solid rgba(30, 26, 24, 0.14);
   background: var(--cream);
 }
 
@@ -428,19 +428,19 @@
 .moments-classic .moment-fair-guide-hint {
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .moments-classic .moment-fair-guide-body {
   padding: 0 1.2rem 1.2rem;
-  border-top: 1px solid rgba(48, 35, 31, 0.1);
+  border-top: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 .moments-classic .moment-fair-guide-lede {
   margin-top: 0.85rem;
   font-size: 0.86rem;
   line-height: 1.55;
-  color: rgba(48, 35, 31, 0.8);
+  color: rgba(30, 26, 24, 0.8);
 }
 
 .moments-classic .moment-fair-guide-grid {
@@ -456,11 +456,11 @@
   gap: 0.5rem;
   font-size: 0.83rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px dashed rgba(48, 35, 31, 0.14);
+  border-bottom: 1px dashed rgba(30, 26, 24, 0.14);
 }
 
 .moments-classic .moment-fair-guide-row dt {
-  color: rgba(48, 35, 31, 0.86);
+  color: rgba(30, 26, 24, 0.86);
 }
 
 .moments-classic .moment-fair-guide-row dd {
@@ -485,7 +485,7 @@
 
 .moments-classic .moment-gift-note {
   padding: 0.95rem 1.15rem;
-  background: rgba(184, 111, 85, 0.1);
+  background: rgba(192, 102, 74, 0.1);
   border-left: 3px solid var(--terracotta);
   font-size: 0.88rem;
   line-height: 1.6;
@@ -511,11 +511,11 @@
     ),
     radial-gradient(
       54% 46% at 8% 92%,
-      rgba(184, 111, 85, 0.08) 0%,
+      rgba(192, 102, 74, 0.08) 0%,
       transparent 70%
     ),
     var(--cream-soft);
-  border-top: 1px solid rgba(48, 35, 31, 0.1);
+  border-top: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 .moments-classic .how-moments-inner {
@@ -534,7 +534,7 @@
 
 .moments-classic .how-moments-step {
   background: var(--cream);
-  border: 1px solid rgba(48, 35, 31, 0.13);
+  border: 1px solid rgba(30, 26, 24, 0.13);
   padding: 1.35rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -545,7 +545,7 @@
   font-family: var(--serif);
   font-size: 1.35rem;
   font-style: italic;
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .moments-classic .how-moments-step h3 {
@@ -558,7 +558,7 @@
 .moments-classic .how-moments-step p {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: rgba(48, 35, 31, 0.82);
+  color: rgba(30, 26, 24, 0.82);
 }
 
 .moments-classic .how-fitting-grid {
@@ -567,7 +567,7 @@
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: start;
   padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid rgba(48, 35, 31, 0.12);
+  border-top: 1px solid rgba(30, 26, 24, 0.12);
 }
 
 .moments-classic .how-fitting-media img {
@@ -576,14 +576,14 @@
   object-fit: cover;
   filter: saturate(0.84) sepia(0.12) hue-rotate(-8deg) brightness(1.035)
     contrast(0.98);
-  border: 1px solid rgba(48, 35, 31, 0.1);
+  border: 1px solid rgba(30, 26, 24, 0.1);
 }
 
 /* Stepper contextual note for Samba / Lapa dress & shirt */
 .moments-classic .moment-tailored-note {
   margin-top: 1rem;
   padding: 0.9rem 1.15rem;
-  background: rgba(184, 111, 85, 0.1);
+  background: rgba(192, 102, 74, 0.1);
   border-left: 3px solid var(--terracotta);
   font-size: 0.88rem;
   line-height: 1.55;
@@ -671,8 +671,8 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.55rem 0.25rem 0.25rem;
-  background: rgba(244, 239, 230, 0.94);
-  border: 1px solid rgba(48, 35, 31, 0.22);
+  background: rgba(245, 239, 228, 0.94);
+  border: 1px solid rgba(30, 26, 24, 0.22);
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--espresso);
@@ -682,7 +682,7 @@
   width: 1.45rem;
   height: 1.45rem;
   object-fit: cover;
-  border: 1px solid rgba(48, 35, 31, 0.16);
+  border: 1px solid rgba(30, 26, 24, 0.16);
 }
 
 .moments-classic .tailored-preview {
@@ -697,7 +697,7 @@
   object-fit: cover;
   filter: saturate(0.84) sepia(0.12) hue-rotate(-8deg) brightness(1.035)
     contrast(0.98);
-  border: 1px solid rgba(48, 35, 31, 0.12);
+  border: 1px solid rgba(30, 26, 24, 0.12);
 }
 
 .moments-classic .tailored-preview-swatch {
@@ -706,7 +706,7 @@
   gap: 0.75rem;
   padding: 0.65rem 0.8rem;
   background: var(--cream);
-  border: 1px solid rgba(48, 35, 31, 0.14);
+  border: 1px solid rgba(30, 26, 24, 0.14);
 }
 
 .moments-classic .tailored-preview-swatch img {
@@ -714,7 +714,7 @@
   height: 2.75rem;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid rgba(48, 35, 31, 0.16);
+  border: 1px solid rgba(30, 26, 24, 0.16);
 }
 
 .moments-classic .tailored-preview-swatch strong {

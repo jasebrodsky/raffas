@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { prints } from './stepperData'
-import { beachPrints } from './content'
+import { beachPrints, beachByPrintId } from './content'
+import BeachCoords from './BeachCoords'
 import { storyPhotos } from './content'
 import { useI18n } from './i18n'
 import { useVersion } from './version'
@@ -208,6 +209,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
             <p className="inspiration-story-place" lang="pt-BR">
               {story.place}
             </p>
+            {isC && beachByPrintId[print.id] && <BeachCoords printId={print.id} className="inspiration-coords" />}
             <p className="inspiration-story-text">{story.text}</p>
             {photos.length > 0 && !isC && (
               <div className={`inspiration-story-photos${photos.length === 1 ? ' is-single' : ''}`}>

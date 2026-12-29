@@ -516,7 +516,54 @@ export default {
         "cardCta": "Vista esta praia →",
         "inspiration": "Inspirado em {beach}",
         "coastStart": "Flamengo",
-        "coastEnd": "Recreio"
+        "coastEnd": "Recreio",
+        "quiz": {
+          "link": "Na dúvida? Descubra sua praia",
+          "eyebrow": "Descubra sua praia",
+          "progress": "Pergunta {n} de {total}",
+          "back": "← Voltar",
+          "close": "Fechar",
+          "resultLabel": "Sua praia",
+          "anotherLabel": "Outra praia pra você",
+          "another": "Ver outra opção",
+          "vibe": {
+            "title": "Qual é a sua vibe de praia?",
+            "chill": "De boa — mate, sombra e nenhum lugar pra ir",
+            "glam": "Glam — arrumada, pra ver e ser vista",
+            "proud": "Orgulho e gente — cor, música e todo mundo bem-vindo",
+            "sporty": "Esportiva — corrida, surf, kite e de novo",
+            "local": "Local e clássica — o Rio que todo mundo conhece"
+          },
+          "crowd": {
+            "title": "Como você curte a areia?",
+            "lively": "Movimentada — burburinho, ambulante, gente pra todo lado",
+            "calm": "Tranquila — espaço pra respirar"
+          },
+          "time": {
+            "title": "Qual é a sua hora de praia?",
+            "morning": "Nascer do sol ou manhã",
+            "sunset": "Pôr do sol"
+          },
+          "reasons": {
+            "flamengo": "Flamengo: você acorda cedo, o Aterro tá quieto e o Pão de Açúcar espera no fim do caminho.",
+            "botafogo": "Botafogo: enseada tranquila, barcos a vela e o Pão de Açúcar de companhia.",
+            "leme": "Leme: colorida, orgulhosa e a melhor festa da areia.",
+            "copacabana": "Copacabana: você curte o movimento — o calçadão de ondas e o mundo inteiro passando.",
+            "arpoador": "Arpoador: você veio pelo aplauso do pôr do sol.",
+            "ipanema": "Ipanema: Posto 9, um mate e nenhum lugar pra ir.",
+            "leblon": "Leblon: quem sabe, sabe.",
+            "barra": "Barra: areia longa e aberta, kite no céu e manhã que começa com corrida.",
+            "recreio": "Recreio: surf no pôr do sol, local de boa e a Pedra do Pontal lá fora."
+          }
+        },
+        "map": {
+          "aria": "Mapa ilustrado da orla do Rio, do Flamengo ao Recreio",
+          "landmarks": {
+            "sugarloaf": "Pão de Açúcar",
+            "doisirmaos": "Dois Irmãos",
+            "pontal": "Pontal"
+          }
+        }
       },
       "items": {
         "flamengo": {

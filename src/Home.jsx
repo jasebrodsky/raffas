@@ -8,6 +8,7 @@ import Moments from './Moments'
 import MomentsClassic from './MomentsClassic'
 import { useVersion } from './version'
 import BeachesHome from './BeachesHome'
+import { RioCrestSeal } from './BrandMarks'
 import DesignerVisit from './DesignerVisit'
 
 export default function Home() {
@@ -52,7 +53,7 @@ export default function Home() {
           />
         </div>
         <div className="hero-content">
-          <div className="hero-copy">
+          <div className="hero-copy hero-enter">
             <p className="eyebrow">
               <RioIcon name="calcadao" className="rio-icon-eyebrow" />
               {h.hero.eyebrow}
@@ -63,7 +64,7 @@ export default function Home() {
             </h1>
             <p className="hero-made-in-rio">{h.hero.madeInRioLine}</p>
           </div>
-          <div className="hero-side">
+          <div className="hero-side hero-enter">
             <p className="hero-lede">{h.hero.lede}</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#momentos">
@@ -174,7 +175,7 @@ export default function Home() {
           </Reveal>
           <div className="founder-copy">
             <Reveal as="p" className="eyebrow">
-              <RioIcon name="palm" className="rio-icon-eyebrow" />
+              <RioCrestSeal className="founder-seal" />
               {h.designer.eyebrow}
             </Reveal>
             <Reveal as="h2" className="headline-pair" delay={80}>
@@ -194,7 +195,7 @@ export default function Home() {
       {/* Rio Color Palette Bar crowning the footer */}
       <div className="rio-footer-ribbon" aria-hidden="true">
         <span style={{ background: '#2F7F95' }} />
-        <span style={{ background: '#B86F55' }} />
+        <span style={{ background: '#c0664a' }} />
         <span style={{ background: '#265C42' }} />
         <span style={{ background: '#5FA648' }} />
         <span style={{ background: '#D96B52' }} />
