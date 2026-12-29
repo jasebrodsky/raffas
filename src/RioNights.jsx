@@ -5,7 +5,7 @@ import { rioNights, prints, pick } from './content'
 import { formatPrice } from './pricing'
 import './rio-nights.css'
 
-// Rio nights: two made-to-measure clothing capsules matched to Rio prints
+// Rio nights: two made-to-measure clothing capsules (each guest picks one piece, a dress or a shirt) matched to Rio prints
 // + two all-inclusive hosted night experiences (sold separately or as full packages
 // with in-hotel fitting & styling from Raffa).
 // Editable prices and fair-price ranges live in src/content/rio-nights.json.
@@ -147,6 +147,7 @@ export default function RioNights({ onOpenInspiration }) {
 
               <div className="rio-night-tiers-wrap">
                 <p className="pillar-label">{c.tiersHeading}</p>
+                <p className="rio-night-tiers-note">{c.packagePriceNote}</p>
                 <ul className="rio-night-tiers">
                   {night.tiers.map((tier, idx) => {
                     const tc = c.tiers[tier.id]
@@ -164,11 +165,17 @@ export default function RioNights({ onOpenInspiration }) {
                           <div className="rio-night-price-row is-full">
                             <dt>
                               <span>{c.fullPackageLabel}</span>
-                              <span className="rio-night-save">
-                                {format(c.saveBadge, { amount: price(tier.savingsBrl) })}
-                              </span>
+                              <span className="rio-night-save">{c.saveBadge}</span>
                             </dt>
-                            <dd>{price(tier.packageBrl)}</dd>
+                            <dd className="rio-night-package-prices">
+                              <span className="rio-night-package-from">
+                                {format(c.fromPrice, { amount: price(tier.packageShirtsBrl) })}
+                              </span>
+                              <span className="rio-night-package-sub">{c.withShirtsLabel}</span>
+                              <span className="rio-night-package-alt">
+                                {format(c.withDressesLabel, { amount: price(tier.packageDressesBrl) })}
+                              </span>
+                            </dd>
                           </div>
                         </dl>
                         <p className="rio-night-tier-includes">{nc.tierIncludes[tier.id]}</p>

@@ -282,24 +282,28 @@ visit: {
       "eyebrow": "RIO NIGHTS · MADE LOCAL",
       "title": "Wear the place.",
       "titleEm": "Then go there with a local.",
-      "lede": "Two made-to-measure evening capsules in matching Rio prints, paired with all-inclusive nights hosted by a local. Cover charges, drinks, and food are bought at real local prices so you just relax. Buy the clothes alone, book the night alone, or take the full package with fitting and styling from Raffa.",
+      "lede": "Two made-to-measure evening capsules in matching Rio prints, paired with all-inclusive nights hosted by a local. Cover charges, drinks, and food are bought at real local prices so you just relax. Buy a dress or a shirt alone, book the night alone, or take the full package: one piece per guest, a dress or a shirt, with fitting and styling from Raffa.",
       "waysAria": "Ways to book or buy",
       "ways": [
-        "Clothes alone",
+        "A dress or a shirt, alone",
         "Night alone",
-        "Full package · outfit + fitting & styling + night"
+        "Full package · a dress or a shirt + fitting & styling + night"
       ],
       "matchingPrint": "Matching Rio print",
       "duration": "About {hours} hours",
       "capsuleHeading": "The capsule · sold separately",
       "experienceHeading": "The night · all-inclusive with a local",
-      "soldSeparatelyNote": "Made to measure in Rio. Available on its own or inside a full package.",
+      "soldSeparatelyNote": "Choose one piece: a dress or a shirt. Made to measure in Rio, on its own or in a full package.",
       "realPricesLabel": "Typical real local prices (covered by your host)",
       "freeEntry": "Free street roda",
       "tiersHeading": "Night only or full package (with fitting & styling)",
       "nightOnlyLabel": "Night only (all-inclusive)",
-      "fullPackageLabel": "Full package · outfit + fitting & styling + night",
-      "saveBadge": "Save {amount} (~10%)",
+      "fullPackageLabel": "Full package · a dress or a shirt + fitting & styling + night",
+      "saveBadge": "~10% off vs buying separately",
+      "fromPrice": "From {amount}",
+      "withShirtsLabel": "with shirts",
+      "withDressesLabel": "{amount} with dresses",
+      "packagePriceNote": "Each guest picks one piece, a dress or a shirt, in the night's print. The “from” price is the full package with shirts; the price with dresses is shown below it. A mix of dresses and shirts falls in between.",
       "tiers": {
         "one": {
           "label": "One guest",
@@ -352,9 +356,9 @@ visit: {
             "petiscos": "Boteco petiscos"
           },
           "tierIncludes": {
-            "one": "Full package includes 1 made-to-measure Lapa piece, in-hotel fitting & styling with Raffa, and the all-inclusive Lapa night.",
-            "couple": "Full package includes 1 Lapa Slip Dress + 1 Camp-Collar Shirt, fitting & styling with Raffa, and the all-inclusive Lapa night for two.",
-            "friends": "Full package includes 4 made-to-measure Lapa pieces, group fitting & styling with Raffa, and the all-inclusive Lapa night for up to four."
+            "one": "Full package includes 1 made-to-measure Lapa piece, a dress or a shirt, in-hotel fitting & styling with Raffa, and the all-inclusive Lapa night.",
+            "couple": "Full package includes 2 made-to-measure Lapa pieces, one per guest, each a dress or a shirt, fitting & styling with Raffa, and the all-inclusive Lapa night for two.",
+            "friends": "Full package includes 4 made-to-measure Lapa pieces, one per guest, each a dress or a shirt, group fitting & styling with Raffa, and the all-inclusive Lapa night for up to four."
           }
         },
         "samba": {
@@ -362,10 +366,10 @@ visit: {
           "title": "Samba Night at Pedra do Sal",
           "schedule": "Mondays from 20:00 · plus Thu–Sun",
           "summary": "An open-air roda de samba on the colonial stone steps where Rio samba was born. No stage, no velvet rope — your local host navigates the crowd, shares the history, and buys cold drinks and street food from trusted carts at real prices.",
-          "lifestyleAlt": "Man in a warm terracotta and cream printed linen shirt and cream linen shorts enjoying an open-air samba roda on stone steps under string lights.",
-          "lifestyleCaption": "Samba Linen Shirt and Shorts in the Roda de Samba print at an evening roda.",
-          "capsuleAlt": "Flat-lay of the Samba Flowy Midi Dress, Samba Linen Shirt, and tailored cream linen shorts with fabric swatches and a measuring tape.",
-          "capsuleCaption": "The Pedra do Sal capsule: flowy midi dress, linen shirt, and tailored linen shorts made for warm Rio nights.",
+          "lifestyleAlt": "Man in a warm terracotta and cream printed linen shirt enjoying an open-air samba roda on stone steps under string lights.",
+          "lifestyleCaption": "Samba Linen Shirt in the Roda de Samba print at an evening roda.",
+          "capsuleAlt": "Flat-lay of the Samba Flowy Midi Dress and Samba Linen Shirt in the Roda de Samba print, with fabric swatches and a measuring tape.",
+          "capsuleCaption": "The Pedra do Sal capsule: flowy midi dress or linen shirt, made to measure. Each guest picks one.",
           "capsuleTitle": "Pedra do Sal Samba Capsule",
           "capsuleLede": "Breezy made-to-measure linen and cotton pieces in our Roda de Samba print — built to stay cool and move freely in a packed open-air roda.",
           "garments": {
@@ -376,10 +380,6 @@ visit: {
             "samba-shirt": {
               "name": "Samba Linen Shirt",
               "detail": "Men's breezy short-sleeve linen button-down in the Roda de Samba print."
-            },
-            "samba-shorts": {
-              "name": "Samba Linen Shorts",
-              "detail": "Men's tailored mid-thigh cream linen shorts, cut to measure."
             }
           },
           "experienceTitle": "All-inclusive Pedra do Sal night",
@@ -396,9 +396,9 @@ visit: {
             "snacks": "Espetinho / snacks"
           },
           "tierIncludes": {
-            "one": "Full package includes 1 made-to-measure Samba outfit (dress or linen shirt + shorts), fitting & styling with Raffa, and the all-inclusive samba night.",
-            "couple": "Full package includes 1 Samba Flowy Dress + 1 Linen Shirt & Shorts set, fitting & styling with Raffa, and the all-inclusive samba night for two.",
-            "friends": "Full package includes 4 made-to-measure Samba outfits, group fitting & styling with Raffa, and the all-inclusive samba night for up to four."
+            "one": "Full package includes 1 made-to-measure Samba piece, a dress or a shirt, fitting & styling with Raffa, and the all-inclusive samba night.",
+            "couple": "Full package includes 2 made-to-measure Samba pieces, one per guest, each a dress or a shirt, fitting & styling with Raffa, and the all-inclusive samba night for two.",
+            "friends": "Full package includes 4 made-to-measure Samba pieces, one per guest, each a dress or a shirt, group fitting & styling with Raffa, and the all-inclusive samba night for up to four."
           }
         }
       }

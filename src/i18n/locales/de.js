@@ -282,24 +282,28 @@ visit: {
       "eyebrow": "RIO-NÄCHTE · LOKAL GEMACHT",
       "title": "Trag den Ort.",
       "titleEm": "Und geh mit einem Local hin.",
-      "lede": "Zwei maßgefertigte Abend-Kapseln in passenden Rio-Prints, kombiniert mit All-inclusive-Abenden mit lokalem Gastgeber. Eintritt, Drinks und Essen werden zu echten lokalen Preisen bezahlt. Kauf nur die Kleidung, buch nur den Abend oder nimm das Komplettpaket mit Anprobe und Styling von Raffa.",
+      "lede": "Zwei maßgefertigte Abend-Kapseln in passenden Rio-Prints, kombiniert mit All-inclusive-Abenden mit lokalem Gastgeber. Eintritt, Drinks und Essen werden zu echten lokalen Preisen bezahlt. Kauf nur ein Kleid oder ein Hemd, buch nur den Abend oder nimm das Komplettpaket: ein Teil pro Person, Kleid oder Hemd, mit Anprobe und Styling von Raffa.",
       "waysAria": "Auswahlmöglichkeiten",
       "ways": [
-        "Nur Kleidung",
+        "Nur ein Kleid oder ein Hemd",
         "Nur der Abend",
-        "Komplettpaket · Outfit + Anprobe & Styling + Abend"
+        "Komplettpaket · Kleid oder Hemd + Anprobe & Styling + Abend"
       ],
       "matchingPrint": "Passender Rio-Print",
       "duration": "Etwa {hours} Stunden",
       "capsuleHeading": "Die Kapsel · einzeln erhältlich",
       "experienceHeading": "Der Abend · All-inclusive mit Local",
-      "soldSeparatelyNote": "In Rio auf Maß gefertigt. Einzeln oder im Komplettpaket erhältlich.",
+      "soldSeparatelyNote": "Wähle ein Teil: ein Kleid oder ein Hemd. In Rio auf Maß gefertigt, einzeln oder im Komplettpaket.",
       "realPricesLabel": "Typische echte Lokalpreise (vom Gastgeber bezahlt)",
       "freeEntry": "Kostenlose Straßen-Roda",
       "tiersHeading": "Nur Abend oder Komplettpaket (mit Anprobe & Styling)",
       "nightOnlyLabel": "Nur Abend (All-inclusive)",
-      "fullPackageLabel": "Komplettpaket · Outfit + Anprobe & Styling + Abend",
-      "saveBadge": "{amount} sparen (~10%)",
+      "fullPackageLabel": "Komplettpaket · Kleid oder Hemd + Anprobe & Styling + Abend",
+      "saveBadge": "~10 % günstiger als einzeln",
+      "fromPrice": "Ab {amount}",
+      "withShirtsLabel": "mit Hemden",
+      "withDressesLabel": "{amount} mit Kleidern",
+      "packagePriceNote": "Jede Person wählt ein Teil, ein Kleid oder ein Hemd, im Print des Abends. Der „Ab“-Preis ist das Komplettpaket mit Hemden; der Preis mit Kleidern steht darunter. Eine Mischung aus Kleidern und Hemden liegt dazwischen.",
       "tiers": {
         "one": {
           "label": "Ein Gast",
@@ -352,9 +356,9 @@ visit: {
             "petiscos": "Boteco-Petiscos"
           },
           "tierIncludes": {
-            "one": "Enthält 1 maßgefertigtes Lapa-Teil, Anprobe & Styling im Hotel mit Raffa und die All-inclusive-Lapa-Nacht.",
-            "couple": "Enthält 1 Lapa-Slipdress + 1 Camp-Collar-Hemd, Anprobe & Styling mit Raffa und die Lapa-Nacht für zwei.",
-            "friends": "Enthält 4 maßgefertigte Lapa-Teile, Gruppen-Anprobe & Styling mit Raffa und die Lapa-Nacht für bis zu vier."
+            "one": "Enthält 1 maßgefertigtes Lapa-Teil, Kleid oder Hemd, Anprobe & Styling im Hotel mit Raffa und die All-inclusive-Lapa-Nacht.",
+            "couple": "Enthält 2 maßgefertigte Lapa-Teile, eins pro Person, jeweils Kleid oder Hemd, Anprobe & Styling mit Raffa und die Lapa-Nacht für zwei.",
+            "friends": "Enthält 4 maßgefertigte Lapa-Teile, eins pro Person, jeweils Kleid oder Hemd, Gruppen-Anprobe & Styling mit Raffa und die Lapa-Nacht für bis zu vier."
           }
         },
         "samba": {
@@ -362,10 +366,10 @@ visit: {
           "title": "Samba-Nacht an der Pedra do Sal",
           "schedule": "Montags ab 20:00 · sowie Do–So",
           "summary": "Eine Open-Air-Roda-de-Samba auf den historischen Steinstufen, wo Rios Samba geboren wurde. Keine Bühne, kein Ticket — dein Gastgeber führt dich durch die Menge und kauft kalte Drinks und Streetfood zu echten Preisen.",
-          "lifestyleAlt": "Mann in einem bedruckten Leinenhemd in Terrakotta und Creme mit cremefarbenen Leinenshorts bei einer Open-Air-Samba-Roda unter Lichterketten.",
-          "lifestyleCaption": "Samba-Leinenhemd und Shorts im Roda-de-Samba-Print bei einer Abend-Roda.",
-          "capsuleAlt": "Flat-Lay des fließenden Samba-Midikleids, Samba-Leinenhemds und maßgefertigter cremefarbener Leinenshorts mit Stoffmustern.",
-          "capsuleCaption": "Die Pedra-do-Sal-Kapsel: fließendes Midikleid, Leinenhemd und maßgefertigte Leinenshorts.",
+          "lifestyleAlt": "Mann in einem bedruckten Leinenhemd in Terrakotta und Creme bei einer Open-Air-Samba-Roda unter Lichterketten.",
+          "lifestyleCaption": "Samba-Leinenhemd im Roda-de-Samba-Print bei einer Abend-Roda.",
+          "capsuleAlt": "Flat-Lay des fließenden Samba-Midikleids und des Samba-Leinenhemds im Roda-de-Samba-Print mit Stoffmustern und Maßband.",
+          "capsuleCaption": "Die Pedra-do-Sal-Kapsel: fließendes Midikleid oder Leinenhemd, maßgefertigt. Jede Person wählt ein Teil.",
           "capsuleTitle": "Pedra-do-Sal-Samba-Kapsel",
           "capsuleLede": "Luftige Maßstücke aus Leinen und Baumwolle in unserem Roda-de-Samba-Print — gemacht für warme Rio-Nächte und eine volle Open-Air-Roda.",
           "garments": {
@@ -376,10 +380,6 @@ visit: {
             "samba-shirt": {
               "name": "Samba-Leinenhemd",
               "detail": "Leichtes Herren-Kurzarm-Leinenhemd im Roda-de-Samba-Print."
-            },
-            "samba-shorts": {
-              "name": "Samba-Leinenshorts",
-              "detail": "Maßgefertigte Herren-Leinenshorts in Creme."
             }
           },
           "experienceTitle": "All-inclusive Pedra-do-Sal-Nacht",
@@ -396,9 +396,9 @@ visit: {
             "snacks": "Espetinho / Snacks"
           },
           "tierIncludes": {
-            "one": "Enthält 1 maßgefertigtes Samba-Outfit (Kleid oder Leinenhemd + Shorts), Anprobe & Styling mit Raffa und die All-inclusive-Samba-Nacht.",
-            "couple": "Enthält 1 Samba-Midikleid + 1 Leinenhemd-&-Shorts-Set, Anprobe & Styling mit Raffa und die Samba-Nacht für zwei.",
-            "friends": "Enthält 4 maßgefertigte Samba-Outfits, Gruppen-Anprobe & Styling mit Raffa und die Samba-Nacht für bis zu vier."
+            "one": "Enthält 1 maßgefertigtes Samba-Teil, Kleid oder Hemd, Anprobe & Styling mit Raffa und die All-inclusive-Samba-Nacht.",
+            "couple": "Enthält 2 maßgefertigte Samba-Teile, eins pro Person, jeweils Kleid oder Hemd, Anprobe & Styling mit Raffa und die Samba-Nacht für zwei.",
+            "friends": "Enthält 4 maßgefertigte Samba-Teile, eins pro Person, jeweils Kleid oder Hemd, Gruppen-Anprobe & Styling mit Raffa und die Samba-Nacht für bis zu vier."
           }
         }
       }

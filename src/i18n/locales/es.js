@@ -282,24 +282,28 @@ visit: {
       "eyebrow": "NOCHES DE RÍO · HECHO LOCAL",
       "title": "Viste el lugar.",
       "titleEm": "Luego ve allí con un local.",
-      "lede": "Dos cápsulas nocturnas a medida en estampados de Río, combinadas con noches todo incluido guiadas por un local. Entradas, bebidas y comida se pagan a precios reales locales para que solo disfrutes. Compra solo la ropa, solo la noche o el paquete completo con prueba y styling de Raffa.",
+      "lede": "Dos cápsulas nocturnas a medida en estampados de Río, combinadas con noches todo incluido guiadas por un local. Entradas, bebidas y comida se pagan a precios reales locales para que solo disfrutes. Compra solo un vestido o una camisa, reserva solo la noche o elige el paquete completo: una prenda por persona, vestido o camisa, con prueba y styling de Raffa.",
       "waysAria": "Formas de elegir",
       "ways": [
-        "Solo ropa",
+        "Solo un vestido o una camisa",
         "Solo la noche",
-        "Paquete completo · look + prueba y styling + noche"
+        "Paquete completo · vestido o camisa + prueba y styling + noche"
       ],
       "matchingPrint": "Estampado de Río",
       "duration": "Unas {hours} horas",
       "capsuleHeading": "La cápsula · por separado",
       "experienceHeading": "La noche · todo incluido con un local",
-      "soldSeparatelyNote": "Hecha a medida en Río. Disponible por separado o en paquete completo.",
+      "soldSeparatelyNote": "Elige una prenda: un vestido o una camisa. Hecha a medida en Río, por separado o en el paquete completo.",
       "realPricesLabel": "Precios locales reales (cubiertos por tu anfitrión)",
       "freeEntry": "Roda callejera gratuita",
       "tiersHeading": "Solo la noche o paquete completo (con prueba y styling)",
       "nightOnlyLabel": "Solo la noche (todo incluido)",
-      "fullPackageLabel": "Paquete completo · look + prueba y styling + noche",
-      "saveBadge": "Ahorra {amount} (~10%)",
+      "fullPackageLabel": "Paquete completo · vestido o camisa + prueba y styling + noche",
+      "saveBadge": "~10% menos que por separado",
+      "fromPrice": "Desde {amount}",
+      "withShirtsLabel": "con camisas",
+      "withDressesLabel": "{amount} con vestidos",
+      "packagePriceNote": "Cada persona elige una prenda, un vestido o una camisa, en el estampado de la noche. El precio “desde” es el paquete completo con camisas; el precio con vestidos aparece debajo. Una mezcla de vestidos y camisas queda entre ambos.",
       "tiers": {
         "one": {
           "label": "Un invitado",
@@ -352,9 +356,9 @@ visit: {
             "petiscos": "Petiscos de boteco"
           },
           "tierIncludes": {
-            "one": "Incluye 1 prenda Lapa a medida, prueba y styling en el hotel con Raffa y la noche todo incluido en Lapa.",
-            "couple": "Incluye 1 Vestido Slip Lapa + 1 Camisa Cuello Camp, prueba y styling con Raffa y la noche en Lapa para dos.",
-            "friends": "Incluye 4 prendas Lapa a medida, prueba y styling en grupo con Raffa y la noche en Lapa para hasta cuatro."
+            "one": "Incluye 1 prenda Lapa a medida, vestido o camisa, prueba y styling en el hotel con Raffa y la noche todo incluido en Lapa.",
+            "couple": "Incluye 2 prendas Lapa a medida, una por persona, cada una vestido o camisa, prueba y styling con Raffa y la noche en Lapa para dos.",
+            "friends": "Incluye 4 prendas Lapa a medida, una por persona, cada una vestido o camisa, prueba y styling en grupo con Raffa y la noche en Lapa para hasta cuatro."
           }
         },
         "samba": {
@@ -362,10 +366,10 @@ visit: {
           "title": "Noche de Samba en Pedra do Sal",
           "schedule": "Lunes desde las 20:00 · y jue–dom",
           "summary": "Una roda de samba al aire libre en las gradas coloniales donde nació el samba carioca. Sin escenario ni entradas — tu anfitrión te guía por la multitud y compra bebidas frías y comida callejera a precios reales.",
-          "lifestyleAlt": "Hombre con camisa de lino estampada en terracota y crema y bermuda de lino disfrutando una roda de samba bajo guirnaldas de luces.",
-          "lifestyleCaption": "Camisa y Bermuda de Lino Samba en el estampado Roda de Samba.",
-          "capsuleAlt": "Flat-lay del Vestido Midi Fluido Samba, Camisa de Lino Samba y bermuda de lino crema con muestras de tela.",
-          "capsuleCaption": "La cápsula Pedra do Sal: vestido fluido, camisa de lino y bermuda a medida.",
+          "lifestyleAlt": "Hombre con camisa de lino estampada en terracota y crema disfrutando una roda de samba bajo guirnaldas de luces.",
+          "lifestyleCaption": "Camisa de Lino Samba en el estampado Roda de Samba.",
+          "capsuleAlt": "Flat-lay del Vestido Midi Fluido Samba y la Camisa de Lino Samba en el estampado Roda de Samba, con muestras de tela y cinta métrica.",
+          "capsuleCaption": "La cápsula Pedra do Sal: vestido fluido o camisa de lino, a medida. Cada persona elige una prenda.",
           "capsuleTitle": "Cápsula Samba Pedra do Sal",
           "capsuleLede": "Prendas frescas de lino y algodón a medida en nuestro estampado Roda de Samba, pensadas para bailar cómodo al aire libre.",
           "garments": {
@@ -376,10 +380,6 @@ visit: {
             "samba-shirt": {
               "name": "Camisa de Lino Samba",
               "detail": "Camisa masculina manga corta en lino ligero estampado Roda de Samba."
-            },
-            "samba-shorts": {
-              "name": "Bermuda de Lino Samba",
-              "detail": "Bermuda masculina de sastrería en lino crema, hecha a medida."
             }
           },
           "experienceTitle": "Noche en Pedra do Sal todo incluido",
@@ -396,9 +396,9 @@ visit: {
             "snacks": "Espetinho / snacks"
           },
           "tierIncludes": {
-            "one": "Incluye 1 look Samba a medida (vestido o camisa + bermuda), prueba y styling con Raffa y la noche todo incluido.",
-            "couple": "Incluye 1 Vestido Fluido Samba + 1 conjunto Camisa y Bermuda de Lino, prueba y styling con Raffa y la noche para dos.",
-            "friends": "Incluye 4 looks Samba a medida, prueba y styling en grupo con Raffa y la noche para hasta cuatro."
+            "one": "Incluye 1 prenda Samba a medida, vestido o camisa, prueba y styling con Raffa y la noche todo incluido.",
+            "couple": "Incluye 2 prendas Samba a medida, una por persona, cada una vestido o camisa, prueba y styling con Raffa y la noche para dos.",
+            "friends": "Incluye 4 prendas Samba a medida, una por persona, cada una vestido o camisa, prueba y styling en grupo con Raffa y la noche para hasta cuatro."
           }
         }
       }

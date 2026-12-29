@@ -282,24 +282,28 @@ visit: {
       "eyebrow": "NOTTI A RIO · FATTO LOCALE",
       "title": "Indossa il luogo.",
       "titleEm": "Poi vacci con un locale.",
-      "lede": "Due capsule serali su misura nelle stampe di Rio, abbinate a serate tutto incluso con un host locale. Ingressi, drink e cibo sono pagati ai veri prezzi locali per rilassarti del tutto. Acquista solo i capi, solo la serata o il pacchetto completo con prova e styling di Raffa.",
+      "lede": "Due capsule serali su misura nelle stampe di Rio, abbinate a serate tutto incluso con un host locale. Ingressi, drink e cibo sono pagati ai veri prezzi locali per rilassarti del tutto. Acquista solo un abito o una camicia, prenota solo la serata o scegli il pacchetto completo: un capo a persona, abito o camicia, con prova e styling di Raffa.",
       "waysAria": "Modi di scegliere",
       "ways": [
-        "Solo capi",
+        "Solo un abito o una camicia",
         "Solo la serata",
-        "Pacchetto completo · outfit + prova & styling + serata"
+        "Pacchetto completo · abito o camicia + prova & styling + serata"
       ],
       "matchingPrint": "Stampa di Rio",
       "duration": "Circa {hours} ore",
       "capsuleHeading": "La capsule · venduta separatamente",
       "experienceHeading": "La serata · tutto incluso con un locale",
-      "soldSeparatelyNote": "Su misura a Rio. Disponibile da sola o nel pacchetto completo.",
+      "soldSeparatelyNote": "Scegli un capo: un abito o una camicia. Su misura a Rio, da solo o nel pacchetto completo.",
       "realPricesLabel": "Veri prezzi locali (coperti dal tuo host)",
       "freeEntry": "Roda di strada gratuita",
       "tiersHeading": "Solo serata o pacchetto completo (con prova e styling)",
       "nightOnlyLabel": "Solo serata (tutto incluso)",
-      "fullPackageLabel": "Pacchetto completo · outfit + prova & styling + serata",
-      "saveBadge": "Risparmia {amount} (~10%)",
+      "fullPackageLabel": "Pacchetto completo · abito o camicia + prova & styling + serata",
+      "saveBadge": "~10% in meno rispetto ai singoli acquisti",
+      "fromPrice": "Da {amount}",
+      "withShirtsLabel": "con camicie",
+      "withDressesLabel": "{amount} con abiti",
+      "packagePriceNote": "Ogni persona sceglie un capo, un abito o una camicia, nella stampa della serata. Il prezzo “da” è il pacchetto completo con camicie; il prezzo con abiti è indicato sotto. Un mix di abiti e camicie si colloca tra i due.",
       "tiers": {
         "one": {
           "label": "Un ospite",
@@ -352,9 +356,9 @@ visit: {
             "petiscos": "Petiscos da boteco"
           },
           "tierIncludes": {
-            "one": "Include 1 capo Lapa su misura, prova e styling in hotel con Raffa e la serata Lapa tutto incluso.",
-            "couple": "Include 1 Abito Slip Lapa + 1 Camicia Camp-Collar, prova e styling con Raffa e la serata Lapa per due.",
-            "friends": "Include 4 capi Lapa su misura, prova e styling di gruppo con Raffa e la serata Lapa fino a quattro."
+            "one": "Include 1 capo Lapa su misura, abito o camicia, prova e styling in hotel con Raffa e la serata Lapa tutto incluso.",
+            "couple": "Include 2 capi Lapa su misura, uno a persona, ciascuno un abito o una camicia, prova e styling con Raffa e la serata Lapa per due.",
+            "friends": "Include 4 capi Lapa su misura, uno a persona, ciascuno un abito o una camicia, prova e styling di gruppo con Raffa e la serata Lapa fino a quattro."
           }
         },
         "samba": {
@@ -362,10 +366,10 @@ visit: {
           "title": "Notte di Samba a Pedra do Sal",
           "schedule": "Lunedì dalle 20:00 · e gio–dom",
           "summary": "Una roda de samba all’aperto sugli storici gradini di pietra dove è nato il samba carioca. Nessun palco né biglietto — il tuo host ti guida tra la folla e acquista drink freschi e street food ai prezzi reali.",
-          "lifestyleAlt": "Uomo in camicia di lino stampata terracotta e crema e pantaloncini di lino crema a una roda de samba sotto lucine calde.",
-          "lifestyleCaption": "Camicia e Pantaloncini in Lino Samba nella stampa Roda de Samba.",
-          "capsuleAlt": "Flat-lay dell’Abito Midi Fluido Samba, Camicia in Lino Samba e pantaloncini in lino crema con campioni di tessuto.",
-          "capsuleCaption": "La capsule Pedra do Sal: abito fluido, camicia in lino e pantaloncini su misura.",
+          "lifestyleAlt": "Uomo in camicia di lino stampata terracotta e crema a una roda de samba sotto lucine calde.",
+          "lifestyleCaption": "Camicia in Lino Samba nella stampa Roda de Samba.",
+          "capsuleAlt": "Flat-lay dell’Abito Midi Fluido Samba e della Camicia in Lino Samba nella stampa Roda de Samba, con campioni di tessuto e metro da sarta.",
+          "capsuleCaption": "La capsule Pedra do Sal: abito fluido o camicia in lino, su misura. Ogni persona sceglie un capo.",
           "capsuleTitle": "Capsule Samba Pedra do Sal",
           "capsuleLede": "Capi freschi in lino e cotone su misura nella stampa Roda de Samba, pensati per muoversi con leggerezza nella roda all’aperto.",
           "garments": {
@@ -376,10 +380,6 @@ visit: {
             "samba-shirt": {
               "name": "Camicia in Lino Samba",
               "detail": "Camicia uomo manica corta in lino leggero stampa Roda de Samba."
-            },
-            "samba-shorts": {
-              "name": "Pantaloncini in Lino Samba",
-              "detail": "Pantaloncini sartoriali uomo in lino crema, su misura."
             }
           },
           "experienceTitle": "Notte a Pedra do Sal tutto incluso",
@@ -396,9 +396,9 @@ visit: {
             "snacks": "Espetinho / snack"
           },
           "tierIncludes": {
-            "one": "Include 1 outfit Samba su misura (abito o camicia + pantaloncini), prova e styling con Raffa e la serata tutto incluso.",
-            "couple": "Include 1 Abito Fluido Samba + 1 completo Camicia e Pantaloncini in lino, prova e styling con Raffa e la serata per due.",
-            "friends": "Include 4 outfit Samba su misura, prova e styling di gruppo con Raffa e la serata fino a quattro."
+            "one": "Include 1 capo Samba su misura, abito o camicia, prova e styling con Raffa e la serata tutto incluso.",
+            "couple": "Include 2 capi Samba su misura, uno a persona, ciascuno un abito o una camicia, prova e styling con Raffa e la serata per due.",
+            "friends": "Include 4 capi Samba su misura, uno a persona, ciascuno un abito o una camicia, prova e styling di gruppo con Raffa e la serata fino a quattro."
           }
         }
       }

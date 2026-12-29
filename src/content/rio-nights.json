@@ -1,4 +1,9 @@
 {
+  "fittingBrl": {
+    "one": 360,
+    "couple": 550,
+    "friends": 880
+  },
   "nights": [
     {
       "id": "lapa",
@@ -9,11 +14,13 @@
       "capsule": [
         {
           "id": "lapa-dress",
+          "kind": "dress",
           "priceBrl": 680,
           "audience": "women"
         },
         {
           "id": "lapa-shirt",
+          "kind": "shirt",
           "priceBrl": 480,
           "audience": "men"
         }
@@ -43,21 +50,24 @@
       "tiers": [
         {
           "id": "one",
+          "guests": 1,
           "nightBrl": 780,
-          "separateTotalBrl": 1820,
-          "packageBrl": 1640
+          "packageShirtsBrl": 1460,
+          "packageDressesBrl": 1640
         },
         {
           "id": "couple",
+          "guests": 2,
           "nightBrl": 1320,
-          "separateTotalBrl": 3030,
-          "packageBrl": 2730
+          "packageShirtsBrl": 2550,
+          "packageDressesBrl": 2910
         },
         {
           "id": "friends",
+          "guests": 4,
           "nightBrl": 2280,
-          "separateTotalBrl": 5480,
-          "packageBrl": 4930
+          "packageShirtsBrl": 4570,
+          "packageDressesBrl": 5290
         }
       ]
     },
@@ -70,17 +80,14 @@
       "capsule": [
         {
           "id": "samba-dress",
+          "kind": "dress",
           "priceBrl": 620,
           "audience": "women"
         },
         {
           "id": "samba-shirt",
+          "kind": "shirt",
           "priceBrl": 480,
-          "audience": "men"
-        },
-        {
-          "id": "samba-shorts",
-          "priceBrl": 420,
           "audience": "men"
         }
       ],
@@ -109,21 +116,24 @@
       "tiers": [
         {
           "id": "one",
+          "guests": 1,
           "nightBrl": 680,
-          "separateTotalBrl": 1800,
-          "packageBrl": 1620
+          "packageShirtsBrl": 1370,
+          "packageDressesBrl": 1490
         },
         {
           "id": "couple",
+          "guests": 2,
           "nightBrl": 1140,
-          "separateTotalBrl": 3210,
-          "packageBrl": 2890
+          "packageShirtsBrl": 2390,
+          "packageDressesBrl": 2640
         },
         {
           "id": "friends",
+          "guests": 4,
           "nightBrl": 1960,
-          "separateTotalBrl": 5880,
-          "packageBrl": 5290
+          "packageShirtsBrl": 4280,
+          "packageDressesBrl": 4790
         }
       ]
     }

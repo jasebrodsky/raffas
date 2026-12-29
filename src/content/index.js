@@ -141,10 +141,27 @@ export const beachDayBundles = beachDayJson.bundles.map((b, i) => {
 })
 export const fairPriceGuide = beachDayJson.fairPriceGuide
 
-export const rioNights = rioNightsJson.nights.map((n) => ({
-  ...n,
-  tiers: n.tiers.map((t) => ({
-    ...t,
-    savingsBrl: Math.max(0, t.separateTotalBrl - t.packageBrl),
-  })),
-}))
+// Rio nights: each guest picks ONE made-to-measure piece, a dress or a shirt, in the night's print.
+// Full package = one piece per guest + fitting & styling with Raffa + the all-inclusive night, ~10% off
+// buying separately. Shown as a "from" price (every guest in a shirt) and a price with dresses.
+export const rioNightsFitting = rioNightsJson.fittingBrl
+export const rioNights = rioNightsJson.nights.map((n) => {
+  const shirt = n.capsule.find((g) => g.kind === 'shirt')?.priceBrl || 0
+  const dress = n.capsule.find((g) => g.kind === 'dress')?.priceBrl || 0
+  return {
+    ...n,
+    tiers: n.tiers.map((t) => {
+      const fitting = rioNightsJson.fittingBrl[t.id] || 0
+      const separateShirtsBrl = t.guests * shirt + fitting + t.nightBrl
+      const separateDressesBrl = t.guests * dress + fitting + t.nightBrl
+      return {
+        ...t,
+        fittingBrl: fitting,
+        separateShirtsBrl,
+        separateDressesBrl,
+        savingsShirtsBrl: Math.max(0, separateShirtsBrl - t.packageShirtsBrl),
+        savingsDressesBrl: Math.max(0, separateDressesBrl - t.packageDressesBrl),
+      }
+    }),
+  }
+})

@@ -282,24 +282,28 @@ visit: {
       "eyebrow": "NUITS À RIO · FAIT LOCAL",
       "title": "Portez le lieu.",
       "titleEm": "Puis allez-y avec un local.",
-      "lede": "Deux capsules de soirée sur mesure aux imprimés de Rio, associées à des soirées tout compris animées par un local. Entrées, boissons et cuisine sont réglées aux vrais prix locaux. Achetez les vêtements seuls, la soirée seule ou le forfait complet avec essayage et styling de Raffa.",
+      "lede": "Deux capsules de soirée sur mesure aux imprimés de Rio, associées à des soirées tout compris animées par un local. Entrées, boissons et cuisine sont réglées aux vrais prix locaux. Achetez une robe ou une chemise seule, réservez la soirée seule ou choisissez le forfait complet : une pièce par personne, robe ou chemise, avec essayage et styling de Raffa.",
       "waysAria": "Façons de choisir",
       "ways": [
-        "Vêtements seuls",
+        "Une robe ou une chemise seule",
         "Soirée seule",
-        "Forfait complet · tenue + essayage & styling + soirée"
+        "Forfait complet · robe ou chemise + essayage & styling + soirée"
       ],
       "matchingPrint": "Imprimé de Rio",
       "duration": "Environ {hours} heures",
       "capsuleHeading": "La capsule · vendue séparément",
       "experienceHeading": "La soirée · tout compris avec un local",
-      "soldSeparatelyNote": "Fait sur mesure à Rio. Disponible seul ou dans un forfait complet.",
+      "soldSeparatelyNote": "Choisissez une pièce : une robe ou une chemise. Faite sur mesure à Rio, seule ou dans un forfait complet.",
       "realPricesLabel": "Vrais prix locaux (réglés par votre hôte)",
       "freeEntry": "Roda de rue gratuite",
       "tiersHeading": "Soirée seule ou forfait complet (avec essayage & styling)",
       "nightOnlyLabel": "Soirée seule (tout compris)",
-      "fullPackageLabel": "Forfait complet · tenue + essayage & styling + soirée",
-      "saveBadge": "Économisez {amount} (~10%)",
+      "fullPackageLabel": "Forfait complet · robe ou chemise + essayage & styling + soirée",
+      "saveBadge": "~10 % de moins qu’en séparé",
+      "fromPrice": "Dès {amount}",
+      "withShirtsLabel": "avec chemises",
+      "withDressesLabel": "{amount} avec robes",
+      "packagePriceNote": "Chaque personne choisit une pièce, une robe ou une chemise, dans l’imprimé de la soirée. Le prix « dès » correspond au forfait complet avec chemises ; le prix avec robes figure juste en dessous. Un mélange de robes et de chemises se situe entre les deux.",
       "tiers": {
         "one": {
           "label": "Une personne",
@@ -352,9 +356,9 @@ visit: {
             "petiscos": "Petiscos de boteco"
           },
           "tierIncludes": {
-            "one": "Inclut 1 pièce Lapa sur mesure, essayage & styling à l’hôtel avec Raffa et la soirée Lapa tout compris.",
-            "couple": "Inclut 1 Robe Slip Lapa + 1 Chemise Col Camp, essayage & styling avec Raffa et la soirée Lapa pour deux.",
-            "friends": "Inclut 4 pièces Lapa sur mesure, essayage & styling de groupe avec Raffa et la soirée Lapa jusqu’à quatre."
+            "one": "Inclut 1 pièce Lapa sur mesure, robe ou chemise, essayage & styling à l’hôtel avec Raffa et la soirée Lapa tout compris.",
+            "couple": "Inclut 2 pièces Lapa sur mesure, une par personne, chacune une robe ou une chemise, essayage & styling avec Raffa et la soirée Lapa pour deux.",
+            "friends": "Inclut 4 pièces Lapa sur mesure, une par personne, chacune une robe ou une chemise, essayage & styling de groupe avec Raffa et la soirée Lapa jusqu’à quatre."
           }
         },
         "samba": {
@@ -362,10 +366,10 @@ visit: {
           "title": "Soirée Samba à Pedra do Sal",
           "schedule": "Lundis dès 20h · et jeu–dim",
           "summary": "Une roda de samba en plein air sur les marches coloniales où est née la samba carioca. Sans scène ni billet — votre hôte vous guide dans la foule et achète boissons fraîches et street food aux vrais prix.",
-          "lifestyleAlt": "Homme en chemise en lin imprimée terre cuite et crème et short en lin crème lors d’une roda de samba sous des guirlandes lumineuses.",
-          "lifestyleCaption": "Chemise et Short en Lin Samba imprimés Roda de Samba lors d’une roda.",
-          "capsuleAlt": "Flat-lay de la Robe Midi Fluide Samba, Chemise en Lin Samba et short en lin crème avec échantillons de tissu.",
-          "capsuleCaption": "La capsule Pedra do Sal : robe fluide, chemise en lin et short sur mesure.",
+          "lifestyleAlt": "Homme en chemise en lin imprimée terre cuite et crème lors d’une roda de samba sous des guirlandes lumineuses.",
+          "lifestyleCaption": "Chemise en Lin Samba imprimée Roda de Samba lors d’une roda.",
+          "capsuleAlt": "Flat-lay de la Robe Midi Fluide Samba et de la Chemise en Lin Samba dans l’imprimé Roda de Samba, avec échantillons de tissu et mètre ruban.",
+          "capsuleCaption": "La capsule Pedra do Sal : robe fluide ou chemise en lin, sur mesure. Chaque personne choisit une pièce.",
           "capsuleTitle": "Capsule Samba Pedra do Sal",
           "capsuleLede": "Pièces aériennes en lin et coton sur mesure dans notre imprimé Roda de Samba, pensées pour danser à l’aise en plein air.",
           "garments": {
@@ -376,10 +380,6 @@ visit: {
             "samba-shirt": {
               "name": "Chemise en Lin Samba",
               "detail": "Chemise manches courtes en lin léger imprimé Roda de Samba."
-            },
-            "samba-shorts": {
-              "name": "Short en Lin Samba",
-              "detail": "Short ajusté en lin crème, coupé sur mesure."
             }
           },
           "experienceTitle": "Soirée Pedra do Sal tout compris",
@@ -396,9 +396,9 @@ visit: {
             "snacks": "Espetinho / snacks"
           },
           "tierIncludes": {
-            "one": "Inclut 1 tenue Samba sur mesure (robe ou chemise + short), essayage & styling avec Raffa et la soirée tout compris.",
-            "couple": "Inclut 1 Robe Fluide Samba + 1 ensemble Chemise & Short en lin, essayage & styling avec Raffa et la soirée pour deux.",
-            "friends": "Inclut 4 tenues Samba sur mesure, essayage & styling de groupe avec Raffa et la soirée jusqu’à quatre."
+            "one": "Inclut 1 pièce Samba sur mesure, robe ou chemise, essayage & styling avec Raffa et la soirée tout compris.",
+            "couple": "Inclut 2 pièces Samba sur mesure, une par personne, chacune une robe ou une chemise, essayage & styling avec Raffa et la soirée pour deux.",
+            "friends": "Inclut 4 pièces Samba sur mesure, une par personne, chacune une robe ou une chemise, essayage & styling de groupe avec Raffa et la soirée jusqu’à quatre."
           }
         }
       }
