@@ -581,54 +581,54 @@ export default {
         "flamengo": {
           "vibe": "Pour les lève-tôt. Les palmiers de l’Aterro, le footing du matin et le Pain de Sucre au bout du chemin.",
           "local": "Les jardins et les palmiers de Burle Marx dans le parc de l’Aterro, le Pain de Sucre au fond de la baie.",
-          "day": "Installez-vous sur le sable de Flamengo, au bord du parc de l’Aterro, avec les jardins et les palmiers de Burle Marx et le Pain de Sucre au fond de la baie. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Installez-vous sur le sable de Flamengo, au bord du parc de l’Aterro, avec les jardins et les palmiers de Burle Marx et le Pain de Sucre au fond de la baie."
         },
         "botafogo": {
           "vibe": "Pour les romantiques. Des voiliers dans la baie, le Pain de Sucre derrière, l’heure dorée comprise.",
           "local": "Des voiliers au mouillage dans la baie, le Pain de Sucre en face.",
-          "day": "Posez-vous sur le sable de la baie de Botafogo, face aux voiliers au mouillage et au Pain de Sucre. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Posez-vous sur le sable de la baie de Botafogo, face aux voiliers au mouillage et au Pain de Sucre."
         },
         "leme": {
           "vibe": "Colorée, fière, et la meilleure fête sur le sable.",
           "local": "Le rocher Pedra do Leme et les pêcheurs, au bout tranquille de la plage.",
-          "day": "Trouvez une place près de la Pedra do Leme, où les pêcheurs travaillent sur les rochers, au bout le plus tranquille de la plage. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Trouvez une place près de la Pedra do Leme, où les pêcheurs travaillent sur les rochers, au bout le plus tranquille de la plage."
         },
         "copacabana": {
           "vibe": "Pour les icônes. Le calçadão aux vagues, une boisson fraîche du vendeur, le monde entier qui passe.",
           "local": "Le calçadão aux vagues, sur tout l’arc depuis Leme.",
-          "day": "Asseyez-vous sur le sable de Copacabana, face au calçadão noir et blanc aux vagues qui suit tout l’arc depuis Leme. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Asseyez-vous sur le sable de Copacabana, face au calçadão noir et blanc aux vagues qui suit tout l’arc depuis Leme."
         },
         "arpoador": {
           "vibe": "Pour les chasseurs de coucher de soleil. Trouvez une place sur le rocher et applaudissez quand le soleil disparaît.",
           "local": "Le rocher du coucher de soleil, où tout le monde applaudit quand le soleil disparaît.",
-          "day": "Passez l’après-midi près du rocher d’Arpoador et restez pour le coucher du soleil, quand tout le monde applaudit. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Passez l’après-midi près du rocher d’Arpoador et restez pour le coucher du soleil, quand tout le monde applaudit."
         },
         "ipanema": {
           "vibe": "Pour les cool. Posto 9, un maté, et nulle part où aller.",
           "local": "Le Posto 9, le poste de secours décontracté au milieu d’Ipanema.",
-          "day": "Installez-vous près du Posto 9, le cœur décontracté d’Ipanema, avec le Dois Irmãos au bout de la plage. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Installez-vous près du Posto 9, le cœur décontracté d’Ipanema, avec le Dois Irmãos au bout de la plage."
         },
         "leblon": {
           "vibe": "Qui sait, sait. Le Dois Irmãos au bout, et aucune urgence.",
           "local": "Le bout le plus calme de la plage, juste sous le Dois Irmãos.",
-          "day": "Posez-vous au bout le plus calme de Leblon, juste sous le Dois Irmãos. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Posez-vous au bout le plus calme de Leblon, juste sous le Dois Irmãos."
         },
         "barra": {
           "vibe": "Pour les sportifs. Du sable long et ouvert, des kites dans le ciel, une journée plage qui commence en courant.",
           "local": "Un long sable ouvert et des kitesurfeurs portés par le vent.",
-          "day": "Étendez-vous sur le long sable ouvert de Barra et regardez les kitesurfeurs portés par le vent. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Étendez-vous sur le long sable ouvert de Barra et regardez les kitesurfeurs portés par le vent."
         },
         "recreio": {
           "vibe": "Pour les locaux décontractés. Surf, dimanches en famille et le rocher du Pontal au large. La plage de Raffa.",
           "local": "Surf décontracté et familles, avec le rocher du Pontal au large.",
-          "day": "Détendez-vous sur le sable de Recreio, avec les surfeurs dans l’eau et le rocher du Pontal au large. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
+          "day": "Détendez-vous sur le sable de Recreio, avec les surfeurs dans l’eau et le rocher du Pontal au large."
         }
       },
       "pieces": {
         "eyebrow": "Les maillots",
         "titleLine1": "Quatre pièces,",
         "titleLine2": "votre plage sur chacune.",
-        "lede": "Faites sur mesure pour vous, avec un essayage avec Raffa inclus.",
+        "lede": "Quatre pièces de plage en tailles standard, finies à Rio, broderie comprise.",
         "cta": "Créer cette pièce →",
         "items": {
           "bikini": "Le bikini triangle classique de Rio, culotte à nouer. Petit dans le sac, grand sur le sable.",
@@ -646,8 +646,8 @@ export default {
         "details": "Ce qui est inclus",
         "included": [
           "Environ 4 heures sur votre plage avec un local, jusqu’à 8 personnes",
-          "Chaise et parasol, plus une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance",
-          "R$520 par personne ; s’il pleut, vous pouvez reporter gratuitement"
+          "Votre hôte s’occupe de tout avec les barracas et les vendeurs qu’il connaît, de vos chaises et du parasol aux snacks et aux boissons fraîches : pas de prix touristiques, rien à négocier. Vous n’avez qu’à vous installer et profiter de la plage l’esprit tranquille.",
+          "{price} par personne ; s’il pleut, vous pouvez reporter gratuitement"
         ]
       },
       "howItWorks": {
@@ -708,7 +708,53 @@ export default {
       },
       "coordsEmbroidery": "Les coordonnées de votre plage",
       "postcard": {
-        "save": "Enregistrer la carte postale",
+        "giftEyebrow": "Un cadeau de Rio",
+        "giftLine": "Nous vous enverrons cette carte postale par la poste, un petit morceau de {beach} qui vous attendra à votre retour.",
+        "sendTo": "Où devons-nous l’envoyer ?",
+        "freeNote": "Offerte, avec tout notre amour de Rio.",
+        "send": "Envoyez-moi cette carte postale",
+        "sent": "Votre carte postale est en route depuis Rio ✉",
+        "missing": "Merci d’indiquer votre nom, la rue, la ville et le pays.",
+        "sign": "— Raffa's, Rio de Janeiro",
+        "memoryNotes": {
+          "flamengo": {
+            "day": "Flamengo. Les palmiers le long de l’Aterro, le Pain de Sucre au fond de la baie, mon nouveau {piece} à l’imprimé {print} et une noix de coco fraîche à l’ombre. J’aimerais que tu sois là.",
+            "piece": "Flamengo. Les jardins de Burle Marx, les palmiers de la baie et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "botafogo": {
+            "day": "Botafogo. Des voiliers dans l’anse, le Pain de Sucre de l’autre côté de l’eau, mon nouveau {piece} à l’imprimé {print} et l’après-midi qui passe lentement. J’aimerais que tu sois là.",
+            "piece": "Botafogo. Des voiliers dans l’anse, le Pain de Sucre qui rougeoie et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "leme": {
+            "day": "Leme. Des pêcheurs sur les rochers, le bout tranquille de la plage, mon nouveau {piece} à l’imprimé {print} et le sel sur la peau. J’aimerais que tu sois là.",
+            "piece": "Leme. La Pedra do Leme, les pêcheurs sur les rochers et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "copacabana": {
+            "day": "Copacabana. La calçadão aux vagues noires et blanches, mon nouveau {piece} à l’imprimé {print} et tout l’arc de la plage devant moi. J’aimerais que tu sois là.",
+            "piece": "Copacabana. La calçadão aux vagues qui court tout l’arc depuis Leme, et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "arpoador": {
+            "day": "Arpoador. Tout le monde applaudit le coucher du soleil, mon nouveau {piece} à l’imprimé {print} et le rocher encore tiède. J’aimerais que tu sois là.",
+            "piece": "Arpoador. Le rocher du coucher du soleil, la dernière lumière sur l’eau et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "ipanema": {
+            "day": "Ipanema, Posto 9. Le sel sur la peau, mon nouveau {piece} à l’imprimé {print}, un maté à la main et toute la plage qui applaudit le coucher du soleil. J’aimerais que tu sois là.",
+            "piece": "Ipanema, Posto 9. Les Dois Irmãos au bout de la plage, la marée qui monte et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "leblon": {
+            "day": "Leblon. Les Dois Irmãos juste au-dessus du sable, mon nouveau {piece} à l’imprimé {print} et un long après-midi tranquille. J’aimerais que tu sois là.",
+            "piece": "Leblon. Le bout plus calme, sous les Dois Irmãos, et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "barra": {
+            "day": "Barra. Des kitesurfeurs portés par le vent, un long sable ouvert, mon nouveau {piece} à l’imprimé {print} et nulle part ailleurs où être. J’aimerais que tu sois là.",
+            "piece": "Barra. La longue plage ouverte, les cerfs-volants dans le vent et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          },
+          "recreio": {
+            "day": "Recreio. Des surfeurs dans l’eau, le rocher du Pontal au large, mon nouveau {piece} à l’imprimé {print} et la journée qui s’étire. J’aimerais que tu sois là.",
+            "piece": "Recreio. Des surfeurs dans l’eau, le rocher du Pontal au large et un {piece} à l’imprimé {print} qui aura toujours l’odeur de cette plage."
+          }
+        },
+        "save": "Enregistrer une copie",
         "stamp": "Rio de Janeiro · Brasil",
         "piece": "Pièce",
         "beachDay": "Journée plage avec hôte",
@@ -721,11 +767,16 @@ export default {
         "street": "Rue",
         "city": "Ville",
         "country": "Pays",
+        "beach": "Plage",
+        "details": "Détails",
+        "badgeDay": "Journée plage avec un local",
+        "badgeFitting": "Essayage privé avec Raffa",
+        "badgeCanga": "Canga assorti",
         "print": "Imprimé",
         "addons": "Options",
         "total": "Total"
       },
-      "beachDayPriceNote": "Votre hôte apporte une sélection de snacks et de boissons auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique.",
+      "beachDayPriceNote": "",
       "faq": {
         "eyebrow": "Bon à savoir",
         "titleLine1": "Vos questions,",
@@ -759,12 +810,17 @@ export default {
           {
             "id": "pricing",
             "q": "Que comprennent les prix ?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 et canga R$240. Les prix affichés comprennent la broderie. Les options — la journée plage et l’essayage privé avec Raffa — apparaissent dans le total avant l’envoi de votre demande."
+            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} et canga {canga}. Les prix affichés comprennent la broderie. Les options — la journée plage, l’essayage privé avec Raffa et la canga assortie — apparaissent dans le total avant l’envoi de votre demande."
           },
           {
             "id": "beachday",
             "q": "En quoi consiste la journée plage ?",
-            "a": "Une journée en option sur votre plage avec un local, d’environ 4 heures, jusqu’à 8 personnes. Chaise et parasol inclus, plus une sélection de snacks et de boissons auprès de vendeurs de plage de confiance, à R$520 par personne. S’il pleut, vous pouvez reporter gratuitement."
+            "a": "Une journée en option sur votre plage avec un local, d’environ 4 heures, jusqu’à 8 personnes, à {price} par personne. Votre hôte s’occupe de tout avec les barracas et les vendeurs qu’il connaît, de vos chaises et du parasol aux snacks et aux boissons fraîches : pas de prix touristiques, rien à négocier. Vous n’avez qu’à vous installer et profiter de la plage l’esprit tranquille. S’il pleut, vous pouvez reporter gratuitement."
+          },
+          {
+            "id": "postcard",
+            "q": "Vais-je recevoir une carte postale ?",
+            "a": "Chaque commande comprend une carte postale de votre plage, envoyée chez vous."
           }
         ]
       },
@@ -1238,7 +1294,7 @@ export default {
       "add": "Ajouter la journée plage",
       "addNote": "+ {price} pour votre groupe",
       "skip": "Seulement la pièce",
-      "skipNote": "Votre maillot, sur mesure"
+      "skipNote": "Votre maillot, à votre taille"
     },
     "addon": {
       "title": "Ajouter une journée de plage avec hôte à {beach}",

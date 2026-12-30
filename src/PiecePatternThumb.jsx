@@ -47,7 +47,7 @@ function layer(draw) {
   return c
 }
 
-async function compose(pieceId, patternSrc) {
+export async function composePiece(pieceId, patternSrc) {
   const key = pieceId + '|' + patternSrc
   if (resultCache.has(key)) return resultCache.get(key)
   const job = (async () => {
@@ -104,7 +104,7 @@ export default function PiecePatternThumb({ pieceId, patternSrc, fallbackSrc, al
       setSrc(null)
       return undefined
     }
-    compose(pieceId, patternSrc)
+    composePiece(pieceId, patternSrc)
       .then((url) => {
         if (alive) setSrc(url)
       })

@@ -369,7 +369,7 @@ export default {
       "groupTotalPlus": "Total para {count}+ pessoas",
       "fullSaveNote": "Inclui peça + prova + momento com anfitrião all-inclusive (~10% a menos do que comprar separado).",
       "fairGuideTitle": "Preços reais na areia da Zona Sul (por que um local vale a pena)",
-      "fairGuideHint": "Ver guia em R$",
+      "fairGuideHint": "Ver guia de preços",
       "fairGuideLede": "Preços reais praticados em 2025–26 nas areias de Ipanema e Arpoador. Seu anfitrião paga tudo nesses valores locais para você relaxar sem surpresas.",
       "designCta": "Criar minha peça →",
       "giftCta": "Presentear este momento",
@@ -581,54 +581,54 @@ export default {
         "flamengo": {
           "vibe": "Para quem acorda cedo. As palmeiras do Aterro, a corrida da manhã e o Pão de Açúcar no fim do caminho.",
           "local": "Os jardins e as palmeiras de Burle Marx no Aterro, com o Pão de Açúcar lá no fundo da baía.",
-          "day": "Se acomode na areia do Flamengo, ao lado do Aterro, com os jardins e as palmeiras de Burle Marx e o Pão de Açúcar lá no fundo da baía. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Se acomode na areia do Flamengo, ao lado do Aterro, com os jardins e as palmeiras de Burle Marx e o Pão de Açúcar lá no fundo da baía."
         },
         "botafogo": {
           "vibe": "Para os românticos. Veleiros na enseada, o Pão de Açúcar atrás e o fim de tarde garantido.",
           "local": "Veleiros ancorados na enseada, com o Pão de Açúcar do outro lado.",
-          "day": "Fique na areia da enseada de Botafogo, de frente pros veleiros ancorados e o Pão de Açúcar do outro lado. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Fique na areia da enseada de Botafogo, de frente pros veleiros ancorados e o Pão de Açúcar do outro lado."
         },
         "leme": {
           "vibe": "Colorida, orgulhosa e com a melhor festa da areia.",
           "local": "A Pedra do Leme e os pescadores no canto mais tranquilo da orla.",
-          "day": "Garanta seu lugar perto da Pedra do Leme, onde os pescadores trabalham nas pedras, no canto mais tranquilo da orla. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Garanta seu lugar perto da Pedra do Leme, onde os pescadores trabalham nas pedras, no canto mais tranquilo da orla."
         },
         "copacabana": {
           "vibe": "Para quem é ícone. O calçadão de ondas, uma gelada do ambulante e o mundo inteiro passando.",
           "local": "O calçadão de ondas, no arco inteiro que começa no Leme.",
-          "day": "Sente na areia de Copacabana, de frente pro calçadão preto e branco de ondas que acompanha o arco inteiro desde o Leme. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Sente na areia de Copacabana, de frente pro calçadão preto e branco de ondas que acompanha o arco inteiro desde o Leme."
         },
         "arpoador": {
           "vibe": "Para quem caça o pôr do sol. Garanta seu lugar na pedra e aplauda quando o sol se põe.",
           "local": "A pedra do pôr do sol, onde todo mundo aplaude quando o sol se põe.",
-          "day": "Passe a tarde perto da pedra do Arpoador e fique pro pôr do sol, quando todo mundo aplaude o sol se pondo. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Passe a tarde perto da pedra do Arpoador e fique pro pôr do sol, quando todo mundo aplaude o sol se pondo."
         },
         "ipanema": {
           "vibe": "Para quem é de boa. Posto 9, um mate e nenhum lugar pra ir.",
           "local": "O Posto 9, o point de boa no meio de Ipanema.",
-          "day": "Monte seu ponto no Posto 9, o coração de boa de Ipanema, com o Dois Irmãos no fim da praia. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Monte seu ponto no Posto 9, o coração de boa de Ipanema, com o Dois Irmãos no fim da praia."
         },
         "leblon": {
           "vibe": "Quem sabe, sabe. O Dois Irmãos no fim da praia e zero pressa.",
           "local": "O canto mais tranquilo da praia, bem embaixo do Dois Irmãos.",
-          "day": "Fique no canto mais tranquilo do Leblon, bem embaixo do Dois Irmãos. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Fique no canto mais tranquilo do Leblon, bem embaixo do Dois Irmãos."
         },
         "barra": {
           "vibe": "Para os esportistas. Areia longa e aberta, pipa de kite no céu e dia de praia que começa correndo.",
           "local": "Areia longa e aberta e os kitesurfistas pegando vento.",
-          "day": "Estique a canga na areia longa e aberta da Barra e veja os kitesurfistas pegando vento. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Estique a canga na areia longa e aberta da Barra e veja os kitesurfistas pegando vento."
         },
         "recreio": {
           "vibe": "Para os locais de boa. Surf, domingo em família e a Pedra do Pontal lá fora. A praia da Raffa.",
           "local": "Surf de boa e famílias, com a Pedra do Pontal lá fora.",
-          "day": "Relaxe na areia do Recreio, com os surfistas no mar e a Pedra do Pontal lá fora. Seu anfitrião monta sua cadeira e o guarda-sol e leva uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista."
+          "day": "Relaxe na areia do Recreio, com os surfistas no mar e a Pedra do Pontal lá fora."
         }
       },
       "pieces": {
         "eyebrow": "A moda praia",
         "titleLine1": "Quatro peças,",
         "titleLine2": "sua praia em todas.",
-        "lede": "Feitas sob medida pra você, com a prova com a Raffa incluída.",
+        "lede": "Quatro peças de moda praia em tamanhos padrão, finalizadas no Rio, com bordado incluso.",
         "cta": "Crie esta peça →",
         "items": {
           "bikini": "O biquíni cortininha clássico do Rio, com calcinha de lacinho. Pequeno na bolsa, gigante na areia.",
@@ -646,8 +646,8 @@ export default {
         "details": "O que está incluído",
         "included": [
           "Cerca de 4 horas na sua praia com um local, para até 8 pessoas",
-          "Cadeira e guarda-sol, mais uma seleção de petiscos e bebidas — mate, Biscoito Globo, água de coco e uma bebida gelada por pessoa — de barraqueiros de confiança",
-          "R$520 por pessoa; se chover, você pode remarcar de graça"
+          "Seu anfitrião cuida de tudo com as barracas e os vendedores que conhece, das cadeiras e do guarda-sol aos petiscos e às bebidas geladas, então não tem preço de turista nem nada pra negociar. É só se acomodar e curtir a praia com tranquilidade.",
+          "{price} por pessoa; se chover, você pode remarcar de graça"
         ]
       },
       "howItWorks": {
@@ -708,7 +708,53 @@ export default {
       },
       "coordsEmbroidery": "As coordenadas da sua praia",
       "postcard": {
-        "save": "Salvar cartão-postal",
+        "giftEyebrow": "Um presente do Rio",
+        "giftLine": "Vamos enviar este cartão-postal pra você, um pedacinho de {beach} esperando quando você chegar em casa.",
+        "sendTo": "Pra onde devemos enviar?",
+        "freeNote": "Grátis, com carinho do Rio.",
+        "send": "Quero receber este cartão-postal",
+        "sent": "Seu cartão-postal está a caminho do Rio ✉",
+        "missing": "Preencha nome, rua, cidade e país.",
+        "sign": "— Raffa's, Rio de Janeiro",
+        "memoryNotes": {
+          "flamengo": {
+            "day": "Flamengo. Palmeiras ao longo do Aterro, o Pão de Açúcar lá no fundo da baía, meu {piece} novo na estampa {print} e um coco gelado na sombra. Queria você aqui.",
+            "piece": "Flamengo. Os jardins de Burle Marx, as palmeiras da baía e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "botafogo": {
+            "day": "Botafogo. Veleiros na enseada, o Pão de Açúcar do outro lado da água, meu {piece} novo na estampa {print} e a tarde passando devagar. Queria você aqui.",
+            "piece": "Botafogo. Veleiros na enseada, o Pão de Açúcar brilhando e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "leme": {
+            "day": "Leme. Pescadores nas pedras, o canto mais quieto da orla, meu {piece} novo na estampa {print} e sal na pele. Queria você aqui.",
+            "piece": "Leme. A Pedra do Leme, os pescadores nas pedras e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "copacabana": {
+            "day": "Copacabana. O calçadão de ondas preto e branco, meu {piece} novo na estampa {print} e todo o arco da praia na minha frente. Queria você aqui.",
+            "piece": "Copacabana. O calçadão de ondas que vem desde o Leme, e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "arpoador": {
+            "day": "Arpoador. Todo mundo aplaudindo o pôr do sol, meu {piece} novo na estampa {print} e a pedra ainda quentinha. Queria você aqui.",
+            "piece": "Arpoador. A pedra do pôr do sol, a última luz na água e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "ipanema": {
+            "day": "Ipanema, Posto 9. Sal na pele, meu {piece} novo na estampa {print}, um mate na mão e a praia inteira aplaudindo o pôr do sol. Queria você aqui.",
+            "piece": "Ipanema, Posto 9. Os Dois Irmãos no fim da praia, a maré subindo e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "leblon": {
+            "day": "Leblon. Os Dois Irmãos logo acima da areia, meu {piece} novo na estampa {print} e uma tarde longa e tranquila. Queria você aqui.",
+            "piece": "Leblon. O canto mais quieto, abaixo dos Dois Irmãos, e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "barra": {
+            "day": "Barra. Kitesurfistas pegando o vento, areia longa e aberta, meu {piece} novo na estampa {print} e nenhum outro lugar pra estar. Queria você aqui.",
+            "piece": "Barra. A praia longa e aberta, as pipas no vento e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          },
+          "recreio": {
+            "day": "Recreio. Surfistas na água, a pedra do Pontal ao largo, meu {piece} novo na estampa {print} e o dia se esticando. Queria você aqui.",
+            "piece": "Recreio. Surfistas na água, a pedra do Pontal ao largo e um {piece} na estampa {print} que vai ter sempre o cheiro desta praia."
+          }
+        },
+        "save": "Salvar uma cópia",
         "stamp": "Rio de Janeiro · Brasil",
         "piece": "Peça",
         "beachDay": "Dia de praia com anfitrião",
@@ -721,11 +767,16 @@ export default {
         "street": "Rua",
         "city": "Cidade",
         "country": "País",
+        "beach": "Praia",
+        "details": "Detalhes",
+        "badgeDay": "Dia de praia com um local",
+        "badgeFitting": "Prova privada com a Raffa",
+        "badgeCanga": "Canga combinando",
         "print": "Estampa",
         "addons": "Opcionais",
         "total": "Total"
       },
-      "beachDayPriceNote": "Seu anfitrião leva uma seleção de petiscos e bebidas de barraqueiros de confiança que ele conhece, pra você fugir do preço de turista.",
+      "beachDayPriceNote": "",
       "faq": {
         "eyebrow": "Bom saber",
         "titleLine1": "Perguntas,",
@@ -759,12 +810,17 @@ export default {
           {
             "id": "pricing",
             "q": "O que os preços incluem?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 e canga R$240. Os preços incluem o bordado. Os opcionais — o dia de praia e a prova privada com a Raffa — aparecem no total antes de você enviar o pedido."
+            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} e canga {canga}. Os preços incluem o bordado. Os opcionais — o dia de praia, a prova privada com a Raffa e a canga combinando — aparecem no total antes de você enviar o pedido."
           },
           {
             "id": "beachday",
             "q": "Como é o dia de praia?",
-            "a": "Um dia opcional na sua praia com um local, de cerca de 4 horas, para até 8 pessoas. Cadeira e guarda-sol inclusos, mais uma seleção de petiscos e bebidas de barraqueiros de confiança, por R$520 por pessoa. Se chover, você pode remarcar de graça."
+            "a": "Um dia opcional na sua praia com um local, de cerca de 4 horas, para até 8 pessoas, por {price} por pessoa. Seu anfitrião cuida de tudo com as barracas e os vendedores que conhece, das cadeiras e do guarda-sol aos petiscos e às bebidas geladas, então não tem preço de turista nem nada pra negociar. É só se acomodar e curtir a praia com tranquilidade. Se chover, você pode remarcar de graça."
+          },
+          {
+            "id": "postcard",
+            "q": "Vou ganhar um cartão-postal?",
+            "a": "Todo pedido vem com um cartão-postal da sua praia, enviado pra você."
           }
         ]
       },
@@ -1238,7 +1294,7 @@ export default {
       "add": "Adicionar o dia de praia",
       "addNote": "+ {price} para o seu grupo",
       "skip": "Só a peça",
-      "skipNote": "Sua moda praia, sob medida"
+      "skipNote": "Sua moda praia, no seu tamanho"
     },
     "addon": {
       "title": "Adicionar um dia de praia com anfitrião em {beach}",

@@ -581,54 +581,54 @@ export default {
         "flamengo": {
           "vibe": "Per chi si alza presto. Le palme dell’Aterro, la corsa del mattino e il Pan di Zucchero in fondo al viale.",
           "local": "I giardini e le palme di Burle Marx nel parco dell’Aterro, con il Pan di Zucchero in fondo alla baia.",
-          "day": "Sistemati sulla sabbia di Flamengo, accanto al parco dell’Aterro, con i giardini e le palme di Burle Marx e il Pan di Zucchero in fondo alla baia. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Sistemati sulla sabbia di Flamengo, accanto al parco dell’Aterro, con i giardini e le palme di Burle Marx e il Pan di Zucchero in fondo alla baia."
         },
         "botafogo": {
           "vibe": "Per i romantici. Barche a vela nella baia, il Pan di Zucchero dietro, ora dorata inclusa.",
           "local": "Barche a vela ormeggiate nella baia, con il Pan di Zucchero di fronte.",
-          "day": "Rilassati sulla sabbia della baia di Botafogo, di fronte alle barche a vela ormeggiate e al Pan di Zucchero. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Rilassati sulla sabbia della baia di Botafogo, di fronte alle barche a vela ormeggiate e al Pan di Zucchero."
         },
         "leme": {
           "vibe": "Colorata, orgogliosa e con la festa più bella sulla sabbia.",
           "local": "La Pedra do Leme e i pescatori, all’estremità tranquilla della spiaggia.",
-          "day": "Trova posto vicino alla Pedra do Leme, dove i pescatori lavorano sugli scogli, all’estremità più tranquilla della spiaggia. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Trova posto vicino alla Pedra do Leme, dove i pescatori lavorano sugli scogli, all’estremità più tranquilla della spiaggia."
         },
         "copacabana": {
           "vibe": "Per le icone. Il calçadão a onde, una bibita fredda dal venditore e il mondo intero che passa.",
           "local": "Il calçadão a onde, lungo tutto l’arco che parte da Leme.",
-          "day": "Siediti sulla sabbia di Copacabana, di fronte al calçadão bianco e nero a onde che segue tutto l’arco da Leme. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Siediti sulla sabbia di Copacabana, di fronte al calçadão bianco e nero a onde che segue tutto l’arco da Leme."
         },
         "arpoador": {
           "vibe": "Per chi insegue il tramonto. Trova posto sulla roccia e applaudi quando il sole scende.",
           "local": "La roccia del tramonto, dove tutti applaudono quando il sole scende.",
-          "day": "Passa il pomeriggio vicino alla roccia dell’Arpoador e resta per il tramonto, quando tutti applaudono mentre il sole scende. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Passa il pomeriggio vicino alla roccia dell’Arpoador e resta per il tramonto, quando tutti applaudono mentre il sole scende."
         },
         "ipanema": {
           "vibe": "Per chi è rilassato. Posto 9, un mate e nessun posto dove andare.",
           "local": "Il Posto 9, il posto di salvataggio rilassato nel cuore di Ipanema.",
-          "day": "Sistemati vicino al Posto 9, il cuore rilassato di Ipanema, con il Dois Irmãos in fondo alla spiaggia. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Sistemati vicino al Posto 9, il cuore rilassato di Ipanema, con il Dois Irmãos in fondo alla spiaggia."
         },
         "leblon": {
           "vibe": "Chi sa, sa. Il Dois Irmãos in fondo e nessuna fretta.",
           "local": "L’estremità più tranquilla della spiaggia, proprio sotto il Dois Irmãos.",
-          "day": "Rilassati all’estremità più tranquilla di Leblon, proprio sotto il Dois Irmãos. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Rilassati all’estremità più tranquilla di Leblon, proprio sotto il Dois Irmãos."
         },
         "barra": {
           "vibe": "Per gli sportivi. Sabbia lunga e aperta, aquiloni da kite nel cielo, una giornata in spiaggia che inizia di corsa.",
           "local": "Sabbia lunga e aperta e kitesurfisti che prendono il vento.",
-          "day": "Stenditi sulla sabbia lunga e aperta di Barra e guarda i kitesurfisti prendere il vento. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Stenditi sulla sabbia lunga e aperta di Barra e guarda i kitesurfisti prendere il vento."
         },
         "recreio": {
           "vibe": "Per i locali tranquilli. Surf, domeniche in famiglia e la Pedra do Pontal al largo. La spiaggia di Raffa.",
           "local": "Surf rilassato e famiglie, con la Pedra do Pontal al largo.",
-          "day": "Rilassati sulla sabbia di Recreio, con i surfisti in acqua e la Pedra do Pontal al largo. Il tuo host prepara sedia e ombrellone e porta una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti."
+          "day": "Rilassati sulla sabbia di Recreio, con i surfisti in acqua e la Pedra do Pontal al largo."
         }
       },
       "pieces": {
         "eyebrow": "I costumi",
         "titleLine1": "Quattro capi,",
         "titleLine2": "la tua spiaggia su ognuno.",
-        "lede": "Fatti su misura per te, con la prova con Raffa inclusa.",
+        "lede": "Quattro capi beachwear in taglie standard, rifiniti a Rio, ricamo incluso.",
         "cta": "Disegna questo capo →",
         "items": {
           "bikini": "Il classico bikini a triangolo di Rio con slip a laccetti. Piccolo in borsa, grande sulla sabbia.",
@@ -646,8 +646,8 @@ export default {
         "details": "Cosa include",
         "included": [
           "Circa 4 ore sulla tua spiaggia con un local, fino a 8 persone",
-          "Sedia e ombrellone, più una selezione di snack e bevande — mate, Biscoito Globo, acqua di cocco e una bibita fresca a persona — da venditori di spiaggia fidati",
-          "R$520 a persona; se piove, puoi riprogrammare gratis"
+          "Il tuo host pensa a tutto con le barracas e i venditori che conosce, dalle sedie e dall’ombrellone agli snack e alle bibite fresche, così non ci sono prezzi da turista né nulla da contrattare. Tu ti sistemi e ti godi la spiaggia in tutta tranquillità.",
+          "{price} a persona; se piove, puoi riprogrammare gratis"
         ]
       },
       "howItWorks": {
@@ -708,7 +708,53 @@ export default {
       },
       "coordsEmbroidery": "Le coordinate della tua spiaggia",
       "postcard": {
-        "save": "Salva la cartolina",
+        "giftEyebrow": "Un regalo da Rio",
+        "giftLine": "Ti spediremo questa cartolina, un piccolo pezzo di {beach} che ti aspetterà al tuo ritorno a casa.",
+        "sendTo": "Dove dobbiamo spedirla?",
+        "freeNote": "In omaggio, con affetto da Rio.",
+        "send": "Mandami questa cartolina",
+        "sent": "La tua cartolina è in viaggio da Rio ✉",
+        "missing": "Inserisci nome, via, città e paese.",
+        "sign": "— Raffa's, Rio de Janeiro",
+        "memoryNotes": {
+          "flamengo": {
+            "day": "Flamengo. Palme lungo l’Aterro, il Pan di Zucchero in fondo alla baia, il mio nuovo {piece} con la stampa {print} e un cocco fresco all’ombra. Vorrei che fossi qui.",
+            "piece": "Flamengo. I giardini di Burle Marx, le palme della baia e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "botafogo": {
+            "day": "Botafogo. Barche a vela nella baia, il Pan di Zucchero dall’altra parte dell’acqua, il mio nuovo {piece} con la stampa {print} e il pomeriggio che passa piano. Vorrei che fossi qui.",
+            "piece": "Botafogo. Barche a vela nella baia, il Pan di Zucchero che si accende e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "leme": {
+            "day": "Leme. Pescatori sugli scogli, l’angolo più tranquillo della spiaggia, il mio nuovo {piece} con la stampa {print} e il sale sulla pelle. Vorrei che fossi qui.",
+            "piece": "Leme. La Pedra do Leme, i pescatori sugli scogli e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "copacabana": {
+            "day": "Copacabana. Il calçadão a onde bianche e nere, il mio nuovo {piece} con la stampa {print} e tutto l’arco della spiaggia davanti a me. Vorrei che fossi qui.",
+            "piece": "Copacabana. Il calçadão a onde che corre lungo tutto l’arco da Leme, e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "arpoador": {
+            "day": "Arpoador. Tutti che applaudono il tramonto, il mio nuovo {piece} con la stampa {print} e la roccia ancora tiepida. Vorrei che fossi qui.",
+            "piece": "Arpoador. La roccia del tramonto, l’ultima luce sull’acqua e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "ipanema": {
+            "day": "Ipanema, Posto 9. Sale sulla pelle, il mio nuovo {piece} con la stampa {print}, un mate in mano e tutta la spiaggia che applaude il tramonto. Vorrei che fossi qui.",
+            "piece": "Ipanema, Posto 9. I Dois Irmãos in fondo alla spiaggia, la marea che sale e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "leblon": {
+            "day": "Leblon. I Dois Irmãos proprio sopra la sabbia, il mio nuovo {piece} con la stampa {print} e un lungo pomeriggio tranquillo. Vorrei che fossi qui.",
+            "piece": "Leblon. L’angolo più tranquillo, sotto i Dois Irmãos, e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "barra": {
+            "day": "Barra. Kitesurfisti che cavalcano il vento, sabbia lunga e aperta, il mio nuovo {piece} con la stampa {print} e nessun altro posto dove stare. Vorrei che fossi qui.",
+            "piece": "Barra. La spiaggia lunga e aperta, gli aquiloni nel vento e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          },
+          "recreio": {
+            "day": "Recreio. Surfisti in acqua, la roccia del Pontal al largo, il mio nuovo {piece} con la stampa {print} e la giornata che si allunga. Vorrei che fossi qui.",
+            "piece": "Recreio. Surfisti in acqua, la roccia del Pontal al largo e un {piece} con la stampa {print} che avrà sempre il profumo di questa spiaggia."
+          }
+        },
+        "save": "Salva una copia",
         "stamp": "Rio de Janeiro · Brasil",
         "piece": "Capo",
         "beachDay": "Giornata in spiaggia con host",
@@ -721,11 +767,16 @@ export default {
         "street": "Via",
         "city": "Città",
         "country": "Paese",
+        "beach": "Spiaggia",
+        "details": "Dettagli",
+        "badgeDay": "Giornata in spiaggia con un local",
+        "badgeFitting": "Prova privata con Raffa",
+        "badgeCanga": "Canga abbinata",
         "print": "Stampa",
         "addons": "Extra",
         "total": "Totale"
       },
-      "beachDayPriceNote": "Il tuo host porta una selezione di snack e bevande da venditori di spiaggia fidati che conosce, così eviti il ricarico per turisti.",
+      "beachDayPriceNote": "",
       "faq": {
         "eyebrow": "Da sapere",
         "titleLine1": "Domande,",
@@ -759,12 +810,17 @@ export default {
           {
             "id": "pricing",
             "q": "Cosa includono i prezzi?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 e canga R$240. I prezzi indicati includono il ricamo. Gli extra facoltativi — la giornata in spiaggia e la prova privata con Raffa — compaiono nel totale prima di inviare la richiesta."
+            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} e canga {canga}. I prezzi indicati includono il ricamo. Gli extra facoltativi — la giornata in spiaggia, la prova privata con Raffa e la canga abbinata — compaiono nel totale prima di inviare la richiesta."
           },
           {
             "id": "beachday",
             "q": "Com’è la giornata in spiaggia?",
-            "a": "Una giornata facoltativa sulla tua spiaggia con un local, di circa 4 ore, fino a 8 persone. Sedia e ombrellone inclusi, più una selezione di snack e bevande da venditori di spiaggia fidati, a R$520 a persona. Se piove, puoi riprogrammare gratis."
+            "a": "Una giornata facoltativa sulla tua spiaggia con un local, di circa 4 ore, fino a 8 persone, a {price} a persona. Il tuo host pensa a tutto con le barracas e i venditori che conosce, dalle sedie e dall’ombrellone agli snack e alle bibite fresche, così non ci sono prezzi da turista né nulla da contrattare. Tu ti sistemi e ti godi la spiaggia in tutta tranquillità. Se piove, puoi riprogrammare gratis."
+          },
+          {
+            "id": "postcard",
+            "q": "Riceverò una cartolina?",
+            "a": "Ogni ordine include una cartolina della tua spiaggia, spedita a casa tua."
           }
         ]
       },
@@ -1238,7 +1294,7 @@ export default {
       "add": "Aggiungi la giornata in spiaggia",
       "addNote": "+ {price} per il tuo gruppo",
       "skip": "Solo il capo",
-      "skipNote": "Il tuo costume, su misura"
+      "skipNote": "Il tuo costume, nella tua taglia"
     },
     "addon": {
       "title": "Aggiungi una giornata in spiaggia con host a {beach}",

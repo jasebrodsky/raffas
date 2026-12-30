@@ -581,54 +581,54 @@ export default {
         "flamengo": {
           "vibe": "For the early risers. Aterro palms, a morning run and Sugarloaf at the end of the path.",
           "local": "Burle Marx’s gardens and palms in the Aterro park, Sugarloaf down the bay.",
-          "day": "Set up on the Flamengo sand beside the Aterro park, with its Burle Marx gardens and palms, Sugarloaf down the bay. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Set up on the Flamengo sand beside the Aterro park, with its Burle Marx gardens and palms, Sugarloaf down the bay."
         },
         "botafogo": {
           "vibe": "For the romantics. Sailboats in the cove, Sugarloaf behind them, golden hour included.",
           "local": "Sailboats moored in the cove, Sugarloaf across the water.",
-          "day": "Settle on the sand in Botafogo cove, facing the moored sailboats and Sugarloaf across the water. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Settle on the sand in Botafogo cove, facing the moored sailboats and Sugarloaf across the water."
         },
         "leme": {
           "vibe": "Colorful, proud, and the best party on the sand.",
           "local": "The Pedra do Leme rock and the fishermen at the quiet end of the crescent.",
-          "day": "Take a spot near the Pedra do Leme, where fishermen work the rocks at the quieter end of the crescent. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Take a spot near the Pedra do Leme, where fishermen work the rocks at the quieter end of the crescent."
         },
         "copacabana": {
           "vibe": "For the icons. The wave calçadão, a cold one from the vendor, the whole world walking by.",
           "local": "The wave calçadão, along the full arc from Leme to Posto 6.",
-          "day": "Sit on the Copacabana sand, facing the black-and-white wave calçadão that runs the full arc from Leme. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Sit on the Copacabana sand, facing the black-and-white wave calçadão that runs the full arc from Leme."
         },
         "arpoador": {
           "vibe": "For the sunset chasers. Grab a spot on the rock and applaud when the sun goes down.",
           "local": "The sunset rock, where everyone applauds when the sun goes down.",
-          "day": "Spend the afternoon by the Arpoador rock and stay for the sunset, when everyone applauds as the sun goes down. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Spend the afternoon by the Arpoador rock and stay for the sunset, when everyone applauds as the sun goes down."
         },
         "ipanema": {
           "vibe": "For the chill ones. Posto 9, a mate, and nowhere to be.",
           "local": "Posto 9, the laid-back lifeguard post in the middle of Ipanema.",
-          "day": "Set up by Posto 9, the laid-back heart of Ipanema, with Dois Irmãos at the end of the beach. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Set up by Posto 9, the laid-back heart of Ipanema, with Dois Irmãos at the end of the beach."
         },
         "leblon": {
           "vibe": "If you know, you know. Dois Irmãos at the end, and no rush at all.",
           "local": "The quieter end of the beach, right below Dois Irmãos.",
-          "day": "Settle at the quieter Leblon end, right below Dois Irmãos. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Settle at the quieter Leblon end, right below Dois Irmãos."
         },
         "barra": {
           "vibe": "For the sporty ones. Long open sand, kites in the sky, a beach day that starts with a run.",
           "local": "Long open sand and kitesurfers riding the wind.",
-          "day": "Stretch out on Barra’s long open sand and watch the kitesurfers ride the wind. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Stretch out on Barra’s long open sand and watch the kitesurfers ride the wind."
         },
         "recreio": {
           "vibe": "For the laid-back locals. Surf, family Sundays and the Pontal rock offshore. Raffa’s home beach.",
           "local": "Laid-back surf and families, with the Pontal rock offshore.",
-          "day": "Relax on the Recreio sand, with surfers in the water and the Pontal rock offshore. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
+          "day": "Relax on the Recreio sand, with surfers in the water and the Pontal rock offshore."
         }
       },
       "pieces": {
         "eyebrow": "The beachwear",
         "titleLine1": "Four pieces,",
         "titleLine2": "your beach on every one.",
-        "lede": "Made to measure for you, with a fitting with Raffa included.",
+        "lede": "Four beachwear pieces in standard sizes, finished in Rio, with embroidery included.",
         "cta": "Design this piece →",
         "items": {
           "bikini": "The classic Rio triangle with tie-side bottoms. Small in the bag, big on the sand.",
@@ -646,8 +646,8 @@ export default {
         "details": "What’s included",
         "included": [
           "About 4 hours at your beach with a local, for up to 8 guests",
-          "Chair and umbrella, plus a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors",
-          "R$520 per person; if it rains, you can reschedule for free"
+          "Your host handles everything with the barracas and vendors they know, from your chairs and umbrella to snacks and cold drinks, so there's no tourist pricing and nothing to negotiate. You just settle in and enjoy the beach.",
+          "{price} per person; if it rains, you can reschedule for free"
         ]
       },
       "howItWorks": {
@@ -708,7 +708,53 @@ export default {
       },
       "coordsEmbroidery": "Your beach’s coordinates",
       "postcard": {
-        "save": "Save postcard",
+        "giftEyebrow": "A gift from Rio",
+        "giftLine": "We'll mail this postcard to you, a little piece of {beach} waiting when you get home.",
+        "sendTo": "Where should we send it?",
+        "freeNote": "Free, with love from Rio.",
+        "send": "Send me this postcard",
+        "sent": "Your postcard is on its way from Rio ✉",
+        "missing": "Please fill in your name, street, city and country.",
+        "sign": "— Raffa's, Rio de Janeiro",
+        "memoryNotes": {
+          "flamengo": {
+            "day": "Flamengo. Palms along the Aterro, Sugarloaf down the bay, my new {piece} in the {print} print, and a cold coconut in the shade. Wish you were here.",
+            "piece": "Flamengo. Burle Marx gardens, palms along the bay, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "botafogo": {
+            "day": "Botafogo. Sailboats in the cove, Sugarloaf across the water, my new {piece} in the {print} print, and the afternoon going slow. Wish you were here.",
+            "piece": "Botafogo. Sailboats in the cove, Sugarloaf glowing, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "leme": {
+            "day": "Leme. Fishermen on the rocks, the quiet end of the crescent, my new {piece} in the {print} print, and salt on my skin. Wish you were here.",
+            "piece": "Leme. The Pedra do Leme, fishermen on the rocks, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "copacabana": {
+            "day": "Copacabana. The black-and-white wave calçadão, my new {piece} in the {print} print, and the whole arc of the beach in front of me. Wish you were here.",
+            "piece": "Copacabana. The wave calçadão running the whole arc from Leme, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "arpoador": {
+            "day": "Arpoador. Everyone clapping as the sun goes down, my new {piece} in the {print} print, and the rock still warm. Wish you were here.",
+            "piece": "Arpoador. The sunset rock, the last light on the water, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "ipanema": {
+            "day": "Ipanema, Posto 9. Salt on my skin, my new {piece} in the {print} print, a mate in hand, and the whole beach clapping for the sunset. Wish you were here.",
+            "piece": "Ipanema, Posto 9. Dois Irmãos at the end of the beach, the tide coming in, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "leblon": {
+            "day": "Leblon. Dois Irmãos right above the sand, my new {piece} in the {print} print, and a long, quiet afternoon. Wish you were here.",
+            "piece": "Leblon. The quieter end below Dois Irmãos, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "barra": {
+            "day": "Barra. Kitesurfers riding the wind, long open sand, my new {piece} in the {print} print, and nowhere else to be. Wish you were here.",
+            "piece": "Barra. The long open beach, kites on the wind, and a {piece} in the {print} print that will always smell like this beach."
+          },
+          "recreio": {
+            "day": "Recreio. Surfers in the water, the Pontal rock offshore, my new {piece} in the {print} print, and the day stretching out. Wish you were here.",
+            "piece": "Recreio. Surfers in the water, the Pontal rock offshore, and a {piece} in the {print} print that will always smell like this beach."
+          }
+        },
+        "save": "Save a copy",
         "stamp": "Rio de Janeiro · Brasil",
         "piece": "Piece",
         "beachDay": "Hosted beach day",
@@ -721,11 +767,16 @@ export default {
         "street": "Street",
         "city": "City",
         "country": "Country",
+        "beach": "Beach",
+        "details": "Details",
+        "badgeDay": "Beach day with a local",
+        "badgeFitting": "Private fitting with Raffa",
+        "badgeCanga": "Matching canga",
         "print": "Print",
         "addons": "Add-ons",
         "total": "Total"
       },
-      "beachDayPriceNote": "Your host brings a set allowance of snacks and drinks from trusted beach vendors they know, so you skip the tourist mark-up.",
+      "beachDayPriceNote": "",
       "faq": {
         "eyebrow": "Good to know",
         "titleLine1": "Questions,",
@@ -759,12 +810,17 @@ export default {
           {
             "id": "pricing",
             "q": "What do the prices include?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 and canga R$240. Listed prices include embroidery. Optional add-ons — the beach day and the private fitting with Raffa — are shown in the total before you send your request."
+            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} and canga {canga}. Listed prices include embroidery. Optional add-ons — the beach day, the private fitting with Raffa and a matching canga — are shown in the total before you send your request."
           },
           {
             "id": "beachday",
             "q": "What is the beach day?",
-            "a": "An optional day at your beach with a local, about 4 hours, for up to 8 guests. Chair and umbrella are included, plus a set allowance of snacks and drinks from trusted beach vendors, at R$520 per person. If it rains, you can reschedule for free."
+            "a": "An optional day at your beach with a local, about 4 hours, for up to 8 guests, at {price} per person. Your host handles everything with the barracas and vendors they know, from your chairs and umbrella to snacks and cold drinks, so there's no tourist pricing and nothing to negotiate. You just settle in and enjoy the beach. If it rains, you can reschedule for free."
+          },
+          {
+            "id": "postcard",
+            "q": "Do I get a postcard?",
+            "a": "Every order comes with a postcard from your beach, mailed to you."
           }
         ]
       },
@@ -1238,7 +1294,7 @@ export default {
       "add": "Add the beach day",
       "addNote": "+ {price} for your group",
       "skip": "Just the piece",
-      "skipNote": "Your beachwear, made to measure"
+      "skipNote": "Your beachwear, in your size"
     },
     "addon": {
       "title": "Add a hosted beach day at {beach}",

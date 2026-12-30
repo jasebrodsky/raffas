@@ -1,4 +1,5 @@
 import { useI18n, format } from './i18n'
+import { priceCopy } from './priceCopy'
 
 // Versions D and E: beach-day card (with photo, guests, date and What's included)
 // and, for E, the Add-ons section with the private fitting and the beach day.
@@ -14,7 +15,7 @@ const beachOnly = (text) => {
 }
 
 export function FlowDayCard({ d, set, beach, beachName, guests, todayIso, price, withToggle = false }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const w = t.beachesWizard
   const fl = w.flow || {}
   const spot = beach ? (beach.id === 'ipanema' ? 'Posto 9' : beach.name) : ''
@@ -56,7 +57,7 @@ export function FlowDayCard({ d, set, beach, beachName, guests, todayIso, price,
               <summary>{t.home.beaches.addon.details}</summary>
               <ul>
                 {t.home.beaches.addon.included.map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line}>{priceCopy(line, lang)}</li>
                 ))}
               </ul>
             </details>
@@ -68,7 +69,7 @@ export function FlowDayCard({ d, set, beach, beachName, guests, todayIso, price,
 }
 
 export default function FlowAddons({ d, set, beach, beachName, guests, todayIso, price, fittingPicker, cangaCard = null }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const fl = t.beachesWizard.flow || {}
   const fx = t.home.beaches.fittingAddon || {}
   return (
@@ -102,7 +103,7 @@ export default function FlowAddons({ d, set, beach, beachName, guests, todayIso,
 
 // Version D, step 4: "Your beach day" as its own optional step, with two equal choices.
 export function FlowDayStep({ d, set, beach, beachName, guests, todayIso, price }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const w = t.beachesWizard
   const fl = w.flow || {}
   const bs = w.beachDayStep
@@ -114,7 +115,7 @@ export function FlowDayStep({ d, set, beach, beachName, guests, todayIso, price 
       <summary>{t.home.beaches.addon.details}</summary>
       <ul>
         {t.home.beaches.addon.included.map((line) => (
-          <li key={line}>{line}</li>
+          <li key={line}>{priceCopy(line, lang)}</li>
         ))}
       </ul>
     </details>
@@ -132,7 +133,6 @@ export function FlowDayStep({ d, set, beach, beachName, guests, todayIso, price 
         <h2>{beach ? format(fl.hook || '{spot}', { spot }) : bs.cardTitleNoBeach}</h2>
         <p>{beachOnly(beach && t.home.beaches.items[beach.id]?.day) || bs.text}</p>
         <p className="bw-day-price">{format(w.addon.perPerson, { price: price(BEACH_DAY_BRL) })}</p>
-        {included}
         <div className="bw-daystep-choices" role="radiogroup" aria-label={bs.choicesAria}>
           <button type="button" role="radio" aria-checked={choice === 'add'} className={'bw-daystep-choice' + (choice === 'add' ? ' is-selected' : '')} onClick={() => pick('add')}>
             <span className="bw-daystep-choice-mark" aria-hidden="true">{choice === 'add' ? '✓' : ''}</span>
@@ -145,6 +145,7 @@ export function FlowDayStep({ d, set, beach, beachName, guests, todayIso, price 
             <span>{bs.skipNote}</span>
           </button>
         </div>
+        {included}
         {choice === 'add' && (
           <div className="bw-flow-day-open">
             <div className="bw-day-meta">
@@ -168,7 +169,7 @@ export function FlowDayStep({ d, set, beach, beachName, guests, todayIso, price 
 
 // Versions D and E: optional "Matching canga in your print" add-on, same card style as the fitting card.
 export function MatchingCangaCard({ d, set, beach, price, cangaBrl, thumb, className = '' }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const fl = t.beachesWizard.flow || {}
   const on = !!d.matchCanga
   return (

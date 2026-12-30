@@ -581,54 +581,54 @@ export default {
         "flamengo": {
           "vibe": "Para los madrugadores. Las palmeras del Aterro, la carrera matinal y el Pan de Azúcar al final del camino.",
           "local": "Los jardines y las palmeras de Burle Marx en el parque del Aterro, con el Pan de Azúcar al fondo de la bahía.",
-          "day": "Instálate en la arena de Flamengo, junto al parque del Aterro, con los jardines y las palmeras de Burle Marx y el Pan de Azúcar al fondo de la bahía. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Instálate en la arena de Flamengo, junto al parque del Aterro, con los jardines y las palmeras de Burle Marx y el Pan de Azúcar al fondo de la bahía."
         },
         "botafogo": {
           "vibe": "Para los románticos. Veleros en la ensenada, el Pan de Azúcar detrás y la hora dorada incluida.",
           "local": "Veleros fondeados en la ensenada, con el Pan de Azúcar al otro lado.",
-          "day": "Ponte cómodo en la arena de la ensenada de Botafogo, frente a los veleros fondeados y el Pan de Azúcar al otro lado. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Ponte cómodo en la arena de la ensenada de Botafogo, frente a los veleros fondeados y el Pan de Azúcar al otro lado."
         },
         "leme": {
           "vibe": "Colorida, orgullosa y con la mejor fiesta de la arena.",
           "local": "La Pedra do Leme y los pescadores en el extremo tranquilo de la orilla.",
-          "day": "Busca sitio cerca de la Pedra do Leme, donde los pescadores trabajan en las rocas, en el extremo más tranquilo de la orilla. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Busca sitio cerca de la Pedra do Leme, donde los pescadores trabajan en las rocas, en el extremo más tranquilo de la orilla."
         },
         "copacabana": {
           "vibe": "Para los iconos. El calçadão de olas, una bien fría del vendedor y el mundo entero pasando.",
           "local": "El calçadão de olas, a lo largo de todo el arco desde Leme.",
-          "day": "Siéntate en la arena de Copacabana, frente al calçadão blanco y negro de olas que recorre todo el arco desde Leme. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Siéntate en la arena de Copacabana, frente al calçadão blanco y negro de olas que recorre todo el arco desde Leme."
         },
         "arpoador": {
           "vibe": "Para los que persiguen el atardecer. Busca sitio en la roca y aplaude cuando se pone el sol.",
           "local": "La roca del atardecer, donde todos aplauden cuando se pone el sol.",
-          "day": "Pasa la tarde junto a la roca de Arpoador y quédate al atardecer, cuando todos aplauden mientras se pone el sol. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Pasa la tarde junto a la roca de Arpoador y quédate al atardecer, cuando todos aplauden mientras se pone el sol."
         },
         "ipanema": {
           "vibe": "Para los tranquilos. Posto 9, un mate y ningún sitio adonde ir.",
           "local": "El Posto 9, el puesto de socorristas más relajado, en medio de Ipanema.",
-          "day": "Instálate junto al Posto 9, el corazón tranquilo de Ipanema, con el Dois Irmãos al final de la playa. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Instálate junto al Posto 9, el corazón tranquilo de Ipanema, con el Dois Irmãos al final de la playa."
         },
         "leblon": {
           "vibe": "Quien sabe, sabe. El Dois Irmãos al final y ninguna prisa.",
           "local": "El extremo más tranquilo de la playa, justo bajo el Dois Irmãos.",
-          "day": "Ponte cómodo en el extremo más tranquilo de Leblon, justo bajo el Dois Irmãos. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Ponte cómodo en el extremo más tranquilo de Leblon, justo bajo el Dois Irmãos."
         },
         "barra": {
           "vibe": "Para los deportistas. Arena larga y abierta, cometas en el cielo y un día de playa que empieza corriendo.",
           "local": "Arena larga y abierta y kitesurfistas aprovechando el viento.",
-          "day": "Túmbate en la arena larga y abierta de Barra y mira a los kitesurfistas aprovechar el viento. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Túmbate en la arena larga y abierta de Barra y mira a los kitesurfistas aprovechar el viento."
         },
         "recreio": {
           "vibe": "Para los locales relajados. Surf, domingos en familia y la Pedra do Pontal mar adentro. La playa de Raffa.",
           "local": "Surf tranquilo y familias, con la Pedra do Pontal mar adentro.",
-          "day": "Relájate en la arena de Recreio, con surfistas en el agua y la Pedra do Pontal mar adentro. Tu anfitrión monta tu silla y la sombrilla y trae una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas."
+          "day": "Relájate en la arena de Recreio, con surfistas en el agua y la Pedra do Pontal mar adentro."
         }
       },
       "pieces": {
         "eyebrow": "La moda de playa",
         "titleLine1": "Cuatro piezas,",
         "titleLine2": "tu playa en todas.",
-        "lede": "Hechas a tu medida, con la prueba con Raffa incluida.",
+        "lede": "Cuatro piezas de moda de playa en tallas estándar, terminadas en Río, con el bordado incluido.",
         "cta": "Diseña esta prenda →",
         "items": {
           "bikini": "El clásico bikini cortininha de Río con braguita de lazos. Pequeño en la bolsa, enorme en la arena.",
@@ -646,8 +646,8 @@ export default {
         "details": "Qué incluye",
         "included": [
           "Unas 4 horas en tu playa con un local, para hasta 8 personas",
-          "Silla y sombrilla, además de una selección de snacks y bebidas — mate, Biscoito Globo, agua de coco y una bebida fría por persona — de vendedores de playa de confianza",
-          "R$520 por persona; si llueve, puedes reprogramar gratis"
+          "Tu anfitrión se encarga de todo con las barracas y los vendedores que conoce, desde tus sillas y la sombrilla hasta los snacks y las bebidas frías, así que no hay precios para turistas ni nada que negociar. Tú solo te acomodas y disfrutas de la playa con tranquilidad.",
+          "{price} por persona; si llueve, puedes reprogramar gratis"
         ]
       },
       "howItWorks": {
@@ -708,7 +708,53 @@ export default {
       },
       "coordsEmbroidery": "Las coordenadas de tu playa",
       "postcard": {
-        "save": "Guardar postal",
+        "giftEyebrow": "Un regalo de Río",
+        "giftLine": "Te enviaremos esta postal por correo, un pedacito de {beach} esperándote cuando llegues a casa.",
+        "sendTo": "¿Adónde la enviamos?",
+        "freeNote": "Gratis, con cariño desde Río.",
+        "send": "Quiero recibir esta postal",
+        "sent": "Tu postal está en camino desde Río ✉",
+        "missing": "Completa tu nombre, calle, ciudad y país.",
+        "sign": "— Raffa's, Rio de Janeiro",
+        "memoryNotes": {
+          "flamengo": {
+            "day": "Flamengo. Palmeras a lo largo del Aterro, el Pan de Azúcar al fondo de la bahía, mi {piece} nuevo con el estampado {print} y un coco frío a la sombra. Ojalá estuvieras aquí.",
+            "piece": "Flamengo. Los jardines de Burle Marx, las palmeras de la bahía y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "botafogo": {
+            "day": "Botafogo. Veleros en la ensenada, el Pan de Azúcar al otro lado del agua, mi {piece} nuevo con el estampado {print} y la tarde pasando despacio. Ojalá estuvieras aquí.",
+            "piece": "Botafogo. Veleros en la ensenada, el Pan de Azúcar brillando y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "leme": {
+            "day": "Leme. Pescadores en las rocas, el extremo tranquilo de la playa, mi {piece} nuevo con el estampado {print} y sal en la piel. Ojalá estuvieras aquí.",
+            "piece": "Leme. La Pedra do Leme, los pescadores en las rocas y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "copacabana": {
+            "day": "Copacabana. El calçadão de ondas blancas y negras, mi {piece} nuevo con el estampado {print} y todo el arco de la playa frente a mí. Ojalá estuvieras aquí.",
+            "piece": "Copacabana. El calçadão de ondas que recorre todo el arco desde Leme, y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "arpoador": {
+            "day": "Arpoador. Todos aplaudiendo la puesta de sol, mi {piece} nuevo con el estampado {print} y la roca todavía tibia. Ojalá estuvieras aquí.",
+            "piece": "Arpoador. La roca del atardecer, la última luz sobre el agua y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "ipanema": {
+            "day": "Ipanema, Posto 9. Sal en la piel, mi {piece} nuevo con el estampado {print}, un mate en la mano y toda la playa aplaudiendo la puesta de sol. Ojalá estuvieras aquí.",
+            "piece": "Ipanema, Posto 9. Los Dois Irmãos al final de la playa, la marea subiendo y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "leblon": {
+            "day": "Leblon. Los Dois Irmãos justo encima de la arena, mi {piece} nuevo con el estampado {print} y una tarde larga y tranquila. Ojalá estuvieras aquí.",
+            "piece": "Leblon. El extremo más tranquilo, bajo los Dois Irmãos, y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "barra": {
+            "day": "Barra. Kitesurfistas surcando el viento, arena larga y abierta, mi {piece} nuevo con el estampado {print} y ningún otro lugar donde estar. Ojalá estuvieras aquí.",
+            "piece": "Barra. La playa larga y abierta, las cometas al viento y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          },
+          "recreio": {
+            "day": "Recreio. Surfistas en el agua, la roca del Pontal mar adentro, mi {piece} nuevo con el estampado {print} y el día alargándose. Ojalá estuvieras aquí.",
+            "piece": "Recreio. Surfistas en el agua, la roca del Pontal mar adentro y un {piece} con el estampado {print} que siempre olerá a esta playa."
+          }
+        },
+        "save": "Guardar una copia",
         "stamp": "Rio de Janeiro · Brasil",
         "piece": "Prenda",
         "beachDay": "Día de playa con anfitrión",
@@ -721,11 +767,16 @@ export default {
         "street": "Calle",
         "city": "Ciudad",
         "country": "País",
+        "beach": "Playa",
+        "details": "Detalles",
+        "badgeDay": "Día de playa con un local",
+        "badgeFitting": "Prueba privada con Raffa",
+        "badgeCanga": "Canga a juego",
         "print": "Estampado",
         "addons": "Extras",
         "total": "Total"
       },
-      "beachDayPriceNote": "Tu anfitrión trae una selección de snacks y bebidas de vendedores de playa de confianza que conoce, para que evites el sobreprecio para turistas.",
+      "beachDayPriceNote": "",
       "faq": {
         "eyebrow": "Bueno saber",
         "titleLine1": "Preguntas,",
@@ -759,12 +810,17 @@ export default {
           {
             "id": "pricing",
             "q": "¿Qué incluyen los precios?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 y canga R$240. Los precios incluyen el bordado. Los extras opcionales — el día de playa y la prueba privada con Raffa — se muestran en el total antes de enviar tu solicitud."
+            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} y canga {canga}. Los precios incluyen el bordado. Los extras opcionales — el día de playa, la prueba privada con Raffa y la canga a juego — se muestran en el total antes de enviar tu solicitud."
           },
           {
             "id": "beachday",
             "q": "¿Cómo es el día de playa?",
-            "a": "Un día opcional en tu playa con un local, de unas 4 horas, para hasta 8 personas. Silla y sombrilla incluidas, además de una selección de snacks y bebidas de vendedores de playa de confianza, por R$520 por persona. Si llueve, puedes reprogramar gratis."
+            "a": "Un día opcional en tu playa con un local, de unas 4 horas, para hasta 8 personas, por {price} por persona. Tu anfitrión se encarga de todo con las barracas y los vendedores que conoce, desde tus sillas y la sombrilla hasta los snacks y las bebidas frías, así que no hay precios para turistas ni nada que negociar. Tú solo te acomodas y disfrutas de la playa con tranquilidad. Si llueve, puedes reprogramar gratis."
+          },
+          {
+            "id": "postcard",
+            "q": "¿Recibiré una postal?",
+            "a": "Cada pedido incluye una postal de tu playa, enviada a tu casa."
           }
         ]
       },
@@ -1238,7 +1294,7 @@ export default {
       "add": "Añadir el día de playa",
       "addNote": "+ {price} para tu grupo",
       "skip": "Solo la pieza",
-      "skipNote": "Tu moda de playa, a medida"
+      "skipNote": "Tu moda de playa, en tu talla"
     },
     "addon": {
       "title": "Añadir un día de playa con anfitrión en {beach}",

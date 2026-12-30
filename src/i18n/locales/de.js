@@ -581,54 +581,54 @@ export default {
         "flamengo": {
           "vibe": "Für Frühaufsteher. Die Palmen des Aterro, der Morgenlauf und der Zuckerhut am Ende des Wegs.",
           "local": "Die Gärten und Palmen von Burle Marx im Aterro-Park, der Zuckerhut hinten in der Bucht.",
-          "day": "Mach es dir am Strand von Flamengo neben dem Aterro-Park bequem, mit den Gärten und Palmen von Burle Marx und dem Zuckerhut hinten in der Bucht. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Mach es dir am Strand von Flamengo neben dem Aterro-Park bequem, mit den Gärten und Palmen von Burle Marx und dem Zuckerhut hinten in der Bucht."
         },
         "botafogo": {
           "vibe": "Für Romantiker. Segelboote in der Bucht, der Zuckerhut dahinter, goldene Stunde inklusive.",
           "local": "Segelboote vor Anker in der Bucht, der Zuckerhut gegenüber.",
-          "day": "Lass dich im Sand der Bucht von Botafogo nieder, mit Blick auf die Segelboote vor Anker und den Zuckerhut. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Lass dich im Sand der Bucht von Botafogo nieder, mit Blick auf die Segelboote vor Anker und den Zuckerhut."
         },
         "leme": {
           "vibe": "Bunt, stolz und die beste Party im Sand.",
           "local": "Der Felsen Pedra do Leme und die Fischer am ruhigen Ende der Bucht.",
-          "day": "Such dir einen Platz nahe der Pedra do Leme, wo die Fischer an den Felsen arbeiten, am ruhigeren Ende der Bucht. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Such dir einen Platz nahe der Pedra do Leme, wo die Fischer an den Felsen arbeiten, am ruhigeren Ende der Bucht."
         },
         "copacabana": {
           "vibe": "Für Ikonen. Die Wellen-Promenade, ein kaltes Getränk vom Strandverkäufer, die ganze Welt läuft vorbei.",
           "local": "Die Wellen-Promenade, entlang des ganzen Bogens ab Leme.",
-          "day": "Sitz im Sand von Copacabana, gegenüber der schwarz-weißen Wellen-Promenade, die dem ganzen Bogen ab Leme folgt. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Sitz im Sand von Copacabana, gegenüber der schwarz-weißen Wellen-Promenade, die dem ganzen Bogen ab Leme folgt."
         },
         "arpoador": {
           "vibe": "Für Sonnenuntergangsjäger. Such dir einen Platz auf dem Felsen und applaudier, wenn die Sonne sinkt.",
           "local": "Der Sonnenuntergangsfelsen, wo alle applaudieren, wenn die Sonne sinkt.",
-          "day": "Verbring den Nachmittag beim Felsen von Arpoador und bleib bis zum Sonnenuntergang, wenn alle applaudieren, während die Sonne sinkt. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Verbring den Nachmittag beim Felsen von Arpoador und bleib bis zum Sonnenuntergang, wenn alle applaudieren, während die Sonne sinkt."
         },
         "ipanema": {
           "vibe": "Für die Entspannten. Posto 9, ein Mate und nirgends hinmüssen.",
           "local": "Der Posto 9, der entspannte Rettungsturm mitten in Ipanema.",
-          "day": "Lass dich beim Posto 9 nieder, dem entspannten Herzen von Ipanema, mit dem Dois Irmãos am Ende des Strandes. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Lass dich beim Posto 9 nieder, dem entspannten Herzen von Ipanema, mit dem Dois Irmãos am Ende des Strandes."
         },
         "leblon": {
           "vibe": "Wer’s weiß, weiß es. Der Dois Irmãos am Ende und überhaupt keine Eile.",
           "local": "Das ruhigere Ende des Strandes, direkt unter dem Dois Irmãos.",
-          "day": "Lass dich am ruhigeren Ende von Leblon nieder, direkt unter dem Dois Irmãos. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Lass dich am ruhigeren Ende von Leblon nieder, direkt unter dem Dois Irmãos."
         },
         "barra": {
           "vibe": "Für die Sportlichen. Langer, offener Sand, Kites am Himmel, ein Strandtag, der mit einem Lauf beginnt.",
           "local": "Langer, offener Sand und Kitesurfer im Wind.",
-          "day": "Streck dich auf dem langen, offenen Sand von Barra aus und schau den Kitesurfern im Wind zu. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Streck dich auf dem langen, offenen Sand von Barra aus und schau den Kitesurfern im Wind zu."
         },
         "recreio": {
           "vibe": "Für die entspannten Locals. Surf, Familiensonntage und der Pontal-Felsen vor der Küste. Raffas Heimatstrand.",
           "local": "Entspanntes Surfen und Familien, mit dem Pontal-Felsen vor der Küste.",
-          "day": "Entspann dich im Sand von Recreio, mit Surfern im Wasser und dem Pontal-Felsen vor der Küste. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
+          "day": "Entspann dich im Sand von Recreio, mit Surfern im Wasser und dem Pontal-Felsen vor der Küste."
         }
       },
       "pieces": {
         "eyebrow": "Die Bademode",
         "titleLine1": "Vier Teile,",
         "titleLine2": "dein Strand auf jedem.",
-        "lede": "Nach Maß für dich gefertigt, mit Anprobe bei Raffa inklusive.",
+        "lede": "Vier Beachwear-Teile in Standardgrößen, in Rio fertiggestellt, Stickerei inklusive.",
         "cta": "Dieses Teil gestalten →",
         "items": {
           "bikini": "Der klassische Rio-Triangel-Bikini mit Bindehöschen. Klein in der Tasche, groß am Strand.",
@@ -646,8 +646,8 @@ export default {
         "details": "Was enthalten ist",
         "included": [
           "Etwa 4 Stunden an deinem Strand mit einem Local, für bis zu 8 Gäste",
-          "Stuhl und Schirm, dazu eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern",
-          "R$520 pro Person; bei Regen kannst du kostenlos umbuchen"
+          "Dein Host kümmert sich mit den Barracas und Verkäufern, die er kennt, um alles – von deinen Stühlen und dem Schirm bis zu Snacks und kalten Getränken. So gibt es keine Touristenpreise und nichts zu verhandeln. Du machst es dir einfach bequem und genießt den Strand ganz entspannt.",
+          "{price} pro Person; bei Regen kannst du kostenlos umbuchen"
         ]
       },
       "howItWorks": {
@@ -708,7 +708,53 @@ export default {
       },
       "coordsEmbroidery": "Die Koordinaten deines Strandes",
       "postcard": {
-        "save": "Postkarte speichern",
+        "giftEyebrow": "Ein Geschenk aus Rio",
+        "giftLine": "Wir schicken dir diese Postkarte per Post, ein kleines Stück {beach}, das bei deiner Rückkehr auf dich wartet.",
+        "sendTo": "Wohin sollen wir sie schicken?",
+        "freeNote": "Kostenlos, mit Liebe aus Rio.",
+        "send": "Schick mir diese Postkarte",
+        "sent": "Deine Postkarte ist aus Rio unterwegs ✉",
+        "missing": "Bitte gib Name, Straße, Stadt und Land an.",
+        "sign": "— Raffa's, Rio de Janeiro",
+        "memoryNotes": {
+          "flamengo": {
+            "day": "Flamengo. Palmen entlang des Aterro, der Zuckerhut hinten in der Bucht, mein neues {piece} im Print {print} und eine kalte Kokosnuss im Schatten. Schön, wenn du hier wärst.",
+            "piece": "Flamengo. Die Gärten von Burle Marx, die Palmen an der Bucht und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "botafogo": {
+            "day": "Botafogo. Segelboote in der Bucht, der Zuckerhut auf der anderen Seite des Wassers, mein neues {piece} im Print {print} und ein Nachmittag, der langsam vergeht. Schön, wenn du hier wärst.",
+            "piece": "Botafogo. Segelboote in der Bucht, der Zuckerhut im Abendlicht und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "leme": {
+            "day": "Leme. Fischer auf den Felsen, das ruhige Ende des Strandes, mein neues {piece} im Print {print} und Salz auf der Haut. Schön, wenn du hier wärst.",
+            "piece": "Leme. Die Pedra do Leme, Fischer auf den Felsen und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "copacabana": {
+            "day": "Copacabana. Die schwarz-weiße Wellenpromenade, mein neues {piece} im Print {print} und der ganze Bogen des Strandes vor mir. Schön, wenn du hier wärst.",
+            "piece": "Copacabana. Die Wellenpromenade, die sich von Leme aus über den ganzen Bogen zieht, und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "arpoador": {
+            "day": "Arpoador. Alle klatschen, als die Sonne untergeht, mein neues {piece} im Print {print} und der Felsen noch warm. Schön, wenn du hier wärst.",
+            "piece": "Arpoador. Der Sonnenuntergangsfelsen, das letzte Licht auf dem Wasser und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "ipanema": {
+            "day": "Ipanema, Posto 9. Salz auf der Haut, mein neues {piece} im Print {print}, ein Mate in der Hand und der ganze Strand klatscht für den Sonnenuntergang. Schön, wenn du hier wärst.",
+            "piece": "Ipanema, Posto 9. Die Dois Irmãos am Ende des Strandes, die auflaufende Flut und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "leblon": {
+            "day": "Leblon. Die Dois Irmãos direkt über dem Sand, mein neues {piece} im Print {print} und ein langer, ruhiger Nachmittag. Schön, wenn du hier wärst.",
+            "piece": "Leblon. Das ruhigere Ende unterhalb der Dois Irmãos und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "barra": {
+            "day": "Barra. Kitesurfer im Wind, langer, offener Sand, mein neues {piece} im Print {print} und kein anderer Ort, an dem ich sein möchte. Schön, wenn du hier wärst.",
+            "piece": "Barra. Der lange, offene Strand, Drachen im Wind und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          },
+          "recreio": {
+            "day": "Recreio. Surfer im Wasser, der Pontal-Felsen draußen im Meer, mein neues {piece} im Print {print} und ein Tag, der sich zieht. Schön, wenn du hier wärst.",
+            "piece": "Recreio. Surfer im Wasser, der Pontal-Felsen draußen im Meer und ein {piece} im Print {print}, das immer nach diesem Strand riechen wird."
+          }
+        },
+        "save": "Kopie speichern",
         "stamp": "Rio de Janeiro · Brasil",
         "piece": "Teil",
         "beachDay": "Strandtag mit Host",
@@ -721,11 +767,16 @@ export default {
         "street": "Straße",
         "city": "Stadt",
         "country": "Land",
+        "beach": "Strand",
+        "details": "Details",
+        "badgeDay": "Strandtag mit einem Local",
+        "badgeFitting": "Private Anprobe mit Raffa",
+        "badgeCanga": "Passende Canga",
         "print": "Print",
         "addons": "Extras",
         "total": "Gesamt"
       },
-      "beachDayPriceNote": "Dein Host bringt eine feste Auswahl an Snacks und Getränken von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst.",
+      "beachDayPriceNote": "",
       "faq": {
         "eyebrow": "Gut zu wissen",
         "titleLine1": "Fragen,",
@@ -759,12 +810,17 @@ export default {
           {
             "id": "pricing",
             "q": "Was ist in den Preisen enthalten?",
-            "a": "Biquíni R$420, Sunga R$340, Shorts de banho R$380 und Canga R$240. Die angegebenen Preise enthalten die Stickerei. Optionale Extras — der Strandtag und die private Anprobe mit Raffa — erscheinen in der Gesamtsumme, bevor du deine Anfrage sendest."
+            "a": "Biquíni {bikini}, Sunga {sunga}, Shorts de banho {shorts} und Canga {canga}. Die angegebenen Preise enthalten die Stickerei. Optionale Extras – der Strandtag, die private Anprobe mit Raffa und die passende Canga – erscheinen in der Gesamtsumme, bevor du deine Anfrage sendest."
           },
           {
             "id": "beachday",
             "q": "Was ist der Strandtag?",
-            "a": "Ein optionaler Tag an deinem Strand mit einem Local, etwa 4 Stunden, für bis zu 8 Gäste. Stuhl und Schirm inklusive, dazu eine feste Auswahl an Snacks und Getränken von vertrauenswürdigen Strandverkäufern, für R$520 pro Person. Bei Regen kannst du kostenlos umbuchen."
+            "a": "Ein optionaler Tag an deinem Strand mit einem Local, etwa 4 Stunden, für bis zu 8 Gäste, für {price} pro Person. Dein Host kümmert sich mit den Barracas und Verkäufern, die er kennt, um alles – von deinen Stühlen und dem Schirm bis zu Snacks und kalten Getränken. So gibt es keine Touristenpreise und nichts zu verhandeln. Du machst es dir einfach bequem und genießt den Strand ganz entspannt. Bei Regen kannst du kostenlos umbuchen."
+          },
+          {
+            "id": "postcard",
+            "q": "Bekomme ich eine Postkarte?",
+            "a": "Jede Bestellung enthält eine Postkarte von deinem Strand, die wir dir nach Hause schicken."
           }
         ]
       },
@@ -1238,7 +1294,7 @@ export default {
       "add": "Strandtag hinzufügen",
       "addNote": "+ {price} für deine Gruppe",
       "skip": "Nur das Teil",
-      "skipNote": "Deine Bademode, nach Maß"
+      "skipNote": "Deine Bademode, in deiner Größe"
     },
     "addon": {
       "title": "Betreuten Strandtag in {beach} hinzufügen",

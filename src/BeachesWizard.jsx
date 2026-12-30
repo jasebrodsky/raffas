@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
+import { priceCopy } from './priceCopy'
 import { useVersion } from './version'
 import { piecePrices, formatPrice } from './pricing'
 import { beaches, beachByPrintId } from './content'
@@ -132,6 +133,7 @@ export default function BeachesWizard() {
   const LAST = STEPS.length - 1
   const STORAGE_KEY = flow === 'c' ? BASE_STORAGE_KEY : BASE_STORAGE_KEY + '.' + flow
   const fl = w.flow || {}
+  const pc = t.home.beaches.postcard
   const [{ draft: initial }] = useState(() => loadDraft(flow))
   const [d, setD] = useState(initial)
   const [inspirationId, setInspirationId] = useState(null)
@@ -299,17 +301,16 @@ export default function BeachesWizard() {
                             piece: d.piece ? pieceName(d.piece) : '',
                             size: d.size && d.piece !== 'canga' ? d.size : '',
                             embroidery: (d.embroidery || '').trim(),
-                            addons: [
-                              d.beachDay ? t.home.beaches.postcard.beachDay + ' · ' + beach.name + (guests > 1 ? ' · ' + format(w.beachDayStep.guestCount, { count: guests }) : '') : null,
-                              d.fitting ? fx.line + (d.fittingDate ? ' · ' + d.fittingDate : '') + (d.fittingSlot ? ' · ' + (fx.slots?.[d.fittingSlot] || d.fittingSlot) : '') : null,
-                              matchCanga ? fl.cangaTitle : null,
-                            ].filter(Boolean),
-                            total: price(totalBrl),
-                            lines: [
-                              d.piece ? t.home.beaches.postcard.piece + ' · ' + pieceName(d.piece) + (d.size && d.piece !== 'canga' ? ' · ' + d.size : '') : null,
-                              (d.embroidery || '').trim() ? t.home.beaches.postcard.embroidery + ' · ' + d.embroidery.trim() : null,
-                              d.beachDay ? t.home.beaches.postcard.beachDay + ' · ' + beach.name + (guests > 1 ? ' · ' + format(w.beachDayStep.guestCount, { count: guests }) : '') : null,
-                            ].filter(Boolean),
+                            collage: true,
+                            pieceId: d.piece || null,
+                            beachDay: !!d.beachDay,
+                            fitting: !!d.fitting,
+                            matchCanga,
+                            note: format((pc.memoryNotes?.[beach.id] || {})[d.beachDay ? 'day' : 'piece'] || '', {
+                              piece: d.piece ? pieceName(d.piece).toLowerCase() : '',
+                              print: (t.home.prints.printMeta[beach.printId] || {}).subtitle || beach.name,
+                            }),
+                            sign: pc.sign,
                           }}
                         />
                       )}
@@ -826,7 +827,7 @@ export default function BeachesWizard() {
                           <summary>{t.home.beaches.addon.details}</summary>
                           <ul>
                             {t.home.beaches.addon.included.map((line) => (
-                              <li key={line}>{line}</li>
+                              <li key={line}>{priceCopy(line, lang)}</li>
                             ))}
                           </ul>
                         </details>

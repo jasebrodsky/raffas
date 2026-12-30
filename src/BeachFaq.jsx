@@ -1,9 +1,10 @@
 import { Reveal } from './ui'
 import { useI18n } from './i18n'
+import { priceCopy } from './priceCopy'
 
 // Version C · short accordion FAQ.
 export default function BeachFaq() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const f = t.home.beaches.faq
   if (!f) return null
   return (
@@ -20,7 +21,7 @@ export default function BeachFaq() {
           {f.items.map((it) => (
             <details className="beach-faq-item" key={it.id} id={'faq-' + it.id}>
               <summary>{it.q}</summary>
-              <p>{it.a}</p>
+              <p>{priceCopy(it.a, lang)}</p>
             </details>
           ))}
         </div>
