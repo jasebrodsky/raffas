@@ -68,3 +68,9 @@ html.d-pattern .site-footer, html.d-pattern .site-footer p, html.d-pattern .site
   .pano-hero-d .d4-scroll-cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pano-hero-d .d4-hero-piece { transition: none; } }
+
+/* Polish: on phones the next section's heading peeks above the fold. */
+@media (max-width: 760px) {
+  .pano.pano-hero.pano-hero-d .pano-stage { height: min(88svh, calc(100svh - 225px), 1060px); }
+  html.d-pattern .how-moments.beach-story { padding-top: 2rem; }
+}

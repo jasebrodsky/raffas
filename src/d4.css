@@ -371,3 +371,29 @@
 .d4-bring-bottle-btn { white-space: nowrap; }
 .d4-bring-bottle-done { font-size: 13px; font-weight: 600; color: #1E5E66; white-space: nowrap; }
 @media (max-width: 640px) { .d4-bring-bottle { flex-wrap: wrap; } .d4-bring-bottle-btn { width: 100%; } }
+.d4-bottle-thumb .d4-bottle-img.is-cut, .d4-bag-thumb .d4-bottle-img.is-cut, .d4-chosen-thumb .d4-bottle-img.is-cut, .d4-bottle-side .d4-bottle-img.is-cut, .d4-bring-bottle-img .d4-bottle-img.is-cut { object-fit: contain; border-radius: 0; padding: 2px; }
+.d4-shared-preview .d4-bottle-img.is-cut { object-fit: contain; max-height: 420px; }
+
+/* Polish: floating buttons clear sticky bars; offer as a slim bottom bar */
+.d4-wa { bottom: calc(var(--d4-bar-h, 0px) + var(--d4-cookie-b, 0px) + var(--d4-offer-h, 0px) + 18px); transition: bottom 240ms ease; }
+body.d4-cookie-open { --d4-cookie-b: calc(var(--d4-cookie-h, 150px) + 4px); }
+.d4-offer, body.d4-cookie-open .d4-offer { position: fixed; left: 0; right: 0; top: auto; bottom: calc(var(--d4-bar-h, 0px) + var(--d4-cookie-b, 0px)); transform: none; max-width: none; border-radius: 0; justify-content: center; padding: 9px 16px; z-index: 950; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
+body.d4-cookie-open .d4-offer { display: flex; }
+body.d4-offer-open { padding-bottom: var(--d4-offer-h, 44px); }
+@media (max-width: 900px) {
+  .d4-wa, body.d4-cookie-open .d4-wa { right: 12px; bottom: calc(var(--d4-bar-h, 0px) + var(--d4-cookie-b, 0px) + var(--d4-offer-h, 0px) + 14px); }
+  .d4-sticky, body.d4-cookie-open .d4-sticky { bottom: calc(var(--d4-bar-h, 0px) + var(--d4-cookie-b, 0px) + var(--d4-offer-h, 0px) + 12px); }
+  .d4-offer { justify-content: flex-start; }
+}
+.d4-booked-link { font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.nav-mobile .d4-booked-link { font-size: inherit; }
+@media (min-width: 860px) and (max-width: 1339px) { .nav-desktop .d4-nav-booked { display: none; } }
+.d4-platform { padding-top: 120px; }
+.d4-footer-booked { display: none; }
+@media (min-width: 860px) and (max-width: 1339px) { .d4-footer-booked { display: inline; } }
+.d4-footer .d4-footer-booked { color: inherit; text-align: left; }
+/* Polish: cut-out bottles fit their thumbnail box (grid centering otherwise sizes them to intrinsic height). */
+.d4-bottle-img.is-cut { max-width: 100%; max-height: 100%; width: auto; height: auto; margin: auto; align-self: center; justify-self: center; }
+.d4-bag-thumb:has(> .d4-bottle-img.is-cut), .d4-bottle-thumb:has(> .d4-bottle-img.is-cut), .d4-chosen-thumb:has(> .d4-bottle-img.is-cut) { display: flex; align-items: center; justify-content: center; }
+.d4-bag-thumb .d4-bottle-img.is-cut, .d4-bottle-thumb .d4-bottle-img.is-cut, .d4-chosen-thumb .d4-bottle-img.is-cut { width: auto; height: auto; max-width: 100%; max-height: 60px; }
+.d4-bag-thumb .d4-bottle-img.is-cut { max-height: 58px; }

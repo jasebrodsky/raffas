@@ -49,7 +49,7 @@ function HeroPieceCycle({ beach, fallback, heroLang = 'en' }) {
     let alive = true
     setIdx(0)
     HERO_PIECES.forEach((id) => {
-      if (id === 'bottle') { setImgs((m) => ({ ...m, [beach.printId + id]: './bottle/' + beach.printId + '.webp' })); return }
+      if (id === 'bottle') { setImgs((m) => ({ ...m, [beach.printId + id]: './bottle/cut/' + beach.printId + '.webp' })); return }
       composePiece(id, './patterns/' + beach.printId + '.webp').then((url) => { if (alive) setImgs((m) => ({ ...m, [beach.printId + id]: url })) }).catch(() => {})
     })
     return () => { alive = false }

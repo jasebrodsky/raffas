@@ -1,7 +1,7 @@
 import { dx } from './d4x'
 // Version D store chrome: header account + bag, mini bag, sign-in, size guide, promo field,
 // footer links + newsletter, first-visit offer, WhatsApp button, and the D-only pages.
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
@@ -10,6 +10,7 @@ import { pieceName } from './stepperShared'
 import PiecePatternThumb from './PiecePatternThumb'
 import { sizeCharts, standardSizes } from './stepperData'
 import { d4 } from './d4copy'
+import { BookedElsewhere } from './DPlatform'
 import {
   useBag, updateBag, bagTotals, itemPrice, setAccount, useAccount, loadOrders, setIntent, uid,
   SHIPPING_BRL, GIFT_TIERS_BRL, BEACH_DAY_BRL, PROMO_CODE, WHATSAPP_NUMBER, FITTING_BRL,
@@ -292,6 +293,7 @@ export function DFooter() {
         <a href="#/gift">{c.giftLink}</a>
         <a href="#/beach-day">{dx(lang).beachDays}</a>
         <a href="#/redeem">{dx(lang).redeemLink}</a>
+        <BookedElsewhere className="d4-footer-booked" />
         <a href="#/contact">{dx(lang).contact}</a>
         <button type="button" className="bw-link-btn d4-cookie-link" onClick={() => window.dispatchEvent(new Event('raffas-cookie-settings'))}>{dx(lang).cookieSettings}</button>
         <a href="#/account">{c.accountLink}</a>
@@ -328,13 +330,49 @@ export function DFloating() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   const dismiss = () => { setOffer(false); try { localStorage.setItem('raffas.d4.offer', 'dismissed') } catch { /* ignore */ } }
+  const offerRef = useRef(null)
+  // Track the height of any fixed bottom bar (wizard step bar) and of the offer bar.
+  useEffect(() => {
+    const root = document.documentElement
+    let raf = 0
+    const measure = () => {
+      raf = 0
+      let h = 0
+      document.querySelectorAll('.flow-d .step-actions').forEach((el) => {
+        const cs = getComputedStyle(el)
+        if (cs.position !== 'fixed' || cs.display === 'none') return
+        const r = el.getBoundingClientRect()
+        if (r.height > 0 && r.bottom >= window.innerHeight - 2) h = Math.max(h, window.innerHeight - r.top)
+      })
+      root.style.setProperty('--d4-bar-h', Math.round(h) + 'px')
+    }
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(measure) }
+    measure()
+    const mo = new MutationObserver(schedule)
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
+    window.addEventListener('resize', schedule)
+    window.addEventListener('hashchange', schedule)
+    const iv = setInterval(measure, 800)
+    return () => { mo.disconnect(); clearInterval(iv); window.removeEventListener('resize', schedule); window.removeEventListener('hashchange', schedule); root.style.setProperty('--d4-bar-h', '0px') }
+  }, [])
+  useEffect(() => {
+    const root = document.documentElement
+    const el = offerRef.current
+    document.body.classList.toggle('d4-offer-open', !!el)
+    if (!el) { root.style.setProperty('--d4-offer-h', '0px'); return undefined }
+    const set = () => root.style.setProperty('--d4-offer-h', el.offsetHeight + 'px')
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => { ro.disconnect(); document.body.classList.remove('d4-offer-open'); root.style.setProperty('--d4-offer-h', '0px') }
+  }, [offer])
   return (
     <>
       <a className="d4-wa" href={'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(c.waMsg)} target="_blank" rel="noopener noreferrer" aria-label={c.waLabel}>
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-.9 2.1-.1 3.4a10 10 0 0 0 4.3 3.9c1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.1-.2z" /></svg>
       </a>
       {offer && (
-        <div className="d4-offer" role="status">
+        <div className="d4-offer" role="status" ref={offerRef}>
           <span>{c.offerText}</span>
           <button type="button" className="bw-link-btn" onClick={() => { navigator.clipboard?.writeText(PROMO_CODE).catch(() => {}); setCopied(true) }}>{copied ? c.offerCopied : c.offerUse}</button>
           <button type="button" className="d4-offer-x" aria-label={c.close} onClick={dismiss}>×</button>

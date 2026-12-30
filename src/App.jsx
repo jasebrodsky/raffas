@@ -37,6 +37,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (route.page === 'dpage') window.scrollTo(0, 0)
+  }, [route])
+
+  useEffect(() => {
     if (route.page !== 'home') return
     if (route.anchor) {
       requestAnimationFrame(() => {

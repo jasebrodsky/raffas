@@ -366,7 +366,7 @@ function useComposed(pieceId, patternSrc) {
     if (!pieceId || !patternSrc) return undefined
     if (pieceId === 'bottle') {
       const pid = (/([a-z]+)\.webp$/.exec(patternSrc) || [])[1] || 'calcadao'
-      setSrc('./bottle/' + pid + '.webp')
+      setSrc('./bottle/cut/' + pid + '.webp')
       return undefined
     }
     composePiece(pieceId, patternSrc).then(cutout).then((u) => alive && setSrc(u)).catch(() => {})

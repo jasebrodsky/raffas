@@ -714,7 +714,7 @@ export default function DFlow({ mode = 'shop' }) {
                 {step === 'piece' && draft.piece && (
                   <>
                     <div className="preview-card-head"><span className="eyebrow">{s.preview.liveEyebrow}</span><span className="preview-piece-tag" lang="pt-BR">{draft.piece === 'bottle' ? c.bottle : pieceName(draft.piece)}</span></div>
-                    {draft.piece === 'bottle' ? <div className="d4-bottle-preview"><BottleThumb printId={bag.print} alt={c.bottle} />{(draft.embroidery || '').trim() && <span className="d4-bottle-engrave">{draft.embroidery.trim()}</span>}</div> : <PhotoCustomizer d={{ piece: draft.piece, print: bag.print || 'calcadao', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} />}
+                    {draft.piece === 'bottle' ? <div className="d4-bottle-preview"><BottleThumb studio printId={bag.print} alt={c.bottle} />{(draft.embroidery || '').trim() && <span className="d4-bottle-engrave">{draft.embroidery.trim()}</span>}</div> : <PhotoCustomizer d={{ piece: draft.piece, print: bag.print || 'calcadao', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} />}
                     {draft.piece !== 'bottle' && draft.bottleQty > 0 && <div className="d4-bottle-side"><BottleThumb printId={bag.print} alt="" /><span>{c.bottleAddon}{draft.bottleQty > 1 ? ' × ' + draft.bottleQty : ''}</span></div>}
                   </>
                 )}
