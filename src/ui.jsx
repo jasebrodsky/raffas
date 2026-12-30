@@ -9,6 +9,7 @@ import './version-switch.css'
 import { DHeaderTools, DFooter, DFloating } from './DChrome'
 import { CookieNotice } from './DSocial'
 import { dx } from './d4x'
+import { BookedElsewhere } from './DPlatform'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
@@ -279,6 +280,7 @@ export function Layout({ children, page = 'home' }) {
               </a>
             ))}
             {version === 'd' && <a className="d4-nav-day" href="#/beach-day">{dx(lang).beachDays}</a>}
+            {version === 'd' && <BookedElsewhere className="d4-nav-booked" />}
             <VersionSwitch />
             <LanguagePicker />
             {version === 'd' && <DHeaderTools />}
@@ -311,6 +313,7 @@ export function Layout({ children, page = 'home' }) {
               </a>
             ))}
             {version === 'd' && <a href="#/beach-day" onClick={closeMenu}>{dx(lang).beachDays}</a>}
+            {version === 'd' && <BookedElsewhere className="d4-nav-booked" onOpen={closeMenu} />}
             {version === 'd' && <a href="#/contact" onClick={closeMenu}>{dx(lang).contact}</a>}
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
               {t.header.designCta}

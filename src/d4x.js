@@ -1,6 +1,8 @@
 // Version D extras: standalone beach day + redeem your booking copy (6 locales).
 export const X = {
  en: {
+  "pkgTitleDay": "Beach day for one, Ipanema · Posto 9", "pkgTitleTwo": "Beach day + pieces for two, Ipanema · Posto 9", "pkgPiecesTwo": "Two pieces in the {beach} print, designed by you", "startDay": "Plan my beach day",
+  "wears": "{name} wears {beach}",
   "wornTitle": "Worn on the beach",
   "wornLede": "Guests in their Rio prints, from Leme to Leblon.",
   "reviewsTitle": "What guests say",
@@ -66,6 +68,8 @@ export const X = {
   included: 'Included', confirmDesign: 'Confirm my design', bookingConfirmed: 'Booking confirmed', redeemBanner: 'Redeemed booking · {platform} · {booking}',
  },
  pt: {
+  "pkgTitleDay": "Dia de praia para uma pessoa, Ipanema · Posto 9", "pkgTitleTwo": "Dia de praia + peças para dois, Ipanema · Posto 9", "pkgPiecesTwo": "Duas peças na estampa {beach}, criadas por você", "startDay": "Planejar meu dia de praia",
+  "wears": "{name} veste {beach}",
   "wornTitle": "Usado na praia",
   "wornLede": "Clientes com suas estampas do Rio, do Leme ao Leblon.",
   "reviewsTitle": "O que dizem os clientes",
@@ -131,6 +135,8 @@ export const X = {
   included: 'Incluído', confirmDesign: 'Confirmar meu design', bookingConfirmed: 'Reserva confirmada', redeemBanner: 'Reserva resgatada · {platform} · {booking}',
  },
  es: {
+  "pkgTitleDay": "Día de playa para una persona, Ipanema · Posto 9", "pkgTitleTwo": "Día de playa + piezas para dos, Ipanema · Posto 9", "pkgPiecesTwo": "Dos piezas con el estampado {beach}, diseñadas por ti", "startDay": "Planear mi día de playa",
+  "wears": "{name} lleva {beach}",
   "wornTitle": "Llevado en la playa",
   "wornLede": "Clientes con sus estampados de Río, de Leme a Leblon.",
   "reviewsTitle": "Lo que dicen los clientes",
@@ -196,6 +202,8 @@ export const X = {
   included: 'Incluido', confirmDesign: 'Confirmar mi diseño', bookingConfirmed: 'Reserva confirmada', redeemBanner: 'Reserva canjeada · {platform} · {booking}',
  },
  fr: {
+  "pkgTitleDay": "Journée de plage pour une personne, Ipanema · Posto 9", "pkgTitleTwo": "Journée de plage + pièces pour deux, Ipanema · Posto 9", "pkgPiecesTwo": "Deux pièces dans l’imprimé {beach}, créées par vous", "startDay": "Préparer ma journée de plage",
+  "wears": "{name} porte {beach}",
   "wornTitle": "Porté sur la plage",
   "wornLede": "Des clients dans leurs imprimés de Rio, de Leme à Leblon.",
   "reviewsTitle": "Ce que disent les clients",
@@ -261,6 +269,8 @@ export const X = {
   included: 'Inclus', confirmDesign: 'Confirmer ma création', bookingConfirmed: 'Réservation confirmée', redeemBanner: 'Réservation utilisée · {platform} · {booking}',
  },
  it: {
+  "pkgTitleDay": "Giornata in spiaggia per una persona, Ipanema · Posto 9", "pkgTitleTwo": "Giornata in spiaggia + capi per due, Ipanema · Posto 9", "pkgPiecesTwo": "Due capi con la stampa {beach}, disegnati da te", "startDay": "Organizza la mia giornata in spiaggia",
+  "wears": "{name} indossa {beach}",
   "wornTitle": "Indossato in spiaggia",
   "wornLede": "Clienti con le loro stampe di Rio, da Leme a Leblon.",
   "reviewsTitle": "Cosa dicono i clienti",
@@ -326,6 +336,8 @@ export const X = {
   included: 'Incluso', confirmDesign: 'Conferma il mio design', bookingConfirmed: 'Prenotazione confermata', redeemBanner: 'Prenotazione riscattata · {platform} · {booking}',
  },
  de: {
+  "pkgTitleDay": "Strandtag für eine Person, Ipanema · Posto 9", "pkgTitleTwo": "Strandtag + Teile für zwei, Ipanema · Posto 9", "pkgPiecesTwo": "Zwei Teile im Muster {beach}, von dir gestaltet", "startDay": "Meinen Strandtag planen",
+  "wears": "{name} trägt {beach}",
   "wornTitle": "Am Strand getragen",
   "wornLede": "Gäste in ihren Rio-Prints, von Leme bis Leblon.",
   "reviewsTitle": "Was Gäste sagen",
@@ -400,5 +412,7 @@ export function lookupBooking(platform, booking) {
   if (!/^[A-Z0-9-]{6,12}$/.test(code)) return null
   const d = new Date()
   d.setDate(d.getDate() + 7)
-  return { platform, booking: code, print: 'praia', guests: 1, date: d.toISOString().slice(0, 10), pieces: 1, day: true }
+  const m = code.match(/^[AVT]([DPT])-/)
+  const kind = m ? m[1] : 'P'
+  return { platform, booking: code, print: 'praia', guests: kind === 'T' ? 2 : 1, date: d.toISOString().slice(0, 10), pieces: kind === 'D' ? 0 : kind === 'T' ? 2 : 1, day: true }
 }

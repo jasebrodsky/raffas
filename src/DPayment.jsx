@@ -5,12 +5,12 @@ import { createPortal } from 'react-dom'
 import { qrMatrix, qrSvgPath } from './qr'
 
 export const PAY = {
-  en: { title: 'Payment', card: 'Card', apple: 'Apple Pay', pix: 'Pix', number: 'Card number', expiry: 'Expiry (MM/YY)', cvc: 'CVC', holder: 'Name on card', secure: 'Encrypted & secure', cardBad: 'Check the card number.', expBad: 'Check the expiry date.', cvcBad: 'Check the CVC.', holderBad: 'Enter the name on the card.', pay: 'Pay {total}', processing: 'Processing…', applePay: 'Pay', appleHint: 'Confirm with Face ID or double-click the side button', appleDone: 'Done', pixScan: 'Scan the QR code with your bank app, or copy the Pix code.', pixCopy: 'Pix copia e cola', copy: 'Copy', copied: 'Copied', expires: 'This code expires in {time}', paid: "I've paid", confirming: 'Confirming your Pix…', pixDone: 'Pix received', featured: 'Instant' },
-  pt: { title: 'Pagamento', card: 'Cartão', apple: 'Apple Pay', pix: 'Pix', number: 'Número do cartão', expiry: 'Validade (MM/AA)', cvc: 'CVC', holder: 'Nome no cartão', secure: 'Criptografado e seguro', cardBad: 'Confira o número do cartão.', expBad: 'Confira a validade.', cvcBad: 'Confira o CVC.', holderBad: 'Digite o nome no cartão.', pay: 'Pagar {total}', processing: 'Processando…', applePay: 'Pagar', appleHint: 'Confirme com o Face ID ou clique duas vezes no botão lateral', appleDone: 'Concluído', pixScan: 'Escaneie o QR code no app do seu banco ou copie o código Pix.', pixCopy: 'Pix copia e cola', copy: 'Copiar', copied: 'Copiado', expires: 'Este código expira em {time}', paid: 'Já paguei', confirming: 'Confirmando seu Pix…', pixDone: 'Pix recebido', featured: 'Na hora' },
-  es: { title: 'Pago', card: 'Tarjeta', apple: 'Apple Pay', pix: 'Pix', number: 'Número de tarjeta', expiry: 'Vencimiento (MM/AA)', cvc: 'CVC', holder: 'Nombre en la tarjeta', secure: 'Cifrado y seguro', cardBad: 'Revisa el número de tarjeta.', expBad: 'Revisa la fecha de vencimiento.', cvcBad: 'Revisa el CVC.', holderBad: 'Escribe el nombre en la tarjeta.', pay: 'Pagar {total}', processing: 'Procesando…', applePay: 'Pagar', appleHint: 'Confirma con Face ID o pulsa dos veces el botón lateral', appleDone: 'Listo', pixScan: 'Escanea el código QR con la app de tu banco o copia el código Pix.', pixCopy: 'Pix copia y pega', copy: 'Copiar', copied: 'Copiado', expires: 'Este código vence en {time}', paid: 'Ya pagué', confirming: 'Confirmando tu Pix…', pixDone: 'Pix recibido', featured: 'Al instante' },
-  fr: { title: 'Paiement', card: 'Carte', apple: 'Apple Pay', pix: 'Pix', number: 'Numéro de carte', expiry: 'Expiration (MM/AA)', cvc: 'CVC', holder: 'Nom sur la carte', secure: 'Chiffré et sécurisé', cardBad: 'Vérifiez le numéro de carte.', expBad: 'Vérifiez la date d’expiration.', cvcBad: 'Vérifiez le CVC.', holderBad: 'Indiquez le nom sur la carte.', pay: 'Payer {total}', processing: 'Traitement…', applePay: 'Payer', appleHint: 'Confirmez avec Face ID ou double-cliquez sur le bouton latéral', appleDone: 'Terminé', pixScan: 'Scannez le QR code avec l’app de votre banque ou copiez le code Pix.', pixCopy: 'Pix copier-coller', copy: 'Copier', copied: 'Copié', expires: 'Ce code expire dans {time}', paid: 'J’ai payé', confirming: 'Confirmation de votre Pix…', pixDone: 'Pix reçu', featured: 'Instantané' },
-  it: { title: 'Pagamento', card: 'Carta', apple: 'Apple Pay', pix: 'Pix', number: 'Numero della carta', expiry: 'Scadenza (MM/AA)', cvc: 'CVC', holder: 'Nome sulla carta', secure: 'Crittografato e sicuro', cardBad: 'Controlla il numero della carta.', expBad: 'Controlla la scadenza.', cvcBad: 'Controlla il CVC.', holderBad: 'Inserisci il nome sulla carta.', pay: 'Paga {total}', processing: 'Elaborazione…', applePay: 'Paga', appleHint: 'Conferma con Face ID o premi due volte il tasto laterale', appleDone: 'Fatto', pixScan: 'Scansiona il QR code con l’app della tua banca o copia il codice Pix.', pixCopy: 'Pix copia e incolla', copy: 'Copia', copied: 'Copiato', expires: 'Questo codice scade tra {time}', paid: 'Ho pagato', confirming: 'Conferma del tuo Pix…', pixDone: 'Pix ricevuto', featured: 'Istantaneo' },
-  de: { title: 'Zahlung', card: 'Karte', apple: 'Apple Pay', pix: 'Pix', number: 'Kartennummer', expiry: 'Gültig bis (MM/JJ)', cvc: 'CVC', holder: 'Name auf der Karte', secure: 'Verschlüsselt & sicher', cardBad: 'Prüfe die Kartennummer.', expBad: 'Prüfe das Ablaufdatum.', cvcBad: 'Prüfe den CVC.', holderBad: 'Gib den Namen auf der Karte ein.', pay: '{total} bezahlen', processing: 'Wird verarbeitet…', applePay: 'Zahlen', appleHint: 'Mit Face ID oder Doppelklick auf die Seitentaste bestätigen', appleDone: 'Fertig', pixScan: 'Scanne den QR-Code mit deiner Banking-App oder kopiere den Pix-Code.', pixCopy: 'Pix kopieren und einfügen', copy: 'Kopieren', copied: 'Kopiert', expires: 'Dieser Code läuft in {time} ab', paid: 'Ich habe bezahlt', confirming: 'Dein Pix wird bestätigt…', pixDone: 'Pix erhalten', featured: 'Sofort' },
+  en: { confirmed: 'Payment confirmed', title: 'Payment', card: 'Card', apple: 'Apple Pay', pix: 'Pix', number: 'Card number', expiry: 'Expiry (MM/YY)', cvc: 'CVC', holder: 'Name on card', secure: 'Encrypted & secure', cardBad: 'Check the card number.', expBad: 'Check the expiry date.', cvcBad: 'Check the CVC.', holderBad: 'Enter the name on the card.', pay: 'Pay {total}', processing: 'Processing…', applePay: 'Pay', appleHint: 'Confirm with Face ID or double-click the side button', appleDone: 'Done', pixScan: 'Scan the QR code with your bank app, or copy the Pix code.', pixCopy: 'Pix copia e cola', copy: 'Copy', copied: 'Copied', expires: 'This code expires in {time}', paid: "I've paid", confirming: 'Confirming your Pix…', pixDone: 'Pix received', featured: 'Instant' },
+  pt: { confirmed: 'Pagamento confirmado', title: 'Pagamento', card: 'Cartão', apple: 'Apple Pay', pix: 'Pix', number: 'Número do cartão', expiry: 'Validade (MM/AA)', cvc: 'CVC', holder: 'Nome no cartão', secure: 'Criptografado e seguro', cardBad: 'Confira o número do cartão.', expBad: 'Confira a validade.', cvcBad: 'Confira o CVC.', holderBad: 'Digite o nome no cartão.', pay: 'Pagar {total}', processing: 'Processando…', applePay: 'Pagar', appleHint: 'Confirme com o Face ID ou clique duas vezes no botão lateral', appleDone: 'Concluído', pixScan: 'Escaneie o QR code no app do seu banco ou copie o código Pix.', pixCopy: 'Pix copia e cola', copy: 'Copiar', copied: 'Copiado', expires: 'Este código expira em {time}', paid: 'Já paguei', confirming: 'Confirmando seu Pix…', pixDone: 'Pix recebido', featured: 'Na hora' },
+  es: { confirmed: 'Pago confirmado', title: 'Pago', card: 'Tarjeta', apple: 'Apple Pay', pix: 'Pix', number: 'Número de tarjeta', expiry: 'Vencimiento (MM/AA)', cvc: 'CVC', holder: 'Nombre en la tarjeta', secure: 'Cifrado y seguro', cardBad: 'Revisa el número de tarjeta.', expBad: 'Revisa la fecha de vencimiento.', cvcBad: 'Revisa el CVC.', holderBad: 'Escribe el nombre en la tarjeta.', pay: 'Pagar {total}', processing: 'Procesando…', applePay: 'Pagar', appleHint: 'Confirma con Face ID o pulsa dos veces el botón lateral', appleDone: 'Listo', pixScan: 'Escanea el código QR con la app de tu banco o copia el código Pix.', pixCopy: 'Pix copia y pega', copy: 'Copiar', copied: 'Copiado', expires: 'Este código vence en {time}', paid: 'Ya pagué', confirming: 'Confirmando tu Pix…', pixDone: 'Pix recibido', featured: 'Al instante' },
+  fr: { confirmed: 'Paiement confirmé', title: 'Paiement', card: 'Carte', apple: 'Apple Pay', pix: 'Pix', number: 'Numéro de carte', expiry: 'Expiration (MM/AA)', cvc: 'CVC', holder: 'Nom sur la carte', secure: 'Chiffré et sécurisé', cardBad: 'Vérifiez le numéro de carte.', expBad: 'Vérifiez la date d’expiration.', cvcBad: 'Vérifiez le CVC.', holderBad: 'Indiquez le nom sur la carte.', pay: 'Payer {total}', processing: 'Traitement…', applePay: 'Payer', appleHint: 'Confirmez avec Face ID ou double-cliquez sur le bouton latéral', appleDone: 'Terminé', pixScan: 'Scannez le QR code avec l’app de votre banque ou copiez le code Pix.', pixCopy: 'Pix copier-coller', copy: 'Copier', copied: 'Copié', expires: 'Ce code expire dans {time}', paid: 'J’ai payé', confirming: 'Confirmation de votre Pix…', pixDone: 'Pix reçu', featured: 'Instantané' },
+  it: { confirmed: 'Pagamento confermato', title: 'Pagamento', card: 'Carta', apple: 'Apple Pay', pix: 'Pix', number: 'Numero della carta', expiry: 'Scadenza (MM/AA)', cvc: 'CVC', holder: 'Nome sulla carta', secure: 'Crittografato e sicuro', cardBad: 'Controlla il numero della carta.', expBad: 'Controlla la scadenza.', cvcBad: 'Controlla il CVC.', holderBad: 'Inserisci il nome sulla carta.', pay: 'Paga {total}', processing: 'Elaborazione…', applePay: 'Paga', appleHint: 'Conferma con Face ID o premi due volte il tasto laterale', appleDone: 'Fatto', pixScan: 'Scansiona il QR code con l’app della tua banca o copia il codice Pix.', pixCopy: 'Pix copia e incolla', copy: 'Copia', copied: 'Copiato', expires: 'Questo codice scade tra {time}', paid: 'Ho pagato', confirming: 'Conferma del tuo Pix…', pixDone: 'Pix ricevuto', featured: 'Istantaneo' },
+  de: { confirmed: 'Zahlung bestätigt', title: 'Zahlung', card: 'Karte', apple: 'Apple Pay', pix: 'Pix', number: 'Kartennummer', expiry: 'Gültig bis (MM/JJ)', cvc: 'CVC', holder: 'Name auf der Karte', secure: 'Verschlüsselt & sicher', cardBad: 'Prüfe die Kartennummer.', expBad: 'Prüfe das Ablaufdatum.', cvcBad: 'Prüfe den CVC.', holderBad: 'Gib den Namen auf der Karte ein.', pay: '{total} bezahlen', processing: 'Wird verarbeitet…', applePay: 'Zahlen', appleHint: 'Mit Face ID oder Doppelklick auf die Seitentaste bestätigen', appleDone: 'Fertig', pixScan: 'Scanne den QR-Code mit deiner Banking-App oder kopiere den Pix-Code.', pixCopy: 'Pix kopieren und einfügen', copy: 'Kopieren', copied: 'Kopiert', expires: 'Dieser Code läuft in {time} ab', paid: 'Ich habe bezahlt', confirming: 'Dein Pix wird bestätigt…', pixDone: 'Pix erhalten', featured: 'Sofort' },
 }
 export const payCopy = (lang) => PAY[lang] || PAY.en
 
@@ -36,7 +36,7 @@ export function brandOf(num) {
   return ''
 }
 function formatNumber(v, brand) {
-  const d = v.replace(/\D/g, '').slice(0, brand === 'Amex' ? 15 : 16)
+  const d = v.replace(/\D/g, '').slice(0, 19)
   if (brand === 'Amex') return d.replace(/^(\d{0,4})(\d{0,6})(\d{0,5}).*/, (m, a, b, c) => [a, b, c].filter(Boolean).join(' '))
   return d.replace(/(\d{4})(?=\d)/g, '$1 ')
 }
@@ -69,6 +69,7 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
   const [holder, setHolder] = useState('')
   const [errs, setErrs] = useState({})
   const [busy, setBusy] = useState(false)
+  const [success, setSuccess] = useState(false)
   const [sheet, setSheet] = useState(null) // apple: 'confirm' | 'face' | 'done'
   const [pixState, setPixState] = useState('idle') // idle | confirming | done
   const [copied, setCopied] = useState(false)
@@ -84,21 +85,22 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
   const clearCard = () => { setNum(''); setExp(''); setCvc(''); setHolder('') }
   const finish = (info) => {
     clearCard()
-    onPaid(info)
+    setSuccess(true)
+    setTimeout(() => onPaid(info), 1100)
   }
 
   const payCard = () => {
     const e = {}
     const digits = num.replace(/\D/g, '')
-    if (!luhn(digits)) e.num = p.cardBad
+    if (digits.length < 13 || digits.length > 19) e.num = p.cardBad
     if (!expiryOk(exp)) e.exp = p.expBad
-    if (!new RegExp('^\\d{' + (brand === 'Amex' ? 4 : 3) + '}$').test(cvc)) e.cvc = p.cvcBad
+    if (!/^\d{3,4}$/.test(cvc)) e.cvc = p.cvcBad
     if (!holder.trim()) e.holder = p.holderBad
     setErrs(e)
     if (Object.keys(e).length) return
     const info = { method: 'card', brand: brand || 'Card', last4: digits.slice(-4) }
     setBusy(true)
-    setTimeout(() => { setBusy(false); finish(info) }, 1200)
+    setTimeout(() => { setBusy(false); finish(info) }, 1100)
   }
 
   useEffect(() => {
@@ -138,12 +140,12 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
         ))}
       </div>
 
-      {method === 'card' && (
+      {method === 'card' && (<div className="d4-pay-panel" key="card">
         <div className="d4-card-form" autoComplete="off">
           <label className="d4-span d4-card-number">
             <span>{p.number}</span>
             <span className="d4-input-wrap">
-              <input type="text" inputMode="numeric" autoComplete="off" name="raffas-card-number" value={num} maxLength={19} placeholder="1234 5678 9012 3456" aria-invalid={errs.num ? 'true' : undefined}
+              <input type="text" inputMode="numeric" autoComplete="off" name="raffas-card-number" value={num} maxLength={23} placeholder="1234 5678 9012 3456" aria-invalid={errs.num ? 'true' : undefined}
                 onChange={(e) => { const b = brandOf(e.target.value); setNum(formatNumber(e.target.value, b)); setErrs((x) => ({ ...x, num: null })) }} />
               <BrandBadge brand={brand} />
             </span>
@@ -156,7 +158,7 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
               {errs.exp && <em className="d4-error">{errs.exp}</em>}
             </label>
             <label><span>{p.cvc}</span>
-              <input type="text" inputMode="numeric" autoComplete="off" name="raffas-card-cvc" value={cvc} maxLength={brand === 'Amex' ? 4 : 3} placeholder={brand === 'Amex' ? '1234' : '123'} aria-invalid={errs.cvc ? 'true' : undefined}
+              <input type="text" inputMode="numeric" autoComplete="off" name="raffas-card-cvc" value={cvc} maxLength={4} placeholder={'123'} aria-invalid={errs.cvc ? 'true' : undefined}
                 onChange={(e) => { setCvc(e.target.value.replace(/\D/g, '')); setErrs((x) => ({ ...x, cvc: null })) }} />
               {errs.cvc && <em className="d4-error">{errs.cvc}</em>}
             </label>
@@ -167,16 +169,16 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
           </label>
           <p className="d4-secure"><Lock /> {p.secure}</p>
         </div>
-      )}
+      </div>)}
 
-      {method === 'apple' && (
+      {method === 'apple' && (<div className="d4-pay-panel" key="apple">
         <div className="d4-apple-box">
           <button type="button" className="d4-apple-btn" onClick={() => setSheet('confirm')}><span className="d4-apple-word"> {p.applePay}</span></button>
           <p className="d4-secure"><Lock /> {p.secure}</p>
         </div>
-      )}
+      </div>)}
 
-      {method === 'pix' && (
+      {method === 'pix' && (<div className="d4-pay-panel" key="pix">
         <div className="d4-pix">
           <p>{p.pixScan}</p>
           <div className="d4-pix-grid">
@@ -197,7 +199,7 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
             {pixState === 'idle' ? p.paid : pixState === 'confirming' ? <><span className="d4-spinner" aria-hidden="true" /> {p.confirming}</> : '✓ ' + p.pixDone}
           </button>
         </div>
-      )}
+      </div>)}
 
       {sheet && createPortal(
         <div className="d4-apple-sheet-backdrop" onClick={() => sheet === 'confirm' && setSheet(null)}>
@@ -212,6 +214,15 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
         document.body,
       )}
       {busy && <p className="d4-processing" role="status"><span className="d4-spinner" aria-hidden="true" /> {p.processing}</p>}
+      {success && createPortal(
+        <div className="d4-success" role="status" aria-live="polite">
+          <div className="d4-success-card">
+            <span className="d4-success-check" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#3F5532" strokeWidth="2.5" /><path d="M15 27l7 7 15-15" fill="none" stroke="#3F5532" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+            <strong>{p.confirmed}</strong>
+          </div>
+        </div>,
+        document.body,
+      )}
     </fieldset>
   )
 }

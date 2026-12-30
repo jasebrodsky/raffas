@@ -4,6 +4,7 @@ import { piecePrices, formatPrice } from './pricing'
 import { beachByPrintId, beaches } from './content'
 import { pieceName } from './stepperShared'
 import PiecePatternThumb from './PiecePatternThumb'
+import BottleThumb from './Bottle'
 import { d4 } from './d4copy'
 import { dx, PLATFORMS, lookupBooking } from './d4x'
 import { useAccount, setAccount, loadOrders, setIntent, updateBag, loadBag, uid, GIFT_TIERS_BRL, BEACH_DAY_BRL, SHIPPING_BRL } from './d4Store'
@@ -12,9 +13,9 @@ import { sizeText } from './DFlow'
 import { ShareButton } from './DSocial'
 import './d4.css'
 
-function goDesign(intent) {
+function goDesign(intent, hash = '#/design') {
   setIntent(intent)
-  window.location.hash = '#/design'
+  window.location.hash = hash
   window.location.reload()
 }
 
@@ -44,9 +45,9 @@ export function AccountPage() {
               const bch = beachByPrintId[it.print]
               return (
                 <li key={it.id + it.orderId} className="d4-bag-line">
-                  <span className="d4-bag-thumb"><PiecePatternThumb pieceId={it.piece} patternSrc={bch ? bch.image : null} alt="" /></span>
+                  <span className="d4-bag-thumb">{it.piece === 'bottle' ? <BottleThumb printId={it.print} alt="" /> : <PiecePatternThumb pieceId={it.piece} patternSrc={bch ? bch.image : null} alt="" />}</span>
                   <div className="d4-bag-info">
-                    <strong lang="pt-BR">{pieceName(it.piece)}</strong>
+                    <strong lang="pt-BR">{it.piece === 'bottle' ? c.bottle : pieceName(it.piece)}</strong>
                     <span><span lang="pt-BR">{bch ? bch.name : ''}</span>{sizeText(it, t.stepper) ? ' · ' + sizeText(it, t.stepper) : ''}</span>
                     <span className="d4-bag-actions">
                       <button type="button" className="bw-link-btn" onClick={() => goDesign({ type: 'reorder', item: it })}>{c.reorder}</button>
@@ -126,8 +127,8 @@ export function OrderPage() {
           <ul className="d4-bag-lines">
             {(result.items || []).map((it) => (
               <li key={it.id} className="d4-bag-line">
-                <span className="d4-bag-thumb">{it.kind === 'gift' ? <span aria-hidden="true">✦</span> : <PiecePatternThumb pieceId={it.piece} patternSrc={(beachByPrintId[it.print] || beach || beaches[0]).image} alt="" />}</span>
-                <div className="d4-bag-info"><strong lang="pt-BR">{it.kind === 'gift' ? c.giftCard : pieceName(it.piece)}</strong>{it.piece && <span>{sizeText(it, { size: {} }) && ''}</span>}</div>
+                <span className="d4-bag-thumb">{it.kind === 'gift' ? <span aria-hidden="true">✦</span> : it.piece === 'bottle' ? <BottleThumb printId={it.print} alt="" /> : <PiecePatternThumb pieceId={it.piece} patternSrc={(beachByPrintId[it.print] || beach || beaches[0]).image} alt="" />}</span>
+                <div className="d4-bag-info"><strong lang="pt-BR">{it.kind === 'gift' ? c.giftCard : it.piece === 'bottle' ? c.bottle : pieceName(it.piece)}</strong>{it.piece && <span>{sizeText(it, { size: {} }) && ''}</span>}</div>
               </li>
             ))}
           </ul>
@@ -211,15 +212,16 @@ export function RedeemPage() {
   const { lang } = useI18n()
   const c = d4(lang)
   const x = dx(lang)
-  const [platform, setPlatform] = useState('Airbnb')
-  const [booking, setBooking] = useState('')
-  const [email, setEmail] = useState('')
+  const q = new URLSearchParams((window.location.hash.split('?')[1] || ''))
+  const [platform, setPlatform] = useState(PLATFORMS.includes(q.get('platform')) ? q.get('platform') : 'Airbnb')
+  const [booking, setBooking] = useState(q.get('code') || '')
+  const [email, setEmail] = useState(q.get('email') || '')
   const [err, setErr] = useState('')
   const [found, setFound] = useState(null)
   const submit = (e) => {
     e.preventDefault()
     const r = lookupBooking(platform, booking)
-    if (!r || !/^\S+@\S+\.\S+$/.test(email.trim())) { setErr(r ? c.needContact : x.bookingBad); return }
+    if (!r || (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim()))) { setErr(r ? c.needContact : x.bookingBad); return }
     setErr('')
     setFound({ ...r, email: email.trim().toLowerCase() })
     window.scrollTo({ top: 0 })
@@ -227,6 +229,9 @@ export function RedeemPage() {
   const beach = found ? beachByPrintId[found.print] || beaches.find((b) => b.id === found.print) : null
   const start = () => {
     goDesign({ type: 'redeem', booking: found })
+  }
+  const startDay = () => {
+    goDesign({ type: 'redeem', booking: found }, '#/beach-day')
   }
   return (
     <div className="d4-page d4-redeem">
@@ -251,15 +256,15 @@ export function RedeemPage() {
           <div className="d4-package-photo">{beach && <img src={'./inspiration/c-praia-1400.webp'} alt="" />}</div>
           <div className="d4-package-copy">
             <p className="eyebrow">{x.yourPackage}</p>
-            <h2>{x.packageDefault}</h2>
+            <h2>{found.pieces === 0 ? x.pkgTitleDay : found.pieces === 2 ? x.pkgTitleTwo : x.packageDefault}</h2>
             <p className="d4-package-meta">{format(x.bookedVia, { platform: found.platform })} · {found.booking}</p>
             <ul className="d4-package-list">
               <li><span>{format(x.pkgDay, { count: found.guests, beach: beach ? beach.name : '' })}</span><em>{x.includedBooking}</em></li>
-              <li><span>{format(x.pkgPiece, { beach: beach ? beach.name : '' })}</span><em>{x.includedBooking}</em></li>
+              {found.pieces > 0 && <li><span>{found.pieces === 2 ? format(x.pkgPiecesTwo, { beach: beach ? beach.name : '' }) : format(x.pkgPiece, { beach: beach ? beach.name : '' })}</span><em>{x.includedBooking}</em></li>}
               <li><span>{x.pkgPostcard}</span><em>{x.includedBooking}</em></li>
             </ul>
             <p className="d4-extras-included">{x.extrasIncluded}</p>
-            <button type="button" className="btn btn-terracotta" onClick={start}>{x.startDesign}</button>
+            <button type="button" className="btn btn-terracotta" onClick={found.pieces === 0 ? startDay : start}>{found.pieces === 0 ? x.startDay : x.startDesign}</button>
           </div>
         </section>
       )}

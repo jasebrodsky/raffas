@@ -17,26 +17,28 @@ import { priceCopy } from './priceCopy'
 import { d4 } from './d4copy'
 import { dx } from './d4x'
 import { ShareButton, ReviewsRow } from './DSocial'
+import BottleThumb from './Bottle'
 import {
   useBag, updateBag, loadBag, emptyBag, emptyCheckout, standardDetails, itemPrice, bagTotals, pieceCount, uid, orderNumber, saveOrder,
-  takeIntent, PREMIUM_BRL, EMBROIDERY_BRL, CANGA_SET_BRL, CANGA_BRL, FITTING_BRL, BEACH_DAY_BRL, SHIPPING_BRL, PREMIUM_OPTIONS, PROMO_CODE,
+  takeIntent, PREMIUM_BRL, EMBROIDERY_BRL, CANGA_SET_BRL, CANGA_BRL, FITTING_BRL, BEACH_DAY_BRL, SHIPPING_BRL, PREMIUM_OPTIONS, PROMO_CODE, BOTTLE_BRL, ENGRAVE_BRL,
 } from './d4Store'
 import { SignInForm, SizeGuide, PromoField, openSignIn } from './DChrome'
 import './d4.css'
 
 const cPhoto = (printId) => './inspiration/' + (['calcadao', 'arpoador', 'praia'].includes(printId) ? 'c-' : '') + printId + '-1400.webp'
-const BEACH_PIECES = ['bikini', 'sunga', 'shorts', 'canga']
+const BEACH_PIECES = ['bikini', 'sunga', 'shorts', 'canga', 'bottle']
 const STEPS = ['beach', 'piece', 'day', 'review']
 
 export const freshDraft = (print) => ({
   id: uid(), print, piece: null, size: 'M', details: {}, embroidery: '', embroideryThread: 'offwhite',
-  fitting: false, fittingDate: '', fittingSlot: '', fittingArea: '', matchCanga: false,
+  fitting: false, fittingDate: '', fittingSlot: '', fittingArea: '', matchCanga: false, bottleQty: 0,
   gift: false, giftName: '', giftEmail: '', giftMessage: '', hidePrices: false,
 })
 
 export function sizeText(item, s) {
   if (!item.piece) return ''
   if (item.piece === 'canga') return s.size.oneSizeBadge
+  if (item.piece === 'bottle') return ''
   const sz = standardSizes.find((x) => x.id === item.size)
   return sz ? (s.size.primaryIsBr ? sz.pt : sz.en) : ''
 }
@@ -48,7 +50,9 @@ export function extrasText(item, t, c, price) {
     const o = g.options.find((x) => x.id === item.details?.[g.key])
     if (o) out.push(s.accessoriesStep.options[o.id] || o.en)
   }
-  if ((item.embroidery || '').trim()) out.push(c.secEmbroidery + ' “' + item.embroidery.trim() + '”')
+  if ((item.embroidery || '').trim()) out.push((item.piece === 'bottle' ? c.engraveTitle : c.secEmbroidery) + ' “' + item.embroidery.trim() + '”')
+  if (item.piece === 'bottle' && item.bottleQty > 1) out.push(c.bottleQty + ' ' + item.bottleQty)
+  if (item.piece !== 'bottle' && item.bottleQty > 0) out.push(c.bottleAddon + (item.bottleQty > 1 ? ' × ' + item.bottleQty : ''))
   if (item.matchCanga && item.piece !== 'canga') out.push(t.beachesWizard.flow.cangaTitle)
   if (item.fitting) out.push(c.fittingTitle)
   if (item.gift) out.push(c.giftToggle + (item.giftName ? ' · ' + item.giftName : ''))
@@ -94,11 +98,12 @@ export default function DFlow({ mode = 'shop' }) {
     const q = new URLSearchParams((window.location.hash.split('?')[1] || ''))
     const qPrint = q.get('print')
     if (mode === 'day') {
-      const patch = { dayOnly: true, redeem: null, upsellReturn: false, ...(b.dayOnly ? {} : { requested: false }) }
+      const patch = { dayOnly: true, redeem: intent?.type === 'redeem' ? intent.booking : b.dayOnly ? b.redeem : null, upsellReturn: false, ...(b.dayOnly ? {} : { requested: false }) }
       if (qPrint && beachByPrintId[qPrint]) { patch.print = qPrint; patch.step = 2; patch.beachDayChoice = 'add' }
       else if (!b.dayOnly) { patch.step = 0 }
       else if (b.step === 1) patch.step = b.items.length ? 3 : 2
       updateBag(patch)
+      if (intent?.type === 'redeem') updateBag({ ...emptyBag(), dayOnly: true, redeem: intent.booking, print: intent.booking.print, step: 2, beachDayChoice: 'add', guests: intent.booking.guests, beachDayDate: intent.booking.date, checkout: { ...emptyCheckout(), email: intent.booking.email || '' } })
     } else if (b.dayOnly && !b.upsellReturn && !intent) {
       updateBag({ dayOnly: false, step: b.requested ? b.step : 0 })
     }
@@ -108,7 +113,7 @@ export default function DFlow({ mode = 'shop' }) {
       return
     }
     if (intent?.type === 'redeem') {
-      updateBag({ ...emptyBag(), redeem: intent.booking, print: intent.booking.print, step: 1, beachDayChoice: 'add', guests: intent.booking.guests, beachDayDate: intent.booking.date, checkout: { ...emptyCheckout(), email: intent.booking.email || '' } })
+      updateBag({ ...emptyBag(), redeem: intent.booking, print: intent.booking.print, step: intent.booking.pieces === 0 ? 2 : 1, beachDayChoice: 'add', guests: intent.booking.guests, beachDayDate: intent.booking.date, checkout: { ...emptyCheckout(), email: intent.booking.email || '' } })
       return
     }
     if (!intent) return
@@ -146,9 +151,12 @@ export default function DFlow({ mode = 'shop' }) {
   const draft = bag.draft || freshDraft(bag.print)
   const setDraft = (patch) => updateBag((b) => ({ ...b, draft: { ...(b.draft || freshDraft(b.print)), ...patch } }))
   const beach = bag.print ? beachByPrintId[bag.print] : null
+  const prevStep = useRef(null)
+  const dir = prevStep.current != null && bag.step < prevStep.current ? 'back' : 'fwd'
+  useEffect(() => { prevStep.current = bag.step }, [bag.step])
   const beachName = beach ? beach.name : ''
   const mood = computeMood({ print: bag.print || 'calcadao' })
-  const beachPieces = BEACH_PIECES.map((id) => find(pieces, id)).filter(Boolean)
+  const beachPieces = BEACH_PIECES.filter((id) => id !== 'bottle' || !redeem).map((id) => (id === 'bottle' ? { id: 'bottle', pt: c.bottle } : find(pieces, id))).filter(Boolean)
   const go = (n) => {
     let target = Math.max(0, Math.min(3, n))
     if (target >= 1 && !bag.print) target = 0
@@ -167,7 +175,7 @@ export default function DFlow({ mode = 'shop' }) {
   const choosePiece = (pieceId) =>
     updateBag((b) => {
       const d = b.draft || freshDraft(b.print)
-      return { ...b, draft: { ...d, print: b.print, piece: pieceId, details: d.piece === pieceId && Object.keys(d.details || {}).length ? d.details : standardDetails(pieceId), matchCanga: pieceId === 'canga' ? false : d.matchCanga } }
+      return { ...b, draft: { ...d, print: b.print, piece: pieceId, bottleQty: pieceId === 'bottle' ? Math.max(1, d.bottleQty || 1) : d.piece === 'bottle' ? 0 : d.bottleQty || 0, details: d.piece === pieceId && Object.keys(d.details || {}).length ? d.details : standardDetails(pieceId), matchCanga: pieceId === 'canga' ? false : d.matchCanga } }
     })
 
   const totals = bagTotals(bag, piecePrices)
@@ -178,11 +186,34 @@ export default function DFlow({ mode = 'shop' }) {
   const liveTotal = totals.total + (step === 'piece' && draft.piece && !editing ? draftPrice.total : step === 'piece' && editing ? draftPrice.total - itemPrice(bag.items.find((x) => x.id === bag.editingId), piecePrices).total : 0)
 
   const isCanga = draft.piece === 'canga'
+  const isBottle = draft.piece === 'bottle'
   const activeThread = embroideryThreads.find((th) => th.id === draft.embroideryThread) || embroideryThreads[0]
   const coordsText = beach ? shortCoords(beach.coords) : ''
 
+  const flyToBag = () => {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const src = [...document.querySelectorAll('.stepper-preview .preview-card img, .stepper-preview .preview-card canvas, .stepper-main img, .stepper-main canvas')].find((el) => el.offsetParent !== null && el.getBoundingClientRect().width > 60)
+      const targets = [...document.querySelectorAll('.d4-bag-icon')].filter((el) => el.offsetParent !== null)
+      const target = targets[0]
+      if (!src || !target) return
+      const a = src.getBoundingClientRect(); const b = target.getBoundingClientRect()
+      const ghost = src.cloneNode(true)
+      ghost.className = 'd4-fly'
+      Object.assign(ghost.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' })
+      document.body.appendChild(ghost)
+      const dx = b.left + b.width / 2 - (a.left + a.width / 2); const dy = b.top + b.height / 2 - (a.top + a.height / 2)
+      const anim = ghost.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 0.95 },
+        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(0.5)`, opacity: 0.9, offset: 0.55 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.08)`, opacity: 0.2 },
+      ], { duration: 450, easing: 'cubic-bezier(.4,.0,.2,1)' })
+      anim.onfinish = () => { ghost.remove(); target.classList.remove('is-bump'); void target.offsetWidth; target.classList.add('is-bump'); setTimeout(() => target.classList.remove('is-bump'), 450) }
+    } catch { /* ignore */ }
+  }
   const addToBag = () => {
     if (!draft.piece) return
+    if (!editing && !bag.redeem) flyToBag()
     updateBag((b) => {
       const item = { ...draft, print: b.print, kind: 'piece', prepaid: !!b.redeem }
       const items = b.editingId ? b.items.map((x) => (x.id === b.editingId ? item : x)) : [...b.items, item]
@@ -191,7 +222,11 @@ export default function DFlow({ mode = 'shop' }) {
     if (editing) {
       updateBag({ step: 3, draft: null })
     } else if (bag.redeem) {
-      updateBag({ step: 3, draft: null })
+      const want = bag.redeem.pieces ?? 1
+      if (bag.items.length + 1 < want) {
+        updateBag((b) => ({ ...b, draft: freshDraft(b.print), step: 1, revealed: false }))
+        setOpen('size')
+      } else updateBag({ step: 3, draft: null })
     } else setSheet(true)
   }
   const designAnother = () => {
@@ -281,10 +316,10 @@ export default function DFlow({ mode = 'shop' }) {
       <button type="button" className="btn btn-outline d4-next" onClick={() => setOpen(redeem ? 'gift' : 'details')}>{c.next}: {redeem ? c.secGift : c.secDetails}</button>
     </Section>
   )
-  sections.push(sizeSection)
+  if (!isBottle) sections.push(sizeSection)
   if (redeem) sections.push(<p key="rx" className="d4-extras-included">{x.extrasIncluded}</p>)
 
-  if (!redeem) sections.push(
+  if (!redeem && !isBottle) sections.push(
     <Section key="details" id="details" title={c.secDetails} open={open === 'details'} onToggle={(id) => setOpen(open === id ? null : id)}
       summary={detailSummary + (premiumDraft ? ' · + ' + price(premiumDraft) : '')}>
       <div className="bw-details-groups">
@@ -318,28 +353,28 @@ export default function DFlow({ mode = 'shop' }) {
 
   const embOn = !!(draft.embroidery || '').trim()
   if (!redeem) sections.push(
-    <Section key="emb" id="embroidery" title={c.secEmbroidery} open={open === 'embroidery'} onToggle={(id) => setOpen(open === id ? null : id)}
-      summary={embOn ? '“' + draft.embroidery.trim() + '” · + ' + price(EMBROIDERY_BRL) : c.embNone}>
-      <p className="opt-group-hint">{s.embroidery.hint}</p>
+    <Section key="emb" id="embroidery" title={isBottle ? c.engraveTitle : c.secEmbroidery} open={open === 'embroidery'} onToggle={(id) => setOpen(open === id ? null : id)}
+      summary={embOn ? '“' + draft.embroidery.trim() + '” · + ' + price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL) : isBottle ? c.engraveNone : c.embNone}>
+      <p className="opt-group-hint">{isBottle ? c.engraveHint : s.embroidery.hint}</p>
       <div className="preset-row" aria-label={s.embroidery.presetsAria}>
-        <button type="button" className={'preset-chip' + (!embOn ? ' is-selected' : '')} onClick={() => setDraft({ embroidery: '' })}>{c.embNone} · {c.free}</button>
+        <button type="button" className={'preset-chip' + (!embOn ? ' is-selected' : '')} onClick={() => setDraft({ embroidery: '' })}>{isBottle ? c.engraveNone : c.embNone} · {c.free}</button>
         {beach && (
           <button type="button" className={'preset-chip preset-chip-coords' + (draft.embroidery.trim() === coordsText ? ' is-selected' : '')} onClick={() => setDraft({ embroidery: draft.embroidery.trim() === coordsText ? '' : coordsText })}>
-            {t.home.beaches.coordsEmbroidery} · {coordsText} · + {price(EMBROIDERY_BRL)}
+            {t.home.beaches.coordsEmbroidery} · {coordsText} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}
           </button>
         )}
         {embroideryPresets.map((p) => {
           const active = draft.embroidery.trim().toLowerCase() === p.text.toLowerCase()
           return (
             <button key={p.id} type="button" className={'preset-chip' + (active ? ' is-selected' : '')} onClick={() => setDraft({ embroidery: active ? '' : p.text })}>
-              {p.label} · + {price(EMBROIDERY_BRL)}
+              {p.label} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}
             </button>
           )
         })}
       </div>
       <div className="embroidery-input-row">
         <label className="field">
-          <span className="field-label">{s.embroidery.inputLabel} · + {price(EMBROIDERY_BRL)}</span>
+          <span className="field-label">{isBottle ? c.engraveLabel : s.embroidery.inputLabel} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}</span>
           <input type="text" maxLength={22} value={draft.embroidery || ''} placeholder={s.embroidery.inputPlaceholder} onChange={(e) => setDraft({ embroidery: e.target.value })} />
         </label>
         {embOn && (
@@ -349,7 +384,7 @@ export default function DFlow({ mode = 'shop' }) {
           </div>
         )}
       </div>
-      {embOn && (
+      {embOn && !isBottle && (
         <div className="thread-row">
           <span className="field-label">{s.embroidery.threadLabel}</span>
           <div className="thread-pills" role="radiogroup" aria-label={s.embroidery.threadAria}>
@@ -362,11 +397,11 @@ export default function DFlow({ mode = 'shop' }) {
           </div>
         </div>
       )}
-      <button type="button" className="btn btn-outline d4-next" onClick={() => setOpen(isCanga ? 'gift' : 'canga')}>{c.next}: {isCanga ? c.secGift : c.secCanga}</button>
+      <button type="button" className="btn btn-outline d4-next" onClick={() => setOpen(isBottle ? 'gift' : 'bottle')}>{c.next}: {isBottle ? c.secGift : isCanga ? c.bottleAddon : c.secCanga}</button>
     </Section>,
   )
 
-  if (!isCanga && !redeem) {
+  if (!isCanga && !isBottle && !redeem) {
     sections.push(
       <Section key="canga" id="canga" title={t.beachesWizard.flow.cangaTitle} open={open === 'canga'} onToggle={(id) => setOpen(open === id ? null : id)}
         summary={draft.matchCanga ? c.cangaSet + ' · + ' + price(CANGA_SET_BRL) : c.none}>
@@ -380,6 +415,37 @@ export default function DFlow({ mode = 'shop' }) {
             </span>
             {beach && <span className="bw-canga-thumb"><PiecePatternThumb pieceId="canga" patternSrc={beach.image} alt="" /></span>}
           </button>
+        </div>
+        <button type="button" className="btn btn-outline d4-next" onClick={() => setOpen('bottle')}>{c.next}: {c.bottleAddon}</button>
+      </Section>,
+    )
+  }
+
+  if (!redeem && !isBottle) {
+    const bq = draft.bottleQty || 0
+    sections.push(
+      <Section key="bottle" id="bottle" title={c.bottleAddon} open={open === 'bottle'} onToggle={(id) => setOpen(open === id ? null : id)}
+        summary={bq ? c.bottleQty + ' ' + bq + ' · + ' + price(BOTTLE_BRL * bq) : c.none}>
+        <div className={'bw-addon-block bw-canga-addon d4-bottle-addon' + (bq ? ' is-selected' : '')}>
+          <button type="button" role="switch" aria-checked={bq > 0} className={'bw-addon-card bw-fitting-card bw-canga-card' + (bq ? ' is-selected' : '')} onClick={() => setDraft({ bottleQty: bq ? 0 : 1 })}>
+            <span className="bw-addon-check" aria-hidden="true">{bq ? '✓' : '+'}</span>
+            <span className="bw-addon-text">
+              <span className="eyebrow">{w.flow.optional}</span>
+              <strong>{c.bottleAddon}</strong>
+              <span className="bw-fit-inline-meta">+ {price(BOTTLE_BRL)}</span>
+              <span className="d4-bottle-desc">{c.bottleAddonText}</span>
+            </span>
+            <span className="bw-canga-thumb d4-bottle-thumb"><BottleThumb printId={bag.print} alt="" /></span>
+          </button>
+          {bq > 0 && (
+            <div className="bw-day-guests d4-bottle-qty" role="group" aria-label={c.bottleQty}>
+              <span className="bw-day-guests-label">{c.bottleQty}</span>
+              <button type="button" className="bw-day-guest-btn" onClick={() => setDraft({ bottleQty: Math.max(1, bq - 1) })} disabled={bq <= 1} aria-label="−">−</button>
+              <span className="bw-day-guest-count" aria-live="polite">{bq}</span>
+              <button type="button" className="bw-day-guest-btn" onClick={() => setDraft({ bottleQty: Math.min(4, bq + 1) })} disabled={bq >= 4} aria-label="+">+</button>
+              <span className="d4-bottle-qty-price">{price(BOTTLE_BRL * bq)}</span>
+            </div>
+          )}
         </div>
         <button type="button" className="btn btn-outline d4-next" onClick={() => setOpen('gift')}>{c.next}: {c.secGift}</button>
       </Section>,
@@ -410,13 +476,14 @@ export default function DFlow({ mode = 'shop' }) {
         <>
           <div><dt><span lang="pt-BR">{pieceName(draft.piece)}</span></dt><dd>{redeem ? x.included : price(draftPrice.base)}</dd></div>
           {draftPrice.premium > 0 && <div><dt>{c.secDetails} · {c.premiumNote}</dt><dd>+ {price(draftPrice.premium)}</dd></div>}
-          {draftPrice.embroidery > 0 && <div><dt>{c.embCustom}</dt><dd>+ {price(draftPrice.embroidery)}</dd></div>}
+          {draftPrice.embroidery > 0 && <div><dt>{isBottle ? c.engraveTitle : c.embCustom}</dt><dd>+ {price(draftPrice.embroidery)}</dd></div>}
           {draftPrice.canga > 0 && <div><dt>{w.flow.cangaTitle}</dt><dd>+ {price(draftPrice.canga)}</dd></div>}
+          {draftPrice.bottle > 0 && <div><dt>{c.bottleAddon}{(draft.bottleQty || 0) > 1 ? ' × ' + draft.bottleQty : ''}</dt><dd>+ {price(draftPrice.bottle)}</dd></div>}
           {draftPrice.fitting > 0 && <div><dt>{c.fittingTitle}</dt><dd>+ {price(draftPrice.fitting)}</dd></div>}
         </>
       )}
-      {bag.items.length > 0 && step !== 'piece' && <div><dt>{bag.items.length} {bag.items.length === 1 ? c.piece : c.pieces}</dt><dd>{price(totals.pieces)}</dd></div>}
-      {bag.items.length > 0 && step === 'piece' && <div><dt>{c.bag} · {bag.items.length}</dt><dd>{price(totals.pieces - (editing ? itemPrice(bag.items.find((x) => x.id === bag.editingId), piecePrices).total : 0))}</dd></div>}
+      {bag.items.length > 0 && step !== 'piece' && <div><dt>{bag.items.length} {bag.items.length === 1 ? c.piece : c.pieces}</dt><dd>{redeem ? x.included : price(totals.pieces)}</dd></div>}
+      {bag.items.length > 0 && step === 'piece' && <div><dt>{c.bag} · {bag.items.length}</dt><dd>{redeem ? x.included : price(totals.pieces - (editing ? itemPrice(bag.items.find((x) => x.id === bag.editingId), piecePrices).total : 0))}</dd></div>}
       {totals.day > 0 && <div><dt>{c.dayTitle}</dt><dd>{price(totals.day)}</dd></div>}
       {totals.discount > 0 && <div><dt>{c.discount} · RIO10</dt><dd>− {price(totals.discount)}</dd></div>}
       <div className="d4-lines-sum"><dt>{c.total}</dt><dd>{redeem ? x.included : price(Math.max(0, liveTotal))}</dd></div>
@@ -443,9 +510,10 @@ export default function DFlow({ mode = 'shop' }) {
                 pieceImage: firstPiece ? './panorama/piece-' + pb.printId + '.webp' : null,
                 stamp: pc.stamp, printName: (t.home.prints.printMeta[pb.printId] || {}).subtitle || '',
                 title: w.total.requestedTitle, body: bag.beachDayChoice === 'add' ? w.total.requestedBodyDay : w.total.requestedBody,
-                piece: firstPiece ? pieceName(firstPiece.piece) : '', size: '', embroidery: '',
+                piece: firstPiece ? (firstPiece.piece === 'bottle' ? c.bottle : pieceName(firstPiece.piece)) : '', size: '', embroidery: '',
                 collage: true, pieceId: firstPiece ? firstPiece.piece : null,
-                collagePieces: items.filter((i) => i.kind !== 'gift').slice(0, 3).map((i) => ({ pieceId: i.piece, swatch: (beachByPrintId[i.print] || pb).image })),
+                collagePieces: (() => { const list = items.filter((i) => i.kind !== 'gift').map((i) => ({ pieceId: i.piece, printId: i.print, swatch: (beachByPrintId[i.print] || pb).image })); const bi = items.find((i) => i.kind !== 'gift' && i.piece !== 'bottle' && i.bottleQty > 0); if (bi && !list.some((x) => x.pieceId === 'bottle')) list.push({ pieceId: 'bottle', printId: bi.print, swatch: (beachByPrintId[bi.print] || pb).image }); return list.slice(0, 3) })(),
+                bottle: items.some((i) => i.piece === 'bottle' || i.bottleQty > 0),
                 beachDay: bag.beachDayChoice === 'add', fitting: items.some((i) => i.fitting), matchCanga: items.some((i) => i.matchCanga && i.piece !== 'canga'),
                 recipient,
                 note: !firstPiece && bag.beachDayChoice === 'add' ? format(dx(lang).dayOnlyNote, { beach: pb.name }) : format((pc.memoryNotes?.[pb.id] || {})[bag.beachDayChoice === 'add' ? 'day' : 'piece'] || '', { piece: firstPiece ? pieceName(firstPiece.piece).toLowerCase() : '', print: (t.home.prints.printMeta[pb.printId] || {}).subtitle || pb.name }),
@@ -506,7 +574,7 @@ export default function DFlow({ mode = 'shop' }) {
         </div>
 
         <div className="stepper-body">
-          <div className="stepper-main" key={step}>
+          <div className={"stepper-main d4-step-anim d4-dir-" + dir} key={step}>
             {step === 'beach' && (
               <section className="step">
                 <header className="step-head">
@@ -559,14 +627,14 @@ export default function DFlow({ mode = 'shop' }) {
                       return (
                         <button key={p.id} type="button" role="radio" aria-checked={selected} className={'piece-card' + (selected ? ' is-selected' : '')} onClick={() => choosePiece(p.id)}>
                           <div className="piece-card-media">
-                            <PiecePatternThumb pieceId={p.id} patternSrc={beach ? beach.image : null} fallbackSrc={p.thumb} alt={p.pt} />
+                            {p.id === 'bottle' ? <BottleThumb printId={bag.print} alt={c.bottle} /> : <PiecePatternThumb pieceId={p.id} patternSrc={beach ? beach.image : null} fallbackSrc={p.thumb} alt={p.pt} />}
                             {selected && <span className="card-check" aria-hidden="true">✓</span>}
                           </div>
                           <div className="piece-card-body">
-                            <span className="piece-card-who">{copy.who}</span>
-                            <div className="piece-card-titles"><strong lang="pt-BR">{p.pt}</strong><span className="bw-piece-price">{redeem ? x.included : price(piecePrices[p.id])}</span></div>
-                            <p>{copy.text}</p>
-                            <span className="piece-card-cut">{copy.cutNote}</span>
+                            <span className="piece-card-who">{p.id === 'bottle' ? c.bottleWho : copy.who}</span>
+                            <div className="piece-card-titles"><strong lang="pt-BR">{p.pt}</strong><span className="bw-piece-price">{redeem ? x.included : price(p.id === 'bottle' ? BOTTLE_BRL : piecePrices[p.id])}</span></div>
+                            <p>{p.id === 'bottle' ? c.bottleText : copy.text}</p>
+                            <span className="piece-card-cut">{p.id === 'bottle' ? c.bottleCut : copy.cutNote}</span>
                           </div>
                         </button>
                       )
@@ -575,8 +643,8 @@ export default function DFlow({ mode = 'shop' }) {
                 ) : (
                   <div className="d4-customize">
                     <div className="d4-chosen">
-                      <span className="d4-chosen-thumb"><PiecePatternThumb pieceId={draft.piece} patternSrc={beach ? beach.image : null} alt="" /></span>
-                      <span className="d4-chosen-text"><span className="eyebrow">{c.choosePiece}</span><strong lang="pt-BR">{pieceName(draft.piece)}</strong><span>{redeem ? x.included : price(piecePrices[draft.piece])}</span></span>
+                      <span className="d4-chosen-thumb">{isBottle ? <BottleThumb printId={bag.print} alt="" /> : <PiecePatternThumb pieceId={draft.piece} patternSrc={beach ? beach.image : null} alt="" />}</span>
+                      <span className="d4-chosen-text"><span className="eyebrow">{c.choosePiece}</span><strong lang="pt-BR">{isBottle ? c.bottle : pieceName(draft.piece)}</strong><span>{redeem ? x.included : price(isBottle ? BOTTLE_BRL : piecePrices[draft.piece])}</span></span>
                       <button type="button" className="bw-link-btn" onClick={() => updateBag({ revealed: false })}>{c.changePiece}</button>
                     </div>
                     <div className="d4-secs">{sections}</div>
@@ -596,6 +664,18 @@ export default function DFlow({ mode = 'shop' }) {
                   <p className="step-lede">{mode === 'day' ? x.dayCardText : w.flow.dayStepLede}</p>
                 </header>
                 <DayStep bag={bag} beach={beach} guests={guests} todayIso={todayIso} price={price} c={c} standalone={mode === 'day'} locked={!!redeem} />
+                {!redeem && beach && (() => {
+                  const has = bag.items.some((i) => i.piece === 'bottle' || i.bottleQty > 0)
+                  return (
+                    <div className={'d4-bring-bottle' + (has ? ' is-added' : '')}>
+                      <span className="d4-bring-bottle-img"><BottleThumb printId={beach.printId} alt="" /></span>
+                      <span className="d4-bring-bottle-text"><strong>{c.bringBottle}</strong><span>{format(c.bringBottleText, { beach: beach.name })}</span></span>
+                      {has ? <span className="d4-bring-bottle-done">✓ {c.bringBottleAdded}</span> : (
+                        <button type="button" className="btn btn-outline d4-bring-bottle-btn" onClick={() => updateBag((b) => ({ ...b, items: [...b.items, { ...freshDraft(b.print || beach.printId), print: b.print || beach.printId, piece: 'bottle', bottleQty: 1, kind: 'piece' }] }))}>+ {c.bringBottleAdd} · {price(BOTTLE_BRL)}</button>
+                      )}
+                    </div>
+                  )
+                })()}
                 <ReviewsRow day />
                 {error && <p className="d4-error" role="alert">{error}</p>}
               </section>
@@ -633,8 +713,9 @@ export default function DFlow({ mode = 'shop' }) {
               <div className="preview-card">
                 {step === 'piece' && draft.piece && (
                   <>
-                    <div className="preview-card-head"><span className="eyebrow">{s.preview.liveEyebrow}</span><span className="preview-piece-tag" lang="pt-BR">{pieceName(draft.piece)}</span></div>
-                    <PhotoCustomizer d={{ piece: draft.piece, print: bag.print || 'calcadao', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} />
+                    <div className="preview-card-head"><span className="eyebrow">{s.preview.liveEyebrow}</span><span className="preview-piece-tag" lang="pt-BR">{draft.piece === 'bottle' ? c.bottle : pieceName(draft.piece)}</span></div>
+                    {draft.piece === 'bottle' ? <div className="d4-bottle-preview"><BottleThumb printId={bag.print} alt={c.bottle} />{(draft.embroidery || '').trim() && <span className="d4-bottle-engrave">{draft.embroidery.trim()}</span>}</div> : <PhotoCustomizer d={{ piece: draft.piece, print: bag.print || 'calcadao', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} />}
+                    {draft.piece !== 'bottle' && draft.bottleQty > 0 && <div className="d4-bottle-side"><BottleThumb printId={bag.print} alt="" /><span>{c.bottleAddon}{draft.bottleQty > 1 ? ' × ' + draft.bottleQty : ''}</span></div>}
                   </>
                 )}
                 {step === 'piece' && draft.piece && bag.revealed && <div className="d4-side-share"><ShareButton design={{ ...draft, print: bag.print }} /></div>}
@@ -660,7 +741,7 @@ export default function DFlow({ mode = 'shop' }) {
           <div className="d4-sheet" role="dialog" aria-modal="true" aria-label={c.addedTitle} onClick={(e) => e.stopPropagation()}>
             <span className="d4-sheet-check" aria-hidden="true">✓</span>
             <h2>{c.addedTitle}</h2>
-            <p>{bag.items.length} {bag.items.length === 1 ? c.piece : c.pieces} · {price(totals.pieces)}</p>
+            <p>{bag.items.length} {bag.items.length === 1 ? c.piece : c.pieces} · {redeem ? x.included : price(totals.pieces)}</p>
             <div className="d4-sheet-actions">
               <button type="button" className="btn btn-outline" onClick={designAnother}>{c.designAnother}</button>
               <button type="button" className="btn btn-terracotta" onClick={continueDay}>{bag.beachDayChoice ? c.continueReview : c.continueDay}</button>
@@ -759,9 +840,9 @@ export function BagLines({ bag, c, t, price, editable = true, hidePrices = false
         const bch = beachByPrintId[it.print]
         return (
           <li key={it.id} className="d4-bag-line">
-            <span className="d4-bag-thumb"><PiecePatternThumb pieceId={it.piece} patternSrc={bch ? bch.image : null} alt="" /></span>
+            <span className="d4-bag-thumb">{it.piece === 'bottle' ? <BottleThumb printId={it.print} alt="" /> : <PiecePatternThumb pieceId={it.piece} patternSrc={bch ? bch.image : null} alt="" />}</span>
             <div className="d4-bag-info">
-              <strong lang="pt-BR">{pieceName(it.piece)}</strong>
+              <strong lang="pt-BR">{it.piece === 'bottle' ? c.bottle : pieceName(it.piece)}</strong>
               <span><span lang="pt-BR">{bch ? bch.name : ''}</span>{sizeText(it, s) ? ' · ' + sizeText(it, s) : ''}</span>
               <span className="d4-bag-extras">{extrasText(it, t, c, price).join(' · ')}</span>
               {editable && (
@@ -801,7 +882,12 @@ function Review({ bag, c, t, price, totals, error, setError }) {
   const dayOnly = bag.dayOnly && !redeem
   const beachR = beachByPrintId[bag.print]
   const confirmRedeem = () => {
-    payRef.current = () => sendRequest(bag, setError, c, { method: 'booking', platform: redeem.platform })
+    sendRequest(bag, setError, c, { method: 'booking', platform: redeem.platform })
+  }
+  useEffect(() => {
+    if (redeem) payRef.current = () => sendRequest(bag, setError, c, { method: 'booking', platform: redeem.platform })
+  })
+  const confirmRedeemUnused = () => {
     sendRequest(bag, setError, c, { method: 'booking', platform: redeem.platform })
   }
   useEffect(() => {

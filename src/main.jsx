@@ -1,4 +1,6 @@
 import { StrictMode } from 'react'
+import './d4-pattern.css'
+import './d4-motion.css'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import './rio-brand.css'

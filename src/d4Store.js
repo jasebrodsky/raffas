@@ -10,6 +10,8 @@ export const EMBROIDERY_BRL = 60
 export const CANGA_SET_BRL = 200
 export const CANGA_BRL = 240
 export const FITTING_BRL = 180
+export const BOTTLE_BRL = 150
+export const ENGRAVE_BRL = 30
 export const BEACH_DAY_BRL = 520
 export const SHIPPING_BRL = 140
 export const GIFT_TIERS_BRL = [300, 600, 1200]
@@ -139,18 +141,21 @@ export function premiumCount(details) {
 
 export function itemPrice(item, piecePrices) {
   if (!item) return { base: 0, premium: 0, embroidery: 0, canga: 0, fitting: 0, total: 0 }
-  if (item.prepaid) return { base: 0, premium: 0, embroidery: 0, canga: 0, fitting: 0, total: 0 }
+  if (item.prepaid) return { base: 0, premium: 0, embroidery: 0, canga: 0, fitting: 0, bottle: 0, total: 0 }
   if (item.kind === 'gift') {
     const base = item.giftKind === 'day' ? BEACH_DAY_BRL * 2 : item.amount || 0
     return { base, premium: 0, embroidery: 0, canga: 0, fitting: 0, total: base }
   }
   if (!item.piece) return { base: 0, premium: 0, embroidery: 0, canga: 0, fitting: 0, total: 0 }
-  const base = piecePrices[item.piece] || 0
-  const premium = premiumCount(item.details) * PREMIUM_BRL
-  const embroidery = (item.embroidery || '').trim() ? EMBROIDERY_BRL : 0
+  const isBottle = item.piece === 'bottle'
+  const qty = Math.max(1, Math.min(4, item.bottleQty || 1))
+  const base = isBottle ? BOTTLE_BRL * qty : piecePrices[item.piece] || 0
+  const premium = isBottle ? 0 : premiumCount(item.details) * PREMIUM_BRL
+  const embroidery = (item.embroidery || '').trim() ? (isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL) : 0
   const canga = item.matchCanga && item.piece !== 'canga' ? CANGA_SET_BRL : 0
+  const bottle = !isBottle && item.bottleQty > 0 ? BOTTLE_BRL * Math.min(4, item.bottleQty) : 0
   const fitting = item.fitting ? FITTING_BRL : 0
-  return { base, premium, embroidery, canga, fitting, total: base + premium + embroidery + canga + fitting }
+  return { base, premium, embroidery, canga, fitting, bottle, total: base + premium + embroidery + canga + fitting + bottle }
 }
 
 export const pieceCount = (bag) => bag.items.filter((i) => i.kind !== 'gift').length

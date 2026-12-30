@@ -1,6 +1,10 @@
+import { useVersion } from './version'
+import { d4 } from './d4copy'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { beaches } from './content'
 import { useI18n } from './i18n'
+import { composePiece } from './PiecePatternThumb'
+import { pieceName } from './stepperShared'
 import './panorama.css'
 
 // Version C · "Which beach are you?" photo panorama.
@@ -34,6 +38,51 @@ const HERO_SHIFT = {
   'recreio-m': 'translateY(9%) scale(1.2)',
 }
 
+
+// Version D hero card: cycles the pieces in this beach's print with a gentle crossfade.
+const HERO_PIECES = ['bikini', 'sunga', 'shorts', 'canga', 'bottle']
+function HeroPieceCycle({ beach, fallback, heroLang = 'en' }) {
+  const [imgs, setImgs] = useState({})
+  const [idx, setIdx] = useState(0)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    let alive = true
+    setIdx(0)
+    HERO_PIECES.forEach((id) => {
+      if (id === 'bottle') { setImgs((m) => ({ ...m, [beach.printId + id]: './bottle/' + beach.printId + '.webp' })); return }
+      composePiece(id, './patterns/' + beach.printId + '.webp').then((url) => { if (alive) setImgs((m) => ({ ...m, [beach.printId + id]: url })) }).catch(() => {})
+    })
+    return () => { alive = false }
+  }, [beach.printId])
+  useEffect(() => {
+    if (paused) return undefined
+    const t = setInterval(() => setIdx((i) => (i + 1) % HERO_PIECES.length), 2500)
+    return () => clearInterval(t)
+  }, [paused, beach.printId])
+  const cur = HERO_PIECES[idx]
+  return (
+    <div className="pano-piece d4-hero-pieces" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
+      {HERO_PIECES.map((id, i) => {
+        const url = imgs[beach.printId + id]
+        return <img key={id} src={url || (id === 'bikini' ? fallback : undefined)} alt={i === idx ? pieceName(id) + ' · ' + beach.name : ''} aria-hidden={i !== idx} className={'d4-hero-piece' + (i === idx ? ' is-on' : '')} style={url || id === 'bikini' ? undefined : { display: 'none' }} />
+      })}
+      <span className="d4-hero-piece-name" lang="pt-BR" key={cur}>{cur === 'bottle' ? d4(heroLang).bottle : pieceName(cur)}</span>
+    </div>
+  )
+}
+
+// Version D hero: per-beach focal points [desktop x, desktop y, mobile x, mobile y] in %.
+const D_HERO_POS = {
+  flamengo: [8, 60, 0, 55],
+  botafogo: [50, 45, 47, 40],
+  leme: [50, 60, 40, 55],
+  copacabana: [55, 60, 60, 55],
+  arpoador: [50, 60, 50, 55],
+  ipanema: [50, 60, 30, 50],
+  leblon: [45, 60, 36, 55],
+  barra: [50, 60, 55, 50],
+  recreio: [55, 60, 56, 55],
+}
 const N = beaches.length
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -42,8 +91,9 @@ const IPANEMA = Math.max(0, beaches.findIndex((x) => x.id === 'ipanema'))
 const AUTOPLAY_MS = 6500
 
 export default function BeachPanorama({ focusId = null, onActiveChange, onPick, variant = 'section', initialId = null }) {
+  const dVersion = useVersion() === 'd'
   const hero = variant === 'hero'
-  const { t } = useI18n()
+  const { t, lang: heroLang } = useI18n()
   const b = t.home.beaches
   const pz = b.choose.panorama || {}
   const rootRef = useRef(null)
@@ -389,7 +439,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
   const markLoaded = (i) => setLoaded((s) => (s.has(i) ? s : new Set(s).add(i)))
 
   return (
-    <div className={'pano' + (hero ? ' pano-hero' : '')} ref={rootRef} id={hero ? 'top' : undefined}>
+    <div className={'pano' + (hero ? ' pano-hero' : '') + (hero && dVersion ? ' pano-hero-d' : '')} ref={rootRef} id={hero ? 'top' : undefined}>
       <div
         className="pano-stage"
         ref={stageRef}
@@ -409,7 +459,8 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
       >
         {beaches.map((bh, i) => {
           const c = CROPS[bh.id] || [50, 50, 50, 50]
-          const pos = hero ? (mobile ? c[2] : c[0]) + '% 0%' : mobile ? c[2] + '% ' + c[3] + '%' : c[0] + '% ' + c[1] + '%'
+          const dp = hero && dVersion ? D_HERO_POS[bh.id] : null
+          const pos = dp ? (mobile ? dp[2] + '% ' + dp[3] + '%' : dp[0] + '% ' + dp[1] + '%') : hero ? (mobile ? c[2] : c[0]) + '% 0%' : mobile ? c[2] + '% ' + c[3] + '%' : c[0] + '% ' + c[1] + '%'
           return (
             <div
               className="pano-slide"
@@ -430,7 +481,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
                       decoding="async"
                       loading={hero && i === initial ? 'eager' : 'lazy'}
                       fetchPriority={hero && i === initial ? 'high' : undefined}
-                      style={{ objectPosition: pos, transform: hero ? HERO_SHIFT[bh.id + (mobile ? '-m' : '-d')] : mobile && c[4] ? c[4] : undefined }}
+                      style={{ objectPosition: pos, transform: hero && dVersion ? undefined : hero ? HERO_SHIFT[bh.id + (mobile ? '-m' : '-d')] : mobile && c[4] ? c[4] : undefined }}
                       onLoad={() => markLoaded(i)}
                     />
                   )}
@@ -443,6 +494,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
         {hero && (
           <>
             <div className="pano-hero-shade" aria-hidden="true" />
+            {dVersion && <a className="d4-scroll-cue" href="#momentos" aria-label={t.home.beaches.nav || 'Scroll'}><span aria-hidden="true" /></a>}
             <div className="pano-hero-copy hero-enter">
               <p className="pano-hero-eyebrow">{t.home.beaches.hero.eyebrow}</p>
               <h1 className="pano-hero-title">
@@ -466,7 +518,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
               <img src={beach.image} alt={beach.name + ' — ' + (t.home.prints.printMeta[beach.printId]?.subtitle || '')} loading="lazy" />
             </div>
             <div className="pano-info">
-              <p className="pano-eyebrow">{pz.yourView || 'Your view'}</p>
+              {!(hero && dVersion) && <p className="pano-eyebrow">{pz.yourView || 'Your view'}</p>}
               <h3 className="pano-name" lang="pt-BR">{beach.name}</h3>
               <p className="pano-coords">{beach.coords}</p>
               <p className="pano-vibe">{item.vibe}</p>
@@ -475,9 +527,11 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
                 <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{(b.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beach.name)}</a>
               )}
             </div>
+            {hero && dVersion ? <HeroPieceCycle heroLang={heroLang} beach={beach} fallback={'./panorama/piece-' + beach.printId + '.webp'} /> : (
             <div className="pano-piece">
               <img src={'./panorama/piece-' + beach.printId + '.webp'} alt={(pz.pieceAlt || 'Biquíni · {beach}').replace('{beach}', beach.name)} loading="lazy" />
             </div>
+            )}
             {mobile && (
               <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{(b.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beach.name)}</a>
             )}

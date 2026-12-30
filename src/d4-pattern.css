@@ -1,0 +1,70 @@
+/* Version D: hero sizing + the calçadão thread (pattern strips, tinted sections). */
+.pano.pano-hero.pano-hero-d .pano-stage { height: min(88svh, 1060px); min-height: 0; }
+.d4-scroll-cue { position: absolute; z-index: 9; left: 50%; bottom: 18px; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgba(251,247,239,.85); border-radius: 14px; display: block; }
+.d4-scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #FBF7EF; animation: d4-cue 1.8s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes d4-cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+
+.d4-strip { position: relative; height: 26px; overflow: hidden; background: #F5EFE4; contain: layout paint; }
+.d4-strip-track img { flex: 0 0 auto; height: 100%; width: auto; max-width: none; display: block; }
+.d4-strip-track { display: flex; position: absolute; top: 0; bottom: 0; left: -200px; right: -200px; transform: translate3d(var(--d4-strip-x, 0px), 0, 0); will-change: transform; }
+@media (max-width: 760px) { .d4-strip { height: 18px; } }
+
+html.d-pattern .story, html.d-pattern .beach-story, html.d-pattern .beaches, html.d-pattern .d4-worn, html.d-pattern .beach-faq, html.d-pattern .founder-short { position: relative; isolation: isolate; }
+html.d-pattern .d4-tint, html.d-pattern .beach-story, html.d-pattern .beaches, html.d-pattern .d4-worn, html.d-pattern .beach-faq { background-color: #F5EFE4; }
+html.d-pattern .founder-short, html.d-pattern .d4-worn { background-color: #EFE7DA; }
+html.d-pattern .beach-story::before, html.d-pattern .founder-short::before, html.d-pattern .beaches::before, html.d-pattern .d4-worn::before, html.d-pattern .beach-faq::before, html.d-pattern .d4-day-home::before {
+  content: ''; position: absolute; inset: -60px 0; z-index: -1; pointer-events: none; background-repeat: repeat; background-size: 360px auto;
+  opacity: .05; transform: translate3d(0, var(--d4-par, 0px), 0);
+}
+html.d-pattern .beach-story::before { background-image: url(./patterns/calcadao.webp); }
+html.d-pattern .founder-short::before { background-image: url(./patterns/praia.webp); }
+html.d-pattern .beaches::before { background-image: url(./patterns/calcadao.webp); }
+html.d-pattern .d4-worn::before { background-image: url(./patterns/leblon.webp); }
+html.d-pattern .beach-faq::before { background-image: url(./patterns/arpoador.webp); }
+html.d-pattern .d4-day-home { position: relative; isolation: isolate; background: #1E5E66; color: #F5EFE4; padding: clamp(48px, 7vw, 96px) var(--pad, 24px); }
+html.d-pattern .d4-day-home::before { background-image: url(./patterns/calcadao.webp); opacity: .06; filter: brightness(3) grayscale(1); }
+html.d-pattern .d4-day-home .d4-day-home-card { background: transparent; box-shadow: none; }
+html.d-pattern .d4-day-home h2, html.d-pattern .d4-day-home p, html.d-pattern .d4-day-home .eyebrow { color: #F5EFE4; }
+html.d-pattern .d4-day-home .bw-link-btn { color: #F5EFE4; }
+html.d-pattern .site-footer { position: relative; isolation: isolate; background: #1E1A18; color: #F5EFE4; }
+html.d-pattern .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(./patterns/calcadao.webp) repeat; background-size: 360px auto; opacity: .05; filter: brightness(3) grayscale(1); }
+html.d-pattern .site-footer, html.d-pattern .site-footer p, html.d-pattern .site-footer a, html.d-pattern .site-footer h2, html.d-pattern .site-footer h3, html.d-pattern .site-footer span, html.d-pattern .site-footer label { color: #F5EFE4; }
+@media (prefers-reduced-motion: reduce) {
+  .d4-strip-track { transform: none !important; }
+  .d4-scroll-cue span { animation: none; opacity: 1; }
+}
+
+/* Version D hero card: frosted glass, corner placement, piece cycle */
+.pano-hero-d .pano-card {
+  background: rgba(245, 239, 228, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 18px 50px rgba(30, 26, 24, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pano-hero-d .pano-card { background: rgba(245, 239, 228, 0.95); }
+}
+.pano-hero-d .pano-name, .pano-hero-d .pano-vibe, .pano-hero-d .d4-hero-piece-name { text-shadow: 0 1px 0 rgba(255, 252, 246, 0.7), 0 0 10px rgba(245, 239, 228, 0.6); }
+.pano-hero-d .pano-coords, .pano-hero-d .pano-hint { color: rgba(30, 26, 24, 0.82); text-shadow: 0 1px 0 rgba(255, 252, 246, 0.6); }
+@media (min-width: 761px) {
+  .pano-hero-d .pano-card { left: auto; right: 28px; bottom: 26px; width: 640px; }
+}
+.pano-hero-d .d4-hero-pieces { position: relative; }
+.pano-hero-d .d4-hero-piece { position: absolute !important; inset: 6px 6px 22px; width: calc(100% - 12px) !important; height: calc(100% - 28px) !important; object-fit: contain; opacity: 0; transition: opacity 700ms ease; }
+.pano-hero-d .d4-hero-piece.is-on { opacity: 1; }
+.pano-hero-d .d4-hero-piece-name { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 600 11px 'Manrope', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #1E1A18; animation: d4-fade-in 500ms ease both; }
+@media (max-width: 760px) {
+  .pano-hero-d .pano-card { left: 10px; right: 10px; bottom: 8px; padding: 10px 12px; border-radius: 16px; }
+  .pano-hero-d .pano-pane { grid-template-columns: 64px 1fr 64px; gap: 10px; }
+  .pano-hero-d .pano-swatch { width: 64px; height: 76px; }
+  .pano-hero-d .pano-piece { width: 64px; height: 76px; }
+  .pano-hero-d .pano-name { font-size: 24px; }
+  .pano-hero-d .pano-vibe { display: none; }
+  .pano-hero-d .pano-coords { font-size: 10.5px; margin-top: 3px; }
+  .pano-hero-d .pano-cta { margin-top: 8px; padding: 11px 16px; }
+  .pano-hero-d .pano-meta { margin-top: 6px; }
+  .pano-hero-d .d4-hero-piece { inset: 3px 3px 16px; width: calc(100% - 6px) !important; height: calc(100% - 19px) !important; }
+  .pano-hero-d .d4-hero-piece-name { font-size: 9px; bottom: 2px; }
+  .pano-hero-d .d4-scroll-cue { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pano-hero-d .d4-hero-piece { transition: none; } }

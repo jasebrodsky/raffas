@@ -1,3 +1,4 @@
+import { PatternStrip, useDPatternSystem } from './DPattern'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from './i18n'
 import { Photo, Reveal } from './ui'
@@ -16,6 +17,7 @@ import BeachStory from './BeachStory'
 import BeachFaq from './BeachFaq'
 
 export default function Home() {
+  useDPatternSystem()
   const { t } = useI18n()
   const version = useVersion()
   useHomepageParallax()
@@ -100,6 +102,7 @@ export default function Home() {
       </div>}
 
       {/* The three Rio moments (version C: the story comes first, the beach grid follows Meet Raffa) */}
+      {version === 'd' && <PatternStrip print="calcadao" dir={1} />}
       {isC ? (
         <BeachStory />
       ) : version === 'b' ? (
@@ -171,6 +174,7 @@ export default function Home() {
       </section>
       )}
 
+      {version === 'd' && <PatternStrip print="praia" dir={-1} />}
       {/* Meet Raffa (version C: short, photo plus a few lines) */}
       {isC ? (
         <section className="founder founder-rio founder-short" id="raffa">
@@ -235,8 +239,10 @@ export default function Home() {
 
       )}
 
+      {version === 'd' && <PatternStrip print="arpoador" dir={1} />}
       {isC && <BeachesHome />}
       {isC && <BeachFaq />}
+      {version === 'd' && <PatternStrip print="calcadao" dir={-1} />}
 
       {/* Rio Color Palette Bar crowning the footer */}
       <div className="rio-footer-ribbon" aria-hidden="true">

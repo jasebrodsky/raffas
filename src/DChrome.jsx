@@ -197,15 +197,15 @@ function MiniBag({ onClose }) {
         <header className="d4-drawer-head"><h2>{c.bag}</h2><button type="button" className="d4-x" aria-label={c.close} onClick={onClose}>×</button></header>
         {active.items.length === 0 ? <p className="d4-empty">{c.bagEmpty}</p> : <BagLines bag={active} c={c} t={t} price={price} />}
         {active.items.length > 0 && active.beachDayChoice === 'add' && (
-          <div className="d4-day-line"><span>{c.dayTitle} · {format(c.guestsN, { count: totals.guests })}</span><span>{price(totals.day)}</span></div>
+          <div className="d4-day-line"><span>{c.dayTitle} · {format(c.guestsN, { count: totals.guests })}</span><span>{bag.redeem ? dx(lang).included : price(totals.day)}</span></div>
         )}
         {active.items.length > 0 && (
           <>
             <PromoField />
             <dl className="d4-lines">
-              <div><dt>{c.subtotal}</dt><dd>{price(totals.subtotal)}</dd></div>
+              <div><dt>{c.subtotal}</dt><dd>{bag.redeem ? dx(lang).included : price(totals.subtotal)}</dd></div>
               {totals.discount > 0 && <div><dt>{c.discount} · RIO10</dt><dd>− {price(totals.discount)}</dd></div>}
-              <div className="d4-lines-sum"><dt>{c.total}</dt><dd>{price(totals.subtotal - totals.discount)}</dd></div>
+              <div className="d4-lines-sum"><dt>{c.total}</dt><dd>{bag.redeem ? dx(lang).included : price(totals.subtotal - totals.discount)}</dd></div>
             </dl>
             <GiftToggle bag={active} c={c} />
           </>

@@ -1,3 +1,4 @@
+import { PatternStrip } from './DPattern'
 import { useEffect, useRef, useState } from 'react'
 import { Reveal } from './ui'
 import RioIcon from './RioIcons'
@@ -123,6 +124,7 @@ export default function BeachesHome() {
 
       </section>
 
+      {version === 'd' && <PatternStrip print="leblon" dir={-1} />}
       {version === 'd' && (
         <section className="d4-day-home" aria-labelledby="d4-day-home-title">
           <div className="d4-day-home-card">
@@ -140,6 +142,7 @@ export default function BeachesHome() {
         </section>
       )}
 
+      {version === 'd' && <PatternStrip print="praia" dir={1} />}
       {version === 'd' && <WornGallery />}
 
       <InspirationModal

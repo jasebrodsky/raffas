@@ -1,0 +1,43 @@
+/* Version D motion: 200–450ms, eased, disabled for prefers-reduced-motion. */
+:root { --d4-ease: cubic-bezier(.22,.61,.36,1); }
+@keyframes d4-route-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes d4-step-fwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes d4-step-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes d4-expand { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes d4-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes d4-scale-in { from { opacity: 0; transform: scale(.94) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes d4-sheet-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes d4-drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes d4-bump { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+@keyframes d4-check-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes d4-thanks-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes d4-pc-in { from { opacity: 0; transform: translateY(24px) rotateX(14deg); } to { opacity: 1; transform: none; } }
+@keyframes d4-layout-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+
+.flow-d, .d4-page, .d4-platform { animation: d4-route-in 320ms var(--d4-ease) backwards; }
+.d4-step-anim.d4-dir-fwd { animation: d4-step-fwd 360ms var(--d4-ease) backwards; }
+.d4-step-anim.d4-dir-back { animation: d4-step-back 360ms var(--d4-ease) backwards; }
+.d4-sec-body { animation: d4-expand 280ms var(--d4-ease) backwards; }
+.d4-sec-caret { transition: transform 240ms var(--d4-ease); }
+.d4-fly { position: fixed; z-index: 400; pointer-events: none; object-fit: contain; border-radius: 12px; }
+.d4-bag-icon.is-bump, .d4-bag-icon.is-bump .d4-badge { animation: d4-bump 420ms var(--d4-ease); }
+.d4-sheet-backdrop, .d4-modal-backdrop, .d4-apple-sheet-backdrop, .d4-drawer-backdrop { animation: d4-fade-in 240ms ease backwards; }
+.d4-sheet { animation: d4-sheet-up 340ms var(--d4-ease) backwards; }
+.d4-modal, .d4-share-modal { animation: d4-scale-in 300ms var(--d4-ease) backwards; }
+.d4-drawer { animation: d4-drawer-in 360ms var(--d4-ease) backwards; }
+.d4-pay-panel { animation: d4-expand 300ms var(--d4-ease) backwards; }
+.d4-pay-method { transition: border-color 220ms ease, background-color 220ms ease, transform 220ms var(--d4-ease); }
+.d4-success { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: rgba(251,247,239,.82); backdrop-filter: blur(4px); animation: d4-fade-in 220ms ease backwards; }
+.d4-success-card { display: grid; justify-items: center; gap: 14px; padding: 28px 36px; background: #FBF7EF; border-radius: 18px; box-shadow: 0 18px 50px rgba(30,26,24,.16); animation: d4-scale-in 320ms var(--d4-ease) backwards; font-family: var(--font-display, serif); font-size: 1.3rem; color: #1E1A18; }
+.d4-success-check { animation: d4-check-pop 420ms var(--d4-ease) 120ms both; }
+.d4-thanks { animation: d4-thanks-in 450ms var(--d4-ease) backwards; }
+.d4-thanks .postcard-wrap { animation: d4-pc-in 450ms var(--d4-ease) 120ms both; perspective: 1200px; }
+.pc-front > div { animation: d4-layout-in 320ms var(--d4-ease) backwards; }
+.pc-flip { transition: transform 450ms var(--d4-ease); }
+.d4-worn-item { animation: d4-fade-in 400ms var(--d4-ease) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-d, .d4-page, .d4-platform, .d4-step-anim, .d4-sec-body, .d4-sheet-backdrop, .d4-modal-backdrop, .d4-apple-sheet-backdrop, .d4-drawer-backdrop, .d4-sheet, .d4-modal, .d4-share-modal, .d4-drawer, .d4-pay-panel, .d4-success, .d4-success-card, .d4-success-check, .d4-thanks, .d4-thanks .postcard-wrap, .pc-front > div, .d4-worn-item, .d4-bag-icon.is-bump { animation: none !important; }
+  .pc-flip, .d4-pay-method { transition: none !important; }
+  .d4-fly { display: none; }
+}

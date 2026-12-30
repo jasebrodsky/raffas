@@ -5,9 +5,10 @@ import { useI18n, format } from './i18n'
 import { beachByPrintId } from './content'
 import { pieceName } from './stepperShared'
 import PiecePatternThumb from './PiecePatternThumb'
+import BottleThumb from './Bottle'
 import { d4 } from './d4copy'
 import { dx } from './d4x'
-import { GALLERY, REVIEWS, REVIEW_SUMMARY } from './data/reviews'
+import { GALLERY, REVIEWS, REVIEW_SUMMARY, wornFor } from './data/reviews'
 import { WHATSAPP_NUMBER, setIntent } from './d4Store'
 import './d4.css'
 
@@ -29,6 +30,7 @@ export function ReviewCard({ r, lang }) {
   const x = dx(lang)
   return (
     <figure className="d4-review-card">
+      {wornFor(r.beach) && <img className="d4-review-photo" src={wornFor(r.beach).src} alt="" loading="lazy" />}
       <Stars n={r.stars} label={format(x.starsAria, { n: r.stars })} />
       <blockquote>{r.text[lang] || r.text.en}</blockquote>
       <figcaption><strong>{r.name} · {r.country}</strong><span lang="pt-BR">{format(x.wornAt, { piece: pieceName(r.piece), beach: beachName(r.beach) })}</span></figcaption>
@@ -65,8 +67,8 @@ export function WornGallery() {
       <ul className="d4-worn-grid">
         {GALLERY.map((g, i) => (
           <li key={g.src + i} className={'d4-worn-item' + (i % 5 === 0 ? ' is-tall' : '')}>
-            <img src={g.src} alt={format(x.wornAt, { piece: pieceName(g.piece), beach: beachName(g.print) })} loading="lazy" />
-            <span lang="pt-BR">{beachName(g.print)}</span>
+            <img src={g.src} alt={format(x.wears, { name: g.name, beach: beachName(g.print) })} loading="lazy" />
+            <span>{format(x.wears, { name: g.name, beach: beachName(g.print) })}</span>
           </li>
         ))}
       </ul>
@@ -78,13 +80,13 @@ export function WornGallery() {
 export function InspirationStrip({ printId }) {
   const { lang } = useI18n()
   const x = dx(lang)
-  let list = GALLERY.filter((g) => g.print === printId)
-  if (list.length < 3) list = [...list, ...GALLERY.filter((g) => g.print !== printId)].slice(0, 4)
+  const own = GALLERY.filter((g) => g.print === printId)
+  const list = [...own, ...GALLERY.filter((g) => g.print !== printId)].slice(0, 4)
   const reviews = REVIEWS.filter((r) => r.beach === printId).slice(0, 2)
   return (
     <div className="d4-insp-strip">
       <p className="eyebrow">{x.wornTitle} · <span lang="pt-BR">{beachName(printId)}</span></p>
-      <ul>{list.slice(0, 4).map((g, i) => <li key={g.src + i}><img src={g.src} alt={format(x.wornAt, { piece: pieceName(g.piece), beach: beachName(g.print) })} loading="lazy" /></li>)}</ul>
+      <ul>{list.map((g, i) => <li key={g.src + i}><img src={g.src} alt={format(x.wears, { name: g.name, beach: beachName(g.print) })} loading="lazy" /><span>{format(x.wears, { name: g.name, beach: beachName(g.print) })}</span></li>)}</ul>
       {reviews.length > 0 && <div className="d4-insp-reviews">{reviews.map((r) => <ReviewCard key={r.name} r={r} lang={lang} />)}</div>}
     </div>
   )
@@ -153,6 +155,7 @@ export function ShareButton({ design, className = '' }) {
 export function SharedDesignPage({ code }) {
   const { lang } = useI18n()
   const x = dx(lang)
+  const c = d4(lang)
   const d = decodeDesign(code)
   if (!d) return <div className="d4-page"><p>{x.sharedMissing}</p><a className="btn btn-terracotta" href="#/design">{x.loveIt}</a></div>
   const beach = beachByPrintId[d.print]
@@ -164,13 +167,13 @@ export function SharedDesignPage({ code }) {
   return (
     <div className="d4-page d4-shared">
       <div className="d4-shared-preview">
-        <PiecePatternThumb pieceId={d.piece} patternSrc={beach.image} alt={pieceName(d.piece)} />
+        {d.piece === 'bottle' ? <BottleThumb printId={beach.printId} alt={c.bottle} /> : <PiecePatternThumb pieceId={d.piece} patternSrc={beach.image} alt={pieceName(d.piece)} />}
       </div>
       <div className="d4-shared-copy">
         <p className="eyebrow">{x.sharedEyebrow}</p>
         <h1>{format(x.sharedTitle, { beach: beach.name })}</h1>
         <p>{format(x.sharedLede, { beach: beach.name })}</p>
-        <p className="d4-shared-meta"><span lang="pt-BR">{pieceName(d.piece)}</span> · <span lang="pt-BR">{beach.name}</span>{d.embroidery ? ' · “' + d.embroidery + '”' : ''}</p>
+        <p className="d4-shared-meta"><span lang="pt-BR">{d.piece === 'bottle' ? c.bottle : pieceName(d.piece)}</span> · <span lang="pt-BR">{beach.name}</span>{d.embroidery ? ' · “' + d.embroidery + '”' : ''}</p>
         <div className="d4-shared-actions">
           <button type="button" className="btn btn-terracotta" onClick={makeMine}>{x.makeMine}</button>
           <a className="btn btn-outline" href="#/design">{x.loveIt}</a>

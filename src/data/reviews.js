@@ -1,23 +1,21 @@
 // PLACEHOLDER – replace with real reviews before launch
-// Social proof for version D. Photos are existing brand images of models on Rio beaches.
+// Social proof for version D. Photos are generated lifestyle images of fictional guests, one per beach, in that beach's print.
 // Text is per locale: { en, pt, es, fr, it, de }. `day: true` reviews also appear on the beach-day step.
 
 export const REVIEW_SUMMARY = { rating: 4.9, count: 120 }
 
 export const GALLERY = [
-  { src: './images/product-ipanema-1400.webp', print: 'praia', piece: 'bikini' },
-  { src: './images/product-copacabana-1400.webp', print: 'calcadao', piece: 'bikini' },
-  { src: './images/product-arpoador-1400.webp', print: 'arpoador', piece: 'bikini' },
-  { src: './images/product-leblon-1400.webp', print: 'leblon', piece: 'bikini' },
-  { src: './images/sunga-front-1400.webp', print: 'praia', piece: 'sunga' },
-  { src: './images/product-ipanema-2-1400.webp', print: 'praia', piece: 'bikini' },
-  { src: './images/product-mare-1400.webp', print: 'leblon', piece: 'bikini' },
-  { src: './images/shorts-gen-1400.webp', print: 'barra', piece: 'shorts' },
-  { src: './images/product-copacabana-2-1400.webp', print: 'calcadao', piece: 'bikini' },
-  { src: './images/product-sol-1400.webp', print: 'arpoador', piece: 'bikini' },
-  { src: './images/product-arpoador-2-1400.webp', print: 'arpoador', piece: 'bikini' },
-  { src: './images/product-leblon-2-1400.webp', print: 'leblon', piece: 'canga' },
+  { src: './worn/flamengo.webp', print: 'flamengo', piece: 'canga', name: 'Clara' },
+  { src: './worn/botafogo.webp', print: 'botafogo', piece: 'shorts', name: 'Rafael' },
+  { src: './worn/leme.webp', print: 'leme', piece: 'shorts', name: 'Alex' },
+  { src: './worn/calcadao.webp', print: 'calcadao', piece: 'canga', name: 'Emma' },
+  { src: './worn/arpoador.webp', print: 'arpoador', piece: 'canga', name: 'Luiza' },
+  { src: './worn/praia.webp', print: 'praia', piece: 'shorts', name: 'Jason' },
+  { src: './worn/leblon.webp', print: 'leblon', piece: 'canga', name: 'Marina' },
+  { src: './worn/barra.webp', print: 'barra', piece: 'shorts', name: 'Thiago' },
+  { src: './worn/recreio.webp', print: 'recreio', piece: 'canga', name: 'Camila' },
 ]
+export const wornFor = (print) => GALLERY.find((g) => g.print === print) || null
 
 export const REVIEWS = [
   {
