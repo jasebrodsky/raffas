@@ -9,7 +9,9 @@ export default {
       "a": "A · Momente",
       "b": "B · Builder",
       "aria": "Versionen vergleichen",
-      "c": "C · Strände"
+      "c": "C · Strände",
+      "d": "D · 5 Schritte",
+      "e": "E · 3 Schritte"
     },
     "wordmarkSub": "Rio-Strandleben · lokal erlebt",
     "wordmarkAria": "Raffa's, nach oben",
@@ -1171,6 +1173,33 @@ export default {
     }
   },
   "beachesWizard": {
+    "flow": {
+      "cangaTitle": "Passende Canga in deinem Print",
+      "dayStep": "Dein Strandtag",
+      "dayStepLede": "Optional. Verbring einen Tag an deinem Strand mit einem Local, oder behalte nur dein Teil.",
+      "reviewLedeD": "Prüf deine Bestellung und sende deine Anfrage.",
+      "make": "Mach es zu deinem",
+      "review": "Prüfen & senden",
+      "reviewTitle": "Prüfen & senden",
+      "reviewLede": "Prüf deine Bestellung, füg auf Wunsch einen Strandtag hinzu und sende deine Anfrage.",
+      "makeLedeD": "Deine Größe, Details und optionale Stickerei.",
+      "makeLedeE": "Deine Größe, Details und optionale Stickerei, dazu die Extras.",
+      "fitAsk": "Soll es dir angepasst werden?",
+      "rioGuests": "Für Gäste in Rio",
+      "addons": "Extras",
+      "summary": "Deine Bestellung",
+      "details": "Details",
+      "size": "Größe",
+      "none": "Keine",
+      "dayTitle": "Strandtag mit einem Local",
+      "hook": "Verbring einen Tag in {spot} wie ein Local",
+      "add": "Hinzufügen",
+      "added": "Hinzugefügt",
+      "remove": "Entfernen",
+      "dayDate": "Wunschtag",
+      "edit": "Bearbeiten",
+      "optional": "Optional"
+    },
     "steps": {
       "beach": "Dein Strand",
       "piece": "Dein Teil",

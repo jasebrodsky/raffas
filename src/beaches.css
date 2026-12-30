@@ -1356,3 +1356,94 @@ body:has(.beaches-wizard) .site-footer { position: relative; z-index: 0; }
 
 .bw-addon-text { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; }
 .bw-addon-text .bw-addon-price { grid-column: auto; }
+
+/* Versions D and E: wizard flows with the add-ons moved */
+.progress.progress-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bw-actions-total { display: none; }
+.flow-d .bw-details-groups, .flow-e .bw-details-groups { order: 2; display: grid; gap: inherit; }
+.flow-d .embroidery-card, .flow-e .embroidery-card { order: 3; }
+.flow-d .finish-card, .flow-e .finish-card { order: 1; }
+.flow-d .bw-fit-inline { order: 1; }
+.flow-d .step-stack, .flow-e .step-stack { display: flex; flex-direction: column; }
+.flow-d .bw-fit-inline { margin-top: -0.4rem; }
+.bw-fit-inline .bw-addon-text strong { font-size: 1.15rem; }
+.bw-fit-inline-meta { color: var(--terracotta) !important; font-weight: 600; }
+.bw-fit-inline .bw-fitting-picker { border-radius: 0 0 1rem 1rem; }
+.bw-summary { padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px solid rgba(30, 26, 24, 0.14); background: rgba(255, 253, 249, 0.94); }
+.bw-summary h2 { margin: 0 0 0.6rem; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; }
+.bw-summary dl { margin: 0; display: grid; }
+.bw-summary-row { display: grid; grid-template-columns: minmax(6rem, 9rem) 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0; border-top: 1px solid rgba(30, 26, 24, 0.08); }
+.bw-summary-row dt { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.bw-summary-row dd { margin: 0; }
+.bw-flow-day .bw-day-photo img { filter: saturate(0.84) sepia(0.12) hue-rotate(-8deg) brightness(1.035) contrast(0.98); }
+.bw-flow-day.is-selected { border-color: var(--espresso); box-shadow: 0 0 0 1.5px var(--espresso); }
+.bw-flow-day-cta { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 0.6rem; }
+.bw-flow-day-btn { padding: 0.6rem 1.1rem; }
+.bw-flow-day-open { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+.bw-flow-day-date { display: grid; gap: 0.25rem; font-size: 0.85rem; }
+.bw-flow-day-date input { font: inherit; padding: 0.5rem 0.7rem; border-radius: 0.6rem; border: 1px solid rgba(30, 26, 24, 0.2); background: #fffdf9; }
+.bw-flow-addons { margin-top: 1.6rem; }
+.bw-flow-addons-title { margin: 0 0 0.8rem; font-family: var(--serif); font-weight: 500; font-size: 1.7rem; }
+.bw-flow-addons-grid { display: grid; gap: 0.9rem; }
+.bw-flow-addons .bw-addon-block, .bw-flow-addons .bw-flow-day { height: 100%; }
+.bw-review-send { display: grid; gap: 1rem; margin-top: 1.6rem; }
+@media (min-width: 900px) {
+  .flow-d .step-stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .flow-d .finish-card, .flow-d .bw-fit-inline { order: 0; }
+  .flow-d .bw-details-groups, .flow-d .embroidery-card { grid-column: 1 / -1; }
+  .flow-d .bw-fit-inline { margin-top: 0; align-self: stretch; }
+  .flow-d .bw-fit-inline .bw-fitting-card { height: 100%; }
+  .flow-d .bw-fit-inline.is-selected { grid-column: 1 / -1; }
+  .flow-d .bw-fit-inline.is-selected .bw-fitting-card { height: auto; }
+}
+@media (max-width: 899px) {
+  .flow-d .bw-actions-total, .flow-e .bw-actions-total { display: flex; flex-direction: column; align-items: flex-start; margin-right: auto; line-height: 1.1; }
+  .flow-d .step-actions, .flow-e .step-actions { gap: 0.5rem; }
+  .flow-d .step-actions .btn, .flow-e .step-actions .btn { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .flow-d .bw-total-card .bw-request, .flow-e .bw-total-card .bw-request { display: none; }
+}
+.flow-d .step-stack.bw-review { display: flex; flex-direction: column; }
+.bw-flow-day { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.bw-flow-day .bw-day-photo { width: 100%; aspect-ratio: 4 / 3; }
+.bw-flow-day .bw-day-photo img { width: 100%; height: 100%; object-fit: cover; }
+.bw-flow-day .bw-day-meta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8rem 1.4rem; }
+@media (max-width: 599px) {
+  .bw-flow-day { grid-template-columns: minmax(0, 1fr); }
+  .bw-flow-day .bw-day-photo { aspect-ratio: 16 / 9; }
+}
+
+/* Version D: 5 steps, with "Your beach day" as its own step */
+.progress.progress-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bw-daystep-card .bw-day-price { margin: 0.2rem 0 0; }
+.bw-daystep-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 1rem; }
+.bw-daystep-choice { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; padding: 0.85rem 1rem; border-radius: 14px; border: 1.5px solid rgba(30, 26, 24, 0.22); background: rgba(255, 253, 249, 0.94); font: inherit; color: inherit; cursor: pointer; }
+.bw-daystep-choice strong { font-weight: 600; }
+.bw-daystep-choice > span:last-child { grid-column: 2; font-size: 0.82rem; color: rgba(30, 26, 24, 0.7); }
+.bw-daystep-choice-mark { grid-row: 1 / span 2; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1.5px solid rgba(30, 26, 24, 0.35); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+.bw-daystep-choice.is-selected { border-color: var(--espresso); box-shadow: 0 0 0 1.5px var(--espresso); }
+.bw-daystep-choice.is-selected .bw-daystep-choice-mark { background: var(--espresso); border-color: var(--espresso); color: #fff; }
+@media (max-width: 599px) {
+  .bw-daystep-choices { grid-template-columns: minmax(0, 1fr); }
+}
+
+.flow-d .step-stack:not(.bw-review) { display: flex; flex-direction: column; }
+@media (min-width: 900px) {
+  .flow-d .step-stack:has(> .finish-card) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+.bw-daystep-card { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+@media (max-width: 760px) { .bw-daystep-card { grid-template-columns: minmax(0, 1fr); } }
+
+/* Versions D and E: matching canga add-on */
+.bw-canga-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.bw-canga-thumb { width: 64px; height: 64px; border-radius: 10px; overflow: hidden; display: block; background: rgba(255, 253, 249, 0.9); }
+.bw-canga-thumb img, .bw-canga-thumb canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+.flow-d .bw-canga-inline { order: 1; grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .flow-d .bw-canga-inline { grid-column: 1 / -1; }
+}
+.bw-flow-addons .bw-canga-addon { height: 100%; }
+@media (min-width: 900px) {
+  .flow-d .step-stack:has(> .bw-canga-inline):has(> .bw-fit-inline:not(.is-selected)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .flow-d .bw-canga-inline { grid-column: 1 / -1; }
+  .flow-d .bw-canga-inline .bw-canga-thumb { width: 56px; height: 56px; }
+}

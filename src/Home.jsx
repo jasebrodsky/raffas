@@ -6,7 +6,7 @@ import { useHomepageParallax } from './parallax'
 import InspirationModal from './InspirationModal'
 import Moments from './Moments'
 import MomentsClassic from './MomentsClassic'
-import { useVersion } from './version'
+import { useVersion, isBeachVersion } from './version'
 import BeachesHome from './BeachesHome'
 import { RioCrestSeal } from './BrandMarks'
 import DesignerVisit from './DesignerVisit'
@@ -26,7 +26,7 @@ export default function Home() {
     setInspirationId(id)
   }, [])
   const closeInspiration = useCallback(() => setInspirationId(null), [])
-  const isC = version === 'c'
+  const isC = isBeachVersion(version)
   const h = isC
     ? {
         ...t.home,

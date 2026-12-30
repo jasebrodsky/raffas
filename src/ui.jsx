@@ -3,7 +3,7 @@ import { credits, navLinks } from './data'
 import { useI18n } from './i18n'
 import MarketFlag from './Flags'
 import { currencyForLang } from './pricing'
-import { useVersion, setVersion } from './version'
+import { useVersion, setVersion, isBeachVersion } from './version'
 import { ArpoadorR } from './BrandMarks'
 import './version-switch.css'
 
@@ -81,7 +81,7 @@ export function Reveal({ as: Tag = 'div', className = '', delay = 0, children, .
 export function Wordmark({ onClick, className = '', href = '#top' }) {
   const { t } = useI18n()
   const version = useVersion()
-  const sub = version === 'c' && t.home.beaches?.marquee?.[0] ? t.home.beaches.marquee[0] : t.header.wordmarkSub
+  const sub = isBeachVersion(version) && t.home.beaches?.marquee?.[0] ? t.home.beaches.marquee[0] : t.header.wordmarkSub
   return (
     <a className={`wordmark${className ? ` ${className}` : ''}`} href={href} onClick={onClick} aria-label={t.header.wordmarkAria}>
       <ArpoadorR className="wordmark-mark" />
@@ -201,7 +201,7 @@ function VersionSwitch({ mobile = false }) {
     <div className={`version-switch${mobile ? ' is-mobile' : ''}`} role="group" aria-label={v.aria}>
       {mobile && <span className="version-switch-label">{v.label}</span>}
       <div className="version-switch-options">
-        {['a', 'b', 'c'].map((id) => (
+        {['a', 'b', 'c', 'd', 'e'].map((id) => (
           <button
             key={id}
             type="button"
@@ -272,7 +272,7 @@ export function Layout({ children, page = 'home' }) {
           <nav className="nav-desktop" aria-label={t.header.primaryNavAria}>
             {navLinks.map((link) => (
               <a key={link.key} href={sectionHref(link.href)}>
-                {link.key === 'moments' && version === 'c' ? t.home.beaches.nav : t.header.nav[link.key]}
+                {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
             <VersionSwitch />
@@ -301,7 +301,7 @@ export function Layout({ children, page = 'home' }) {
           <nav className="nav-mobile" aria-label={t.header.primaryNavAria}>
             {navLinks.map((link) => (
               <a key={link.key} href={sectionHref(link.href)} onClick={closeMenu}>
-                {link.key === 'moments' && version === 'c' ? t.home.beaches.nav : t.header.nav[link.key]}
+                {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
@@ -318,7 +318,7 @@ export function Layout({ children, page = 'home' }) {
       <footer className="site-footer" id="credits">
         <div className="footer-top">
           <Wordmark />
-          <p className="footer-tag">{version === 'c' && t.home.beaches?.footerTagline ? t.home.beaches.footerTagline : t.footer.tagline}</p>
+          <p className="footer-tag">{isBeachVersion(version) && t.home.beaches?.footerTagline ? t.home.beaches.footerTagline : t.footer.tagline}</p>
         </div>
         <div className="footer-meta">
           <p>

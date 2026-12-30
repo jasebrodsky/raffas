@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import Home from './Home'
 import Stepper from './Stepper'
 import BeachesWizard from './BeachesWizard'
-import { useVersion } from './version'
+import { useVersion, isBeachVersion } from './version'
 import MomentBuilder from './MomentBuilder'
 import { Layout } from './ui'
 import IntroAnimation from './IntroAnimation'
@@ -42,7 +42,7 @@ export default function App() {
 
   const onDesign = route.page === 'design'
   const version = useVersion()
-  const isC = version === 'c'
+  const isC = isBeachVersion(version)
   // Version C has no moment builder (beachwear only): moment links fall back to the home.
   const onMoment = route.page === 'moment' && !isC
 
@@ -51,7 +51,7 @@ export default function App() {
     <IntroAnimation />
     <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
       {onDesign ? (
-        isC ? <BeachesWizard key={window.location.hash} /> : <Stepper key={window.location.hash} />
+        isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />
       ) : onMoment ? (
         <MomentBuilder key={route.momentId} momentId={route.momentId} />
       ) : (

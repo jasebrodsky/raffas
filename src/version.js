@@ -6,11 +6,14 @@ import { useSyncExternalStore } from 'react'
 //   c = beaches: 11 Zona Sul beach prints, beachwear only, beaches wizard
 // Priority: ?v=a|b|c in the URL (before or inside the hash) > localStorage > 'a'.
 const KEY = 'raffas.version'
+const ALL = ['a', 'b', 'c', 'd', 'e']
+// Versions that share the Version C beaches homepage and wizard shell (D and E differ only in the wizard flow).
+export const isBeachVersion = (v) => v === 'c' || v === 'd' || v === 'e'
 const listeners = new Set()
 
 function fromParams(search) {
   const v = new URLSearchParams(search).get('v')
-  return v === 'a' || v === 'b' || v === 'c' ? v : null
+  return ALL.includes(v) ? v : null
 }
 
 function urlVersion() {
@@ -24,7 +27,7 @@ function urlVersion() {
 function stored() {
   try {
     const v = localStorage.getItem(KEY)
-    return v === 'a' || v === 'b' || v === 'c' ? v : null
+    return ALL.includes(v) ? v : null
   } catch {
     return null
   }
@@ -60,7 +63,7 @@ window.addEventListener('hashchange', syncFromUrl)
 window.addEventListener('popstate', syncFromUrl)
 
 export function setVersion(v) {
-  if (v !== 'a' && v !== 'b' && v !== 'c') return
+  if (!ALL.includes(v)) return
   current = v
   store(v)
   // Keep the address bar shareable: reflect the choice in ?v=

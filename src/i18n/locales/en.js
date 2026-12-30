@@ -9,7 +9,9 @@ export default {
       "a": "A · Moments",
       "b": "B · Builder",
       "aria": "Compare versions",
-      "c": "C · Beaches"
+      "c": "C · Beaches",
+      "d": "D · 5 steps",
+      "e": "E · 3 steps"
     },
     "wordmarkSub": "Rio beach life · Made local",
     "wordmarkAria": "Raffa's, back to top",
@@ -1171,6 +1173,33 @@ export default {
     }
   },
   "beachesWizard": {
+    "flow": {
+      "cangaTitle": "Matching canga in your print",
+      "dayStep": "Your beach day",
+      "dayStepLede": "Optional. Spend a day at your beach with a local, or keep just your piece.",
+      "reviewLedeD": "Check your order and send your request.",
+      "make": "Make it yours",
+      "review": "Review & send",
+      "reviewTitle": "Review & send",
+      "reviewLede": "Check your order, add a beach day if you like, and send your request.",
+      "makeLedeD": "Your size, details and optional embroidery.",
+      "makeLedeE": "Your size, details and optional embroidery, plus any add-ons.",
+      "fitAsk": "Want it fitted to you?",
+      "rioGuests": "Rio guests",
+      "addons": "Add-ons",
+      "summary": "Your order",
+      "details": "Details",
+      "size": "Size",
+      "none": "None",
+      "dayTitle": "Beach day with a local",
+      "hook": "Spend a day at {spot} like a local",
+      "add": "Add",
+      "added": "Added",
+      "remove": "Remove",
+      "dayDate": "Preferred day",
+      "edit": "Edit",
+      "optional": "Optional"
+    },
     "steps": {
       "beach": "Your beach",
       "piece": "Your piece",

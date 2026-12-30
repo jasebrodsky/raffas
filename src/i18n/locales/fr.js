@@ -9,7 +9,9 @@ export default {
       "a": "A · Moments",
       "b": "B · Atelier",
       "aria": "Comparer les versions",
-      "c": "C · Plages"
+      "c": "C · Plages",
+      "d": "D · 5 étapes",
+      "e": "E · 3 étapes"
     },
     "wordmarkSub": "La vie de plage à Rio · version locale",
     "wordmarkAria": "Raffa's, retour en haut",
@@ -1171,6 +1173,33 @@ export default {
     }
   },
   "beachesWizard": {
+    "flow": {
+      "cangaTitle": "Canga assorti dans votre imprimé",
+      "dayStep": "Votre journée plage",
+      "dayStepLede": "En option. Passez une journée sur votre plage avec un local, ou gardez seulement votre pièce.",
+      "reviewLedeD": "Vérifiez votre commande et envoyez votre demande.",
+      "make": "Faites-la vôtre",
+      "review": "Vérifiez et envoyez",
+      "reviewTitle": "Vérifiez et envoyez",
+      "reviewLede": "Vérifiez votre commande, ajoutez une journée plage si vous le souhaitez, puis envoyez votre demande.",
+      "makeLedeD": "Votre taille, vos détails et une broderie en option.",
+      "makeLedeE": "Votre taille, vos détails et une broderie en option, plus les options.",
+      "fitAsk": "Vous la voulez ajustée à vous ?",
+      "rioGuests": "Pour les personnes à Rio",
+      "addons": "Options",
+      "summary": "Votre commande",
+      "details": "Détails",
+      "size": "Taille",
+      "none": "Aucune",
+      "dayTitle": "Journée plage avec un local",
+      "hook": "Passez une journée à {spot} comme un local",
+      "add": "Ajouter",
+      "added": "Ajoutée",
+      "remove": "Retirer",
+      "dayDate": "Jour souhaité",
+      "edit": "Modifier",
+      "optional": "En option"
+    },
     "steps": {
       "beach": "Votre plage",
       "piece": "Votre pièce",

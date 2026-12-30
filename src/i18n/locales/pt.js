@@ -9,7 +9,9 @@ export default {
       "a": "A · Momentos",
       "b": "B · Montagem",
       "aria": "Comparar versões",
-      "c": "C · Praias"
+      "c": "C · Praias",
+      "d": "D · 5 etapas",
+      "e": "E · 3 etapas"
     },
     "wordmarkSub": "Vida de praia no Rio · do jeito local",
     "wordmarkAria": "Raffa's, voltar ao topo",
@@ -1171,6 +1173,33 @@ export default {
     }
   },
   "beachesWizard": {
+    "flow": {
+      "cangaTitle": "Canga combinando na sua estampa",
+      "dayStep": "Seu dia de praia",
+      "dayStepLede": "Opcional. Passe um dia na sua praia com um local, ou fique só com a sua peça.",
+      "reviewLedeD": "Confira seu pedido e envie.",
+      "make": "Deixe com a sua cara",
+      "review": "Revise e envie",
+      "reviewTitle": "Revise e envie",
+      "reviewLede": "Confira seu pedido, adicione um dia de praia se quiser e envie.",
+      "makeLedeD": "Seu tamanho, detalhes e bordado opcional.",
+      "makeLedeE": "Seu tamanho, detalhes e bordado opcional, além dos opcionais.",
+      "fitAsk": "Quer no seu tamanho certinho?",
+      "rioGuests": "Pra quem está no Rio",
+      "addons": "Opcionais",
+      "summary": "Seu pedido",
+      "details": "Detalhes",
+      "size": "Tamanho",
+      "none": "Nenhum",
+      "dayTitle": "Dia de praia com um local",
+      "hook": "Passe um dia em {spot} como um local",
+      "add": "Adicionar",
+      "added": "Adicionado",
+      "remove": "Remover",
+      "dayDate": "Dia preferido",
+      "edit": "Editar",
+      "optional": "Opcional"
+    },
     "steps": {
       "beach": "Sua praia",
       "piece": "Sua peça",

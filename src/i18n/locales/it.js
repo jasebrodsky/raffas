@@ -9,7 +9,9 @@ export default {
       "a": "A · Momenti",
       "b": "B · Builder",
       "aria": "Confronta le versioni",
-      "c": "C · Spiagge"
+      "c": "C · Spiagge",
+      "d": "D · 5 passaggi",
+      "e": "E · 3 passaggi"
     },
     "wordmarkSub": "Vita da spiaggia a Rio · come i local",
     "wordmarkAria": "Raffa's, torna in cima",
@@ -1171,6 +1173,33 @@ export default {
     }
   },
   "beachesWizard": {
+    "flow": {
+      "cangaTitle": "Canga abbinata nella tua stampa",
+      "dayStep": "La tua giornata in spiaggia",
+      "dayStepLede": "Facoltativo. Trascorri una giornata sulla tua spiaggia con un local, o tieni solo il tuo capo.",
+      "reviewLedeD": "Controlla il tuo ordine e invia la richiesta.",
+      "make": "Falla tua",
+      "review": "Controlla e invia",
+      "reviewTitle": "Controlla e invia",
+      "reviewLede": "Controlla il tuo ordine, aggiungi una giornata in spiaggia se vuoi e invia la richiesta.",
+      "makeLedeD": "La tua taglia, i dettagli e il ricamo facoltativo.",
+      "makeLedeE": "La tua taglia, i dettagli e il ricamo facoltativo, più gli extra.",
+      "fitAsk": "La vuoi adattata a te?",
+      "rioGuests": "Per chi è a Rio",
+      "addons": "Extra",
+      "summary": "Il tuo ordine",
+      "details": "Dettagli",
+      "size": "Taglia",
+      "none": "Nessuno",
+      "dayTitle": "Giornata in spiaggia con un local",
+      "hook": "Trascorri una giornata a {spot} come un local",
+      "add": "Aggiungi",
+      "added": "Aggiunta",
+      "remove": "Rimuovi",
+      "dayDate": "Giorno preferito",
+      "edit": "Modifica",
+      "optional": "Facoltativo"
+    },
     "steps": {
       "beach": "La tua spiaggia",
       "piece": "Il tuo capo",

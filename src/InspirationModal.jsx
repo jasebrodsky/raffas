@@ -5,7 +5,7 @@ import { beachPrints, beachByPrintId } from './content'
 import BeachCoords from './BeachCoords'
 import { storyPhotos } from './content'
 import { useI18n } from './i18n'
-import { useVersion } from './version'
+import { useVersion, isBeachVersion } from './version'
 
 // "See the inspiration" control + modal.
 // The control never selects a pattern: clicks and keys are stopped before they
@@ -45,7 +45,7 @@ export function InspirationButton({ printId, onOpen, className = '' }) {
 // (c-<printId>) and A/B keep the original photographs.
 const C_SHARED_PRINTS = new Set(['calcadao', 'arpoador', 'praia'])
 function inspirationStem(printId, version) {
-  return version === 'c' && C_SHARED_PRINTS.has(printId) ? 'c-' + printId : printId
+  return isBeachVersion(version) && C_SHARED_PRINTS.has(printId) ? 'c-' + printId : printId
 }
 
 // Story photos per print come from src/content/prints.json (inspirationStory.photos).
@@ -115,7 +115,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef, onC
   const story = print ? t.inspiration.stories?.[print.id] : null
   const photos = print ? STORY_PHOTOS[print.id] || [] : []
   const version = useVersion()
-  const isC = version === 'c'
+  const isC = isBeachVersion(version)
   const credits = print && !isC ? STORY_CREDITS[print.id] || [] : []
   const stem = print ? inspirationStem(print.id, version) : ''
 
