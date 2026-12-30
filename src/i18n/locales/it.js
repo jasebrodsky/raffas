@@ -515,6 +515,15 @@ export default {
         "lede": "Ogni spiaggia ha la sua stampa. Tocca la tua per iniziare.",
         "cardCta": "Indossa questa spiaggia →",
         "inspiration": "Ispirato a {beach}",
+          "panorama": {
+          "aria": "Le spiagge lungo la costa, da Flamengo a Recreio",
+          "prev": "Spiaggia precedente",
+          "next": "Spiaggia successiva",
+          "yourView": "La tua vista",
+          "hintSwipe": "Scorri per cambiare vista",
+          "hintDrag": "Trascina o usa le frecce",
+          "pieceAlt": "Biquíni con la stampa {beach}"
+        },
         "coastStart": "Flamengo",
         "coastEnd": "Recreio",
         "quiz": {

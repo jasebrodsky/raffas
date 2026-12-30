@@ -515,6 +515,15 @@ export default {
         "lede": "Cada praia vem com a sua própria estampa. Toque na sua para começar.",
         "cardCta": "Vista esta praia →",
         "inspiration": "Inspirado em {beach}",
+          "panorama": {
+          "aria": "Vistas das praias pela orla, do Flamengo ao Recreio",
+          "prev": "Praia anterior",
+          "next": "Próxima praia",
+          "yourView": "Sua vista",
+          "hintSwipe": "Arraste pro lado pra trocar a vista",
+          "hintDrag": "Arraste ou use as setas",
+          "pieceAlt": "Biquíni na estampa {beach}"
+        },
         "coastStart": "Flamengo",
         "coastEnd": "Recreio",
         "quiz": {

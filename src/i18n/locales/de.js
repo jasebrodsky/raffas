@@ -515,6 +515,15 @@ export default {
         "lede": "Jeder Strand hat seinen eigenen Print. Tipp auf deinen und leg los.",
         "cardCta": "Diesen Strand tragen →",
         "inspiration": "Inspiriert von {beach}",
+          "panorama": {
+          "aria": "Strandblicke entlang der Küste, von Flamengo bis Recreio",
+          "prev": "Vorheriger Strand",
+          "next": "Nächster Strand",
+          "yourView": "Dein Blick",
+          "hintSwipe": "Wischen, um den Blick zu wechseln",
+          "hintDrag": "Ziehen oder die Pfeile nutzen",
+          "pieceAlt": "Biquíni mit dem Print {beach}"
+        },
         "coastStart": "Flamengo",
         "coastEnd": "Recreio",
         "quiz": {

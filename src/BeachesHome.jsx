@@ -5,14 +5,12 @@ import { beaches, products, moments } from './content'
 import { formatPrice } from './pricing'
 import { useI18n, format } from './i18n'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
-import CoastMap from './CoastMap'
+import BeachPanorama from './BeachPanorama'
 import BeachCoords from './BeachCoords'
 import PatternBackdrop from './PatternBackdrop'
 import BeachQuiz, { BeachQuizLink } from './BeachQuiz'
 import './beaches.css'
 
-// The line-map coastline picker is hidden until a new design direction is chosen.
-const SHOW_COAST_MAP = false
 
 const BEACH_PIECES = ['bikini', 'sunga', 'shorts', 'canga']
 const beachDay = moments.find((m) => m.id === 'beach')
@@ -34,18 +32,6 @@ export default function BeachesHome() {
   const gridRef = useRef(null)
   const activeId = previewId || selectedId
   const activeBeach = beaches.find((x) => x.id === activeId) || null
-  const stripRef = useRef(null)
-  useEffect(() => {
-    const strip = stripRef.current
-    if (!strip || !activeId || strip.scrollWidth <= strip.clientWidth) return
-    const pin = strip.querySelector('.coast-pin.is-active')
-    if (!pin) return
-    const pr = pin.getBoundingClientRect()
-    const sr = strip.getBoundingClientRect()
-    strip.scrollTo({ left: strip.scrollLeft + pr.left + pr.width / 2 - sr.left - sr.width / 2, behavior: 'smooth' })
-  }, [activeId])
-
-
   // Mobile: the card nearest the middle of the viewport highlights its pin.
   useEffect(() => {
     if (!gridRef.current) return
@@ -76,13 +62,6 @@ export default function BeachesHome() {
     }
   }, [])
 
-  const selectBeach = (id) => {
-    setSelectedId(id)
-    setPreviewId(null)
-    const idx = beaches.findIndex((x) => x.id === id)
-    const card = gridRef.current?.querySelectorAll('.beach-card')[idx]
-    if (card && window.matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }
   const price = (v) => formatPrice(v, lang)
   const pieceList = BEACH_PIECES.map((id) => products.find((p) => p.id === id)).filter(Boolean)
 
@@ -110,19 +89,7 @@ export default function BeachesHome() {
           </Reveal>
         </div>
 
-        {SHOW_COAST_MAP && <div className="coast-map-wrap" ref={stripRef}>
-          <CoastMap
-            beaches={beaches}
-            activeId={activeId}
-            selectedId={selectedId}
-            onSelect={selectBeach}
-            onPreview={(id) => setPreviewId(id)}
-            labelFor={(beach) => beach.name}
-            ariaLabel={b.choose.map?.aria || b.choose.eyebrow}
-            landmarkLabels={b.choose.map?.landmarks || {}}
-            orientation="horizontal"
-          />
-        </div>}
+        <BeachPanorama focusId={selectedId} />
 
         <div className="beach-quiz-cta-row">
           <BeachQuizLink onOpen={() => setQuizOpen(true)} label={b.choose.quiz?.link || ''} />

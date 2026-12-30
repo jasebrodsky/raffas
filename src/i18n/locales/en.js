@@ -515,6 +515,15 @@ export default {
         "lede": "Every beach comes with its own print. Tap yours to start.",
         "cardCta": "Wear this beach →",
         "inspiration": "Inspired by {beach}",
+          "panorama": {
+          "aria": "Beach views along the coast, from Flamengo to Recreio",
+          "prev": "Previous beach",
+          "next": "Next beach",
+          "yourView": "Your view",
+          "hintSwipe": "Swipe to change the view",
+          "hintDrag": "Drag or use the arrows",
+          "pieceAlt": "Biquíni in the {beach} print"
+        },
         "coastStart": "Flamengo",
         "coastEnd": "Recreio",
         "quiz": {

@@ -1,0 +1,121 @@
+/* Version C photo panorama picker */
+.pano { max-width: var(--max); margin: 1.8rem auto 0; padding: 0 var(--pad); }
+.pano-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--sand);
+  height: clamp(560px, 74vh, 760px);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+  box-shadow: 0 24px 60px rgba(30, 26, 24, 0.14);
+}
+.pano-stage.is-dragging { cursor: grabbing; }
+.pano-stage:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.pano-slide { position: absolute; inset: 0; overflow: hidden; will-change: transform; background: var(--sand); }
+.pano-depth, .pano-kb { position: absolute; inset: 0; will-change: transform; }
+.pano-slide img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(0.84) sepia(0.12) hue-rotate(-8deg) brightness(1.035) contrast(0.98);
+  -webkit-user-drag: none; pointer-events: none;
+}
+.pano-kb { animation: pano-kenburns 22s ease-in-out infinite alternate; }
+.pano-kb.is-alt { animation-direction: alternate-reverse; }
+@keyframes pano-kenburns {
+  from { transform: scale(1.2) translate3d(-1.1%, 0.5%, 0); }
+  to { transform: scale(1.26) translate3d(1.1%, -0.5%, 0); }
+}
+.pano-scrim {
+  position: absolute; left: 0; right: 0; top: 0; height: 140px; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(30, 26, 24, 0.22), rgba(30, 26, 24, 0));
+}
+
+/* pills */
+.pano-pills {
+  position: absolute; z-index: 6; top: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: rgba(245, 239, 228, 0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(30, 26, 24, 0.08);
+  max-width: calc(100% - 32px); overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.pano-pills::-webkit-scrollbar { display: none; }
+.pano-pill {
+  flex: 0 0 auto; scroll-snap-align: center;
+  font: 600 11.5px 'Manrope', sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 0; background: transparent; color: var(--espresso); padding: 9px 14px; border-radius: 999px;
+  cursor: pointer; white-space: nowrap; transition: background 300ms, color 300ms;
+}
+.pano-pill[aria-selected="true"] { background: var(--espresso); color: var(--cream); }
+.pano-pill:focus-visible, .pano-arrow:focus-visible, .pano-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* arrows */
+.pano-arrow {
+  position: absolute; top: 46%; transform: translateY(-50%); z-index: 6;
+  width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(30, 26, 24, 0.12);
+  background: rgba(245, 239, 228, 0.88); color: var(--espresso); cursor: pointer;
+  display: grid; place-items: center; transition: opacity 300ms, background 200ms;
+}
+.pano-arrow:hover { background: var(--cream); }
+.pano-arrow svg { width: 20px; height: 20px; }
+.pano-arrow.is-prev { left: 22px; }
+.pano-arrow.is-next { right: 22px; }
+.pano-arrow[disabled] { opacity: 0; pointer-events: none; }
+
+/* print card */
+.pano-card {
+  position: absolute; z-index: 7; left: 28px; bottom: 26px; width: 600px; padding: 18px;
+  background: rgba(245, 239, 228, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(176, 141, 87, 0.45); border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(30, 26, 24, 0.18); overflow: hidden;
+}
+.pano-pane { display: grid; grid-template-columns: 150px 1fr 140px; gap: 18px; align-items: center; animation: pano-card-in 380ms cubic-bezier(.22,.61,.36,1) both; }
+@keyframes pano-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pano-swatch { width: 150px; height: 170px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(30, 26, 24, 0.08); }
+.pano-swatch img { width: 100%; height: 100%; object-fit: cover; filter: none; position: static; }
+.pano-piece { width: 140px; height: 170px; border-radius: 10px; background: #EFE6D8; display: grid; place-items: center; }
+.pano-piece img { position: static; width: 100%; height: 100%; object-fit: contain; filter: none; }
+.pano-eyebrow { font: 600 11px 'Manrope', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin: 0 0 6px; }
+.pano-name { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; margin: 0; line-height: 1; color: var(--espresso); }
+.pano-coords { white-space: nowrap; font: 500 12px 'Manrope', sans-serif; letter-spacing: 0.08em; color: rgba(30, 26, 24, 0.7); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.pano-vibe { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; margin: 10px 0 0; line-height: 1.25; color: var(--espresso); }
+.pano-cta {
+  white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--terracotta); color: var(--cream); text-decoration: none;
+  font: 600 13px 'Manrope', sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 14px 22px; border-radius: 999px; margin-top: 14px; transition: background 200ms;
+}
+.pano-cta:hover { background: var(--terracotta-deep, #A8553C); }
+.pano-meta { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: -4px; }
+.pano-dots { display: flex; gap: 6px; align-items: center; }
+.pano-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(30, 26, 24, 0.22); transition: background 300ms, width 300ms; }
+.pano-dots i.on { background: var(--terracotta); width: 20px; border-radius: 4px; }
+.pano-hint { font: 600 10.5px 'Manrope', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(30, 26, 24, 0.6); }
+
+@media (max-width: 760px) {
+  .pano { margin: 1.2rem calc(0px - var(--pad)) 0; padding: 0; }
+  .beaches:has(.pano) { overflow-x: clip; }
+  .pano-stage { height: min(760px, calc(100svh - 76px)); min-height: 600px; border-radius: 0; }
+  .pano-pills { top: 12px; left: 10px; right: 10px; transform: none; max-width: none; justify-content: flex-start; }
+  .pano-pill { font-size: 11px; padding: 9px 12px; }
+  .pano-arrow { display: none; }
+  .pano-card { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 14px; border-radius: 20px; }
+  .pano-pane { grid-template-columns: 92px 1fr 84px; grid-template-rows: auto auto auto; gap: 12px; }
+  .pano-swatch { width: 92px; height: 112px; }
+  .pano-piece { width: 84px; height: 112px; grid-column: 3; grid-row: 1; }
+  .pano-info { grid-column: 2; grid-row: 1; min-width: 0; }
+  .pano-name { font-size: 30px; }
+  .pano-vibe { font-size: 16px; margin-top: 6px; }
+  .pano-coords { font-size: 11px; margin-top: 5px; }
+  .pano-cta { margin-top: 12px; width: 100%; grid-column: 1 / -1; }
+  .pano-meta { grid-column: 1 / -1; justify-content: space-between; margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pano-kb { animation: none !important; transform: none !important; }
+  .pano-pane { animation: none; }
+  .pano-pill, .pano-arrow, .pano-dots i { transition: none; }
+}
