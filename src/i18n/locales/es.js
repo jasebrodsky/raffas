@@ -515,7 +515,7 @@ export default {
         "lede": "Cada playa tiene su propio estampado. Toca la tuya para empezar.",
         "cardCta": "Lleva esta playa →",
         "inspiration": "Inspirado en {beach}",
-          "panorama": {
+        "panorama": {
           "aria": "Vistas de las playas por la costa, de Flamengo a Recreio",
           "prev": "Playa anterior",
           "next": "Playa siguiente",
@@ -576,31 +576,49 @@ export default {
       },
       "items": {
         "flamengo": {
-          "vibe": "Para los madrugadores. Las palmeras del Aterro, la carrera matinal y el Pan de Azúcar al final del camino."
+          "vibe": "Para los madrugadores. Las palmeras del Aterro, la carrera matinal y el Pan de Azúcar al final del camino.",
+          "local": "Los jardines y las palmeras de Burle Marx en el parque del Aterro, con el Pan de Azúcar al fondo de la bahía.",
+          "day": "Instálate en la arena de Flamengo, junto al parque del Aterro, con los jardines y las palmeras de Burle Marx y el Pan de Azúcar al fondo de la bahía. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "botafogo": {
-          "vibe": "Para los románticos. Veleros en la ensenada, el Pan de Azúcar detrás y la hora dorada incluida."
+          "vibe": "Para los románticos. Veleros en la ensenada, el Pan de Azúcar detrás y la hora dorada incluida.",
+          "local": "Veleros fondeados en la ensenada, con el Pan de Azúcar al otro lado.",
+          "day": "Ponte cómodo en la arena de la ensenada de Botafogo, frente a los veleros fondeados y el Pan de Azúcar al otro lado. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "leme": {
-          "vibe": "Colorida, orgullosa y con la mejor fiesta de la arena."
+          "vibe": "Colorida, orgullosa y con la mejor fiesta de la arena.",
+          "local": "La Pedra do Leme y los pescadores en el extremo tranquilo de la orilla.",
+          "day": "Busca sitio cerca de la Pedra do Leme, donde los pescadores trabajan en las rocas, en el extremo más tranquilo de la orilla. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "copacabana": {
-          "vibe": "Para los iconos. El calçadão de olas, una bien fría del vendedor y el mundo entero pasando."
+          "vibe": "Para los iconos. El calçadão de olas, una bien fría del vendedor y el mundo entero pasando.",
+          "local": "El calçadão de olas, a lo largo de todo el arco desde Leme.",
+          "day": "Siéntate en la arena de Copacabana, frente al calçadão blanco y negro de olas que recorre todo el arco desde Leme. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "arpoador": {
-          "vibe": "Para los que persiguen el atardecer. Busca sitio en la roca y aplaude cuando se pone el sol."
+          "vibe": "Para los que persiguen el atardecer. Busca sitio en la roca y aplaude cuando se pone el sol.",
+          "local": "La roca del atardecer, donde todos aplauden cuando se pone el sol.",
+          "day": "Pasa la tarde junto a la roca de Arpoador y quédate al atardecer, cuando todos aplauden mientras se pone el sol. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "ipanema": {
-          "vibe": "Para los tranquilos. Posto 9, un mate y ningún sitio adonde ir."
+          "vibe": "Para los tranquilos. Posto 9, un mate y ningún sitio adonde ir.",
+          "local": "El Posto 9, el puesto de socorristas más relajado, en medio de Ipanema.",
+          "day": "Instálate junto al Posto 9, el corazón tranquilo de Ipanema, con el Dois Irmãos al final de la playa. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "leblon": {
-          "vibe": "Quien sabe, sabe. El Dois Irmãos al final y ninguna prisa."
+          "vibe": "Quien sabe, sabe. El Dois Irmãos al final y ninguna prisa.",
+          "local": "El extremo más tranquilo de la playa, justo bajo el Dois Irmãos.",
+          "day": "Ponte cómodo en el extremo más tranquilo de Leblon, justo bajo el Dois Irmãos. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "barra": {
-          "vibe": "Para los deportistas. Arena larga y abierta, cometas en el cielo y un día de playa que empieza corriendo."
+          "vibe": "Para los deportistas. Arena larga y abierta, cometas en el cielo y un día de playa que empieza corriendo.",
+          "local": "Arena larga y abierta y kitesurfistas aprovechando el viento.",
+          "day": "Túmbate en la arena larga y abierta de Barra y mira a los kitesurfistas aprovechar el viento. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         },
         "recreio": {
-          "vibe": "Para los locales relajados. Surf, domingos en familia y la Pedra do Pontal mar adentro. La playa de Raffa."
+          "vibe": "Para los locales relajados. Surf, domingos en familia y la Pedra do Pontal mar adentro. La playa de Raffa.",
+          "local": "Surf tranquilo y familias, con la Pedra do Pontal mar adentro.",
+          "day": "Relájate en la arena de Recreio, con surfistas en el agua y la Pedra do Pontal mar adentro. Tu anfitrión trae sillas y sombrilla, además de mate, Biscoito Globo y bebidas frías, todo a precios locales reales."
         }
       },
       "pieces": {
@@ -624,9 +642,9 @@ export default {
         "cta": "Añádelo en el último paso →",
         "details": "Qué incluye",
         "included": [
-          "Sillas y sombrilla esperándote en tu playa",
-          "Mate, Biscoito Globo, comida y bebidas, comprados por tu anfitrión a precios locales reales",
-          "El mejor punto de la arena y la rutina local, de la mano de un carioca"
+          "Unas 4 horas en tu playa con un local, para hasta 8 personas",
+          "Silla, sombrilla, comida y bebidas incluidas, compradas por tu anfitrión a precios locales reales",
+          "R$520 por persona; si llueve, puedes reprogramar gratis"
         ]
       },
       "howItWorks": {
@@ -654,10 +672,97 @@ export default {
       },
       "designer": {
         "eyebrow": "Conoce a Raffa",
-        "madeInRioNote": "Cada estampado nace de una playa que Raffa conoce de memoria, y cada pieza se termina en Río, sobre ti."
+        "madeInRioNote": "Cada estampado nace de una playa que Raffa conoce de memoria, y cada pieza se termina en Río, sobre ti.",
+        "shortBio": "Diseña cada estampado a partir de una playa de Río y prueba cada pieza contigo, aquí en Río."
       },
       "footerTagline": "Lleva tu playa. Moda de playa de Río, a medida por Raffa.",
-      "metaTitle": "Raffa’s — Lleva tu playa · Moda de playa de Río a medida"
+      "metaTitle": "Raffa’s — Lleva tu playa · Moda de playa de Río a medida",
+      "story": {
+        "eyebrow": "Cómo funciona",
+        "titleLine1": "Elige tu playa.",
+        "titleLine2": "Llévala. Vívela.",
+        "lede": "Tres pasos desde la playa que amas hasta un día en ella.",
+        "steps": {
+          "choose": {
+            "title": "Elige tu playa",
+            "text": "Nueve playas, nueve estampados. Recorre las vistas y elige la que va contigo.",
+            "cta": "Volver a las playas ↑",
+            "alt": "Ipanema en el Posto 9, con el Dois Irmãos al final de la playa."
+          },
+          "wear": {
+            "title": "Llévala",
+            "text": "Hecha a medida por Raffa: una prueba donde estés en Río, ajustada a ti, Feito no Rio.",
+            "alt": "Manos ajustando una prenda con una cinta métrica."
+          },
+          "live": {
+            "title": "Vívela",
+            "text": "Opcional: un día de playa con un local, que monta tus sillas y la sombrilla y trae la comida y las bebidas a precios locales reales.",
+            "alt": "Sillas y sombrillas montadas en la arena."
+          }
+        },
+        "process": {
+          "summary": "Cómo funciona: prueba, a medida, Feito no Rio",
+          "steps": [
+            "Prueba con Raffa en tu hotel o Airbnb en la Zona Sul, o en su atelier, en unos 30 minutos.",
+            "A medida: tu pieza se corta y se termina según tu prueba.",
+            "Feito no Rio: hecho en Río y entregado en mano donde te alojes."
+          ]
+        }
+      },
+      "coordsEmbroidery": "Las coordenadas de tu playa",
+      "postcard": {
+        "save": "Guardar postal",
+        "stamp": "Rio de Janeiro · Brasil",
+        "piece": "Prenda",
+        "beachDay": "Día de playa con anfitrión",
+        "guests": "Personas",
+        "size": "Talla",
+        "embroidery": "Bordado"
+      },
+      "beachDayPriceNote": "En la arena, una silla suele costar unos R$15–20 y una sombrilla unos R$25–50; tu anfitrión compra todo a esos precios locales reales.",
+      "faq": {
+        "eyebrow": "Bueno saber",
+        "titleLine1": "Preguntas,",
+        "titleLine2": "resueltas.",
+        "fittingLink": "Cómo funciona la prueba",
+        "items": [
+          {
+            "id": "fitting",
+            "q": "¿Cómo funciona la prueba?",
+            "a": "Raffa te encuentra en tu hotel o Airbnb en la Zona Sul, o en su atelier, para una prueba de unos 30 minutos. Se agenda dentro de las 48 horas posteriores a tu solicitud."
+          },
+          {
+            "id": "fabric",
+            "q": "¿Qué tela usan y cómo se cuida?",
+            "a": "El beachwear es de poliamida brasileña reciclada con elastano: UPF 50+, secado rápido y resistente al cloro. Las cangas son de viscosa ligera. Después del mar, enjuaga con agua fría, lava a mano y seca a la sombra."
+          },
+          {
+            "id": "fit",
+            "q": "¿Y si el ajuste no queda perfecto?",
+            "a": "Cada pieza se hace a medida, así que si algo no queda perfecto tienes un ajuste gratis. Como cada pieza se hace para ti, no hay devoluciones, pero Raffa lo arregla."
+          },
+          {
+            "id": "timing",
+            "q": "¿Cuánto tarda?",
+            "a": "Tu pieza está lista en 3–5 días, así que cabe en un viaje a Río. Raffa te la entrega en mano donde te alojes."
+          },
+          {
+            "id": "shipping",
+            "q": "¿Envían fuera de Brasil?",
+            "a": "Sí. Si ya te fuiste, enviamos a todo el mundo por mensajería con seguimiento en 7–12 días hábiles. El costo del envío se confirma antes de hacer tu pieza."
+          },
+          {
+            "id": "pricing",
+            "q": "¿Qué incluyen los precios?",
+            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 y canga R$240. Los precios incluyen la prueba y el bordado. Si agregas un día de playa, el total de la pieza más el día de playa se muestra antes de enviar tu solicitud."
+          },
+          {
+            "id": "beachday",
+            "q": "¿Cómo es el día de playa?",
+            "a": "Un día opcional en tu playa con un local, de unas 4 horas, para hasta 8 personas. Silla, sombrilla, comida y bebidas incluidas, por R$520 por persona. Si llueve, puedes reprogramar gratis."
+          }
+        ]
+      }
     }
   },
   "stepper": {

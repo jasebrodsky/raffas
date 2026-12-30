@@ -31,7 +31,7 @@ function preload(src) {
   })
 }
 
-export default function PatternBackdrop({ image }) {
+export default function PatternBackdrop({ image, photo = false }) {
   const idRef = useRef(0)
   const [layers, setLayers] = useState(() =>
     image ? [{ id: 0, image, phase: 'in' }] : [],
@@ -74,7 +74,7 @@ export default function PatternBackdrop({ image }) {
   }, [animating, layers])
 
   return (
-    <div className={'stepper-backdrop-patterns' + (layers.length ? ' is-visible' : '')}>
+    <div className={'stepper-backdrop-patterns' + (photo ? ' is-photo' : '') + (layers.length ? ' is-visible' : '')}>
       {layers.map((l) => (
         <div
           key={l.id}

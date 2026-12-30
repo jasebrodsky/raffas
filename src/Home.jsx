@@ -10,6 +10,10 @@ import { useVersion } from './version'
 import BeachesHome from './BeachesHome'
 import { RioCrestSeal } from './BrandMarks'
 import DesignerVisit from './DesignerVisit'
+import BeachPanorama from './BeachPanorama'
+import { setChosenBeach } from './beachMemory'
+import BeachStory from './BeachStory'
+import BeachFaq from './BeachFaq'
 
 export default function Home() {
   const { t } = useI18n()
@@ -39,46 +43,51 @@ export default function Home() {
 
   return (
     <main className="home-rio">
-      {/* Hero — brand promise */}
-      <section className="hero" id="top" aria-label={h.hero.ariaLabel}>
-        <div className="hero-media">
-          <Photo
-            name="hero-ipanema"
-            alt="Ipanema Beach at midday, seen from the rocks of Arpoador: turquoise water, white sand, and Dois Irmãos under a clear blue sky."
-            className="hero-image"
-            sizes="100vw"
-            widths={[800, 1400, 2000]}
-            eager
-            objectPos="center 58%"
-          />
-        </div>
-        <div className="hero-content">
-          <div className="hero-copy hero-enter">
-            <p className="eyebrow">
-              <RioIcon name="calcadao" className="rio-icon-eyebrow" />
-              {h.hero.eyebrow}
-            </p>
-            <h1>
-              {h.hero.titleLine1}
-              <span>{h.hero.titleLine2}</span>
-            </h1>
-            <p className="hero-made-in-rio">{h.hero.madeInRioLine}</p>
+      {/* Hero — brand promise (version C: the beach panorama) */}
+      {isC ? (
+        <BeachPanorama variant="hero" onActiveChange={setChosenBeach} onPick={setChosenBeach} />
+      ) : (
+        <section className="hero" id="top" aria-label={h.hero.ariaLabel}>
+          <div className="hero-media">
+            <Photo
+              name="hero-ipanema"
+              alt="Ipanema Beach at midday, seen from the rocks of Arpoador: turquoise water, white sand, and Dois Irmãos under a clear blue sky."
+              className="hero-image"
+              sizes="100vw"
+              widths={[800, 1400, 2000]}
+              eager
+              objectPos="center 58%"
+            />
           </div>
-          <div className="hero-side hero-enter">
-            <p className="hero-lede">{h.hero.lede}</p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#momentos">
-                {isC ? h.hero.ctaBeaches : h.hero.ctaMoments}
-              </a>
-              <a className="btn btn-outline" href="#/design">
-                {h.hero.ctaDesign}
-              </a>
+          <div className="hero-content">
+            <div className="hero-copy hero-enter">
+              <p className="eyebrow">
+                <RioIcon name="calcadao" className="rio-icon-eyebrow" />
+                {h.hero.eyebrow}
+              </p>
+              <h1>
+                {h.hero.titleLine1}
+                <span>{h.hero.titleLine2}</span>
+              </h1>
+              <p className="hero-made-in-rio">{h.hero.madeInRioLine}</p>
+            </div>
+            <div className="hero-side hero-enter">
+              <p className="hero-lede">{h.hero.lede}</p>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#momentos">
+                  {isC ? h.hero.ctaBeaches : h.hero.ctaMoments}
+                </a>
+                <a className="btn btn-outline" href="#/design">
+                  {h.hero.ctaDesign}
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="marquee marquee-calcadao" aria-hidden="true">
+      )}
+
+      {!isC && <div className="marquee marquee-calcadao" aria-hidden="true">
         <div className="marquee-track">
           {Array.from({ length: 2 }, (_, loop) => (
             <p className="marquee-group" key={loop}>
@@ -88,11 +97,11 @@ export default function Home() {
             </p>
           ))}
         </div>
-      </div>
+      </div>}
 
-      {/* The three Rio moments */}
+      {/* The three Rio moments (version C: the story comes first, the beach grid follows Meet Raffa) */}
       {isC ? (
-        <BeachesHome />
+        <BeachStory />
       ) : version === 'b' ? (
         <Moments />
       ) : (
@@ -100,6 +109,7 @@ export default function Home() {
       )}
 
       {/* How it works + Designer comes to you fitting */}
+      {isC ? null : (
       <section className="how-moments" id="como-funciona" aria-labelledby="how-title">
         <div className="how-moments-inner">
           <div className="section-intro">
@@ -159,8 +169,39 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
-      {/* Meet Raffa */}
+      {/* Meet Raffa (version C: short, photo plus a few lines) */}
+      {isC ? (
+        <section className="founder founder-rio founder-short" id="raffa">
+          <div className="founder-grid founder-grid-text">
+            <Reveal className="founder-media founder-portrait founder-portrait-rio">
+              <Photo
+                name="raffa-designer"
+                alt="A woman seen from behind, wearing a pink bikini and a cream canga, standing on a wooden pier and looking toward Sugarloaf Mountain in Rio de Janeiro."
+                sizes="(min-width: 900px) 30vw, 80vw"
+                widths={[800, 1400]}
+                objectPos="center 28%"
+              />
+            </Reveal>
+            <div className="founder-copy">
+              <Reveal as="p" className="eyebrow">
+                <RioCrestSeal className="founder-seal" />
+                {h.designer.eyebrow}
+              </Reveal>
+              <Reveal as="h2" className="headline-pair" delay={80}>
+                Raffaela &#8220;Raffa&#8221; Sanches
+                <em>{h.designer.role}</em>
+              </Reveal>
+              <Reveal as="div" className="founder-body" delay={140}>
+                <p>{h.designer.bio1}</p>
+                <p>{h.designer.shortBio || h.designer.bio2}</p>
+                <p className="founder-made-in-rio">{h.designer.madeInRioNote}</p>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="founder founder-rio" id="raffa">
         <div className="founder-grid founder-grid-text">
           <Reveal className="founder-media founder-portrait founder-portrait-rio">
@@ -191,6 +232,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      )}
+
+      {isC && <BeachesHome />}
+      {isC && <BeachFaq />}
 
       {/* Rio Color Palette Bar crowning the footer */}
       <div className="rio-footer-ribbon" aria-hidden="true">

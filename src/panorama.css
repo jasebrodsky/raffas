@@ -119,3 +119,66 @@
   .pano-pane { animation: none; }
   .pano-pill, .pano-arrow, .pano-dots i { transition: none; }
 }
+
+/* ---------- Version C hero: the panorama above the fold ---------- */
+.pano.pano-hero { max-width: none; margin: 0; padding: 0; }
+.pano-hero .pano-stage {
+  height: 100svh; min-height: 640px; border-radius: 0; box-shadow: none; background: var(--sand);
+}
+.pano-hero-shade {
+  position: absolute; inset: 0 0 auto; height: 46%; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(30, 26, 24, 0.34), rgba(30, 26, 24, 0.12) 55%, rgba(30, 26, 24, 0));
+}
+.pano-hero .pano-scrim { display: none; }
+.pano-hero-copy {
+  position: absolute; z-index: 5; top: calc(var(--header-h) + 22px); left: clamp(28px, 4.5vw, 72px);
+  max-width: min(1040px, 80vw); pointer-events: none; color: var(--cream);
+}
+.pano-hero-eyebrow {
+  margin: 0 0 10px; font: 600 11px 'Manrope', sans-serif; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cream); text-shadow: 0 1px 10px rgba(30, 26, 24, 0.45);
+}
+.pano-hero-title {
+  margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 0.98;
+  font-size: clamp(38px, 3.9vw, 58px); color: var(--cream); letter-spacing: -0.005em;
+  text-shadow: 0 2px 18px rgba(30, 26, 24, 0.45), 0 1px 3px rgba(30, 26, 24, 0.35);
+}
+.pano-hero-title em { font-style: italic; font-weight: 500; margin-left: 0.22em; }
+@media (min-width: 761px) { .pano-hero-title { white-space: nowrap; } }
+.pano-local {
+  margin: 8px 0 0; font: 500 12.5px 'Manrope', sans-serif; line-height: 1.4; color: rgba(30, 26, 24, 0.78);
+  padding-left: 10px; border-left: 2px solid var(--brass);
+}
+
+/* Hero: pills sit just above the bottom print card */
+.pano-hero .pano-pills { top: auto; bottom: 392px; z-index: 8; left: 28px; transform: none; max-width: calc(100% - 56px); }
+.pano-hero .pano-arrow { top: 42%; }
+
+@media (max-width: 760px) {
+  .pano.pano-hero { margin: 0; }
+  .pano-hero .pano-stage { height: 100svh; min-height: 620px; }
+  .pano-hero-shade { height: 42%; }
+  .pano-hero-copy { top: calc(var(--header-h) + 14px); left: 18px; right: 18px; max-width: none; }
+  .pano-hero-title { font-size: clamp(36px, 10.4vw, 46px); }
+  .pano-hero-eyebrow { font-size: 10px; margin-bottom: 8px; }
+  .pano-hero .pano-pills { top: auto; bottom: 380px; z-index: 8; left: 10px; right: 10px; max-width: none; }
+  .pano-local { font-size: 12px; margin-top: 6px; }
+}
+
+/* Hero: keep the Ken Burns drift but barely zoom, so the sky above each landmark stays in frame */
+.pano-hero .pano-kb { animation-name: pano-kenburns-hero; }
+@keyframes pano-kenburns-hero {
+  from { transform: scale(1.03) translate3d(-0.5%, 0.2%, 0); }
+  to { transform: scale(1.07) translate3d(0.5%, -0.2%, 0); }
+}
+/* Flamengo: the open sky is on the right, between the trees and the palms */
+@media (min-width: 761px) {
+
+}
+
+/* Flamengo: the open sky is on the left, between the tree and the palm crowns. */
+@media (min-width: 761px) {
+  .pano-hero .pano-stage:has(.pano-slide[data-beach="flamengo"][aria-hidden="false"]) .pano-hero-copy { max-width: 40vw; }
+  .pano-hero .pano-stage:has(.pano-slide[data-beach="flamengo"][aria-hidden="false"]) .pano-hero-title { white-space: normal; font-size: clamp(34px, 3.2vw, 48px); }
+  .pano-hero .pano-stage:has(.pano-slide[data-beach="flamengo"][aria-hidden="false"]) .pano-hero-title em { margin-left: 0; }
+}

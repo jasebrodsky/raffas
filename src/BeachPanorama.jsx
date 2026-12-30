@@ -27,11 +27,22 @@ const CROPS = {
   recreio: [55, 55, 56, 50, 'translateY(-17%)'],
 }
 
+// Hero only: nudge a photo down so a tall landmark clears the headline in the sky.
+const HERO_SHIFT = {
+  'botafogo-d': 'translateY(4%)',
+  'botafogo-m': 'translateY(9%)',
+  'recreio-m': 'translateY(9%) scale(1.2)',
+}
+
 const N = beaches.length
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-export default function BeachPanorama({ focusId = null, onActiveChange }) {
+const IPANEMA = Math.max(0, beaches.findIndex((x) => x.id === 'ipanema'))
+const AUTOPLAY_MS = 6500
+
+export default function BeachPanorama({ focusId = null, onActiveChange, onPick, variant = 'section', initialId = null }) {
+  const hero = variant === 'hero'
   const { t } = useI18n()
   const b = t.home.beaches
   const pz = b.choose.panorama || {}
@@ -43,18 +54,26 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
 
   const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 760)
   const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [near, setNear] = useState(false) // section is close to the viewport: start loading photos
-  const [shown, setShown] = useState(0) // beach whose card is displayed
+  const initial = (() => { const i = initialId ? beaches.findIndex((x) => x.id === initialId) : hero ? IPANEMA : 0; return i >= 0 ? i : 0 })()
+  const [near, setNear] = useState(hero) // section is close to the viewport: start loading photos (hero loads at once)
+  const [shown, setShown] = useState(initial) // beach whose card is displayed
   const [loaded, setLoaded] = useState(() => new Set())
 
   // Motion state lives in refs; frames are written straight to the DOM.
-  const P = useRef(0)
+  const P = useRef(initial)
   const mode = useRef({ kind: 'track' }) // track | jump {from,to,dir,q} | fade {from,to,q}
   const anim = useRef(0)
   const drag = useRef(null)
   const width = useRef(1)
-  const shownRef = useRef(0)
+  const shownRef = useRef(initial)
   const reducedRef = useRef(reduced)
+  const interacted = useRef(false)
+  const hoverPause = useRef(false)
+  const focusPause = useRef(false)
+  const touchPause = useRef(false)
+  const syncRef = useRef(() => {})
+  const markInteracted = () => { interacted.current = true; setAutoplayOn(false) }
+  const [autoplayOn, setAutoplayOn] = useState(hero)
 
   const render = useCallback(() => {
     const W = width.current
@@ -246,8 +265,64 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
 
   useEffect(() => () => stopAnim(), [])
 
+  // Hero autoplay: advance every ~6.5s until the visitor takes over.
+  // Pauses on hover, focus or touch, while the tab is hidden or the hero is offscreen,
+  // and never runs under prefers-reduced-motion.
+  const [autoPaused, setAutoPaused] = useState(false)
+  const autoTimer = useRef(0)
+  const goToRef = useRef(goTo)
+  useEffect(() => { goToRef.current = goTo }, [goTo])
+  useEffect(() => {
+    if (!hero || !autoplayOn || autoPaused || reduced) return
+    let cancelled = false
+    const schedule = () => {
+      clearTimeout(autoTimer.current)
+      autoTimer.current = setTimeout(() => {
+        if (cancelled || interacted.current || drag.current) return
+        const cur = shownRef.current
+        const next = (cur + 1) % N
+        const img = new Image()
+        const w = window.innerWidth <= 760 ? 800 : 1400
+        img.src = photoFor(beaches[next].printId, w)
+        const advance = () => {
+          if (cancelled || interacted.current || drag.current) return
+          preload(next)
+          goToRef.current(next)
+          schedule()
+        }
+        if (img.decode) img.decode().then(advance, advance)
+        else advance()
+      }, AUTOPLAY_MS)
+    }
+    // Wait for the intro animation to hand off before the first advance.
+    const waitIntro = () => {
+      if (document.documentElement.classList.contains('intro-active')) {
+        autoTimer.current = setTimeout(waitIntro, 250)
+      } else schedule()
+    }
+    waitIntro()
+    return () => { cancelled = true; clearTimeout(autoTimer.current) }
+  }, [hero, autoplayOn, autoPaused, reduced])
+
+  useEffect(() => {
+    if (!hero) return
+    const el = rootRef.current
+    let offscreen = false
+    const sync = () => setAutoPaused(offscreen || document.hidden || hoverPause.current || focusPause.current || touchPause.current)
+    const onVis = () => sync()
+    document.addEventListener('visibilitychange', onVis)
+    const io = new IntersectionObserver((entries) => {
+      offscreen = !entries.some((e) => e.isIntersecting && e.intersectionRatio > 0.35)
+      sync()
+    }, { threshold: [0, 0.35, 0.6] })
+    if (el) io.observe(el)
+    syncRef.current = sync
+    return () => { document.removeEventListener('visibilitychange', onVis); io.disconnect() }
+  }, [hero])
+
   // Pointer drag / swipe
   const onPointerDown = (e) => {
+    if (hero && e.pointerType !== 'mouse') { touchPause.current = true; syncRef.current() }
     preload(Math.round(P.current) + 1 < N ? Math.round(P.current) + 1 : N - 1)
     preload(Math.max(0, Math.round(P.current) - 1))
     if (e.target.closest('a,button')) return
@@ -286,6 +361,8 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
     if (!d) return
     drag.current = null
     stageRef.current.classList.remove('is-dragging')
+    if (hero) { touchPause.current = false; syncRef.current() }
+    if (hero && d.moved && d.horiz) markInteracted()
     if (!d.moved || !d.horiz) return
     const dx = e.clientX - d.x
     const dt = performance.now() - d.t
@@ -297,6 +374,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
   }
 
   const onKeyDown = (e) => {
+    if (hero && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) markInteracted()
     if (e.key === 'ArrowRight') { e.preventDefault(); preload(Math.round(P.current) + 1); goTo(Math.round(P.current) + 1) }
     if (e.key === 'ArrowLeft') { e.preventDefault(); preload(Math.round(P.current) - 1); goTo(Math.round(P.current) - 1) }
     if (e.key === 'Home') { e.preventDefault(); goTo(0) }
@@ -311,7 +389,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
   const markLoaded = (i) => setLoaded((s) => (s.has(i) ? s : new Set(s).add(i)))
 
   return (
-    <div className="pano" ref={rootRef}>
+    <div className={'pano' + (hero ? ' pano-hero' : '')} ref={rootRef} id={hero ? 'top' : undefined}>
       <div
         className="pano-stage"
         ref={stageRef}
@@ -324,10 +402,14 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onPointerEnter={(e) => { if (hero && e.pointerType === 'mouse') { hoverPause.current = true; syncRef.current() } }}
+        onPointerLeave={(e) => { if (hero && e.pointerType === 'mouse') { hoverPause.current = false; syncRef.current() } }}
+        onFocusCapture={() => { if (hero) { focusPause.current = true; syncRef.current() } }}
+        onBlurCapture={(e) => { if (hero && !e.currentTarget.contains(e.relatedTarget)) { focusPause.current = false; syncRef.current() } }}
       >
         {beaches.map((bh, i) => {
           const c = CROPS[bh.id] || [50, 50, 50, 50]
-          const pos = mobile ? c[2] + '% ' + c[3] + '%' : c[0] + '% ' + c[1] + '%'
+          const pos = hero ? (mobile ? c[2] : c[0]) + '% 0%' : mobile ? c[2] + '% ' + c[3] + '%' : c[0] + '% ' + c[1] + '%'
           return (
             <div
               className="pano-slide"
@@ -346,7 +428,9 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
                       alt={bh.name}
                       draggable="false"
                       decoding="async"
-                      style={{ objectPosition: pos, transform: mobile && c[4] ? c[4] : undefined }}
+                      loading={hero && i === initial ? 'eager' : 'lazy'}
+                      fetchPriority={hero && i === initial ? 'high' : undefined}
+                      style={{ objectPosition: pos, transform: hero ? HERO_SHIFT[bh.id + (mobile ? '-m' : '-d')] : mobile && c[4] ? c[4] : undefined }}
                       onLoad={() => markLoaded(i)}
                     />
                   )}
@@ -356,6 +440,18 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
           )
         })}
         <div className="pano-scrim" aria-hidden="true" />
+        {hero && (
+          <>
+            <div className="pano-hero-shade" aria-hidden="true" />
+            <div className="pano-hero-copy hero-enter">
+              <p className="pano-hero-eyebrow">{t.home.beaches.hero.eyebrow}</p>
+              <h1 className="pano-hero-title">
+                {t.home.beaches.hero.titleLine1}
+                <em>{t.home.beaches.hero.titleLine2}</em>
+              </h1>
+            </div>
+          </>
+        )}
 
         <div className="pano-pills" ref={pillsRef} role="tablist" aria-label={pz.aria || b.choose.eyebrow}>
           {beaches.map((bh, i) => (
@@ -366,17 +462,17 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
               data-i={i}
               aria-selected={i === shown}
               className="pano-pill"
-              onClick={() => { preload(i); goTo(i) }}
+              onClick={() => { if (hero) markInteracted(); preload(i); goTo(i) }}
             >
               <span lang="pt-BR">{bh.name}</span>
             </button>
           ))}
         </div>
 
-        <button type="button" className="pano-arrow is-prev" aria-label={pz.prev || 'Previous beach'} disabled={shown === 0} onClick={() => { preload(shown - 1); goTo(shown - 1) }}>
+        <button type="button" className="pano-arrow is-prev" aria-label={pz.prev || 'Previous beach'} disabled={!hero && shown === 0} onClick={() => { if (hero) markInteracted(); const j = shown === 0 ? N - 1 : shown - 1; preload(j); goTo(j) }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <button type="button" className="pano-arrow is-next" aria-label={pz.next || 'Next beach'} disabled={shown === N - 1} onClick={() => { preload(shown + 1); goTo(shown + 1) }}>
+        <button type="button" className="pano-arrow is-next" aria-label={pz.next || 'Next beach'} disabled={!hero && shown === N - 1} onClick={() => { if (hero) markInteracted(); const j = shown === N - 1 ? 0 : shown + 1; preload(j); goTo(j) }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
 
@@ -390,15 +486,16 @@ export default function BeachPanorama({ focusId = null, onActiveChange }) {
               <h3 className="pano-name" lang="pt-BR">{beach.name}</h3>
               <p className="pano-coords">{beach.coords}</p>
               <p className="pano-vibe">{item.vibe}</p>
+              {item.local && <p className="pano-local">{item.local}</p>}
               {!mobile && (
-                <a className="pano-cta" href={'#/design?print=' + beach.printId}>{b.choose.cardCta}</a>
+                <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{b.choose.cardCta}</a>
               )}
             </div>
             <div className="pano-piece">
               <img src={'./panorama/piece-' + beach.printId + '.webp'} alt={(pz.pieceAlt || 'Biquíni · {beach}').replace('{beach}', beach.name)} loading="lazy" />
             </div>
             {mobile && (
-              <a className="pano-cta" href={'#/design?print=' + beach.printId}>{b.choose.cardCta}</a>
+              <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{b.choose.cardCta}</a>
             )}
             <div className="pano-meta">
               <span className="pano-dots" aria-hidden="true">

@@ -515,7 +515,7 @@ export default {
         "lede": "Cada praia vem com a sua própria estampa. Toque na sua para começar.",
         "cardCta": "Vista esta praia →",
         "inspiration": "Inspirado em {beach}",
-          "panorama": {
+        "panorama": {
           "aria": "Vistas das praias pela orla, do Flamengo ao Recreio",
           "prev": "Praia anterior",
           "next": "Próxima praia",
@@ -576,31 +576,49 @@ export default {
       },
       "items": {
         "flamengo": {
-          "vibe": "Para quem acorda cedo. As palmeiras do Aterro, a corrida da manhã e o Pão de Açúcar no fim do caminho."
+          "vibe": "Para quem acorda cedo. As palmeiras do Aterro, a corrida da manhã e o Pão de Açúcar no fim do caminho.",
+          "local": "Os jardins e as palmeiras de Burle Marx no Aterro, com o Pão de Açúcar lá no fundo da baía.",
+          "day": "Se acomode na areia do Flamengo, ao lado do Aterro, com os jardins e as palmeiras de Burle Marx e o Pão de Açúcar lá no fundo da baía. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "botafogo": {
-          "vibe": "Para os românticos. Veleiros na enseada, o Pão de Açúcar atrás e o fim de tarde garantido."
+          "vibe": "Para os românticos. Veleiros na enseada, o Pão de Açúcar atrás e o fim de tarde garantido.",
+          "local": "Veleiros ancorados na enseada, com o Pão de Açúcar do outro lado.",
+          "day": "Fique na areia da enseada de Botafogo, de frente pros veleiros ancorados e o Pão de Açúcar do outro lado. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "leme": {
-          "vibe": "Colorida, orgulhosa e com a melhor festa da areia."
+          "vibe": "Colorida, orgulhosa e com a melhor festa da areia.",
+          "local": "A Pedra do Leme e os pescadores no canto mais tranquilo da orla.",
+          "day": "Garanta seu lugar perto da Pedra do Leme, onde os pescadores trabalham nas pedras, no canto mais tranquilo da orla. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "copacabana": {
-          "vibe": "Para quem é ícone. O calçadão de ondas, uma gelada do ambulante e o mundo inteiro passando."
+          "vibe": "Para quem é ícone. O calçadão de ondas, uma gelada do ambulante e o mundo inteiro passando.",
+          "local": "O calçadão de ondas, no arco inteiro que começa no Leme.",
+          "day": "Sente na areia de Copacabana, de frente pro calçadão preto e branco de ondas que acompanha o arco inteiro desde o Leme. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "arpoador": {
-          "vibe": "Para quem caça o pôr do sol. Garanta seu lugar na pedra e aplauda quando o sol se põe."
+          "vibe": "Para quem caça o pôr do sol. Garanta seu lugar na pedra e aplauda quando o sol se põe.",
+          "local": "A pedra do pôr do sol, onde todo mundo aplaude quando o sol se põe.",
+          "day": "Passe a tarde perto da pedra do Arpoador e fique pro pôr do sol, quando todo mundo aplaude o sol se pondo. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "ipanema": {
-          "vibe": "Para quem é de boa. Posto 9, um mate e nenhum lugar pra ir."
+          "vibe": "Para quem é de boa. Posto 9, um mate e nenhum lugar pra ir.",
+          "local": "O Posto 9, o point de boa no meio de Ipanema.",
+          "day": "Monte seu ponto no Posto 9, o coração de boa de Ipanema, com o Dois Irmãos no fim da praia. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "leblon": {
-          "vibe": "Quem sabe, sabe. O Dois Irmãos no fim da praia e zero pressa."
+          "vibe": "Quem sabe, sabe. O Dois Irmãos no fim da praia e zero pressa.",
+          "local": "O canto mais tranquilo da praia, bem embaixo do Dois Irmãos.",
+          "day": "Fique no canto mais tranquilo do Leblon, bem embaixo do Dois Irmãos. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "barra": {
-          "vibe": "Para os esportistas. Areia longa e aberta, pipa de kite no céu e dia de praia que começa correndo."
+          "vibe": "Para os esportistas. Areia longa e aberta, pipa de kite no céu e dia de praia que começa correndo.",
+          "local": "Areia longa e aberta e os kitesurfistas pegando vento.",
+          "day": "Estique a canga na areia longa e aberta da Barra e veja os kitesurfistas pegando vento. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         },
         "recreio": {
-          "vibe": "Para os locais de boa. Surf, domingo em família e a Pedra do Pontal lá fora. A praia da Raffa."
+          "vibe": "Para os locais de boa. Surf, domingo em família e a Pedra do Pontal lá fora. A praia da Raffa.",
+          "local": "Surf de boa e famílias, com a Pedra do Pontal lá fora.",
+          "day": "Relaxe na areia do Recreio, com os surfistas no mar e a Pedra do Pontal lá fora. Seu anfitrião leva cadeiras e guarda-sol, além de mate, Biscoito Globo e bebida gelada, tudo pelo preço real."
         }
       },
       "pieces": {
@@ -624,9 +642,9 @@ export default {
         "cta": "Adicione no último passo →",
         "details": "O que está incluído",
         "included": [
-          "Cadeiras e guarda-sol esperando na sua praia",
-          "Mate, Biscoito Globo, comida e bebida, comprados pelo anfitrião pelo preço real",
-          "O melhor ponto da areia e a rotina local, com um carioca"
+          "Cerca de 4 horas na sua praia com um local, para até 8 pessoas",
+          "Cadeira, guarda-sol, comida e bebida inclusos, comprados pelo seu anfitrião pelos preços reais",
+          "R$520 por pessoa; se chover, você pode remarcar de graça"
         ]
       },
       "howItWorks": {
@@ -654,10 +672,97 @@ export default {
       },
       "designer": {
         "eyebrow": "Conheça a Raffa",
-        "madeInRioNote": "Cada estampa nasce de uma praia que a Raffa conhece de cor, e cada peça é finalizada no Rio, em você."
+        "madeInRioNote": "Cada estampa nasce de uma praia que a Raffa conhece de cor, e cada peça é finalizada no Rio, em você.",
+        "shortBio": "Ela desenha cada estampa a partir de uma praia do Rio e prova cada peça em você, aqui no Rio."
       },
       "footerTagline": "Vista a sua praia. Moda praia do Rio, sob medida pela Raffa.",
-      "metaTitle": "Raffa’s — Vista a sua praia · Moda praia do Rio sob medida"
+      "metaTitle": "Raffa’s — Vista a sua praia · Moda praia do Rio sob medida",
+      "story": {
+        "eyebrow": "Como funciona",
+        "titleLine1": "Escolha sua praia.",
+        "titleLine2": "Vista. Viva.",
+        "lede": "Três passos da praia que você ama até um dia nela.",
+        "steps": {
+          "choose": {
+            "title": "Escolha sua praia",
+            "text": "Nove praias, nove estampas. Passe pelas vistas e escolha a que tem a sua cara.",
+            "cta": "Voltar às praias ↑",
+            "alt": "Ipanema no Posto 9, com o Dois Irmãos no fim da praia."
+          },
+          "wear": {
+            "title": "Vista",
+            "text": "Sob medida pela Raffa: prova onde você estiver no Rio, feita pra você, Feito no Rio.",
+            "alt": "Mãos ajustando uma peça com fita métrica."
+          },
+          "live": {
+            "title": "Viva",
+            "text": "Se quiser: um dia de praia com um local, que monta suas cadeiras e o guarda-sol e leva comida e bebida pelo preço real.",
+            "alt": "Cadeiras e guarda-sóis montados na areia."
+          }
+        },
+        "process": {
+          "summary": "Como funciona: prova, sob medida, Feito no Rio",
+          "steps": [
+            "Prova com a Raffa no seu hotel ou Airbnb na Zona Sul, ou no ateliê dela, em cerca de 30 minutos.",
+            "Sob medida: sua peça é cortada e finalizada a partir da sua prova.",
+            "Feito no Rio: feito no Rio e entregue em mãos onde você estiver hospedado."
+          ]
+        }
+      },
+      "coordsEmbroidery": "As coordenadas da sua praia",
+      "postcard": {
+        "save": "Salvar cartão-postal",
+        "stamp": "Rio de Janeiro · Brasil",
+        "piece": "Peça",
+        "beachDay": "Dia de praia com anfitrião",
+        "guests": "Pessoas",
+        "size": "Tamanho",
+        "embroidery": "Bordado"
+      },
+      "beachDayPriceNote": "Na areia, a cadeira costuma sair por uns R$15–20 e o guarda-sol por uns R$25–50; seu anfitrião compra tudo por esses preços reais.",
+      "faq": {
+        "eyebrow": "Bom saber",
+        "titleLine1": "Perguntas,",
+        "titleLine2": "respondidas.",
+        "fittingLink": "Como funciona a prova",
+        "items": [
+          {
+            "id": "fitting",
+            "q": "Como funciona a prova?",
+            "a": "A Raffa encontra você no seu hotel ou Airbnb na Zona Sul, ou no ateliê dela, para uma prova de cerca de 30 minutos. Ela é marcada em até 48 horas depois do seu pedido."
+          },
+          {
+            "id": "fabric",
+            "q": "Qual é o tecido e como cuidar?",
+            "a": "O beachwear é de poliamida brasileira reciclada com elastano: UPF 50+, secagem rápida e resistente ao cloro. As cangas são de viscose leve. Depois do mar, enxágue em água fria, lave à mão e seque à sombra."
+          },
+          {
+            "id": "fit",
+            "q": "E se o caimento não ficar perfeito?",
+            "a": "Cada peça é feita sob medida, então, se algo não ficar perfeito, você tem um ajuste grátis. Como cada peça é feita para você, não há trocas, mas a Raffa resolve."
+          },
+          {
+            "id": "timing",
+            "q": "Quanto tempo leva?",
+            "a": "Sua peça fica pronta em 3–5 dias, então cabe numa viagem ao Rio. A Raffa entrega em mãos onde você estiver hospedado."
+          },
+          {
+            "id": "shipping",
+            "q": "Vocês enviam para fora do Brasil?",
+            "a": "Sim. Se você já tiver ido embora, enviamos para o mundo todo por courier rastreado em 7–12 dias úteis. O valor do frete é confirmado antes de a peça ser feita."
+          },
+          {
+            "id": "pricing",
+            "q": "O que os preços incluem?",
+            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 e canga R$240. Os preços incluem a prova e o bordado. Se você adicionar um dia de praia, o total da peça com o dia de praia aparece antes de enviar o pedido."
+          },
+          {
+            "id": "beachday",
+            "q": "Como é o dia de praia?",
+            "a": "Um dia opcional na sua praia com um local, de cerca de 4 horas, para até 8 pessoas. Cadeira, guarda-sol, comida e bebida inclusos, por R$520 por pessoa. Se chover, você pode remarcar de graça."
+          }
+        ]
+      }
     }
   },
   "stepper": {

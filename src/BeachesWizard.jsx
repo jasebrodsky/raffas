@@ -10,6 +10,8 @@ import PhotoCustomizer from './customizer/PhotoCustomizer'
 import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
 import PiecePatternThumb from './PiecePatternThumb'
 import PatternBackdrop from './PatternBackdrop'
+import Postcard from './Postcard'
+import { getChosenBeach, setChosenBeach, shortCoords } from './beachMemory'
 import { moments } from './content'
 import './beaches.css'
 
@@ -78,6 +80,14 @@ function loadDraft() {
   if (typeof draft.embroidery !== 'string') draft.embroidery = ''
   if (!embroideryThreads.some((th) => th.id === draft.embroideryThread)) draft.embroideryThread = 'offwhite'
   const intent = readIntent()
+  // No beach in the link or the saved draft: carry through the beach remembered from the home page.
+  if (!intent.print && !draft.print) {
+    const remembered = beachByPrintId[(beaches.find((b) => b.id === getChosenBeach()) || {}).printId]
+    if (remembered) {
+      draft.print = remembered.printId
+      draft.step = Math.max(draft.step, 1)
+    }
+  }
   if (intent.print) draft.print = intent.print
   if (intent.piece) {
     if (draft.piece !== intent.piece) draft.details = defaultAccessories(intent.piece)
@@ -136,7 +146,7 @@ export default function BeachesWizard() {
     set({ step: target, requested: false })
   }
 
-  const chooseBeach = (printId) => set({ print: printId, step: 1 })
+  const chooseBeach = (printId) => { const bb = beachByPrintId[printId]; if (bb) setChosenBeach(bb.id); set({ print: printId, step: 1 }) }
   const choosePiece = (pieceId) =>
     setD((prev) => ({
       ...prev,
@@ -188,12 +198,12 @@ export default function BeachesWizard() {
   return (
     <div
       id="design-stepper"
-      className={'stepper beaches-wizard stepper-mood-carry' + (d.print ? ' has-chosen-pattern' : ' is-neutral-backdrop')}
+      className={'stepper beaches-wizard stepper-mood-carry has-photo-backdrop' + (d.print ? ' has-chosen-pattern' : ' is-neutral-backdrop')}
       style={{ '--mood-a': mood.washA, '--mood-b': mood.washB, '--mood-accent': mood.accent }}
     >
       <div className="stepper-backdrop" aria-hidden="true">
         <div className="stepper-backdrop-wash" />
-        <PatternBackdrop image={d.print && beach ? beach.image : null} />
+        <PatternBackdrop image={d.print && beach ? cPhoto(beach.printId) : null} photo />
         <div className="stepper-backdrop-vignette" />
       </div>
 
@@ -383,6 +393,19 @@ export default function BeachesWizard() {
                         <p className="opt-group-hint">{s.embroidery.hint}</p>
                       </div>
                       <div className="preset-row" aria-label={s.embroidery.presetsAria}>
+                        {beach && (() => {
+                          const coordsText = shortCoords(beach.coords)
+                          const active = (d.embroidery || '').trim() === coordsText
+                          return (
+                            <button
+                              type="button"
+                              className={'preset-chip preset-chip-coords' + (active ? ' is-selected' : '')}
+                              onClick={() => set({ embroidery: active ? '' : coordsText })}
+                            >
+                              {t.home.beaches.coordsEmbroidery} · {coordsText}
+                            </button>
+                          )
+                        })()}
                         {embroideryPresets.map((p) => {
                           const active = (d.embroidery || '').trim().toLowerCase() === p.text.toLowerCase()
                           return (
@@ -407,7 +430,7 @@ export default function BeachesWizard() {
                           <span className="field-label">{s.embroidery.inputLabel}</span>
                           <input
                             type="text"
-                            maxLength={18}
+                            maxLength={22}
                             value={d.embroidery || ''}
                             placeholder={s.embroidery.inputPlaceholder}
                             onChange={(e) => set({ embroidery: e.target.value })}
@@ -486,6 +509,12 @@ export default function BeachesWizard() {
                           </div>
                         )}
                       </div>
+                      {t.home.beaches.faq && (
+                        <details className="bw-fitting-how">
+                          <summary>{t.home.beaches.faq.fittingLink}</summary>
+                          <p>{(t.home.beaches.faq.items.find((x) => x.id === 'fitting') || {}).a}</p>
+                        </details>
+                      )}
                     </div>
 
                   </div>
@@ -500,10 +529,31 @@ export default function BeachesWizard() {
                 </header>
 
                 {d.requested ? (
-                  <div className="requested-box" role="status">
-                    <RioCrestSeal className="requested-seal" />
-                    <h2>{w.total.requestedTitle}</h2>
-                    <p>{d.beachDayChoice === 'add' && w.total.requestedBodyDay ? w.total.requestedBodyDay : w.total.requestedBody}</p>
+                  <div className="requested-box requested-postcard" role="status">
+                    {beach && (
+                      <Postcard
+                        labels={t.home.beaches.postcard}
+                        card={{
+                          beachId: beach.id,
+                          beachName: beach.name,
+                          coords: beach.coords,
+                          photo: cPhoto(beach.printId),
+                          swatch: beach.image,
+                          pieceImage: d.piece ? './panorama/piece-' + beach.printId + '.webp' : null,
+                          stamp: t.home.beaches.postcard.stamp,
+                          title: w.total.requestedTitle,
+                          body: d.beachDayChoice === 'add' && w.total.requestedBodyDay ? w.total.requestedBodyDay : w.total.requestedBody,
+                          lines: [
+                            d.piece ? t.home.beaches.postcard.piece + ' · ' + pieceName(d.piece) + (d.size && d.piece !== 'canga' ? ' · ' + d.size : '') : null,
+                            (d.embroidery || '').trim() ? t.home.beaches.postcard.embroidery + ' · ' + d.embroidery.trim() : null,
+                            d.beachDay ? t.home.beaches.postcard.beachDay + ' · ' + beach.name + (guests > 1 ? ' · ' + format(w.beachDayStep.guestCount, { count: guests }) : '') : null,
+                          ].filter(Boolean),
+                        }}
+                      />
+                    )}
+                    {!beach && <RioCrestSeal className="requested-seal" />}
+                    {!beach && <h2>{w.total.requestedTitle}</h2>}
+                    {!beach && <p>{d.beachDayChoice === 'add' && w.total.requestedBodyDay ? w.total.requestedBodyDay : w.total.requestedBody}</p>}
                     {totalBlock}
                     <div className="requested-actions">
                       <button type="button" className="btn btn-outline" onClick={() => set({ requested: false })}>{w.total.edit}</button>
@@ -521,7 +571,8 @@ export default function BeachesWizard() {
                       <div className="bw-day-copy">
                         <p className="eyebrow">{w.beachDayStep.eyebrow}</p>
                         <h2>{beach ? format(w.beachDayStep.cardTitle, { beach: beachName }) : w.beachDayStep.cardTitleNoBeach}</h2>
-                        <p>{w.beachDayStep.text}</p>
+                        <p>{(beach && t.home.beaches.items[beach.id]?.day) || w.beachDayStep.text}</p>
+                        {t.home.beaches.beachDayPriceNote && <p className="bw-day-price-note">{t.home.beaches.beachDayPriceNote}</p>}
                         <details className="beach-addon-details bw-day-included">
                           <summary>{t.home.beaches.addon.details}</summary>
                           <ul>
