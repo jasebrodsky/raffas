@@ -4,6 +4,9 @@ import Stepper from './Stepper'
 import BeachesWizard from './BeachesWizard'
 import { useVersion, isBeachVersion } from './version'
 import MomentBuilder from './MomentBuilder'
+import DFlow from './DFlow'
+import { AccountPage, OrderPage, PolicyPage, GiftPage, RedeemPage } from './DPages'
+import { SharedDesignPage, ContactPage } from './DSocial'
 import { Layout } from './ui'
 import IntroAnimation from './IntroAnimation'
 
@@ -13,7 +16,11 @@ import IntroAnimation from './IntroAnimation'
 //   #/moment/<id>       -> the builder for one Rio moment (beach, samba, lapa)
 export function parseRoute(hash = window.location.hash) {
   if (hash === '#/design' || hash === '#/design/' || hash.startsWith('#/design?')) return { page: 'design' }
+  if (hash === '#/beach-day' || hash.startsWith('#/beach-day?') || hash.startsWith('#/beach-day/')) return { page: 'design', day: true }
   if (hash.startsWith('#/design/')) return { page: 'home', anchor: hash.slice('#/design/'.length) }
+  const dpage = hash.replace(/^#\//, '').split('?')[0].replace(/\/$/, '')
+  if (['account', 'order', 'gift', 'shipping', 'exchanges', 'privacy', 'terms', 'redeem', 'contact'].includes(dpage)) return { page: 'dpage', dpage }
+  if (hash.startsWith('#/d/')) return { page: 'dpage', dpage: 'shared', code: hash.slice(4).split('?')[0] }
   if (hash.startsWith('#/moment/')) return { page: 'moment', momentId: hash.slice('#/moment/'.length).split('?')[0] }
   return { page: 'home', anchor: hash.startsWith('#') && !hash.startsWith('#/') ? hash.slice(1) : '' }
 }
@@ -50,8 +57,10 @@ export default function App() {
     <>
     <IntroAnimation />
     <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
-      {onDesign ? (
-        isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />
+      {route.page === 'dpage' && version === 'd' ? (
+        route.dpage === 'account' ? <AccountPage /> : route.dpage === 'order' ? <OrderPage /> : route.dpage === 'gift' ? <GiftPage /> : route.dpage === 'redeem' ? <RedeemPage /> : route.dpage === 'contact' ? <ContactPage /> : route.dpage === 'shared' ? <SharedDesignPage code={route.code} /> : <PolicyPage kind={route.dpage} />
+      ) : onDesign ? (
+        version === 'd' ? <DFlow key={window.location.hash} mode={route.day ? 'day' : 'shop'} /> : isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />
       ) : onMoment ? (
         <MomentBuilder key={route.momentId} momentId={route.momentId} />
       ) : (

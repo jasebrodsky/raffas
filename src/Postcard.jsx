@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import './postcard-layouts.css'
 import { ArpoadorR } from './BrandMarks'
 import { format } from './i18n'
 import { composePiece } from './PiecePatternThumb'
@@ -9,6 +10,16 @@ import { composePiece } from './PiecePatternThumb'
 // R mark and the print plus a "Rio de Janeiro" postmark and date, and address lines that are
 // a small form (name, street, city, country).
 // "Save postcard" downloads the front and the back as two PNGs.
+
+export const LAYOUT_KEY = 'raffas.postcard.layout'
+export function savedLayout() {
+  try {
+    const v = parseInt(localStorage.getItem(LAYOUT_KEY) || '0', 10)
+    return v >= 0 && v < 5 ? v : 0
+  } catch {
+    return 0
+  }
+}
 
 const W = 1200
 const H = 800
@@ -172,7 +183,7 @@ async function renderCollage(card) {
 }
 
 async function renderFront(card) {
-  if (card.collage) return renderCollage(card)
+  if (card.collage) return renderLayout(card)
   const [photo, swatch] = await Promise.all([loadImg(card.photo), loadImg(card.swatch)])
   const c = document.createElement('canvas')
   c.width = W
@@ -316,12 +327,44 @@ function summaryRows(card, labels) {
   return rows
 }
 
+// Knock out the near-white studio background so pieces and the canga read as cut-outs, not white cards.
+function cutout(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(src)
+    const img = new Image()
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas')
+        c.width = img.naturalWidth
+        c.height = img.naturalHeight
+        const ctx = c.getContext('2d')
+        ctx.drawImage(img, 0, 0)
+        const d = ctx.getImageData(0, 0, c.width, c.height)
+        const px = d.data
+        for (let i = 0; i < px.length; i += 4) {
+          const m = Math.min(px[i], px[i + 1], px[i + 2])
+          const sat = Math.max(px[i], px[i + 1], px[i + 2]) - m
+          if (sat > 40) continue
+          if (m > 222) px[i + 3] = 0
+          else if (m > 200) px[i + 3] = Math.round(px[i + 3] * (222 - m) / 22)
+        }
+        ctx.putImageData(d, 0, 0)
+        resolve(c.toDataURL('image/png'))
+      } catch {
+        resolve(src)
+      }
+    }
+    img.onerror = () => resolve(src)
+    img.src = src
+  })
+}
+
 function useComposed(pieceId, patternSrc) {
   const [src, setSrc] = useState(null)
   useEffect(() => {
     let alive = true
     if (!pieceId || !patternSrc) return undefined
-    composePiece(pieceId, patternSrc).then((u) => alive && setSrc(u)).catch(() => {})
+    composePiece(pieceId, patternSrc).then(cutout).then((u) => alive && setSrc(u)).catch(() => {})
     return () => {
       alive = false
     }
@@ -332,9 +375,41 @@ function useComposed(pieceId, patternSrc) {
 export default function Postcard({ card, labels }) {
   const pieceImg = useComposed(card.collage ? card.pieceId : null, card.swatch)
   const cangaImg = useComposed(card.collage && card.matchCanga ? 'canga' : null, card.swatch)
+  const extraA = useComposed(card.collagePieces?.[1]?.pieceId || null, card.collagePieces?.[1]?.swatch || null)
+  const extraB = useComposed(card.collagePieces?.[2]?.pieceId || null, card.collagePieces?.[2]?.swatch || null)
   const [busy, setBusy] = useState(false)
+  const [layout, setLayout] = useState(() => {
+    if (Number.isInteger(card.layout)) return card.layout
+    try {
+      const v = parseInt(localStorage.getItem(LAYOUT_KEY) || '0', 10)
+      return v >= 0 && v < 5 ? v : 0
+    } catch {
+      return 0
+    }
+  })
+  const touchX = useRef(null)
+  const choose = (n) => {
+    const v = (n + 5) % 5
+    setLayout(v)
+    try {
+      localStorage.setItem(LAYOUT_KEY, String(v))
+    } catch {
+      /* ignore */
+    }
+    window.dispatchEvent(new CustomEvent('raffas-postcard-layout', { detail: v }))
+  }
+  useEffect(() => {
+    if (!card.collage) return undefined
+    const onKey = (e) => {
+      if (e.target.closest && e.target.closest('input, textarea, select')) return
+      if (e.key === 'ArrowRight') choose(layout + 1)
+      if (e.key === 'ArrowLeft') choose(layout - 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [layout, card.collage])
   const [flipped, setFlipped] = useState(false)
-  const [addr, setAddr] = useState({ name: '', street: '', city: '', country: '' })
+  const [addr, setAddr] = useState({ name: card.recipient || '', street: '', city: '', country: '' })
   const [sent, setSent] = useState(false)
   const [invalid, setInvalid] = useState(false)
   const sendPostcard = () => {
@@ -352,7 +427,7 @@ export default function Postcard({ card, labels }) {
     setBusy(true)
     try {
       await (document.fonts ? document.fonts.ready : Promise.resolve())
-      download(await renderFront({ ...full, pieceImg, cangaImg }), 'raffas-postcard-' + card.beachId + '-front.png')
+      download(await renderFront({ ...full, pieceImg, cangaImg, layout, extraImgs: [extraA, extraB].filter(Boolean) }), 'raffas-postcard-' + card.beachId + '-front.png')
       await new Promise((r) => setTimeout(r, 400))
       download(await renderBack(full, labels, addr), 'raffas-postcard-' + card.beachId + '-back.png')
     } finally {
@@ -384,49 +459,20 @@ export default function Postcard({ card, labels }) {
           <p>{format(labels.giftLine, { beach: card.beachName })}</p>
         </div>
       )}
-      <div className={'pc-scene' + (flipped ? ' is-flipped' : '')} onClick={onCardClick}>
+      <div
+        className={'pc-scene' + (flipped ? ' is-flipped' : '')}
+        onClick={onCardClick}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => {
+          if (touchX.current == null || flipped || !card.collage) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          touchX.current = null
+          if (Math.abs(dx) > 40) choose(layout + (dx < 0 ? 1 : -1))
+        }}
+      >
         <div className="pc-flip">
           <figure className="pc-face pc-front" aria-hidden={flipped}>
-            <div className={'pc-print-frame' + (card.collage ? ' pc-collage' : '')} style={{ backgroundImage: 'url(' + card.swatch + ')' }}>
-              <figure className="pc-photo">
-                <img src={card.photo} alt={card.beachName} />
-                <figcaption>
-                  <span className="postcard-beach" lang="pt-BR">{card.beachName}</span>
-                  <span className="postcard-coords">{card.coords}</span>
-                </figcaption>
-              </figure>
-              {card.collage && (
-                <div className="pc-tiles">
-                  <figure className="pc-tile pc-tile-swatch" aria-label={labels.print}>
-                    <span className="pc-tile-img" style={{ backgroundImage: 'url(' + card.swatch + ')' }} />
-                  </figure>
-                  {pieceImg && (
-                    <figure className="pc-tile pc-tile-piece">
-                      <img src={pieceImg} alt="" />
-                    </figure>
-                  )}
-                  {(card.beachDay || card.matchCanga || card.fitting) && (
-                    <div className="pc-extras">
-                      {card.beachDay && (
-                        <figure className="pc-tile pc-tile-day">
-                          <img src={card.photo} alt="" />
-                        </figure>
-                      )}
-                      {card.matchCanga && cangaImg && (
-                        <figure className="pc-tile pc-tile-canga">
-                          <img src={cangaImg} alt="" />
-                        </figure>
-                      )}
-                      {card.fitting && (
-                        <figure className="pc-tile pc-tile-fitting" style={{ backgroundImage: 'url(' + card.swatch + ')' }}>
-                          <ArpoadorR className="pc-fitting-mark" />
-                        </figure>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
+            <PostcardFront layout={layout} card={card} labels={labels} pieceImg={pieceImg} cangaImg={cangaImg} extras={[extraA, extraB].filter(Boolean)} />
           </figure>
           <div className="pc-face pc-back" aria-hidden={!flipped}>
             <div className="pc-back-left">
@@ -487,6 +533,19 @@ export default function Postcard({ card, labels }) {
         </div>
       )}
       {invalid && !sent && <p className="pc-missing" role="alert">{labels.missing}</p>}
+      {card.collage && (
+        <div className="pc-picker" role="group" aria-label={labels.choose || 'Choose your postcard'}>
+          <span className="pc-picker-label">{labels.choose || 'Choose your postcard'}</span>
+          <button type="button" className="pc-picker-arrow" aria-label={labels.prevLayout || 'Previous layout'} onClick={() => choose(layout - 1)}>‹</button>
+          <span className="pc-picker-dots">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <button key={i} type="button" className={'pc-picker-dot' + (i === layout ? ' is-active' : '')} aria-label={(labels.layoutNames?.[i] || String(i + 1))} aria-pressed={i === layout} onClick={() => choose(i)} />
+            ))}
+          </span>
+          <button type="button" className="pc-picker-arrow" aria-label={labels.nextLayout || 'Next layout'} onClick={() => choose(layout + 1)}>›</button>
+          <span className="pc-picker-count" aria-live="polite">{layout + 1}/5 · {labels.layoutNames?.[layout] || ''}</span>
+        </div>
+      )}
       <div className="pc-actions">
         <button type="button" className="btn btn-outline postcard-flip" onClick={() => setFlipped((f) => !f)} aria-pressed={flipped}>
           {flipped ? labels.flipFront || 'See the front' : labels.flip || 'Flip the postcard'}
@@ -502,4 +561,352 @@ export default function Postcard({ card, labels }) {
       </div>
     </div>
   )
+}
+
+const GREET = { en: 'Greetings from', pt: 'Lembranças de', es: 'Recuerdos de', fr: 'Souvenirs de', it: 'Saluti da', de: 'Grüße aus' }
+
+function AddOns({ card, cangaImg, className = '' }) {
+  if (!card.beachDay && !card.matchCanga && !card.fitting) return null
+  return (
+    <div className={'pl-addons ' + className} aria-hidden="true">
+      {card.matchCanga && cangaImg && (
+        <span className="pl-canga">
+          <img src={cangaImg} alt="" />
+        </span>
+      )}
+      {card.beachDay && (
+        <span className="pl-charm pl-charm-day">
+          <img src={card.photo} alt="" />
+        </span>
+      )}
+      {card.fitting && (
+        <span className="pl-charm pl-charm-fit">
+          <ArpoadorR className="pl-charm-mark" />
+        </span>
+      )}
+    </div>
+  )
+}
+
+function Pieces({ pieceImg, extras, className = '' }) {
+  if (!pieceImg) return null
+  return (
+    <span className={'pl-pieces ' + className}>
+      <img src={pieceImg} alt="" />
+      {extras.map((src, i) => <img key={i} src={src} alt="" />)}
+    </span>
+  )
+}
+
+function PostcardFront({ layout, card, labels, pieceImg, cangaImg, extras }) {
+  const lang = (typeof document !== 'undefined' && document.documentElement.lang || 'en').slice(0, 2)
+  const greet = GREET[lang] || GREET.en
+  const name = card.beachName
+  const sw = { backgroundImage: 'url(' + card.swatch + ')' }
+  const cls = 'pl pl-' + layout
+  if (!card.collage) {
+    return (
+      <div className="pc-print-frame" style={sw}>
+        <figure className="pc-photo">
+          <img src={card.photo} alt={name} />
+          <figcaption>
+            <span className="postcard-beach" lang="pt-BR">{name}</span>
+            <span className="postcard-coords">{card.coords}</span>
+          </figcaption>
+        </figure>
+      </div>
+    )
+  }
+  let body = null
+  if (layout === 0) {
+    body = (
+      <div className="pl-collage">
+        <figure className="pl-photo pl-collage-photo">
+          <img src={card.photo} alt={name} />
+          <figcaption>
+            <span className="pl-name" lang="pt-BR">{name}</span>
+            <span className="pl-coords">{card.coords}</span>
+          </figcaption>
+        </figure>
+        <div className="pl-collage-side">
+          <Pieces pieceImg={pieceImg} extras={extras} className="pl-collage-pieces" />
+          <AddOns card={card} cangaImg={cangaImg} className="pl-collage-addons" />
+          <ArpoadorR className="pl-mark" />
+        </div>
+      </div>
+    )
+  } else if (layout === 1) {
+    body = (
+      <div className="pl-greet" style={sw}>
+        <div className="pl-greet-inner">
+          <span className="pl-greet-top">{greet}</span>
+          <span className="pl-greet-big" lang="pt-BR" style={{ backgroundImage: 'url(' + card.photo + ')', fontSize: name.length > 12 ? 'clamp(2.2rem, 9cqw, 6.5rem)' : 'clamp(3rem, 15cqw, 10rem)' }}>{name}</span>
+          <span className="pl-greet-coords">{card.coords} · Rio de Janeiro</span>
+        </div>
+        <Pieces pieceImg={pieceImg} extras={extras} className="pl-greet-pieces" />
+        <AddOns card={card} cangaImg={cangaImg} className="pl-greet-addons" />
+      </div>
+    )
+  } else if (layout === 2) {
+    body = (
+      <div className="pl-arch" style={sw}>
+        <figure className="pl-arch-window">
+          <img src={card.photo} alt={name} />
+        </figure>
+        <div className="pl-arch-caption">
+          <span className="pl-name" lang="pt-BR">{name}</span>
+          <span className="pl-coords">{card.coords}</span>
+        </div>
+        <Pieces pieceImg={pieceImg} extras={extras} className="pl-arch-pieces" />
+        <AddOns card={card} cangaImg={cangaImg} className="pl-arch-addons" />
+      </div>
+    )
+  } else if (layout === 3) {
+    body = (
+      <div className="pl-polaroid">
+        <figure className="pl-pola pl-pola-1"><img src={card.photo} alt={name} /><figcaption lang="pt-BR">{name}</figcaption></figure>
+        {pieceImg && <figure className="pl-pola pl-pola-2"><Pieces pieceImg={pieceImg} extras={extras} /></figure>}
+        {card.matchCanga && cangaImg ? (
+          <figure className="pl-pola pl-pola-3"><img className="pl-pola-canga" src={cangaImg} alt="" /></figure>
+        ) : extras[0] ? (
+          <figure className="pl-pola pl-pola-3"><img className="pl-pola-canga" src={extras[0]} alt="" /></figure>
+        ) : (
+          <figure className="pl-pola pl-pola-3"><img className="pl-pola-canga" src={card.photo} alt="" /></figure>
+        )}
+        <p className="pl-pola-caption"><span lang="pt-BR">{name}</span> · {card.coords}</p>
+        <AddOns card={{ ...card, matchCanga: false }} cangaImg={null} className="pl-pola-addons" />
+      </div>
+    )
+  } else {
+    body = (
+      <div className="pl-split">
+        <figure className="pl-photo pl-split-photo">
+          <img src={card.photo} alt={name} />
+          <figcaption>
+            <span className="pl-name" lang="pt-BR">{name}</span>
+          </figcaption>
+        </figure>
+        <div className="pl-split-print" style={sw}>
+          <Pieces pieceImg={pieceImg} extras={extras} className="pl-split-pieces" />
+          <AddOns card={card} cangaImg={cangaImg} className="pl-split-addons" />
+          <span className="pl-stamp"><span>{card.coords}</span><span>Rio de Janeiro</span></span>
+        </div>
+      </div>
+    )
+  }
+  return <div className={cls} key={layout}>{body}</div>
+}
+
+
+// Canvas versions of the five front layouts, used by "Save a copy".
+async function renderLayout(card) {
+  const layout = Number.isInteger(card.layout) ? card.layout : 0
+  const [photo, swatch, piece, canga, ...more] = await Promise.all([loadImg(card.photo), loadImg(card.swatch), loadImg(card.pieceImg), loadImg(card.matchCanga ? card.cangaImg : null), ...(card.extraImgs || []).map(loadImg)])
+  const c = document.createElement('canvas')
+  c.width = W
+  c.height = H
+  const ctx = c.getContext('2d')
+  const pieces = [piece, ...more].filter(Boolean)
+  const lang = (document.documentElement.lang || 'en').slice(0, 2)
+  const greet = GREET[lang] || GREET.en
+  const SERIF = "'Cormorant Garamond', Georgia, serif"
+  const cream = '#FBF7EF'
+  const sand = '#EFE3CF'
+  ctx.fillStyle = cream
+  ctx.fillRect(0, 0, W, H)
+  const photoBox = (x, y, w, h, clip) => {
+    ctx.save()
+    ctx.beginPath()
+    if (clip) clip()
+    else ctx.rect(x, y, w, h)
+    ctx.clip()
+    ctx.filter = 'saturate(0.86) sepia(0.1) brightness(1.03)'
+    cover(ctx, photo, x, y, w, h)
+    ctx.filter = 'none'
+    ctx.restore()
+  }
+  const drawPieces = (cx, cy, size) => {
+    if (!pieces.length) return
+    const each = pieces.length > 1 ? size * 0.72 : size
+    const total = each * pieces.length + (pieces.length - 1) * 10
+    pieces.forEach((im, i) => {
+      ctx.save()
+      ctx.shadowColor = 'rgba(30,26,24,0.28)'
+      ctx.shadowBlur = 18
+      ctx.shadowOffsetY = 8
+      drawContain(ctx, im, cx - total / 2 + i * (each + 10), cy - each / 2, each, each)
+      ctx.restore()
+    })
+  }
+  const cangaSwatch = (x, y, w) => {
+    if (!canga) return
+    ctx.save()
+    ctx.translate(x + w / 2, y + w / 2)
+    ctx.rotate(-0.12)
+    ctx.shadowColor = 'rgba(30,26,24,0.35)'
+    ctx.shadowBlur = 16
+    ctx.shadowOffsetY = 8
+    ctx.beginPath()
+    ctx.moveTo(-w / 2, -w * 0.32)
+    ctx.quadraticCurveTo(0, -w * 0.42, w / 2, -w * 0.3)
+    ctx.lineTo(w * 0.46, w * 0.34)
+    ctx.quadraticCurveTo(0, w * 0.44, -w * 0.48, w * 0.32)
+    ctx.closePath()
+    ctx.clip()
+    const s = Math.max(w / canga.width, w / canga.height)
+    ctx.drawImage(canga, (-canga.width * s) / 2, (-canga.height * s) / 2, canga.width * s, canga.height * s)
+    ctx.restore()
+  }
+  const name = card.beachName || ''
+  if (layout === 0) {
+    ctx.fillStyle = sand
+    ctx.fillRect(0, 0, W, H)
+    const m = 36
+    const sideW = 330
+    const pw = W - 2 * m - sideW - 24
+    photoBox(m, m, pw, H - 2 * m)
+    const g = ctx.createLinearGradient(0, H - m - 240, 0, H - m)
+    g.addColorStop(0, 'rgba(30,26,24,0)')
+    g.addColorStop(1, 'rgba(30,26,24,0.66)')
+    ctx.fillStyle = g
+    ctx.fillRect(m, H - m - 240, pw, 240)
+    ctx.fillStyle = cream
+    ctx.font = '500 76px ' + SERIF
+    ctx.fillText(name, m + 34, H - m - 80)
+    ctx.font = '500 24px Manrope, sans-serif'
+    ctx.fillText(card.coords || '', m + 36, H - m - 38)
+    const sx = m + pw + 24
+    drawPieces(sx + sideW / 2, m + 250, 280)
+    cangaSwatch(sx + 50, m + 440, 230)
+  } else if (layout === 1) {
+    pattern(ctx, swatch, 0, 0, W, H, 150)
+    ctx.fillStyle = 'rgba(251,247,239,0.9)'
+    ctx.fillRect(50, 50, W - 100, H - 100)
+    ctx.fillStyle = '#7A4A36'
+    ctx.font = 'italic 500 54px ' + SERIF
+    ctx.textAlign = 'center'
+    ctx.fillText(greet, W / 2, 200)
+    let size = name.length > 12 ? 150 : 230
+    ctx.font = '600 ' + size + 'px ' + SERIF
+    while (ctx.measureText(name).width > W - 200 && size > 60) {
+      size -= 6
+      ctx.font = '600 ' + size + 'px ' + SERIF
+    }
+    ctx.save()
+    ctx.font = '600 ' + size + 'px ' + SERIF
+    const tw = ctx.measureText(name).width
+    ctx.beginPath()
+    // clip to text via destination-in on an offscreen canvas
+    const off = document.createElement('canvas')
+    off.width = W
+    off.height = H
+    const o = off.getContext('2d')
+    o.font = ctx.font
+    o.textAlign = 'center'
+    o.fillText(name, W / 2, 470)
+    o.globalCompositeOperation = 'source-in'
+    cover(o, photo, 0, 0, W, H)
+    ctx.shadowColor = 'rgba(30,26,24,0.25)'
+    ctx.shadowBlur = 6
+    ctx.drawImage(off, 0, 0)
+    ctx.restore()
+    ctx.fillStyle = '#3A2E28'
+    ctx.font = '500 26px Manrope, sans-serif'
+    ctx.fillText((card.coords || '') + ' · Rio de Janeiro', W / 2, 600)
+    ctx.textAlign = 'left'
+    drawPieces(W - 190, H - 170, 190)
+    void tw
+  } else if (layout === 2) {
+    pattern(ctx, swatch, 0, 0, W, H, 150)
+    const aw = 520
+    const ax = (W - aw) / 2
+    const top = 60
+    const bottom = 600
+    const arch = () => {
+      ctx.moveTo(ax, bottom)
+      ctx.lineTo(ax, top + aw / 2)
+      ctx.arc(ax + aw / 2, top + aw / 2, aw / 2, Math.PI, 0)
+      ctx.lineTo(ax + aw, bottom)
+      ctx.closePath()
+    }
+    photoBox(ax, top, aw, bottom - top, arch)
+    ctx.strokeStyle = cream
+    ctx.lineWidth = 10
+    ctx.beginPath()
+    arch()
+    ctx.stroke()
+    ctx.fillStyle = 'rgba(251,247,239,0.92)'
+    ctx.fillRect(ax - 60, 630, aw + 120, 120)
+    ctx.fillStyle = '#2E2420'
+    ctx.textAlign = 'center'
+    ctx.font = '500 72px ' + SERIF
+    ctx.fillText(name, W / 2, 705)
+    ctx.font = '500 22px Manrope, sans-serif'
+    ctx.fillText(card.coords || '', W / 2, 738)
+    ctx.textAlign = 'left'
+    drawPieces(W - 170, H - 190, 200)
+    cangaSwatch(60, H - 280, 200)
+  } else if (layout === 3) {
+    ctx.fillStyle = '#E9D8BE'
+    ctx.fillRect(0, 0, W, H)
+    const pola = (x, y, w, h, rot, draw, caption) => {
+      ctx.save()
+      ctx.translate(x + w / 2, y + h / 2)
+      ctx.rotate(rot)
+      ctx.shadowColor = 'rgba(30,26,24,0.3)'
+      ctx.shadowBlur = 24
+      ctx.shadowOffsetY = 10
+      ctx.fillStyle = '#FFFDF8'
+      ctx.fillRect(-w / 2, -h / 2, w, h)
+      ctx.shadowColor = 'transparent'
+      draw(-w / 2 + 22, -h / 2 + 22, w - 44, h - 44 - (caption ? 50 : 0))
+      if (caption) {
+        ctx.fillStyle = '#3A2E28'
+        ctx.font = 'italic 500 40px ' + SERIF
+        ctx.textAlign = 'center'
+        ctx.fillText(caption, 0, h / 2 - 30)
+        ctx.textAlign = 'left'
+      }
+      ctx.restore()
+    }
+    pola(90, 90, 520, 560, -0.06, (x, y, w, h) => photoBox(x, y, w, h), name)
+    if (piece) pola(560, 60, 330, 380, 0.07, (x, y, w, h) => {
+      ctx.fillStyle = sand
+      ctx.fillRect(x, y, w, h)
+      pieces.forEach((im, i) => drawContain(ctx, im, x + (i * w) / pieces.length, y, w / pieces.length, h))
+    })
+    pola(640, 400, 300, 320, -0.04, (x, y, w, h) => {
+      if (canga) drawContain(ctx, canga, x, y, w, h)
+      else pattern(ctx, swatch, x, y, w, h, 90)
+    })
+    ctx.fillStyle = '#3A2E28'
+    ctx.font = 'italic 500 44px ' + SERIF
+    ctx.fillText(name + ' · ' + (card.coords || ''), 100, H - 40)
+  } else {
+    photoBox(0, 0, W / 2, H)
+    const g = ctx.createLinearGradient(0, H - 240, 0, H)
+    g.addColorStop(0, 'rgba(30,26,24,0)')
+    g.addColorStop(1, 'rgba(30,26,24,0.66)')
+    ctx.fillStyle = g
+    ctx.fillRect(0, H - 240, W / 2, 240)
+    ctx.fillStyle = cream
+    ctx.font = '500 80px ' + SERIF
+    ctx.fillText(name, 44, H - 56)
+    pattern(ctx, swatch, W / 2, 0, W / 2, H, 150)
+    drawPieces(W * 0.75, H * 0.46, 360)
+    cangaSwatch(W / 2 + 40, H - 250, 190)
+    ctx.save()
+    ctx.strokeStyle = 'rgba(251,247,239,0.9)'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.arc(W - 150, 130, 86, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.fillStyle = cream
+    ctx.textAlign = 'center'
+    ctx.font = '600 20px Manrope, sans-serif'
+    ctx.fillText(card.coords || '', W - 150, 126)
+    ctx.fillText('Rio de Janeiro', W - 150, 154)
+    ctx.restore()
+  }
+  return new Promise((resolve) => c.toBlob(resolve, 'image/png'))
 }

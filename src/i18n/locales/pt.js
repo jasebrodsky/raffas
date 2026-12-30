@@ -10,7 +10,7 @@ export default {
       "b": "B · Montagem",
       "aria": "Comparar versões",
       "c": "C · Praias",
-      "d": "D · 5 etapas",
+      "d": "D · 4 etapas",
       "e": "E · 3 etapas"
     },
     "wordmarkSub": "Vida de praia no Rio · do jeito local",
@@ -708,6 +708,8 @@ export default {
       },
       "coordsEmbroidery": "As coordenadas da sua praia",
       "postcard": {
+        "choose": "Escolha seu cartão-postal",
+        "layoutNames": ["Colagem","Lembranças de","Janela em arco","Pilha de polaroides","Dividido"],
         "giftEyebrow": "Um presente do Rio",
         "giftLine": "Vamos enviar este cartão-postal pra você, um pedacinho de {beach} esperando quando você chegar em casa.",
         "sendTo": "Pra onde devemos enviar?",
@@ -810,7 +812,7 @@ export default {
           {
             "id": "pricing",
             "q": "O que os preços incluem?",
-            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} e canga {canga}. Os preços incluem o bordado. Os opcionais — o dia de praia, a prova privada com a Raffa e a canga combinando — aparecem no total antes de você enviar o pedido."
+            "a": "Cada peça tem um preço base: biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} e canga {canga}. Os extras opcionais, como acabamentos premium, bordado personalizado e canga combinando, têm preço individual. A prova privada com a Raffa e o dia de praia são opcionais e aparecem no total antes de você enviar o pedido."
           },
           {
             "id": "beachday",

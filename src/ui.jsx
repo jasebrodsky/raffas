@@ -6,6 +6,9 @@ import { currencyForLang } from './pricing'
 import { useVersion, setVersion, isBeachVersion } from './version'
 import { ArpoadorR } from './BrandMarks'
 import './version-switch.css'
+import { DHeaderTools, DFooter, DFloating } from './DChrome'
+import { CookieNotice } from './DSocial'
+import { dx } from './d4x'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
@@ -223,7 +226,7 @@ function VersionSwitch({ mobile = false }) {
 }
 
 export function Layout({ children, page = 'home' }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const version = useVersion()
   const [navSolid, setNavSolid] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -275,8 +278,10 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
+            {version === 'd' && <a className="d4-nav-day" href="#/beach-day">{dx(lang).beachDays}</a>}
             <VersionSwitch />
             <LanguagePicker />
+            {version === 'd' && <DHeaderTools />}
             <a
               className={`nav-cta nav-design-cta${page === 'design' ? ' is-current' : ''}`}
               href="#/design"
@@ -285,6 +290,7 @@ export function Layout({ children, page = 'home' }) {
               {t.header.designCta}
             </a>
           </nav>
+          {version === 'd' && <DHeaderTools mobile />}
           <button
             type="button"
             className="menu-toggle"
@@ -304,6 +310,8 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
+            {version === 'd' && <a href="#/beach-day" onClick={closeMenu}>{dx(lang).beachDays}</a>}
+            {version === 'd' && <a href="#/contact" onClick={closeMenu}>{dx(lang).contact}</a>}
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
               {t.header.designCta}
             </a>
@@ -330,6 +338,7 @@ export function Layout({ children, page = 'home' }) {
             <span>{t.footer.whereValue}</span>
           </p>
         </div>
+        {version === 'd' && <DFooter />}
         <div className="footer-bottom">
           <p className="copyright">{t.footer.copyright}</p>
           <details className="credits">
@@ -352,6 +361,8 @@ export function Layout({ children, page = 'home' }) {
           </details>
         </div>
       </footer>
+      {version === 'd' && <DFloating />}
+      {version === 'd' && <CookieNotice />}
     </>
   )
 }

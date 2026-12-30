@@ -10,7 +10,7 @@ export default {
       "b": "B · Builder",
       "aria": "Versionen vergleichen",
       "c": "C · Strände",
-      "d": "D · 5 Schritte",
+      "d": "D · 4 Schritte",
       "e": "E · 3 Schritte"
     },
     "wordmarkSub": "Rio-Strandleben · lokal erlebt",
@@ -708,6 +708,8 @@ export default {
       },
       "coordsEmbroidery": "Die Koordinaten deines Strandes",
       "postcard": {
+        "choose": "Wähle deine Postkarte",
+        "layoutNames": ["Collage","Grüße aus","Bogenfenster","Polaroid-Stapel","Geteilt"],
         "giftEyebrow": "Ein Geschenk aus Rio",
         "giftLine": "Wir schicken dir diese Postkarte per Post, ein kleines Stück {beach}, das bei deiner Rückkehr auf dich wartet.",
         "sendTo": "Wohin sollen wir sie schicken?",
@@ -810,7 +812,7 @@ export default {
           {
             "id": "pricing",
             "q": "Was ist in den Preisen enthalten?",
-            "a": "Biquíni {bikini}, Sunga {sunga}, Shorts de banho {shorts} und Canga {canga}. Die angegebenen Preise enthalten die Stickerei. Optionale Extras – der Strandtag, die private Anprobe mit Raffa und die passende Canga – erscheinen in der Gesamtsumme, bevor du deine Anfrage sendest."
+            "a": "Jedes Teil hat einen Grundpreis: Biquíni {bikini}, Sunga {sunga}, Shorts de banho {shorts} und Canga {canga}. Optionale Extras wie Premium-Details, individuelle Stickerei und die passende Canga werden einzeln berechnet. Die private Anprobe mit Raffa und der Strandtag sind optionale Extras und erscheinen in der Gesamtsumme, bevor du deine Anfrage sendest."
           },
           {
             "id": "beachday",

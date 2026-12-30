@@ -6,6 +6,8 @@ import BeachCoords from './BeachCoords'
 import { storyPhotos } from './content'
 import { useI18n } from './i18n'
 import { useVersion, isBeachVersion } from './version'
+import { dx } from './d4x'
+import { InspirationStrip } from './DSocial'
 
 // "See the inspiration" control + modal.
 // The control never selects a pattern: clicks and keys are stopped before they
@@ -106,8 +108,8 @@ export function InspirationCorner({ printId, onOpen }) {
   )
 }
 
-export default function InspirationModal({ printId, onClose, returnFocusRef, onChoose }) {
-  const { t } = useI18n()
+export default function InspirationModal({ printId, onClose, returnFocusRef, onChoose, onBookDay }) {
+  const { t, lang } = useI18n()
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
   const print = [...prints, ...beachPrints].find((p) => p.id === printId)
@@ -241,11 +243,17 @@ export default function InspirationModal({ printId, onClose, returnFocusRef, onC
             )}
           </section>
         )}
-        {isC && onChoose && beachByPrintId[print.id] && (
+        {version === 'd' && <InspirationStrip printId={print.id} />}
+        {isC && (onChoose || (version === 'd' && onBookDay)) && beachByPrintId[print.id] && (
           <div className="inspiration-choose-row">
-            <button type="button" className="btn btn-terracotta inspiration-choose" onClick={() => onChoose(print.id)}>
+            {version === 'd' && onBookDay && (
+              <button type="button" className="btn btn-outline inspiration-book-day" onClick={() => onBookDay(print.id)}>
+                {dx(lang).bookDay}
+              </button>
+            )}
+            {onChoose && <button type="button" className="btn btn-terracotta inspiration-choose" onClick={() => onChoose(print.id)}>
               {(t.home.beaches.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beachByPrintId[print.id].name)}
-            </button>
+            </button>}
           </div>
         )}
       </div>

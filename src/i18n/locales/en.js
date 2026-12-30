@@ -10,7 +10,7 @@ export default {
       "b": "B · Builder",
       "aria": "Compare versions",
       "c": "C · Beaches",
-      "d": "D · 5 steps",
+      "d": "D · 4 steps",
       "e": "E · 3 steps"
     },
     "wordmarkSub": "Rio beach life · Made local",
@@ -708,6 +708,8 @@ export default {
       },
       "coordsEmbroidery": "Your beach’s coordinates",
       "postcard": {
+        "choose": "Choose your postcard",
+        "layoutNames": ["Collage","Greetings from","Arched window","Polaroid stack","Split"],
         "giftEyebrow": "A gift from Rio",
         "giftLine": "We'll mail this postcard to you, a little piece of {beach} waiting when you get home.",
         "sendTo": "Where should we send it?",
@@ -810,7 +812,7 @@ export default {
           {
             "id": "pricing",
             "q": "What do the prices include?",
-            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} and canga {canga}. Listed prices include embroidery. Optional add-ons — the beach day, the private fitting with Raffa and a matching canga — are shown in the total before you send your request."
+            "a": "Each piece has a base price: biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} and canga {canga}. Optional extras, such as premium trims, custom embroidery and a matching canga, are priced individually. The private fitting with Raffa and the beach day are optional add-ons, shown in the total before you send your request."
           },
           {
             "id": "beachday",

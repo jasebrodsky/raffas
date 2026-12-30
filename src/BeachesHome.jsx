@@ -7,6 +7,9 @@ import InspirationModal, { InspirationCorner } from './InspirationModal'
 import { setChosenBeach, useChosenBeach } from './beachMemory'
 import BeachCoords from './BeachCoords'
 import PatternBackdrop from './PatternBackdrop'
+import { useVersion } from './version'
+import { dx } from './d4x'
+import { WornGallery } from './DSocial'
 import './beaches.css'
 
 
@@ -17,8 +20,10 @@ const beachDesignHref = (printId, piece) =>
 // Version C · Beaches — home sections: "Choose your beach" (11 print cards in coastal
 // order), the four beachwear pieces, and the optional hosted beach-day add-on.
 export default function BeachesHome() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const b = t.home.beaches
+  const version = useVersion()
+  const x = dx(lang)
   const [inspirationId, setInspirationId] = useState(null)
   // Coast map: `selectedId` is set by tap/click only; `previewId` is a hover/focus/scroll highlight.
   const [selectedId, setSelectedId] = useState(null)
@@ -118,9 +123,34 @@ export default function BeachesHome() {
 
       </section>
 
+      {version === 'd' && (
+        <section className="d4-day-home" aria-labelledby="d4-day-home-title">
+          <div className="d4-day-home-card">
+            <div className="d4-day-home-photo"><img src="./inspiration/c-praia-1400.webp" alt="" loading="eager" onError={(e) => { e.currentTarget.style.display = 'none' }} /></div>
+            <div className="d4-day-home-copy">
+              <p className="eyebrow">{x.dayEyebrow}</p>
+              <h2 id="d4-day-home-title">{x.dayCardTitle}</h2>
+              <p>{x.dayCardText}</p>
+              <div className="d4-day-home-actions">
+                <a className="btn btn-terracotta" href="#/beach-day">{x.dayCardCta}</a>
+                <a className="bw-link-btn" href="#/redeem">{x.redeemLink} →</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {version === 'd' && <WornGallery />}
+
       <InspirationModal
         printId={inspirationId}
         onClose={() => setInspirationId(null)}
+        onBookDay={version === 'd' ? (printId) => {
+          const bb = beaches.find((y) => y.printId === printId)
+          if (bb) setChosenBeach(bb.id)
+          setInspirationId(null)
+          window.location.hash = '#/beach-day?print=' + printId
+        } : undefined}
         onChoose={(printId) => {
           const bb = beaches.find((x) => x.printId === printId)
           if (bb) setChosenBeach(bb.id)

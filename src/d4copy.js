@@ -1,0 +1,1287 @@
+export const D4 = {
+ "en": {
+  "paymentConfirmed": "Payment confirmed",
+  "steps": [
+   "Beach",
+   "Your piece",
+   "Your beach day",
+   "Review & confirm"
+  ],
+  "pieceTitle": "Your piece",
+  "pieceLede": "Choose the piece, then make it yours.",
+  "choosePiece": "Choose your piece",
+  "continueCustomize": "Continue to customize",
+  "changePiece": "Change piece",
+  "secSize": "Size",
+  "secDetails": "Details",
+  "secEmbroidery": "Embroidery",
+  "secCanga": "Matching canga",
+  "secGift": "Gift",
+  "next": "Next",
+  "edit": "Edit",
+  "remove": "Remove",
+  "free": "Included",
+  "none": "None",
+  "oneSize": "One size",
+  "sizeGuide": "Size guide",
+  "fittingTitle": "Private fitting with Raffa",
+  "fittingMeta": "Rio guests",
+  "premiumNote": "Premium",
+  "embNone": "No embroidery",
+  "embCustom": "Custom embroidery",
+  "cangaSet": "Set price",
+  "cangaAlone": "On its own",
+  "addToBag": "Add to bag",
+  "updateBag": "Update bag",
+  "addedTitle": "Added to your bag",
+  "designAnother": "Design another piece",
+  "continueDay": "Continue to your beach day",
+  "continueReview": "Continue to review",
+  "total": "Total",
+  "yourTotal": "Your total",
+  "bag": "Your bag",
+  "bagEmpty": "Your bag is empty. Start with a beach and design your first piece.",
+  "reviewBag": "Review & confirm",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "shipping": "Shipping",
+  "freeShip": "Free",
+  "dayTitle": "Your beach day",
+  "justPieces": "Just the pieces",
+  "dayOnce": "One beach day per order.",
+  "reviewTitle": "Review & confirm",
+  "reviewLede": "Your pieces, your beach day, and where to send them.",
+  "send": "Send my request",
+  "contact": "Contact",
+  "name": "Full name",
+  "email": "Email",
+  "whatsapp": "WhatsApp",
+  "delivery": "Delivery",
+  "pickup": "Pick up in Rio",
+  "pickupNote": "At the atelier or your stay",
+  "worldwide": "Worldwide tracked shipping",
+  "worldwideNote": "7–12 business days",
+  "address": "Street address",
+  "city": "City",
+  "postal": "Postal code",
+  "country": "Country",
+  "payment": "Payment preference",
+  "paymentNote": "Choose how you’d like to pay. No card details are needed now.",
+  "pix": "Pix",
+  "card": "Card",
+  "promo": "Promo code",
+  "apply": "Apply",
+  "promoOk": "RIO10 applied: 10% off your pieces.",
+  "promoBad": "That code isn’t valid.",
+  "promoRemove": "Remove",
+  "needContact": "Add your name and email so Raffa can confirm your order.",
+  "needAddress": "Add your shipping address.",
+  "needDay": "Choose the beach day or just the pieces.",
+  "giftToggle": "This is a gift",
+  "giftRecipient": "Recipient name",
+  "giftEmail": "Recipient email",
+  "giftMessage": "Your message",
+  "hidePrices": "Hide prices on the packing slip",
+  "giftCard": "Gift card",
+  "giftBeach": "Gift a beach",
+  "giftTitle": "Gift a beach",
+  "giftLede": "Give someone a piece of Rio: a gift card for the atelier, or a beach day for two.",
+  "giftAmount": "Choose an amount",
+  "giftDayTwo": "A beach day for two",
+  "giftDayTwoNote": "A hosted day at the beach for two, with chairs, umbrella and cold drinks.",
+  "giftDeliveryDate": "Delivery date",
+  "giftAdd": "Add gift card to bag",
+  "giftTo": "For",
+  "signIn": "Sign in",
+  "signInTitle": "Sign in",
+  "signInLede": "Enter your email and we’ll send you a 6-digit code. No password needed.",
+  "sendCode": "Send code",
+  "codeTitle": "Enter your code",
+  "codeLede": "We sent a 6-digit code to {email}.",
+  "codeLabel": "6-digit code",
+  "verify": "Continue",
+  "resend": "Use a different email",
+  "codeBad": "Enter the 6 digits from your email.",
+  "emailBad": "Enter a valid email.",
+  "signedInAs": "Signed in as",
+  "account": "Your account",
+  "signOut": "Sign out",
+  "close": "Close",
+  "keepTitle": "Keep your Rio designs",
+  "keepCta": "Continue with email",
+  "keepNote": "Save this order and your designs to reorder or design a matching piece.",
+  "savedDesigns": "Saved designs",
+  "reorder": "Reorder",
+  "matchingPiece": "Design a matching piece",
+  "upcoming": "Upcoming",
+  "beachDayAt": "Beach day at {beach}",
+  "fittingAt": "Private fitting with Raffa",
+  "pastRequests": "Past requests",
+  "requestReceived": "Request received",
+  "noOrders": "Your requests will appear here after you send one.",
+  "guestNote": "You’re browsing as a guest. Sign in to keep your designs.",
+  "orderTitle": "Order status",
+  "orderLede": "Enter your order number and email to follow your order.",
+  "orderNumber": "Order number",
+  "lookUp": "Look up order",
+  "orderNotFound": "We couldn’t find an order with that number and email.",
+  "tl": [
+   "Request received",
+   "Confirmed & paid",
+   "In the atelier",
+   "Shipped / Ready for pickup"
+  ],
+  "orderNo": "Order",
+  "policies": {
+   "shipping": "Shipping & delivery",
+   "exchanges": "Adjustments & exchanges",
+   "privacy": "Privacy",
+   "terms": "Terms"
+  },
+  "policyBody": {
+   "shipping": [
+    [
+     "In Rio",
+     "Raffa delivers your piece by hand to where you’re staying, or you can pick it up at the atelier. Pieces are ready in 3–5 days, or 5–7 days with a private fitting."
+    ],
+    [
+     "Outside Brazil",
+     "If you’ve already left, we ship worldwide by tracked courier in 7–12 business days. Shipping is {ship}, confirmed with your order."
+    ],
+    [
+     "Beach day and fitting",
+     "Times are confirmed by Raffa after your request."
+    ]
+   ],
+   "exchanges": [
+    [
+     "One free adjustment",
+     "If the fit isn’t right, you get one free adjustment or a size exchange."
+    ],
+    [
+     "No returns",
+     "Because each piece is made for you in your beach print, we don’t accept returns."
+    ],
+    [
+     "How to ask",
+     "Message Raffa on WhatsApp with your order number and she’ll arrange it."
+    ]
+   ],
+   "privacy": [
+    [
+     "What we keep",
+     "Your name, email, WhatsApp and delivery details, used only to make and deliver your order and to keep your saved designs if you sign in."
+    ],
+    [
+     "No card details",
+     "Payment is encrypted. Card details are used only to complete your payment and are never saved."
+    ],
+    [
+     "Your choices",
+     "Write to Raffa to see or delete your details at any time."
+    ]
+   ],
+   "terms": [
+    [
+     "Requests",
+     "Your order is confirmed once payment is complete. Raffa then confirms availability and delivery or pickup details with you."
+    ],
+    [
+     "Made for you",
+     "Pieces are cut and finished for you in the print of your beach."
+    ],
+    [
+     "Prices",
+     "Prices are shown in your language’s currency and may be approximate when converted."
+    ]
+   ]
+  },
+  "footerNav": "Help",
+  "trackOrder": "Order status",
+  "giftLink": "Gift a beach",
+  "accountLink": "Account",
+  "newsTitle": "Postcards from Rio",
+  "newsLede": "New prints, beach notes and first looks, a few times a year.",
+  "newsCta": "Subscribe",
+  "newsOk": "You’re on the list. A postcard is on its way.",
+  "offerText": "10% off your first piece with code RIO10",
+  "offerUse": "Copy code",
+  "offerCopied": "Copied",
+  "waLabel": "Chat with Raffa on WhatsApp",
+  "waMsg": "Hi Raffa! I’d love to know more about my beachwear.",
+  "pieces": "pieces",
+  "piece": "piece",
+  "guestsN": "{count} guests"
+ },
+ "pt": {
+  "paymentConfirmed": "Pagamento confirmado",
+  "steps": [
+   "Praia",
+   "Sua peça",
+   "Seu dia de praia",
+   "Revisar e confirmar"
+  ],
+  "pieceTitle": "Sua peça",
+  "pieceLede": "Escolha a peça e depois deixe do seu jeito.",
+  "choosePiece": "Escolha sua peça",
+  "continueCustomize": "Continuar para personalizar",
+  "changePiece": "Trocar peça",
+  "secSize": "Tamanho",
+  "secDetails": "Detalhes",
+  "secEmbroidery": "Bordado",
+  "secCanga": "Canga combinando",
+  "secGift": "Presente",
+  "next": "Próximo",
+  "edit": "Editar",
+  "remove": "Remover",
+  "free": "Incluso",
+  "none": "Nenhum",
+  "oneSize": "Tamanho único",
+  "sizeGuide": "Guia de tamanhos",
+  "fittingTitle": "Prova privada com a Raffa",
+  "fittingMeta": "Para quem está no Rio",
+  "premiumNote": "Premium",
+  "embNone": "Sem bordado",
+  "embCustom": "Bordado personalizado",
+  "cangaSet": "Preço de conjunto",
+  "cangaAlone": "Avulsa",
+  "addToBag": "Adicionar à sacola",
+  "updateBag": "Atualizar sacola",
+  "addedTitle": "Adicionado à sua sacola",
+  "designAnother": "Criar outra peça",
+  "continueDay": "Continuar para seu dia de praia",
+  "continueReview": "Continuar para revisar",
+  "total": "Total",
+  "yourTotal": "Seu total",
+  "bag": "Sua sacola",
+  "bagEmpty": "Sua sacola está vazia. Comece por uma praia e crie sua primeira peça.",
+  "reviewBag": "Revisar e confirmar",
+  "subtotal": "Subtotal",
+  "discount": "Desconto",
+  "shipping": "Frete",
+  "freeShip": "Grátis",
+  "dayTitle": "Seu dia de praia",
+  "justPieces": "Só as peças",
+  "dayOnce": "Um dia de praia por pedido.",
+  "reviewTitle": "Revisar e confirmar",
+  "reviewLede": "Suas peças, seu dia de praia e para onde enviar.",
+  "send": "Enviar meu pedido",
+  "contact": "Contato",
+  "name": "Nome completo",
+  "email": "E-mail",
+  "whatsapp": "WhatsApp",
+  "delivery": "Entrega",
+  "pickup": "Retirar no Rio",
+  "pickupNote": "No ateliê ou onde você estiver hospedado",
+  "worldwide": "Envio internacional rastreado",
+  "worldwideNote": "7–12 dias úteis",
+  "address": "Endereço",
+  "city": "Cidade",
+  "postal": "CEP",
+  "country": "País",
+  "payment": "Forma de pagamento preferida",
+  "paymentNote": "Escolha como prefere pagar. Não é preciso informar dados do cartão agora.",
+  "pix": "Pix",
+  "card": "Cartão",
+  "promo": "Cupom",
+  "apply": "Aplicar",
+  "promoOk": "RIO10 aplicado: 10% de desconto nas suas peças.",
+  "promoBad": "Esse cupom não é válido.",
+  "promoRemove": "Remover",
+  "needContact": "Informe seu nome e e-mail para a Raffa confirmar seu pedido.",
+  "needAddress": "Informe o endereço de entrega.",
+  "needDay": "Escolha o dia de praia ou só as peças.",
+  "giftToggle": "É um presente",
+  "giftRecipient": "Nome de quem recebe",
+  "giftEmail": "E-mail de quem recebe",
+  "giftMessage": "Sua mensagem",
+  "hidePrices": "Ocultar preços no recibo da embalagem",
+  "giftCard": "Vale-presente",
+  "giftBeach": "Presentear uma praia",
+  "giftTitle": "Presentear uma praia",
+  "giftLede": "Dê a alguém um pedaço do Rio: um vale-presente do ateliê ou um dia de praia para dois.",
+  "giftAmount": "Escolha um valor",
+  "giftDayTwo": "Um dia de praia para dois",
+  "giftDayTwoNote": "Um dia de praia com anfitrião para dois, com cadeiras, guarda-sol e bebidas geladas.",
+  "giftDeliveryDate": "Data de envio",
+  "giftAdd": "Adicionar vale-presente à sacola",
+  "giftTo": "Para",
+  "signIn": "Entrar",
+  "signInTitle": "Entrar",
+  "signInLede": "Digite seu e-mail e enviaremos um código de 6 dígitos. Sem senha.",
+  "sendCode": "Enviar código",
+  "codeTitle": "Digite seu código",
+  "codeLede": "Enviamos um código de 6 dígitos para {email}.",
+  "codeLabel": "Código de 6 dígitos",
+  "verify": "Continuar",
+  "resend": "Usar outro e-mail",
+  "codeBad": "Digite os 6 dígitos do seu e-mail.",
+  "emailBad": "Digite um e-mail válido.",
+  "signedInAs": "Conectado como",
+  "account": "Sua conta",
+  "signOut": "Sair",
+  "close": "Fechar",
+  "keepTitle": "Guarde seus designs do Rio",
+  "keepCta": "Continuar com e-mail",
+  "keepNote": "Salve este pedido e seus designs para repetir ou criar uma peça combinando.",
+  "savedDesigns": "Designs salvos",
+  "reorder": "Pedir de novo",
+  "matchingPiece": "Criar uma peça combinando",
+  "upcoming": "Próximos",
+  "beachDayAt": "Dia de praia em {beach}",
+  "fittingAt": "Prova privada com a Raffa",
+  "pastRequests": "Pedidos anteriores",
+  "requestReceived": "Pedido recebido",
+  "noOrders": "Seus pedidos aparecem aqui depois que você enviar um.",
+  "guestNote": "Você está navegando como visitante. Entre para guardar seus designs.",
+  "orderTitle": "Status do pedido",
+  "orderLede": "Digite o número do pedido e o e-mail para acompanhar.",
+  "orderNumber": "Número do pedido",
+  "lookUp": "Consultar pedido",
+  "orderNotFound": "Não encontramos um pedido com esse número e e-mail.",
+  "tl": [
+   "Pedido recebido",
+   "Confirmado e pago",
+   "No ateliê",
+   "Enviado / Pronto para retirada"
+  ],
+  "orderNo": "Pedido",
+  "policies": {
+   "shipping": "Envio e entrega",
+   "exchanges": "Ajustes e trocas",
+   "privacy": "Privacidade",
+   "terms": "Termos"
+  },
+  "policyBody": {
+   "shipping": [
+    [
+     "No Rio",
+     "A Raffa entrega sua peça em mãos onde você estiver hospedado, ou você retira no ateliê. As peças ficam prontas em 3–5 dias, ou 5–7 dias com prova privada."
+    ],
+    [
+     "Fora do Brasil",
+     "Se você já foi embora, enviamos para o mundo todo por courier rastreado em 7–12 dias úteis. O frete é {ship}, confirmado com seu pedido."
+    ],
+    [
+     "Dia de praia e prova",
+     "Os horários são confirmados pela Raffa depois do seu pedido."
+    ]
+   ],
+   "exchanges": [
+    [
+     "Um ajuste grátis",
+     "Se o caimento não estiver certo, você tem um ajuste grátis ou uma troca de tamanho."
+    ],
+    [
+     "Sem devoluções",
+     "Como cada peça é feita para você na estampa da sua praia, não aceitamos devoluções."
+    ],
+    [
+     "Como pedir",
+     "Fale com a Raffa pelo WhatsApp com o número do pedido e ela organiza tudo."
+    ]
+   ],
+   "privacy": [
+    [
+     "O que guardamos",
+     "Seu nome, e-mail, WhatsApp e dados de entrega, usados só para fazer e entregar seu pedido e guardar seus designs se você entrar."
+    ],
+    [
+     "Sem dados de cartão",
+     "O pagamento é criptografado. Os dados do cartão são usados só para concluir o pagamento e nunca ficam salvos."
+    ],
+    [
+     "Suas escolhas",
+     "Escreva para a Raffa para ver ou apagar seus dados quando quiser."
+    ]
+   ],
+   "terms": [
+    [
+     "Pedidos",
+     "Seu pedido é confirmado quando o pagamento é concluído. Depois, a Raffa confirma com você a disponibilidade e os detalhes de entrega ou retirada."
+    ],
+    [
+     "Feito para você",
+     "As peças são cortadas e finalizadas para você na estampa da sua praia."
+    ],
+    [
+     "Preços",
+     "Os preços aparecem na moeda do seu idioma e podem ser aproximados quando convertidos."
+    ]
+   ]
+  },
+  "footerNav": "Ajuda",
+  "trackOrder": "Status do pedido",
+  "giftLink": "Presentear uma praia",
+  "accountLink": "Conta",
+  "newsTitle": "Cartões-postais do Rio",
+  "newsLede": "Novas estampas, notas de praia e primeiras imagens, algumas vezes por ano.",
+  "newsCta": "Assinar",
+  "newsOk": "Você está na lista. Um cartão-postal está a caminho.",
+  "offerText": "10% de desconto na sua primeira peça com o cupom RIO10",
+  "offerUse": "Copiar cupom",
+  "offerCopied": "Copiado",
+  "waLabel": "Falar com a Raffa no WhatsApp",
+  "waMsg": "Oi, Raffa! Queria saber mais sobre minha peça de praia.",
+  "pieces": "peças",
+  "piece": "peça",
+  "guestsN": "{count} pessoas"
+ },
+ "es": {
+  "paymentConfirmed": "Pago confirmado",
+  "steps": [
+   "Playa",
+   "Tu pieza",
+   "Tu día de playa",
+   "Revisar y confirmar"
+  ],
+  "pieceTitle": "Tu pieza",
+  "pieceLede": "Elige la pieza y luego hazla tuya.",
+  "choosePiece": "Elige tu pieza",
+  "continueCustomize": "Continuar para personalizar",
+  "changePiece": "Cambiar pieza",
+  "secSize": "Talla",
+  "secDetails": "Detalles",
+  "secEmbroidery": "Bordado",
+  "secCanga": "Canga a juego",
+  "secGift": "Regalo",
+  "next": "Siguiente",
+  "edit": "Editar",
+  "remove": "Quitar",
+  "free": "Incluido",
+  "none": "Ninguno",
+  "oneSize": "Talla única",
+  "sizeGuide": "Guía de tallas",
+  "fittingTitle": "Prueba privada con Raffa",
+  "fittingMeta": "Para quienes están en Río",
+  "premiumNote": "Premium",
+  "embNone": "Sin bordado",
+  "embCustom": "Bordado personalizado",
+  "cangaSet": "Precio de conjunto",
+  "cangaAlone": "Por separado",
+  "addToBag": "Añadir a la bolsa",
+  "updateBag": "Actualizar la bolsa",
+  "addedTitle": "Añadido a tu bolsa",
+  "designAnother": "Diseñar otra pieza",
+  "continueDay": "Continuar a tu día de playa",
+  "continueReview": "Continuar a revisar",
+  "total": "Total",
+  "yourTotal": "Tu total",
+  "bag": "Tu bolsa",
+  "bagEmpty": "Tu bolsa está vacía. Empieza por una playa y diseña tu primera pieza.",
+  "reviewBag": "Revisar y confirmar",
+  "subtotal": "Subtotal",
+  "discount": "Descuento",
+  "shipping": "Envío",
+  "freeShip": "Gratis",
+  "dayTitle": "Tu día de playa",
+  "justPieces": "Solo las piezas",
+  "dayOnce": "Un día de playa por pedido.",
+  "reviewTitle": "Revisar y confirmar",
+  "reviewLede": "Tus piezas, tu día de playa y adónde enviarlos.",
+  "send": "Enviar mi solicitud",
+  "contact": "Contacto",
+  "name": "Nombre completo",
+  "email": "Correo electrónico",
+  "whatsapp": "WhatsApp",
+  "delivery": "Entrega",
+  "pickup": "Recoger en Río",
+  "pickupNote": "En el atelier o en tu alojamiento",
+  "worldwide": "Envío internacional con seguimiento",
+  "worldwideNote": "7–12 días hábiles",
+  "address": "Dirección",
+  "city": "Ciudad",
+  "postal": "Código postal",
+  "country": "País",
+  "payment": "Preferencia de pago",
+  "paymentNote": "Elige cómo prefieres pagar. Ahora no hace falta ningún dato de tarjeta.",
+  "pix": "Pix",
+  "card": "Tarjeta",
+  "promo": "Código promocional",
+  "apply": "Aplicar",
+  "promoOk": "RIO10 aplicado: 10% de descuento en tus piezas.",
+  "promoBad": "Ese código no es válido.",
+  "promoRemove": "Quitar",
+  "needContact": "Añade tu nombre y correo para que Raffa confirme tu pedido.",
+  "needAddress": "Añade tu dirección de envío.",
+  "needDay": "Elige el día de playa o solo las piezas.",
+  "giftToggle": "Es un regalo",
+  "giftRecipient": "Nombre de quien lo recibe",
+  "giftEmail": "Correo de quien lo recibe",
+  "giftMessage": "Tu mensaje",
+  "hidePrices": "Ocultar los precios en el albarán",
+  "giftCard": "Tarjeta regalo",
+  "giftBeach": "Regalar una playa",
+  "giftTitle": "Regalar una playa",
+  "giftLede": "Regala un pedazo de Río: una tarjeta regalo del atelier o un día de playa para dos.",
+  "giftAmount": "Elige un importe",
+  "giftDayTwo": "Un día de playa para dos",
+  "giftDayTwoNote": "Un día de playa con anfitrión para dos, con sillas, sombrilla y bebidas frías.",
+  "giftDeliveryDate": "Fecha de envío",
+  "giftAdd": "Añadir tarjeta regalo a la bolsa",
+  "giftTo": "Para",
+  "signIn": "Iniciar sesión",
+  "signInTitle": "Iniciar sesión",
+  "signInLede": "Escribe tu correo y te enviaremos un código de 6 dígitos. Sin contraseña.",
+  "sendCode": "Enviar código",
+  "codeTitle": "Escribe tu código",
+  "codeLede": "Enviamos un código de 6 dígitos a {email}.",
+  "codeLabel": "Código de 6 dígitos",
+  "verify": "Continuar",
+  "resend": "Usar otro correo",
+  "codeBad": "Escribe los 6 dígitos de tu correo.",
+  "emailBad": "Escribe un correo válido.",
+  "signedInAs": "Sesión iniciada como",
+  "account": "Tu cuenta",
+  "signOut": "Cerrar sesión",
+  "close": "Cerrar",
+  "keepTitle": "Guarda tus diseños de Río",
+  "keepCta": "Continuar con el correo",
+  "keepNote": "Guarda este pedido y tus diseños para repetir o diseñar una pieza a juego.",
+  "savedDesigns": "Diseños guardados",
+  "reorder": "Volver a pedir",
+  "matchingPiece": "Diseñar una pieza a juego",
+  "upcoming": "Próximos",
+  "beachDayAt": "Día de playa en {beach}",
+  "fittingAt": "Prueba privada con Raffa",
+  "pastRequests": "Pedidos anteriores",
+  "requestReceived": "Solicitud recibida",
+  "noOrders": "Tus solicitudes aparecerán aquí cuando envíes una.",
+  "guestNote": "Estás navegando como invitado. Inicia sesión para guardar tus diseños.",
+  "orderTitle": "Estado del pedido",
+  "orderLede": "Escribe tu número de pedido y tu correo para seguirlo.",
+  "orderNumber": "Número de pedido",
+  "lookUp": "Consultar pedido",
+  "orderNotFound": "No encontramos un pedido con ese número y correo.",
+  "tl": [
+   "Solicitud recibida",
+   "Confirmado y pagado",
+   "En el atelier",
+   "Enviado / Listo para recoger"
+  ],
+  "orderNo": "Pedido",
+  "policies": {
+   "shipping": "Envíos y entregas",
+   "exchanges": "Ajustes y cambios",
+   "privacy": "Privacidad",
+   "terms": "Términos"
+  },
+  "policyBody": {
+   "shipping": [
+    [
+     "En Río",
+     "Raffa entrega tu pieza en mano en tu alojamiento, o puedes recogerla en el atelier. Las piezas están listas en 3–5 días, o en 5–7 días con prueba privada."
+    ],
+    [
+     "Fuera de Brasil",
+     "Si ya te fuiste, enviamos a todo el mundo por mensajería con seguimiento en 7–12 días hábiles. El envío cuesta {ship} y se confirma con tu pedido."
+    ],
+    [
+     "Día de playa y prueba",
+     "Raffa confirma los horarios después de tu solicitud."
+    ]
+   ],
+   "exchanges": [
+    [
+     "Un ajuste gratis",
+     "Si el ajuste no es perfecto, tienes un ajuste gratis o un cambio de talla."
+    ],
+    [
+     "Sin devoluciones",
+     "Como cada pieza se hace para ti con la estampa de tu playa, no aceptamos devoluciones."
+    ],
+    [
+     "Cómo pedirlo",
+     "Escribe a Raffa por WhatsApp con tu número de pedido y ella lo organiza."
+    ]
+   ],
+   "privacy": [
+    [
+     "Qué guardamos",
+     "Tu nombre, correo, WhatsApp y datos de entrega, usados solo para hacer y entregar tu pedido y guardar tus diseños si inicias sesión."
+    ],
+    [
+     "Sin datos de tarjeta",
+     "El pago está cifrado. Los datos de la tarjeta se usan solo para completar el pago y nunca se guardan."
+    ],
+    [
+     "Tus opciones",
+     "Escribe a Raffa para ver o borrar tus datos cuando quieras."
+    ]
+   ],
+   "terms": [
+    [
+     "Solicitudes",
+     "Tu pedido queda confirmado cuando se completa el pago. Después, Raffa confirma contigo la disponibilidad y los detalles de entrega o recogida."
+    ],
+    [
+     "Hecho para ti",
+     "Las piezas se cortan y terminan para ti con la estampa de tu playa."
+    ],
+    [
+     "Precios",
+     "Los precios se muestran en la moneda de tu idioma y pueden ser aproximados al convertirse."
+    ]
+   ]
+  },
+  "footerNav": "Ayuda",
+  "trackOrder": "Estado del pedido",
+  "giftLink": "Regalar una playa",
+  "accountLink": "Cuenta",
+  "newsTitle": "Postales de Río",
+  "newsLede": "Nuevas estampas, notas de playa y adelantos, unas pocas veces al año.",
+  "newsCta": "Suscribirme",
+  "newsOk": "Ya estás en la lista. Una postal va en camino.",
+  "offerText": "10% de descuento en tu primera pieza con el código RIO10",
+  "offerUse": "Copiar código",
+  "offerCopied": "Copiado",
+  "waLabel": "Hablar con Raffa por WhatsApp",
+  "waMsg": "¡Hola, Raffa! Me gustaría saber más sobre mi ropa de playa.",
+  "pieces": "piezas",
+  "piece": "pieza",
+  "guestsN": "{count} personas"
+ },
+ "fr": {
+  "paymentConfirmed": "Paiement confirmé",
+  "steps": [
+   "Plage",
+   "Votre pièce",
+   "Votre journée plage",
+   "Vérifier et confirmer"
+  ],
+  "pieceTitle": "Votre pièce",
+  "pieceLede": "Choisissez la pièce, puis personnalisez-la.",
+  "choosePiece": "Choisissez votre pièce",
+  "continueCustomize": "Continuer la personnalisation",
+  "changePiece": "Changer de pièce",
+  "secSize": "Taille",
+  "secDetails": "Détails",
+  "secEmbroidery": "Broderie",
+  "secCanga": "Canga assortie",
+  "secGift": "Cadeau",
+  "next": "Suivant",
+  "edit": "Modifier",
+  "remove": "Retirer",
+  "free": "Inclus",
+  "none": "Aucun",
+  "oneSize": "Taille unique",
+  "sizeGuide": "Guide des tailles",
+  "fittingTitle": "Essayage privé avec Raffa",
+  "fittingMeta": "Pour les séjours à Rio",
+  "premiumNote": "Premium",
+  "embNone": "Sans broderie",
+  "embCustom": "Broderie personnalisée",
+  "cangaSet": "Prix duo",
+  "cangaAlone": "Seule",
+  "addToBag": "Ajouter au sac",
+  "updateBag": "Mettre à jour le sac",
+  "addedTitle": "Ajouté à votre sac",
+  "designAnother": "Créer une autre pièce",
+  "continueDay": "Continuer vers votre journée plage",
+  "continueReview": "Continuer vers la vérification",
+  "total": "Total",
+  "yourTotal": "Votre total",
+  "bag": "Votre sac",
+  "bagEmpty": "Votre sac est vide. Commencez par une plage et créez votre première pièce.",
+  "reviewBag": "Vérifier et confirmer",
+  "subtotal": "Sous-total",
+  "discount": "Remise",
+  "shipping": "Livraison",
+  "freeShip": "Offerte",
+  "dayTitle": "Votre journée plage",
+  "justPieces": "Les pièces seulement",
+  "dayOnce": "Une journée plage par commande.",
+  "reviewTitle": "Vérifier et confirmer",
+  "reviewLede": "Vos pièces, votre journée plage et l’adresse d’envoi.",
+  "send": "Envoyer ma demande",
+  "contact": "Contact",
+  "name": "Nom complet",
+  "email": "E-mail",
+  "whatsapp": "WhatsApp",
+  "delivery": "Livraison",
+  "pickup": "Retrait à Rio",
+  "pickupNote": "À l’atelier ou à votre hébergement",
+  "worldwide": "Livraison internationale suivie",
+  "worldwideNote": "7–12 jours ouvrés",
+  "address": "Adresse",
+  "city": "Ville",
+  "postal": "Code postal",
+  "country": "Pays",
+  "payment": "Moyen de paiement préféré",
+  "paymentNote": "Choisissez comment vous préférez payer. Aucune donnée de carte n’est demandée maintenant.",
+  "pix": "Pix",
+  "card": "Carte",
+  "promo": "Code promo",
+  "apply": "Appliquer",
+  "promoOk": "RIO10 appliqué : 10 % de remise sur vos pièces.",
+  "promoBad": "Ce code n’est pas valide.",
+  "promoRemove": "Retirer",
+  "needContact": "Indiquez votre nom et votre e-mail pour que Raffa confirme votre commande.",
+  "needAddress": "Indiquez votre adresse de livraison.",
+  "needDay": "Choisissez la journée plage ou les pièces seulement.",
+  "giftToggle": "C’est un cadeau",
+  "giftRecipient": "Nom du destinataire",
+  "giftEmail": "E-mail du destinataire",
+  "giftMessage": "Votre message",
+  "hidePrices": "Masquer les prix sur le bon de livraison",
+  "giftCard": "Carte cadeau",
+  "giftBeach": "Offrir une plage",
+  "giftTitle": "Offrir une plage",
+  "giftLede": "Offrez un morceau de Rio : une carte cadeau de l’atelier ou une journée plage pour deux.",
+  "giftAmount": "Choisissez un montant",
+  "giftDayTwo": "Une journée plage pour deux",
+  "giftDayTwoNote": "Une journée plage accompagnée pour deux, avec chaises, parasol et boissons fraîches.",
+  "giftDeliveryDate": "Date d’envoi",
+  "giftAdd": "Ajouter la carte cadeau au sac",
+  "giftTo": "Pour",
+  "signIn": "Se connecter",
+  "signInTitle": "Se connecter",
+  "signInLede": "Saisissez votre e-mail et nous vous enverrons un code à 6 chiffres. Sans mot de passe.",
+  "sendCode": "Envoyer le code",
+  "codeTitle": "Saisissez votre code",
+  "codeLede": "Nous avons envoyé un code à 6 chiffres à {email}.",
+  "codeLabel": "Code à 6 chiffres",
+  "verify": "Continuer",
+  "resend": "Utiliser un autre e-mail",
+  "codeBad": "Saisissez les 6 chiffres reçus par e-mail.",
+  "emailBad": "Saisissez un e-mail valide.",
+  "signedInAs": "Connecté en tant que",
+  "account": "Votre compte",
+  "signOut": "Se déconnecter",
+  "close": "Fermer",
+  "keepTitle": "Gardez vos créations de Rio",
+  "keepCta": "Continuer avec l’e-mail",
+  "keepNote": "Enregistrez cette commande et vos créations pour recommander ou créer une pièce assortie.",
+  "savedDesigns": "Créations enregistrées",
+  "reorder": "Recommander",
+  "matchingPiece": "Créer une pièce assortie",
+  "upcoming": "À venir",
+  "beachDayAt": "Journée plage à {beach}",
+  "fittingAt": "Essayage privé avec Raffa",
+  "pastRequests": "Demandes précédentes",
+  "requestReceived": "Demande reçue",
+  "noOrders": "Vos demandes apparaîtront ici après votre premier envoi.",
+  "guestNote": "Vous naviguez en tant qu’invité. Connectez-vous pour garder vos créations.",
+  "orderTitle": "Suivi de commande",
+  "orderLede": "Saisissez votre numéro de commande et votre e-mail pour la suivre.",
+  "orderNumber": "Numéro de commande",
+  "lookUp": "Suivre la commande",
+  "orderNotFound": "Aucune commande ne correspond à ce numéro et cet e-mail.",
+  "tl": [
+   "Demande reçue",
+   "Confirmée et payée",
+   "À l’atelier",
+   "Expédiée / Prête au retrait"
+  ],
+  "orderNo": "Commande",
+  "policies": {
+   "shipping": "Livraison",
+   "exchanges": "Retouches et échanges",
+   "privacy": "Confidentialité",
+   "terms": "Conditions"
+  },
+  "policyBody": {
+   "shipping": [
+    [
+     "À Rio",
+     "Raffa livre votre pièce en main propre à votre hébergement, ou vous la retirez à l’atelier. Les pièces sont prêtes en 3–5 jours, ou 5–7 jours avec un essayage privé."
+    ],
+    [
+     "Hors du Brésil",
+     "Si vous êtes déjà reparti, nous expédions dans le monde entier par coursier suivi en 7–12 jours ouvrés. La livraison coûte {ship}, confirmée avec votre commande."
+    ],
+    [
+     "Journée plage et essayage",
+     "Les horaires sont confirmés par Raffa après votre demande."
+    ]
+   ],
+   "exchanges": [
+    [
+     "Une retouche offerte",
+     "Si la coupe ne convient pas, vous avez droit à une retouche offerte ou à un échange de taille."
+    ],
+    [
+     "Pas de retours",
+     "Chaque pièce étant réalisée pour vous dans l’imprimé de votre plage, nous n’acceptons pas les retours."
+    ],
+    [
+     "Comment faire",
+     "Écrivez à Raffa sur WhatsApp avec votre numéro de commande, elle s’occupe du reste."
+    ]
+   ],
+   "privacy": [
+    [
+     "Ce que nous conservons",
+     "Votre nom, e-mail, WhatsApp et adresse de livraison, utilisés uniquement pour réaliser et livrer votre commande et garder vos créations si vous vous connectez."
+    ],
+    [
+     "Aucune donnée de carte",
+     "Le paiement est chiffré. Les données de carte servent uniquement à finaliser le paiement et ne sont jamais enregistrées."
+    ],
+    [
+     "Vos choix",
+     "Écrivez à Raffa pour consulter ou supprimer vos données à tout moment."
+    ]
+   ],
+   "terms": [
+    [
+     "Demandes",
+     "Votre commande est confirmée une fois le paiement effectué. Raffa confirme ensuite avec vous la disponibilité et les détails de livraison ou de retrait."
+    ],
+    [
+     "Fait pour vous",
+     "Les pièces sont coupées et finies pour vous dans l’imprimé de votre plage."
+    ],
+    [
+     "Prix",
+     "Les prix sont affichés dans la devise de votre langue et peuvent être approximatifs après conversion."
+    ]
+   ]
+  },
+  "footerNav": "Aide",
+  "trackOrder": "Suivi de commande",
+  "giftLink": "Offrir une plage",
+  "accountLink": "Compte",
+  "newsTitle": "Cartes postales de Rio",
+  "newsLede": "Nouveaux imprimés, notes de plage et avant-premières, quelques fois par an.",
+  "newsCta": "S’abonner",
+  "newsOk": "Vous êtes sur la liste. Une carte postale arrive.",
+  "offerText": "10 % de remise sur votre première pièce avec le code RIO10",
+  "offerUse": "Copier le code",
+  "offerCopied": "Copié",
+  "waLabel": "Discuter avec Raffa sur WhatsApp",
+  "waMsg": "Bonjour Raffa ! J’aimerais en savoir plus sur mes pièces de plage.",
+  "pieces": "pièces",
+  "piece": "pièce",
+  "guestsN": "{count} personnes"
+ },
+ "it": {
+  "paymentConfirmed": "Pagamento confermato",
+  "steps": [
+   "Spiaggia",
+   "Il tuo capo",
+   "La tua giornata in spiaggia",
+   "Rivedi e conferma"
+  ],
+  "pieceTitle": "Il tuo capo",
+  "pieceLede": "Scegli il capo, poi rendilo tuo.",
+  "choosePiece": "Scegli il tuo capo",
+  "continueCustomize": "Continua a personalizzare",
+  "changePiece": "Cambia capo",
+  "secSize": "Taglia",
+  "secDetails": "Dettagli",
+  "secEmbroidery": "Ricamo",
+  "secCanga": "Canga abbinata",
+  "secGift": "Regalo",
+  "next": "Avanti",
+  "edit": "Modifica",
+  "remove": "Rimuovi",
+  "free": "Incluso",
+  "none": "Nessuno",
+  "oneSize": "Taglia unica",
+  "sizeGuide": "Guida alle taglie",
+  "fittingTitle": "Prova privata con Raffa",
+  "fittingMeta": "Per chi è a Rio",
+  "premiumNote": "Premium",
+  "embNone": "Senza ricamo",
+  "embCustom": "Ricamo personalizzato",
+  "cangaSet": "Prezzo set",
+  "cangaAlone": "Da sola",
+  "addToBag": "Aggiungi alla borsa",
+  "updateBag": "Aggiorna la borsa",
+  "addedTitle": "Aggiunto alla tua borsa",
+  "designAnother": "Crea un altro capo",
+  "continueDay": "Continua alla tua giornata in spiaggia",
+  "continueReview": "Continua al riepilogo",
+  "total": "Totale",
+  "yourTotal": "Il tuo totale",
+  "bag": "La tua borsa",
+  "bagEmpty": "La tua borsa è vuota. Inizia da una spiaggia e crea il tuo primo capo.",
+  "reviewBag": "Rivedi e conferma",
+  "subtotal": "Subtotale",
+  "discount": "Sconto",
+  "shipping": "Spedizione",
+  "freeShip": "Gratis",
+  "dayTitle": "La tua giornata in spiaggia",
+  "justPieces": "Solo i capi",
+  "dayOnce": "Una giornata in spiaggia per ordine.",
+  "reviewTitle": "Rivedi e conferma",
+  "reviewLede": "I tuoi capi, la tua giornata in spiaggia e dove spedirli.",
+  "send": "Invia la mia richiesta",
+  "contact": "Contatti",
+  "name": "Nome e cognome",
+  "email": "Email",
+  "whatsapp": "WhatsApp",
+  "delivery": "Consegna",
+  "pickup": "Ritiro a Rio",
+  "pickupNote": "In atelier o dove alloggi",
+  "worldwide": "Spedizione internazionale tracciata",
+  "worldwideNote": "7–12 giorni lavorativi",
+  "address": "Indirizzo",
+  "city": "Città",
+  "postal": "CAP",
+  "country": "Paese",
+  "payment": "Pagamento preferito",
+  "paymentNote": "Scegli come preferisci pagare. Ora non servono dati della carta.",
+  "pix": "Pix",
+  "card": "Carta",
+  "promo": "Codice promozionale",
+  "apply": "Applica",
+  "promoOk": "RIO10 applicato: 10% di sconto sui tuoi capi.",
+  "promoBad": "Questo codice non è valido.",
+  "promoRemove": "Rimuovi",
+  "needContact": "Aggiungi nome ed email così Raffa può confermare il tuo ordine.",
+  "needAddress": "Aggiungi l’indirizzo di spedizione.",
+  "needDay": "Scegli la giornata in spiaggia o solo i capi.",
+  "giftToggle": "È un regalo",
+  "giftRecipient": "Nome di chi riceve",
+  "giftEmail": "Email di chi riceve",
+  "giftMessage": "Il tuo messaggio",
+  "hidePrices": "Nascondi i prezzi sulla bolla di accompagnamento",
+  "giftCard": "Carta regalo",
+  "giftBeach": "Regala una spiaggia",
+  "giftTitle": "Regala una spiaggia",
+  "giftLede": "Regala un pezzo di Rio: una carta regalo dell’atelier o una giornata in spiaggia per due.",
+  "giftAmount": "Scegli un importo",
+  "giftDayTwo": "Una giornata in spiaggia per due",
+  "giftDayTwoNote": "Una giornata in spiaggia con host per due, con sedie, ombrellone e bevande fresche.",
+  "giftDeliveryDate": "Data di invio",
+  "giftAdd": "Aggiungi la carta regalo alla borsa",
+  "giftTo": "Per",
+  "signIn": "Accedi",
+  "signInTitle": "Accedi",
+  "signInLede": "Inserisci la tua email e ti invieremo un codice di 6 cifre. Senza password.",
+  "sendCode": "Invia il codice",
+  "codeTitle": "Inserisci il codice",
+  "codeLede": "Abbiamo inviato un codice di 6 cifre a {email}.",
+  "codeLabel": "Codice di 6 cifre",
+  "verify": "Continua",
+  "resend": "Usa un’altra email",
+  "codeBad": "Inserisci le 6 cifre ricevute via email.",
+  "emailBad": "Inserisci un’email valida.",
+  "signedInAs": "Accesso come",
+  "account": "Il tuo account",
+  "signOut": "Esci",
+  "close": "Chiudi",
+  "keepTitle": "Conserva i tuoi design di Rio",
+  "keepCta": "Continua con l’email",
+  "keepNote": "Salva questo ordine e i tuoi design per riordinare o creare un capo abbinato.",
+  "savedDesigns": "Design salvati",
+  "reorder": "Riordina",
+  "matchingPiece": "Crea un capo abbinato",
+  "upcoming": "In programma",
+  "beachDayAt": "Giornata in spiaggia a {beach}",
+  "fittingAt": "Prova privata con Raffa",
+  "pastRequests": "Richieste precedenti",
+  "requestReceived": "Richiesta ricevuta",
+  "noOrders": "Le tue richieste appariranno qui dopo averne inviata una.",
+  "guestNote": "Stai navigando come ospite. Accedi per conservare i tuoi design.",
+  "orderTitle": "Stato dell’ordine",
+  "orderLede": "Inserisci numero d’ordine ed email per seguirlo.",
+  "orderNumber": "Numero d’ordine",
+  "lookUp": "Cerca ordine",
+  "orderNotFound": "Non abbiamo trovato un ordine con questo numero ed email.",
+  "tl": [
+   "Richiesta ricevuta",
+   "Confermato e pagato",
+   "In atelier",
+   "Spedito / Pronto per il ritiro"
+  ],
+  "orderNo": "Ordine",
+  "policies": {
+   "shipping": "Spedizioni e consegne",
+   "exchanges": "Ritocchi e cambi",
+   "privacy": "Privacy",
+   "terms": "Termini"
+  },
+  "policyBody": {
+   "shipping": [
+    [
+     "A Rio",
+     "Raffa consegna il tuo capo a mano dove alloggi, oppure puoi ritirarlo in atelier. I capi sono pronti in 3–5 giorni, o 5–7 giorni con prova privata."
+    ],
+    [
+     "Fuori dal Brasile",
+     "Se sei già ripartito, spediamo in tutto il mondo con corriere tracciato in 7–12 giorni lavorativi. La spedizione costa {ship}, confermata con il tuo ordine."
+    ],
+    [
+     "Giornata in spiaggia e prova",
+     "Gli orari sono confermati da Raffa dopo la tua richiesta."
+    ]
+   ],
+   "exchanges": [
+    [
+     "Un ritocco gratuito",
+     "Se la vestibilità non è perfetta, hai un ritocco gratuito o un cambio di taglia."
+    ],
+    [
+     "Nessun reso",
+     "Poiché ogni capo è realizzato per te nella stampa della tua spiaggia, non accettiamo resi."
+    ],
+    [
+     "Come richiederlo",
+     "Scrivi a Raffa su WhatsApp con il numero d’ordine e penserà a tutto lei."
+    ]
+   ],
+   "privacy": [
+    [
+     "Cosa conserviamo",
+     "Nome, email, WhatsApp e dati di consegna, usati solo per realizzare e consegnare il tuo ordine e conservare i tuoi design se accedi."
+    ],
+    [
+     "Nessun dato della carta",
+     "Il pagamento è crittografato. I dati della carta servono solo a completare il pagamento e non vengono mai salvati."
+    ],
+    [
+     "Le tue scelte",
+     "Scrivi a Raffa per vedere o cancellare i tuoi dati quando vuoi."
+    ]
+   ],
+   "terms": [
+    [
+     "Richieste",
+     "Il tuo ordine è confermato quando il pagamento è completato. Poi Raffa conferma con te disponibilità e dettagli di consegna o ritiro."
+    ],
+    [
+     "Fatto per te",
+     "I capi sono tagliati e rifiniti per te nella stampa della tua spiaggia."
+    ],
+    [
+     "Prezzi",
+     "I prezzi sono mostrati nella valuta della tua lingua e possono essere approssimativi se convertiti."
+    ]
+   ]
+  },
+  "footerNav": "Aiuto",
+  "trackOrder": "Stato dell’ordine",
+  "giftLink": "Regala una spiaggia",
+  "accountLink": "Account",
+  "newsTitle": "Cartoline da Rio",
+  "newsLede": "Nuove stampe, note di spiaggia e anteprime, poche volte l’anno.",
+  "newsCta": "Iscriviti",
+  "newsOk": "Sei nella lista. Una cartolina è in arrivo.",
+  "offerText": "10% di sconto sul tuo primo capo con il codice RIO10",
+  "offerUse": "Copia il codice",
+  "offerCopied": "Copiato",
+  "waLabel": "Scrivi a Raffa su WhatsApp",
+  "waMsg": "Ciao Raffa! Vorrei saperne di più sui miei capi da spiaggia.",
+  "pieces": "capi",
+  "piece": "capo",
+  "guestsN": "{count} persone"
+ },
+ "de": {
+  "paymentConfirmed": "Zahlung bestätigt",
+  "steps": [
+   "Strand",
+   "Dein Teil",
+   "Dein Strandtag",
+   "Prüfen & bestätigen"
+  ],
+  "pieceTitle": "Dein Teil",
+  "pieceLede": "Wähle dein Teil und gestalte es dann nach deinem Geschmack.",
+  "choosePiece": "Wähle dein Teil",
+  "continueCustomize": "Weiter zur Gestaltung",
+  "changePiece": "Teil wechseln",
+  "secSize": "Größe",
+  "secDetails": "Details",
+  "secEmbroidery": "Stickerei",
+  "secCanga": "Passende Canga",
+  "secGift": "Geschenk",
+  "next": "Weiter",
+  "edit": "Bearbeiten",
+  "remove": "Entfernen",
+  "free": "Inklusive",
+  "none": "Keine",
+  "oneSize": "Einheitsgröße",
+  "sizeGuide": "Größentabelle",
+  "fittingTitle": "Private Anprobe mit Raffa",
+  "fittingMeta": "Für Gäste in Rio",
+  "premiumNote": "Premium",
+  "embNone": "Ohne Stickerei",
+  "embCustom": "Individuelle Stickerei",
+  "cangaSet": "Set-Preis",
+  "cangaAlone": "Einzeln",
+  "addToBag": "In die Tasche legen",
+  "updateBag": "Tasche aktualisieren",
+  "addedTitle": "In deine Tasche gelegt",
+  "designAnother": "Weiteres Teil gestalten",
+  "continueDay": "Weiter zu deinem Strandtag",
+  "continueReview": "Weiter zur Übersicht",
+  "total": "Gesamt",
+  "yourTotal": "Deine Summe",
+  "bag": "Deine Tasche",
+  "bagEmpty": "Deine Tasche ist leer. Beginne mit einem Strand und gestalte dein erstes Teil.",
+  "reviewBag": "Prüfen & bestätigen",
+  "subtotal": "Zwischensumme",
+  "discount": "Rabatt",
+  "shipping": "Versand",
+  "freeShip": "Kostenlos",
+  "dayTitle": "Dein Strandtag",
+  "justPieces": "Nur die Teile",
+  "dayOnce": "Ein Strandtag pro Bestellung.",
+  "reviewTitle": "Prüfen & bestätigen",
+  "reviewLede": "Deine Teile, dein Strandtag und wohin alles gehen soll.",
+  "send": "Meine Anfrage senden",
+  "contact": "Kontakt",
+  "name": "Vollständiger Name",
+  "email": "E-Mail",
+  "whatsapp": "WhatsApp",
+  "delivery": "Lieferung",
+  "pickup": "Abholung in Rio",
+  "pickupNote": "Im Atelier oder in deiner Unterkunft",
+  "worldwide": "Weltweiter Versand mit Sendungsverfolgung",
+  "worldwideNote": "7–12 Werktage",
+  "address": "Straße und Hausnummer",
+  "city": "Stadt",
+  "postal": "Postleitzahl",
+  "country": "Land",
+  "payment": "Bevorzugte Zahlungsart",
+  "paymentNote": "Wähle, wie du bezahlen möchtest. Kartendaten werden jetzt nicht benötigt.",
+  "pix": "Pix",
+  "card": "Karte",
+  "promo": "Gutscheincode",
+  "apply": "Einlösen",
+  "promoOk": "RIO10 eingelöst: 10 % Rabatt auf deine Teile.",
+  "promoBad": "Dieser Code ist ungültig.",
+  "promoRemove": "Entfernen",
+  "needContact": "Gib deinen Namen und deine E-Mail an, damit Raffa deine Bestellung bestätigen kann.",
+  "needAddress": "Gib deine Lieferadresse an.",
+  "needDay": "Wähle den Strandtag oder nur die Teile.",
+  "giftToggle": "Das ist ein Geschenk",
+  "giftRecipient": "Name der beschenkten Person",
+  "giftEmail": "E-Mail der beschenkten Person",
+  "giftMessage": "Deine Nachricht",
+  "hidePrices": "Preise auf dem Lieferschein ausblenden",
+  "giftCard": "Geschenkkarte",
+  "giftBeach": "Einen Strand verschenken",
+  "giftTitle": "Einen Strand verschenken",
+  "giftLede": "Verschenke ein Stück Rio: eine Geschenkkarte des Ateliers oder einen Strandtag für zwei.",
+  "giftAmount": "Wähle einen Betrag",
+  "giftDayTwo": "Ein Strandtag für zwei",
+  "giftDayTwoNote": "Ein begleiteter Strandtag für zwei, mit Stühlen, Sonnenschirm und kalten Getränken.",
+  "giftDeliveryDate": "Versanddatum",
+  "giftAdd": "Geschenkkarte in die Tasche legen",
+  "giftTo": "Für",
+  "signIn": "Anmelden",
+  "signInTitle": "Anmelden",
+  "signInLede": "Gib deine E-Mail ein und wir schicken dir einen 6-stelligen Code. Ohne Passwort.",
+  "sendCode": "Code senden",
+  "codeTitle": "Gib deinen Code ein",
+  "codeLede": "Wir haben einen 6-stelligen Code an {email} geschickt.",
+  "codeLabel": "6-stelliger Code",
+  "verify": "Weiter",
+  "resend": "Andere E-Mail verwenden",
+  "codeBad": "Gib die 6 Ziffern aus deiner E-Mail ein.",
+  "emailBad": "Gib eine gültige E-Mail ein.",
+  "signedInAs": "Angemeldet als",
+  "account": "Dein Konto",
+  "signOut": "Abmelden",
+  "close": "Schließen",
+  "keepTitle": "Behalte deine Rio-Designs",
+  "keepCta": "Mit E-Mail fortfahren",
+  "keepNote": "Speichere diese Bestellung und deine Designs, um nachzubestellen oder ein passendes Teil zu gestalten.",
+  "savedDesigns": "Gespeicherte Designs",
+  "reorder": "Erneut bestellen",
+  "matchingPiece": "Passendes Teil gestalten",
+  "upcoming": "Demnächst",
+  "beachDayAt": "Strandtag am {beach}",
+  "fittingAt": "Private Anprobe mit Raffa",
+  "pastRequests": "Frühere Anfragen",
+  "requestReceived": "Anfrage erhalten",
+  "noOrders": "Deine Anfragen erscheinen hier, sobald du eine gesendet hast.",
+  "guestNote": "Du stöberst als Gast. Melde dich an, um deine Designs zu behalten.",
+  "orderTitle": "Bestellstatus",
+  "orderLede": "Gib deine Bestellnummer und E-Mail ein, um deine Bestellung zu verfolgen.",
+  "orderNumber": "Bestellnummer",
+  "lookUp": "Bestellung suchen",
+  "orderNotFound": "Wir konnten keine Bestellung mit dieser Nummer und E-Mail finden.",
+  "tl": [
+   "Anfrage erhalten",
+   "Bestätigt & bezahlt",
+   "Im Atelier",
+   "Versendet / Abholbereit"
+  ],
+  "orderNo": "Bestellung",
+  "policies": {
+   "shipping": "Versand & Lieferung",
+   "exchanges": "Anpassungen & Umtausch",
+   "privacy": "Datenschutz",
+   "terms": "AGB"
+  },
+  "policyBody": {
+   "shipping": [
+    [
+     "In Rio",
+     "Raffa bringt dein Teil persönlich in deine Unterkunft, oder du holst es im Atelier ab. Die Teile sind in 3–5 Tagen fertig, mit privater Anprobe in 5–7 Tagen."
+    ],
+    [
+     "Außerhalb Brasiliens",
+     "Bist du schon abgereist, versenden wir weltweit per Kurier mit Sendungsverfolgung in 7–12 Werktagen. Der Versand kostet {ship} und wird mit deiner Bestellung bestätigt."
+    ],
+    [
+     "Strandtag und Anprobe",
+     "Die Zeiten bestätigt Raffa nach deiner Anfrage."
+    ]
+   ],
+   "exchanges": [
+    [
+     "Eine kostenlose Anpassung",
+     "Sitzt etwas nicht richtig, bekommst du eine kostenlose Anpassung oder einen Größentausch."
+    ],
+    [
+     "Keine Rückgaben",
+     "Da jedes Teil für dich im Muster deines Strandes gefertigt wird, nehmen wir keine Rückgaben an."
+    ],
+    [
+     "So geht’s",
+     "Schreib Raffa auf WhatsApp mit deiner Bestellnummer, sie kümmert sich darum."
+    ]
+   ],
+   "privacy": [
+    [
+     "Was wir speichern",
+     "Deinen Namen, deine E-Mail, WhatsApp und Lieferdaten, nur um deine Bestellung anzufertigen und zu liefern und deine Designs zu behalten, wenn du dich anmeldest."
+    ],
+    [
+     "Keine Kartendaten",
+     "Die Zahlung ist verschlüsselt. Kartendaten werden nur zum Abschluss der Zahlung verwendet und nie gespeichert."
+    ],
+    [
+     "Deine Wahl",
+     "Schreib Raffa, um deine Daten jederzeit einzusehen oder löschen zu lassen."
+    ]
+   ],
+   "terms": [
+    [
+     "Anfragen",
+     "Deine Bestellung ist bestätigt, sobald die Zahlung abgeschlossen ist. Danach stimmt Raffa mit dir Verfügbarkeit und Lieferung oder Abholung ab."
+    ],
+    [
+     "Für dich gemacht",
+     "Die Teile werden für dich im Muster deines Strandes zugeschnitten und fertiggestellt."
+    ],
+    [
+     "Preise",
+     "Preise erscheinen in der Währung deiner Sprache und können nach Umrechnung ungefähr sein."
+    ]
+   ]
+  },
+  "footerNav": "Hilfe",
+  "trackOrder": "Bestellstatus",
+  "giftLink": "Einen Strand verschenken",
+  "accountLink": "Konto",
+  "newsTitle": "Postkarten aus Rio",
+  "newsLede": "Neue Muster, Strandnotizen und erste Einblicke, ein paar Mal im Jahr.",
+  "newsCta": "Abonnieren",
+  "newsOk": "Du bist auf der Liste. Eine Postkarte ist unterwegs.",
+  "offerText": "10 % Rabatt auf dein erstes Teil mit dem Code RIO10",
+  "offerUse": "Code kopieren",
+  "offerCopied": "Kopiert",
+  "waLabel": "Mit Raffa auf WhatsApp chatten",
+  "waMsg": "Hallo Raffa! Ich würde gern mehr über meine Strandmode erfahren.",
+  "pieces": "Teile",
+  "piece": "Teil",
+  "guestsN": "{count} Gäste"
+ }
+}
+export const d4 = (lang) => D4[lang] || D4.en

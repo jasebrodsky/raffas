@@ -10,7 +10,7 @@ export default {
       "b": "B · Builder",
       "aria": "Confronta le versioni",
       "c": "C · Spiagge",
-      "d": "D · 5 passaggi",
+      "d": "D · 4 passaggi",
       "e": "E · 3 passaggi"
     },
     "wordmarkSub": "Vita da spiaggia a Rio · come i local",
@@ -708,6 +708,8 @@ export default {
       },
       "coordsEmbroidery": "Le coordinate della tua spiaggia",
       "postcard": {
+        "choose": "Scegli la tua cartolina",
+        "layoutNames": ["Collage","Saluti da","Finestra ad arco","Pila di polaroid","Divisa"],
         "giftEyebrow": "Un regalo da Rio",
         "giftLine": "Ti spediremo questa cartolina, un piccolo pezzo di {beach} che ti aspetterà al tuo ritorno a casa.",
         "sendTo": "Dove dobbiamo spedirla?",
@@ -810,7 +812,7 @@ export default {
           {
             "id": "pricing",
             "q": "Cosa includono i prezzi?",
-            "a": "Biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} e canga {canga}. I prezzi indicati includono il ricamo. Gli extra facoltativi — la giornata in spiaggia, la prova privata con Raffa e la canga abbinata — compaiono nel totale prima di inviare la richiesta."
+            "a": "Ogni capo ha un prezzo base: biquíni {bikini}, sunga {sunga}, shorts de banho {shorts} e canga {canga}. Gli extra facoltativi, come finiture premium, ricamo personalizzato e canga abbinata, hanno un prezzo a parte. La prova privata con Raffa e la giornata in spiaggia sono extra facoltativi, mostrati nel totale prima di inviare la richiesta."
           },
           {
             "id": "beachday",
