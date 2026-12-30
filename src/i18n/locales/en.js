@@ -496,10 +496,10 @@ export default {
     },
     "beaches": {
       "hero": {
-        "eyebrow": "Raffa’s · Rio beachwear, made to measure",
+        "eyebrow": "Raffa’s · Rio beachwear, made in Rio",
         "titleLine1": "Every Rio beach has a personality.",
         "titleLine2": "Wear yours.",
-        "lede": "Nine beaches, nine prints, from the Aterro to Recreio. Pick the one that feels like you, and Raffa makes your beachwear to measure.",
+        "lede": "Nine beaches, nine prints, from the Aterro to Recreio. Pick the one that feels like you, and wear your beach.",
         "ctaBeaches": "Find your beach",
         "ctaDesign": "Design yours"
       },
@@ -572,53 +572,54 @@ export default {
             "doisirmaos": "Dois Irmãos",
             "pontal": "Pontal"
           }
-        }
+        },
+        "chooseCta": "Choose {beach} →"
       },
       "items": {
         "flamengo": {
           "vibe": "For the early risers. Aterro palms, a morning run and Sugarloaf at the end of the path.",
           "local": "Burle Marx’s gardens and palms in the Aterro park, Sugarloaf down the bay.",
-          "day": "Set up on the Flamengo sand beside the Aterro park, with its Burle Marx gardens and palms, Sugarloaf down the bay. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Set up on the Flamengo sand beside the Aterro park, with its Burle Marx gardens and palms, Sugarloaf down the bay. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "botafogo": {
           "vibe": "For the romantics. Sailboats in the cove, Sugarloaf behind them, golden hour included.",
           "local": "Sailboats moored in the cove, Sugarloaf across the water.",
-          "day": "Settle on the sand in Botafogo cove, facing the moored sailboats and Sugarloaf across the water. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Settle on the sand in Botafogo cove, facing the moored sailboats and Sugarloaf across the water. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "leme": {
           "vibe": "Colorful, proud, and the best party on the sand.",
           "local": "The Pedra do Leme rock and the fishermen at the quiet end of the crescent.",
-          "day": "Take a spot near the Pedra do Leme, where fishermen work the rocks at the quieter end of the crescent. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Take a spot near the Pedra do Leme, where fishermen work the rocks at the quieter end of the crescent. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "copacabana": {
           "vibe": "For the icons. The wave calçadão, a cold one from the vendor, the whole world walking by.",
           "local": "The wave calçadão, along the full arc from Leme to Posto 6.",
-          "day": "Sit on the Copacabana sand, facing the black-and-white wave calçadão that runs the full arc from Leme. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Sit on the Copacabana sand, facing the black-and-white wave calçadão that runs the full arc from Leme. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "arpoador": {
           "vibe": "For the sunset chasers. Grab a spot on the rock and applaud when the sun goes down.",
           "local": "The sunset rock, where everyone applauds when the sun goes down.",
-          "day": "Spend the afternoon by the Arpoador rock and stay for the sunset, when everyone applauds as the sun goes down. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Spend the afternoon by the Arpoador rock and stay for the sunset, when everyone applauds as the sun goes down. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "ipanema": {
           "vibe": "For the chill ones. Posto 9, a mate, and nowhere to be.",
           "local": "Posto 9, the laid-back lifeguard post in the middle of Ipanema.",
-          "day": "Set up by Posto 9, the laid-back heart of Ipanema, with Dois Irmãos at the end of the beach. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Set up by Posto 9, the laid-back heart of Ipanema, with Dois Irmãos at the end of the beach. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "leblon": {
           "vibe": "If you know, you know. Dois Irmãos at the end, and no rush at all.",
           "local": "The quieter end of the beach, right below Dois Irmãos.",
-          "day": "Settle at the quieter Leblon end, right below Dois Irmãos. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Settle at the quieter Leblon end, right below Dois Irmãos. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "barra": {
           "vibe": "For the sporty ones. Long open sand, kites in the sky, a beach day that starts with a run.",
           "local": "Long open sand and kitesurfers riding the wind.",
-          "day": "Stretch out on Barra’s long open sand and watch the kitesurfers ride the wind. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Stretch out on Barra’s long open sand and watch the kitesurfers ride the wind. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         },
         "recreio": {
           "vibe": "For the laid-back locals. Surf, family Sundays and the Pontal rock offshore. Raffa’s home beach.",
           "local": "Laid-back surf and families, with the Pontal rock offshore.",
-          "day": "Relax on the Recreio sand, with surfers in the water and the Pontal rock offshore. Your host brings chairs and an umbrella, plus mate, Biscoito Globo and cold drinks, bought at real local prices."
+          "day": "Relax on the Recreio sand, with surfers in the water and the Pontal rock offshore. Your host sets up your chair and umbrella and brings a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors they know, so you skip the tourist mark-up."
         }
       },
       "pieces": {
@@ -643,7 +644,7 @@ export default {
         "details": "What’s included",
         "included": [
           "About 4 hours at your beach with a local, for up to 8 guests",
-          "Chair, umbrella, food and drinks included, bought by your host at real local prices",
+          "Chair and umbrella, plus a set allowance of snacks and drinks — mate, Biscoito Globo, coconut water and a cold drink per guest — from trusted beach vendors",
           "R$520 per person; if it rains, you can reschedule for free"
         ]
       },
@@ -672,41 +673,35 @@ export default {
       },
       "designer": {
         "eyebrow": "Meet Raffa",
-        "madeInRioNote": "Every print starts with a beach Raffa knows by heart, and every piece is finished in Rio, on you.",
-        "shortBio": "She designs every print around a Rio beach and fits each piece on you, here in Rio."
+        "madeInRioNote": "Every print starts with a beach Raffa knows by heart, and every piece is finished in Rio.",
+        "shortBio": "She designs every print around a Rio beach, and every piece is finished in Rio."
       },
-      "footerTagline": "Wear your beach. Rio beachwear, made to measure by Raffa.",
-      "metaTitle": "Raffa’s — Wear your beach · Rio beachwear made to measure",
+      "footerTagline": "Wear your beach. Rio beachwear, made in Rio by Raffa.",
+      "metaTitle": "Raffa’s — Wear your beach · Rio beachwear made in Rio",
       "story": {
         "eyebrow": "How it works",
         "titleLine1": "Choose your beach.",
-        "titleLine2": "Wear it. Live it.",
-        "lede": "Three steps from the sand you love to a day on it.",
+        "titleLine2": "Pick your style. Experience it.",
+        "lede": "Three steps from the beach you love to a day on it.",
         "steps": {
           "choose": {
             "title": "Choose your beach",
             "text": "Nine beaches, nine prints. Swipe through the views and pick the one that feels like you.",
-            "cta": "Back to the beaches ↑",
+            "cta": "See the beaches ↑",
             "alt": "Ipanema at Posto 9, with Dois Irmãos at the end of the beach."
           },
           "wear": {
-            "title": "Wear it",
-            "text": "Made to measure by Raffa: a fitting wherever you are in Rio, tailored to you, Feito no Rio.",
-            "alt": "Hands fitting a garment with a measuring tape."
+            "title": "Pick your style",
+            "text": "Four beachwear pieces in your beach print, in standard sizes, finished in Rio.",
+            "alt": "Hands embroidering a piece beside a hoop with a leaf motif.",
+            "cta": "Pick your piece →"
           },
           "live": {
-            "title": "Live it",
-            "text": "Optional: a beach day with a local, who sets up your chairs and umbrella and brings the food and drinks at real local prices.",
-            "alt": "Beach chairs and umbrellas set up on the sand."
+            "title": "Experience it",
+            "text": "Optional add-ons: a beach day with a local, and a private fitting with Raffa for guests staying in Rio.",
+            "alt": "Beach chairs and umbrellas set up on the sand.",
+            "cta": "See the add-ons →"
           }
-        },
-        "process": {
-          "summary": "How it works: fitting, made to measure, Feito no Rio",
-          "steps": [
-            "Fitting with Raffa at your hotel or Airbnb in Zona Sul, or at her atelier, in about 30 minutes.",
-            "Made to measure: your piece is cut and finished to your fitting.",
-            "Feito no Rio: made in Rio, then delivered by hand to where you are staying."
-          ]
         }
       },
       "coordsEmbroidery": "Your beach’s coordinates",
@@ -717,19 +712,27 @@ export default {
         "beachDay": "Hosted beach day",
         "guests": "Guests",
         "size": "Size",
-        "embroidery": "Embroidery"
+        "embroidery": "Embroidery",
+        "flip": "Flip the postcard",
+        "flipFront": "See the front",
+        "to": "To",
+        "street": "Street",
+        "city": "City",
+        "country": "Country",
+        "print": "Print",
+        "addons": "Add-ons",
+        "total": "Total"
       },
-      "beachDayPriceNote": "Chairs usually run about R$15–20 and an umbrella about R$25–50 on the sand; your host buys everything at those real local prices.",
+      "beachDayPriceNote": "Your host brings a set allowance of snacks and drinks from trusted beach vendors they know, so you skip the tourist mark-up.",
       "faq": {
         "eyebrow": "Good to know",
         "titleLine1": "Questions,",
         "titleLine2": "answered.",
-        "fittingLink": "How fitting works",
         "items": [
           {
             "id": "fitting",
-            "q": "How does the fitting work?",
-            "a": "Raffa meets you at your hotel or Airbnb in Zona Sul, or at her atelier, for a fitting of about 30 minutes. It is scheduled within 48 hours of your request."
+            "q": "Can I get a fitting?",
+            "a": "Pieces come in standard sizes. If you’re staying in Rio, you can add an optional private fitting with Raffa: about 45 minutes at your stay in Zona Sul or at her atelier, adjusted to your exact measurements."
           },
           {
             "id": "fabric",
@@ -739,12 +742,12 @@ export default {
           {
             "id": "fit",
             "q": "What if the fit isn’t perfect?",
-            "a": "Every piece is made to measure, so if anything isn’t perfect you get one free adjustment. Because each piece is made for you, there are no returns, but Raffa will make it right."
+            "a": "If the fit isn’t right, you get one free adjustment or a size exchange."
           },
           {
             "id": "timing",
             "q": "How long does it take?",
-            "a": "Your piece is ready in 3–5 days, so it fits a Rio trip. Raffa delivers it by hand to where you’re staying."
+            "a": "Your piece is ready in 3–5 days, or 5–7 days with a private fitting, so it fits a Rio trip. Raffa delivers it by hand to where you’re staying."
           },
           {
             "id": "shipping",
@@ -754,14 +757,31 @@ export default {
           {
             "id": "pricing",
             "q": "What do the prices include?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 and canga R$240. Listed prices include the fitting and embroidery. If you add a beach day, the full piece-plus-beach-day total is shown before you send your request."
+            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 and canga R$240. Listed prices include embroidery. Optional add-ons — the beach day and the private fitting with Raffa — are shown in the total before you send your request."
           },
           {
             "id": "beachday",
             "q": "What is the beach day?",
-            "a": "An optional day at your beach with a local, about 4 hours, for up to 8 guests. Chair, umbrella, food and drinks are included, at R$520 per person. If it rains, you can reschedule for free."
+            "a": "An optional day at your beach with a local, about 4 hours, for up to 8 guests. Chair and umbrella are included, plus a set allowance of snacks and drinks from trusted beach vendors, at R$520 per person. If it rains, you can reschedule for free."
           }
         ]
+      },
+      "fittingAddon": {
+        "eyebrow": "Optional · For guests staying in Rio",
+        "title": "Private fitting with Raffa",
+        "text": "About 45 minutes with Raffa at your stay in Zona Sul or at her atelier, with your piece adjusted to your exact measurements.",
+        "price": "+ {price}",
+        "line": "Private fitting with Raffa",
+        "requestedNote": "Pick a time that suits you. This is a requested time — Raffa confirms the appointment with you.",
+        "dateLabel": "Preferred date",
+        "slotLabel": "Preferred time",
+        "slots": {
+          "morning": "Morning",
+          "afternoon": "Afternoon",
+          "evening": "Evening"
+        },
+        "areaLabel": "Staying in Rio? Neighborhood",
+        "areaPlaceholder": "e.g. Ipanema"
       }
     }
   },
@@ -1164,7 +1184,7 @@ export default {
     },
     "pieceStep": {
       "title": "Pick your piece",
-      "lede": "Four beachwear pieces, all made to measure in your beach print.",
+      "lede": "Four beachwear pieces, each in your beach print, in standard sizes.",
       "arrival": "{beach} it is. Now pick your piece.",
       "radiogroupAria": "Choose your beachwear piece"
     },
@@ -1202,12 +1222,12 @@ export default {
       "piece": "Piece",
       "beachDay": "Hosted beach day",
       "choosePiece": "Choose a piece to see your total",
-      "request": "Request your fitting",
+      "request": "Send my request",
       "requestDay": "Book your fitting + beach day",
       "concept": "",
       "requestedTitle": "Thank you — your request is in",
-      "requestedBody": "Raffa will be in touch to schedule your fitting.",
-      "requestedBodyDay": "Raffa will be in touch to schedule your fitting and your beach day.",
+      "requestedBody": "Raffa will be in touch to confirm your piece.",
+      "requestedBodyDay": "Raffa will be in touch to confirm your piece and your add-ons.",
       "edit": "Edit my design"
     },
     "back": "Back",

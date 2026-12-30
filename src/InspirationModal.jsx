@@ -106,7 +106,7 @@ export function InspirationCorner({ printId, onOpen }) {
   )
 }
 
-export default function InspirationModal({ printId, onClose, returnFocusRef }) {
+export default function InspirationModal({ printId, onClose, returnFocusRef, onChoose }) {
   const { t } = useI18n()
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
@@ -210,6 +210,9 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
               {story.place}
             </p>
             {isC && beachByPrintId[print.id] && <BeachCoords printId={print.id} className="inspiration-coords" />}
+            {isC && beachByPrintId[print.id] && t.home.beaches.items[beachByPrintId[print.id].id]?.local && (
+              <p className="inspiration-local">{t.home.beaches.items[beachByPrintId[print.id].id].local}</p>
+            )}
             <p className="inspiration-story-text">{story.text}</p>
             {photos.length > 0 && !isC && (
               <div className={`inspiration-story-photos${photos.length === 1 ? ' is-single' : ''}`}>
@@ -237,6 +240,13 @@ export default function InspirationModal({ printId, onClose, returnFocusRef }) {
               </details>
             )}
           </section>
+        )}
+        {isC && onChoose && beachByPrintId[print.id] && (
+          <div className="inspiration-choose-row">
+            <button type="button" className="btn btn-terracotta inspiration-choose" onClick={() => onChoose(print.id)}>
+              {(t.home.beaches.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beachByPrintId[print.id].name)}
+            </button>
+          </div>
         )}
       </div>
     </div>,

@@ -453,22 +453,6 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
           </>
         )}
 
-        <div className="pano-pills" ref={pillsRef} role="tablist" aria-label={pz.aria || b.choose.eyebrow}>
-          {beaches.map((bh, i) => (
-            <button
-              key={bh.id}
-              type="button"
-              role="tab"
-              data-i={i}
-              aria-selected={i === shown}
-              className="pano-pill"
-              onClick={() => { if (hero) markInteracted(); preload(i); goTo(i) }}
-            >
-              <span lang="pt-BR">{bh.name}</span>
-            </button>
-          ))}
-        </div>
-
         <button type="button" className="pano-arrow is-prev" aria-label={pz.prev || 'Previous beach'} disabled={!hero && shown === 0} onClick={() => { if (hero) markInteracted(); const j = shown === 0 ? N - 1 : shown - 1; preload(j); goTo(j) }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
@@ -486,16 +470,16 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
               <h3 className="pano-name" lang="pt-BR">{beach.name}</h3>
               <p className="pano-coords">{beach.coords}</p>
               <p className="pano-vibe">{item.vibe}</p>
-              {item.local && <p className="pano-local">{item.local}</p>}
+              
               {!mobile && (
-                <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{b.choose.cardCta}</a>
+                <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{(b.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beach.name)}</a>
               )}
             </div>
             <div className="pano-piece">
               <img src={'./panorama/piece-' + beach.printId + '.webp'} alt={(pz.pieceAlt || 'Biquíni · {beach}').replace('{beach}', beach.name)} loading="lazy" />
             </div>
             {mobile && (
-              <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{b.choose.cardCta}</a>
+              <a className="pano-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{(b.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beach.name)}</a>
             )}
             <div className="pano-meta">
               <span className="pano-dots" aria-hidden="true">

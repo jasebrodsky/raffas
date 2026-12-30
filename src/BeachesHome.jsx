@@ -3,11 +3,10 @@ import { Reveal } from './ui'
 import RioIcon from './RioIcons'
 import { beaches } from './content'
 import { useI18n } from './i18n'
-import InspirationModal, { InspirationButton, InspirationCorner } from './InspirationModal'
+import InspirationModal, { InspirationCorner } from './InspirationModal'
 import { setChosenBeach, useChosenBeach } from './beachMemory'
 import BeachCoords from './BeachCoords'
 import PatternBackdrop from './PatternBackdrop'
-import BeachQuiz, { BeachQuizLink } from './BeachQuiz'
 import './beaches.css'
 
 
@@ -24,7 +23,6 @@ export default function BeachesHome() {
   // Coast map: `selectedId` is set by tap/click only; `previewId` is a hover/focus/scroll highlight.
   const [selectedId, setSelectedId] = useState(null)
   const [previewId, setPreviewId] = useState(null)
-  const [quizOpen, setQuizOpen] = useState(false)
   const gridRef = useRef(null)
   const chosenId = useChosenBeach()
   const activeId = previewId || selectedId || chosenId
@@ -99,45 +97,36 @@ export default function BeachesHome() {
                 onMouseLeave={() => setPreviewId(null)}
                 onFocus={() => setPreviewId(beach.id)}
                 onBlur={() => setPreviewId(null)}
-                onClick={() => { setSelectedId(beach.id); setChosenBeach(beach.id) }}
+                onClick={(e) => { if (e.target.closest('button, a')) return; setSelectedId(beach.id); setInspirationId(beach.printId) }}
               >
                 <div className="beach-card-art">
-                  <a href={beachDesignHref(beach.printId)} onClick={() => setChosenBeach(beach.id)} className="beach-card-swatch" aria-label={beach.name + ' — ' + b.choose.cardCta}>
+                  <button type="button" onClick={() => { setSelectedId(beach.id); setInspirationId(beach.printId) }} className="beach-card-swatch" aria-haspopup="dialog" aria-label={beach.name + ' — ' + t.inspiration.see}>
                     <img src={beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
-                  </a>
+                  </button>
                   <InspirationCorner printId={beach.printId} onOpen={setInspirationId} />
                   <span className="beach-card-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
                 </div>
                 <div className="beach-card-body">
                   <h3 className="beach-card-name" lang="pt-BR">{beach.name}</h3>
                   <p className="beach-card-vibe">{item.vibe}</p>
-                  {item.local && <p className="beach-card-local">{item.local}</p>}
                   <BeachCoords id={beach.id} />
-                  <div className="beach-card-foot">
-                    <InspirationButton printId={beach.printId} onOpen={setInspirationId} />
-                    <a className="beach-card-cta" href={beachDesignHref(beach.printId)} onClick={() => setChosenBeach(beach.id)}>{b.choose.cardCta}</a>
-                  </div>
                 </div>
               </Reveal>
             )
           })}
         </ol>
 
-        <div className="beach-quiz-cta-row">
-          <BeachQuizLink onOpen={() => setQuizOpen(true)} label={b.choose.quiz?.link || ''} />
-        </div>
       </section>
 
-      <InspirationModal printId={inspirationId} onClose={() => setInspirationId(null)} />
-      <BeachQuiz
-        key={quizOpen ? 'open' : 'closed'}
-        open={quizOpen}
-        onClose={() => setQuizOpen(false)}
-        onHighlight={(id) => {
-          setSelectedId(id)
-          setPreviewId(null)
+      <InspirationModal
+        printId={inspirationId}
+        onClose={() => setInspirationId(null)}
+        onChoose={(printId) => {
+          const bb = beaches.find((x) => x.printId === printId)
+          if (bb) setChosenBeach(bb.id)
+          setInspirationId(null)
+          window.location.hash = beachDesignHref(printId)
         }}
-        designHref={beachDesignHref}
       />
     </>
   )

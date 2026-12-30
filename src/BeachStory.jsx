@@ -2,7 +2,8 @@ import { Photo, Reveal } from './ui'
 import RioIcon from './RioIcons'
 import { useI18n } from './i18n'
 
-// Version C · three-step story: Choose your beach -> Wear it -> Live it.
+// Version C · three-step story: Choose your beach -> Pick your style -> Experience it.
+const LINKS = { choose: '#top', wear: '#/design', live: '#/design' }
 const STEPS = [
   { id: 'choose', photo: 'c-praia', insp: true, pos: '40% 45%' },
   { id: 'wear', photo: 'fitting-hands', pos: 'center 45%' },
@@ -44,21 +45,9 @@ export default function BeachStory() {
                 </div>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                {c.cta && (
-                  <a className="beach-story-link" href={s.id === 'choose' ? '#top' : '#/design'}>
-                    {c.cta}
-                  </a>
-                )}
-                {s.id === 'wear' && st.process && (
-                  <details className="beach-process">
-                    <summary>{st.process.summary}</summary>
-                    <ol>
-                      {st.process.steps.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ol>
-                  </details>
-                )}
+                <a className="beach-story-link" href={LINKS[s.id]}>
+                  {c.cta}
+                </a>
               </Reveal>
             )
           })}

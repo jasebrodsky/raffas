@@ -496,10 +496,10 @@ export default {
     },
     "beaches": {
       "hero": {
-        "eyebrow": "Raffa’s · Bademode aus Rio, nach Maß",
+        "eyebrow": "Raffa’s · Bademode aus Rio, in Rio gefertigt",
         "titleLine1": "Jeder Strand in Rio hat eine Persönlichkeit.",
         "titleLine2": "Trag deinen.",
-        "lede": "Neun Strände, neun Prints, vom Aterro bis Recreio. Wähl den, der zu dir passt, und Raffa fertigt deine Bademode nach Maß.",
+        "lede": "Neun Strände, neun Prints, vom Aterro bis Recreio. Wähl den, der zu dir passt, und trag deinen Strand.",
         "ctaBeaches": "Finde deinen Strand",
         "ctaDesign": "Gestalte deins"
       },
@@ -572,53 +572,54 @@ export default {
             "doisirmaos": "Dois Irmãos",
             "pontal": "Pontal"
           }
-        }
+        },
+        "chooseCta": "{beach} wählen →"
       },
       "items": {
         "flamengo": {
           "vibe": "Für Frühaufsteher. Die Palmen des Aterro, der Morgenlauf und der Zuckerhut am Ende des Wegs.",
           "local": "Die Gärten und Palmen von Burle Marx im Aterro-Park, der Zuckerhut hinten in der Bucht.",
-          "day": "Mach es dir am Strand von Flamengo neben dem Aterro-Park bequem, mit den Gärten und Palmen von Burle Marx und dem Zuckerhut hinten in der Bucht. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Mach es dir am Strand von Flamengo neben dem Aterro-Park bequem, mit den Gärten und Palmen von Burle Marx und dem Zuckerhut hinten in der Bucht. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "botafogo": {
           "vibe": "Für Romantiker. Segelboote in der Bucht, der Zuckerhut dahinter, goldene Stunde inklusive.",
           "local": "Segelboote vor Anker in der Bucht, der Zuckerhut gegenüber.",
-          "day": "Lass dich im Sand der Bucht von Botafogo nieder, mit Blick auf die Segelboote vor Anker und den Zuckerhut. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Lass dich im Sand der Bucht von Botafogo nieder, mit Blick auf die Segelboote vor Anker und den Zuckerhut. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "leme": {
           "vibe": "Bunt, stolz und die beste Party im Sand.",
           "local": "Der Felsen Pedra do Leme und die Fischer am ruhigen Ende der Bucht.",
-          "day": "Such dir einen Platz nahe der Pedra do Leme, wo die Fischer an den Felsen arbeiten, am ruhigeren Ende der Bucht. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Such dir einen Platz nahe der Pedra do Leme, wo die Fischer an den Felsen arbeiten, am ruhigeren Ende der Bucht. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "copacabana": {
           "vibe": "Für Ikonen. Die Wellen-Promenade, ein kaltes Getränk vom Strandverkäufer, die ganze Welt läuft vorbei.",
           "local": "Die Wellen-Promenade, entlang des ganzen Bogens ab Leme.",
-          "day": "Sitz im Sand von Copacabana, gegenüber der schwarz-weißen Wellen-Promenade, die dem ganzen Bogen ab Leme folgt. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Sitz im Sand von Copacabana, gegenüber der schwarz-weißen Wellen-Promenade, die dem ganzen Bogen ab Leme folgt. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "arpoador": {
           "vibe": "Für Sonnenuntergangsjäger. Such dir einen Platz auf dem Felsen und applaudier, wenn die Sonne sinkt.",
           "local": "Der Sonnenuntergangsfelsen, wo alle applaudieren, wenn die Sonne sinkt.",
-          "day": "Verbring den Nachmittag beim Felsen von Arpoador und bleib bis zum Sonnenuntergang, wenn alle applaudieren, während die Sonne sinkt. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Verbring den Nachmittag beim Felsen von Arpoador und bleib bis zum Sonnenuntergang, wenn alle applaudieren, während die Sonne sinkt. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "ipanema": {
           "vibe": "Für die Entspannten. Posto 9, ein Mate und nirgends hinmüssen.",
           "local": "Der Posto 9, der entspannte Rettungsturm mitten in Ipanema.",
-          "day": "Lass dich beim Posto 9 nieder, dem entspannten Herzen von Ipanema, mit dem Dois Irmãos am Ende des Strandes. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Lass dich beim Posto 9 nieder, dem entspannten Herzen von Ipanema, mit dem Dois Irmãos am Ende des Strandes. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "leblon": {
           "vibe": "Wer’s weiß, weiß es. Der Dois Irmãos am Ende und überhaupt keine Eile.",
           "local": "Das ruhigere Ende des Strandes, direkt unter dem Dois Irmãos.",
-          "day": "Lass dich am ruhigeren Ende von Leblon nieder, direkt unter dem Dois Irmãos. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Lass dich am ruhigeren Ende von Leblon nieder, direkt unter dem Dois Irmãos. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "barra": {
           "vibe": "Für die Sportlichen. Langer, offener Sand, Kites am Himmel, ein Strandtag, der mit einem Lauf beginnt.",
           "local": "Langer, offener Sand und Kitesurfer im Wind.",
-          "day": "Streck dich auf dem langen, offenen Sand von Barra aus und schau den Kitesurfern im Wind zu. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Streck dich auf dem langen, offenen Sand von Barra aus und schau den Kitesurfern im Wind zu. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         },
         "recreio": {
           "vibe": "Für die entspannten Locals. Surf, Familiensonntage und der Pontal-Felsen vor der Küste. Raffas Heimatstrand.",
           "local": "Entspanntes Surfen und Familien, mit dem Pontal-Felsen vor der Küste.",
-          "day": "Entspann dich im Sand von Recreio, mit Surfern im Wasser und dem Pontal-Felsen vor der Küste. Dein Host bringt Stühle und Schirm sowie Mate, Biscoito Globo und kalte Getränke, gekauft zu echten lokalen Preisen."
+          "day": "Entspann dich im Sand von Recreio, mit Surfern im Wasser und dem Pontal-Felsen vor der Küste. Dein Host stellt deinen Stuhl und den Schirm auf und bringt eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst."
         }
       },
       "pieces": {
@@ -643,7 +644,7 @@ export default {
         "details": "Was enthalten ist",
         "included": [
           "Etwa 4 Stunden an deinem Strand mit einem Local, für bis zu 8 Gäste",
-          "Stuhl, Schirm, Essen und Getränke inklusive, von deinem Host zu echten lokalen Preisen gekauft",
+          "Stuhl und Schirm, dazu eine feste Auswahl an Snacks und Getränken — Mate, Biscoito Globo, Kokoswasser und ein kaltes Getränk pro Person — von vertrauenswürdigen Strandverkäufern",
           "R$520 pro Person; bei Regen kannst du kostenlos umbuchen"
         ]
       },
@@ -672,41 +673,35 @@ export default {
       },
       "designer": {
         "eyebrow": "Lerne Raffa kennen",
-        "madeInRioNote": "Jeder Print beginnt mit einem Strand, den Raffa in- und auswendig kennt, und jedes Teil wird in Rio fertiggestellt, an dir.",
-        "shortBio": "Sie entwirft jeden Print rund um einen Strand in Rio und passt jedes Teil an dir an, hier in Rio."
+        "madeInRioNote": "Jeder Print beginnt mit einem Strand, den Raffa in- und auswendig kennt, und jedes Teil wird in Rio fertiggestellt.",
+        "shortBio": "Sie entwirft jeden Print rund um einen Strand in Rio, und jedes Teil wird in Rio fertiggestellt."
       },
-      "footerTagline": "Trag deinen Strand. Bademode aus Rio, nach Maß von Raffa.",
-      "metaTitle": "Raffa’s — Trag deinen Strand · Bademode aus Rio nach Maß",
+      "footerTagline": "Trag deinen Strand. Bademode aus Rio, in Rio gefertigt von Raffa.",
+      "metaTitle": "Raffa’s — Trag deinen Strand · Bademode aus Rio",
       "story": {
         "eyebrow": "So funktioniert’s",
         "titleLine1": "Wähl deinen Strand.",
-        "titleLine2": "Trag ihn. Leb ihn.",
+        "titleLine2": "Wähl deinen Stil. Erlebe ihn.",
         "lede": "Drei Schritte vom Strand, den du liebst, zu einem Tag darauf.",
         "steps": {
           "choose": {
             "title": "Wähl deinen Strand",
             "text": "Neun Strände, neun Prints. Wisch dich durch die Ausblicke und wähl den, der zu dir passt.",
-            "cta": "Zurück zu den Stränden ↑",
+            "cta": "Zu den Stränden ↑",
             "alt": "Ipanema am Posto 9, mit dem Dois Irmãos am Ende des Strandes."
           },
           "wear": {
-            "title": "Trag ihn",
-            "text": "Von Raffa maßgeschneidert: eine Anprobe, wo immer du in Rio bist, auf dich zugeschnitten, Feito no Rio.",
-            "alt": "Hände, die ein Kleidungsstück mit einem Maßband anpassen."
+            "title": "Wähl deinen Stil",
+            "text": "Vier Bademoden-Teile in deinem Strand-Print, in Standardgrößen, in Rio fertiggestellt.",
+            "alt": "Hände, die ein Teil neben einem Stickrahmen mit Blattmotiv besticken.",
+            "cta": "Teil wählen →"
           },
           "live": {
-            "title": "Leb ihn",
-            "text": "Optional: ein Strandtag mit einem Local, der deine Stühle und den Schirm aufstellt und Essen und Getränke zu echten lokalen Preisen bringt.",
-            "alt": "Strandstühle und Schirme im Sand."
+            "title": "Erlebe ihn",
+            "text": "Optionale Extras: ein Strandtag mit einem Local und eine private Anprobe mit Raffa für Gäste, die in Rio sind.",
+            "alt": "Strandstühle und Schirme im Sand.",
+            "cta": "Extras ansehen →"
           }
-        },
-        "process": {
-          "summary": "So funktioniert es: Anprobe, Maßanfertigung, Feito no Rio",
-          "steps": [
-            "Anprobe mit Raffa in deinem Hotel oder Airbnb in der Zona Sul oder in ihrem Atelier, in etwa 30 Minuten.",
-            "Maßanfertigung: dein Teil wird nach deiner Anprobe zugeschnitten und fertiggestellt.",
-            "Feito no Rio: in Rio gefertigt und dir persönlich dorthin gebracht, wo du wohnst."
-          ]
         }
       },
       "coordsEmbroidery": "Die Koordinaten deines Strandes",
@@ -717,19 +712,27 @@ export default {
         "beachDay": "Strandtag mit Host",
         "guests": "Personen",
         "size": "Größe",
-        "embroidery": "Stickerei"
+        "embroidery": "Stickerei",
+        "flip": "Postkarte umdrehen",
+        "flipFront": "Vorderseite ansehen",
+        "to": "An",
+        "street": "Straße",
+        "city": "Stadt",
+        "country": "Land",
+        "print": "Print",
+        "addons": "Extras",
+        "total": "Gesamt"
       },
-      "beachDayPriceNote": "Im Sand kostet ein Stuhl meist etwa R$15–20 und ein Schirm etwa R$25–50; dein Host kauft alles zu diesen echten lokalen Preisen.",
+      "beachDayPriceNote": "Dein Host bringt eine feste Auswahl an Snacks und Getränken von vertrauenswürdigen Strandverkäufern, die er kennt, damit du den Touristenaufschlag umgehst.",
       "faq": {
         "eyebrow": "Gut zu wissen",
         "titleLine1": "Fragen,",
         "titleLine2": "beantwortet.",
-        "fittingLink": "So läuft die Anprobe",
         "items": [
           {
             "id": "fitting",
-            "q": "Wie läuft die Anprobe ab?",
-            "a": "Raffa trifft dich in deinem Hotel oder Airbnb in der Zona Sul oder in ihrem Atelier zu einer Anprobe von etwa 30 Minuten. Sie wird innerhalb von 48 Stunden nach deiner Anfrage vereinbart."
+            "q": "Kann ich eine Anprobe bekommen?",
+            "a": "Die Teile gibt es in Standardgrößen. Wenn du in Rio bist, kannst du optional eine private Anprobe mit Raffa hinzufügen: etwa 45 Minuten dort, wo du in der Zona Sul wohnst, oder in ihrem Atelier, angepasst an deine genauen Maße."
           },
           {
             "id": "fabric",
@@ -739,12 +742,12 @@ export default {
           {
             "id": "fit",
             "q": "Was, wenn die Passform nicht perfekt ist?",
-            "a": "Jedes Teil wird nach Maß gefertigt. Wenn etwas nicht perfekt ist, bekommst du eine kostenlose Anpassung. Weil jedes Teil für dich gemacht ist, gibt es keine Rückgabe, aber Raffa bringt es in Ordnung."
+            "a": "Wenn die Passform nicht stimmt, bekommst du eine kostenlose Anpassung oder einen Größentausch."
           },
           {
             "id": "timing",
             "q": "Wie lange dauert es?",
-            "a": "Dein Teil ist in 3–5 Tagen fertig und passt damit in eine Rio-Reise. Raffa bringt es dir persönlich dorthin, wo du wohnst."
+            "a": "Dein Teil ist in 3–5 Tagen fertig, oder in 5–7 Tagen mit privater Anprobe, und passt damit in eine Rio-Reise. Raffa bringt es dir persönlich dorthin, wo du wohnst."
           },
           {
             "id": "shipping",
@@ -754,14 +757,31 @@ export default {
           {
             "id": "pricing",
             "q": "Was ist in den Preisen enthalten?",
-            "a": "Biquíni R$420, Sunga R$340, Shorts de banho R$380 und Canga R$240. Die angegebenen Preise enthalten Anprobe und Stickerei. Wenn du einen Strandtag hinzufügst, siehst du die Gesamtsumme aus Teil und Strandtag, bevor du deine Anfrage sendest."
+            "a": "Biquíni R$420, Sunga R$340, Shorts de banho R$380 und Canga R$240. Die angegebenen Preise enthalten die Stickerei. Optionale Extras — der Strandtag und die private Anprobe mit Raffa — erscheinen in der Gesamtsumme, bevor du deine Anfrage sendest."
           },
           {
             "id": "beachday",
             "q": "Was ist der Strandtag?",
-            "a": "Ein optionaler Tag an deinem Strand mit einem Local, etwa 4 Stunden, für bis zu 8 Gäste. Stuhl, Schirm, Essen und Getränke sind inklusive, für R$520 pro Person. Bei Regen kannst du kostenlos umbuchen."
+            "a": "Ein optionaler Tag an deinem Strand mit einem Local, etwa 4 Stunden, für bis zu 8 Gäste. Stuhl und Schirm inklusive, dazu eine feste Auswahl an Snacks und Getränken von vertrauenswürdigen Strandverkäufern, für R$520 pro Person. Bei Regen kannst du kostenlos umbuchen."
           }
         ]
+      },
+      "fittingAddon": {
+        "eyebrow": "Optional · Für Gäste, die in Rio sind",
+        "title": "Private Anprobe mit Raffa",
+        "text": "Etwa 45 Minuten mit Raffa dort, wo du in der Zona Sul wohnst, oder in ihrem Atelier, mit deinem Teil angepasst an deine genauen Maße.",
+        "price": "+ {price}",
+        "line": "Private Anprobe mit Raffa",
+        "requestedNote": "Wähl eine Zeit, die dir passt. Das ist ein Wunschtermin — Raffa bestätigt ihn mit dir.",
+        "dateLabel": "Wunschdatum",
+        "slotLabel": "Wunschzeit",
+        "slots": {
+          "morning": "Vormittag",
+          "afternoon": "Nachmittag",
+          "evening": "Abend"
+        },
+        "areaLabel": "Bist du in Rio? Stadtteil",
+        "areaPlaceholder": "z. B. Ipanema"
       }
     }
   },
@@ -1164,7 +1184,7 @@ export default {
     },
     "pieceStep": {
       "title": "Wähl dein Teil",
-      "lede": "Vier Bademoden-Teile, alle nach Maß in deinem Strand-Print.",
+      "lede": "Vier Bademoden-Teile, jedes in deinem Strand-Print, in Standardgrößen.",
       "arrival": "{beach}, gute Wahl. Jetzt wähl dein Teil.",
       "radiogroupAria": "Wähle dein Bademoden-Teil"
     },
@@ -1202,12 +1222,12 @@ export default {
       "piece": "Teil",
       "beachDay": "Betreuter Strandtag",
       "choosePiece": "Wähle ein Teil, um die Summe zu sehen",
-      "request": "Anprobe anfragen",
+      "request": "Anfrage senden",
       "requestDay": "Anprobe + Strandtag buchen",
       "concept": "",
       "requestedTitle": "Danke — deine Anfrage ist angekommen",
-      "requestedBody": "Raffa meldet sich, um deine Anprobe zu vereinbaren.",
-      "requestedBodyDay": "Raffa meldet sich, um deine Anprobe und deinen Strandtag zu vereinbaren.",
+      "requestedBody": "Raffa meldet sich, um dein Teil zu bestätigen.",
+      "requestedBodyDay": "Raffa meldet sich, um dein Teil und deine Extras zu bestätigen.",
       "edit": "Mein Design bearbeiten"
     },
     "back": "Zurück",

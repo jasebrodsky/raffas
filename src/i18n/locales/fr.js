@@ -496,10 +496,10 @@ export default {
     },
     "beaches": {
       "hero": {
-        "eyebrow": "Raffa’s · Maillots de Rio, sur mesure",
+        "eyebrow": "Raffa’s · Maillots de Rio, faits à Rio",
         "titleLine1": "Chaque plage de Rio a une personnalité.",
         "titleLine2": "Portez la vôtre.",
-        "lede": "Neuf plages, neuf imprimés, de l’Aterro à Recreio. Choisissez celle qui vous ressemble, et Raffa crée votre maillot sur mesure.",
+        "lede": "Neuf plages, neuf imprimés, de l’Aterro à Recreio. Choisissez celle qui vous ressemble et portez votre plage.",
         "ctaBeaches": "Trouvez votre plage",
         "ctaDesign": "Créez le vôtre"
       },
@@ -572,53 +572,54 @@ export default {
             "doisirmaos": "Dois Irmãos",
             "pontal": "Pontal"
           }
-        }
+        },
+        "chooseCta": "Choisir {beach} →"
       },
       "items": {
         "flamengo": {
           "vibe": "Pour les lève-tôt. Les palmiers de l’Aterro, le footing du matin et le Pain de Sucre au bout du chemin.",
           "local": "Les jardins et les palmiers de Burle Marx dans le parc de l’Aterro, le Pain de Sucre au fond de la baie.",
-          "day": "Installez-vous sur le sable de Flamengo, au bord du parc de l’Aterro, avec les jardins et les palmiers de Burle Marx et le Pain de Sucre au fond de la baie. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Installez-vous sur le sable de Flamengo, au bord du parc de l’Aterro, avec les jardins et les palmiers de Burle Marx et le Pain de Sucre au fond de la baie. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "botafogo": {
           "vibe": "Pour les romantiques. Des voiliers dans la baie, le Pain de Sucre derrière, l’heure dorée comprise.",
           "local": "Des voiliers au mouillage dans la baie, le Pain de Sucre en face.",
-          "day": "Posez-vous sur le sable de la baie de Botafogo, face aux voiliers au mouillage et au Pain de Sucre. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Posez-vous sur le sable de la baie de Botafogo, face aux voiliers au mouillage et au Pain de Sucre. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "leme": {
           "vibe": "Colorée, fière, et la meilleure fête sur le sable.",
           "local": "Le rocher Pedra do Leme et les pêcheurs, au bout tranquille de la plage.",
-          "day": "Trouvez une place près de la Pedra do Leme, où les pêcheurs travaillent sur les rochers, au bout le plus tranquille de la plage. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Trouvez une place près de la Pedra do Leme, où les pêcheurs travaillent sur les rochers, au bout le plus tranquille de la plage. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "copacabana": {
           "vibe": "Pour les icônes. Le calçadão aux vagues, une boisson fraîche du vendeur, le monde entier qui passe.",
           "local": "Le calçadão aux vagues, sur tout l’arc depuis Leme.",
-          "day": "Asseyez-vous sur le sable de Copacabana, face au calçadão noir et blanc aux vagues qui suit tout l’arc depuis Leme. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Asseyez-vous sur le sable de Copacabana, face au calçadão noir et blanc aux vagues qui suit tout l’arc depuis Leme. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "arpoador": {
           "vibe": "Pour les chasseurs de coucher de soleil. Trouvez une place sur le rocher et applaudissez quand le soleil disparaît.",
           "local": "Le rocher du coucher de soleil, où tout le monde applaudit quand le soleil disparaît.",
-          "day": "Passez l’après-midi près du rocher d’Arpoador et restez pour le coucher du soleil, quand tout le monde applaudit. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Passez l’après-midi près du rocher d’Arpoador et restez pour le coucher du soleil, quand tout le monde applaudit. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "ipanema": {
           "vibe": "Pour les cool. Posto 9, un maté, et nulle part où aller.",
           "local": "Le Posto 9, le poste de secours décontracté au milieu d’Ipanema.",
-          "day": "Installez-vous près du Posto 9, le cœur décontracté d’Ipanema, avec le Dois Irmãos au bout de la plage. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Installez-vous près du Posto 9, le cœur décontracté d’Ipanema, avec le Dois Irmãos au bout de la plage. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "leblon": {
           "vibe": "Qui sait, sait. Le Dois Irmãos au bout, et aucune urgence.",
           "local": "Le bout le plus calme de la plage, juste sous le Dois Irmãos.",
-          "day": "Posez-vous au bout le plus calme de Leblon, juste sous le Dois Irmãos. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Posez-vous au bout le plus calme de Leblon, juste sous le Dois Irmãos. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "barra": {
           "vibe": "Pour les sportifs. Du sable long et ouvert, des kites dans le ciel, une journée plage qui commence en courant.",
           "local": "Un long sable ouvert et des kitesurfeurs portés par le vent.",
-          "day": "Étendez-vous sur le long sable ouvert de Barra et regardez les kitesurfeurs portés par le vent. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Étendez-vous sur le long sable ouvert de Barra et regardez les kitesurfeurs portés par le vent. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         },
         "recreio": {
           "vibe": "Pour les locaux décontractés. Surf, dimanches en famille et le rocher du Pontal au large. La plage de Raffa.",
           "local": "Surf décontracté et familles, avec le rocher du Pontal au large.",
-          "day": "Détendez-vous sur le sable de Recreio, avec les surfeurs dans l’eau et le rocher du Pontal au large. Votre hôte apporte chaises et parasol, ainsi que maté, Biscoito Globo et boissons fraîches, achetés aux vrais prix locaux."
+          "day": "Détendez-vous sur le sable de Recreio, avec les surfeurs dans l’eau et le rocher du Pontal au large. Votre hôte installe votre chaise et votre parasol et apporte une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique."
         }
       },
       "pieces": {
@@ -643,7 +644,7 @@ export default {
         "details": "Ce qui est inclus",
         "included": [
           "Environ 4 heures sur votre plage avec un local, jusqu’à 8 personnes",
-          "Chaise, parasol, nourriture et boissons inclus, achetés par votre hôte aux vrais prix locaux",
+          "Chaise et parasol, plus une sélection de snacks et de boissons — maté, Biscoito Globo, eau de coco et une boisson fraîche par personne — auprès de vendeurs de plage de confiance",
           "R$520 par personne ; s’il pleut, vous pouvez reporter gratuitement"
         ]
       },
@@ -672,41 +673,35 @@ export default {
       },
       "designer": {
         "eyebrow": "Rencontrez Raffa",
-        "madeInRioNote": "Chaque imprimé naît d’une plage que Raffa connaît par cœur, et chaque pièce est terminée à Rio, sur vous.",
-        "shortBio": "Elle dessine chaque imprimé à partir d’une plage de Rio et ajuste chaque pièce sur vous, ici à Rio."
+        "madeInRioNote": "Chaque imprimé naît d’une plage que Raffa connaît par cœur, et chaque pièce est terminée à Rio.",
+        "shortBio": "Elle dessine chaque imprimé à partir d’une plage de Rio, et chaque pièce est terminée à Rio."
       },
-      "footerTagline": "Portez votre plage. Maillots de Rio, sur mesure par Raffa.",
-      "metaTitle": "Raffa’s — Portez votre plage · Maillots de Rio sur mesure",
+      "footerTagline": "Portez votre plage. Maillots de Rio, faits à Rio par Raffa.",
+      "metaTitle": "Raffa’s — Portez votre plage · Maillots faits à Rio",
       "story": {
         "eyebrow": "Comment ça marche",
         "titleLine1": "Choisissez votre plage.",
-        "titleLine2": "Portez-la. Vivez-la.",
+        "titleLine2": "Choisissez votre style. Vivez-la.",
         "lede": "Trois étapes, de la plage que vous aimez à une journée sur son sable.",
         "steps": {
           "choose": {
             "title": "Choisissez votre plage",
             "text": "Neuf plages, neuf imprimés. Faites défiler les vues et choisissez celle qui vous ressemble.",
-            "cta": "Retour aux plages ↑",
+            "cta": "Voir les plages ↑",
             "alt": "Ipanema au Posto 9, avec le Dois Irmãos au bout de la plage."
           },
           "wear": {
-            "title": "Portez-la",
-            "text": "Faite sur mesure par Raffa : un essayage où que vous soyez à Rio, ajustée pour vous, Feito no Rio.",
-            "alt": "Des mains ajustant un vêtement avec un mètre ruban."
+            "title": "Choisissez votre style",
+            "text": "Quatre pièces de plage dans l’imprimé de votre plage, en tailles standard, terminées à Rio.",
+            "alt": "Des mains brodant une pièce près d’un tambour à motif de feuilles.",
+            "cta": "Choisir votre pièce →"
           },
           "live": {
             "title": "Vivez-la",
-            "text": "En option : une journée plage avec un local, qui installe vos chaises et votre parasol et apporte repas et boissons aux vrais prix locaux.",
-            "alt": "Chaises et parasols installés sur le sable."
+            "text": "En option : une journée plage avec un local, et un essayage privé avec Raffa pour les personnes qui séjournent à Rio.",
+            "alt": "Chaises et parasols installés sur le sable.",
+            "cta": "Voir les options →"
           }
-        },
-        "process": {
-          "summary": "Comment ça marche : essayage, sur mesure, Feito no Rio",
-          "steps": [
-            "Essayage avec Raffa à votre hôtel ou Airbnb dans la Zona Sul, ou dans son atelier, en environ 30 minutes.",
-            "Sur mesure : votre pièce est coupée et finie d’après votre essayage.",
-            "Feito no Rio : confectionné à Rio, puis livré en main propre là où vous séjournez."
-          ]
         }
       },
       "coordsEmbroidery": "Les coordonnées de votre plage",
@@ -717,19 +712,27 @@ export default {
         "beachDay": "Journée plage avec hôte",
         "guests": "Personnes",
         "size": "Taille",
-        "embroidery": "Broderie"
+        "embroidery": "Broderie",
+        "flip": "Retourner la carte",
+        "flipFront": "Voir le recto",
+        "to": "À",
+        "street": "Rue",
+        "city": "Ville",
+        "country": "Pays",
+        "print": "Imprimé",
+        "addons": "Options",
+        "total": "Total"
       },
-      "beachDayPriceNote": "Sur le sable, une chaise coûte en général environ R$15–20 et un parasol environ R$25–50 ; votre hôte achète tout à ces vrais prix locaux.",
+      "beachDayPriceNote": "Votre hôte apporte une sélection de snacks et de boissons auprès de vendeurs de plage de confiance qu’il connaît, pour vous éviter la majoration touristique.",
       "faq": {
         "eyebrow": "Bon à savoir",
         "titleLine1": "Vos questions,",
         "titleLine2": "nos réponses.",
-        "fittingLink": "Comment se passe l’essayage",
         "items": [
           {
             "id": "fitting",
-            "q": "Comment se passe l’essayage ?",
-            "a": "Raffa vous retrouve à votre hôtel ou Airbnb dans la Zona Sul, ou dans son atelier, pour un essayage d’environ 30 minutes. Il est fixé dans les 48 heures suivant votre demande."
+            "q": "Puis-je faire un essayage ?",
+            "a": "Les pièces existent en tailles standard. Si vous séjournez à Rio, vous pouvez ajouter un essayage privé en option avec Raffa : environ 45 minutes là où vous séjournez dans la Zona Sul ou dans son atelier, ajusté à vos mesures exactes."
           },
           {
             "id": "fabric",
@@ -739,12 +742,12 @@ export default {
           {
             "id": "fit",
             "q": "Et si la coupe n’est pas parfaite ?",
-            "a": "Chaque pièce est faite sur mesure : si quelque chose n’est pas parfait, vous avez droit à une retouche gratuite. Comme chaque pièce est faite pour vous, il n’y a pas de retour, mais Raffa arrange les choses."
+            "a": "Si la coupe ne convient pas, vous avez droit à une retouche gratuite ou à un échange de taille."
           },
           {
             "id": "timing",
             "q": "Combien de temps faut-il ?",
-            "a": "Votre pièce est prête en 3–5 jours, donc elle tient dans un séjour à Rio. Raffa vous la livre en main propre là où vous séjournez."
+            "a": "Votre pièce est prête en 3–5 jours, ou en 5–7 jours avec un essayage privé, donc elle tient dans un séjour à Rio. Raffa vous la livre en main propre là où vous séjournez."
           },
           {
             "id": "shipping",
@@ -754,14 +757,31 @@ export default {
           {
             "id": "pricing",
             "q": "Que comprennent les prix ?",
-            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 et canga R$240. Les prix affichés comprennent l’essayage et la broderie. Si vous ajoutez une journée plage, le total pièce + journée plage s’affiche avant l’envoi de votre demande."
+            "a": "Biquíni R$420, sunga R$340, shorts de banho R$380 et canga R$240. Les prix affichés comprennent la broderie. Les options — la journée plage et l’essayage privé avec Raffa — apparaissent dans le total avant l’envoi de votre demande."
           },
           {
             "id": "beachday",
             "q": "En quoi consiste la journée plage ?",
-            "a": "Une journée en option sur votre plage avec un local, d’environ 4 heures, jusqu’à 8 personnes. Chaise, parasol, nourriture et boissons inclus, à R$520 par personne. S’il pleut, vous pouvez reporter gratuitement."
+            "a": "Une journée en option sur votre plage avec un local, d’environ 4 heures, jusqu’à 8 personnes. Chaise et parasol inclus, plus une sélection de snacks et de boissons auprès de vendeurs de plage de confiance, à R$520 par personne. S’il pleut, vous pouvez reporter gratuitement."
           }
         ]
+      },
+      "fittingAddon": {
+        "eyebrow": "En option · Pour les personnes qui séjournent à Rio",
+        "title": "Essayage privé avec Raffa",
+        "text": "Environ 45 minutes avec Raffa là où vous séjournez dans la Zona Sul ou dans son atelier, avec votre pièce ajustée à vos mesures exactes.",
+        "price": "+ {price}",
+        "line": "Essayage privé avec Raffa",
+        "requestedNote": "Choisissez le créneau qui vous convient. C’est un horaire souhaité : Raffa confirme le rendez-vous avec vous.",
+        "dateLabel": "Date souhaitée",
+        "slotLabel": "Créneau souhaité",
+        "slots": {
+          "morning": "Matin",
+          "afternoon": "Après-midi",
+          "evening": "Soir"
+        },
+        "areaLabel": "Vous séjournez à Rio ? Quartier",
+        "areaPlaceholder": "ex. Ipanema"
       }
     }
   },
@@ -1164,7 +1184,7 @@ export default {
     },
     "pieceStep": {
       "title": "Choisissez votre pièce",
-      "lede": "Quatre pièces de plage, toutes sur mesure dans l’imprimé de votre plage.",
+      "lede": "Quatre pièces de plage, chacune dans l’imprimé de votre plage, en tailles standard.",
       "arrival": "Va pour {beach}. Maintenant, choisissez votre pièce.",
       "radiogroupAria": "Choisissez votre pièce de plage"
     },
@@ -1202,12 +1222,12 @@ export default {
       "piece": "Pièce",
       "beachDay": "Journée de plage avec hôte",
       "choosePiece": "Choisissez une pièce pour voir votre total",
-      "request": "Demander mon essayage",
+      "request": "Envoyer ma demande",
       "requestDay": "Réserver essayage + journée plage",
       "concept": "",
       "requestedTitle": "Merci — votre demande est bien reçue",
-      "requestedBody": "Raffa vous contactera pour fixer votre essayage.",
-      "requestedBodyDay": "Raffa vous contactera pour fixer votre essayage et votre journée plage.",
+      "requestedBody": "Raffa vous contactera pour confirmer votre pièce.",
+      "requestedBodyDay": "Raffa vous contactera pour confirmer votre pièce et vos options.",
       "edit": "Modifier mon modèle"
     },
     "back": "Retour",

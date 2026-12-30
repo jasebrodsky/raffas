@@ -19,6 +19,7 @@ import './beaches.css'
 // with an optional hosted beach-day add-on and a running total.
 // Deep links: #/design?print=<beach print> preselects that beach and opens the piece step;
 //             #/design?piece=<beachwear> preselects the piece.
+const FITTING_BRL = 180 // placeholder price for the optional private fitting (Rio only)
 const BEACH_DAY_BRL = (moments.find((m) => m.id === 'beach') || {}).experiencePerPersonBrl || 520
 const STORAGE_KEY = 'raffas.beaches.design.v1'
 const STEPS = ['beach', 'piece', 'accessories', 'beachday']
@@ -71,6 +72,10 @@ function loadDraft() {
     beachDay: false,
     beachDayChoice: null,
     guests: 1,
+    fitting: false,
+    fittingDate: '',
+    fittingSlot: '',
+    fittingArea: '',
     ...(saved && typeof saved === 'object' ? saved : {}),
   }
   // The former Farme de Amoedo print is now Leme's print; other retired beaches fall back to the beach step.
@@ -108,10 +113,12 @@ function loadDraft() {
 export default function BeachesWizard() {
   const { t, lang } = useI18n()
   const w = t.beachesWizard
+  const fx = t.home.beaches.fittingAddon || {}
   const s = t.stepper
   const [{ draft: initial }] = useState(loadDraft)
   const [d, setD] = useState(initial)
   const [inspirationId, setInspirationId] = useState(null)
+  const [todayIso] = useState(() => new Date().toISOString().slice(0, 10))
   const headingRef = useRef(null)
   const firstRender = useRef(true)
 
@@ -146,13 +153,12 @@ export default function BeachesWizard() {
     set({ step: target, requested: false })
   }
 
-  const chooseBeach = (printId) => { const bb = beachByPrintId[printId]; if (bb) setChosenBeach(bb.id); set({ print: printId, step: 1 }) }
+  const chooseBeach = (printId) => { const bb = beachByPrintId[printId]; if (bb) setChosenBeach(bb.id); set({ print: printId }) }
   const choosePiece = (pieceId) =>
     setD((prev) => ({
       ...prev,
       piece: pieceId,
       details: prev.piece === pieceId ? prev.details : defaultAccessories(pieceId),
-      step: 2,
     }))
 
   const beach = d.print ? beachByPrintId[d.print] : null
@@ -164,7 +170,8 @@ export default function BeachesWizard() {
   const pieceBrl = d.piece ? piecePrices[d.piece] || 0 : 0
   const guests = d.guests || 1
   const beachDayBrl = d.beachDay ? BEACH_DAY_BRL * guests : 0
-  const totalBrl = pieceBrl + beachDayBrl
+  const fittingBrl = d.fitting ? FITTING_BRL : 0
+  const totalBrl = pieceBrl + beachDayBrl + fittingBrl
   const isCanga = previewPiece === 'canga'
   const activeThread = embroideryThreads.find((th) => th.id === d.embroideryThread) || embroideryThreads[0]
   const beachPieces = BEACH_PIECES.map((id) => find(pieces, id)).filter(Boolean)
@@ -184,6 +191,12 @@ export default function BeachesWizard() {
           <div>
             <dt>{w.total.beachDay}{guests > 1 ? ' · ' + format(w.beachDayStep.guestCount, { count: guests }) : ''}</dt>
             <dd>{price(beachDayBrl)}</dd>
+          </div>
+        )}
+        {d.fitting && (
+          <div>
+            <dt>{fx.line}</dt>
+            <dd>{price(fittingBrl)}</dd>
           </div>
         )}
         <div className="bw-total-sum">
@@ -509,12 +522,6 @@ export default function BeachesWizard() {
                           </div>
                         )}
                       </div>
-                      {t.home.beaches.faq && (
-                        <details className="bw-fitting-how">
-                          <summary>{t.home.beaches.faq.fittingLink}</summary>
-                          <p>{(t.home.beaches.faq.items.find((x) => x.id === 'fitting') || {}).a}</p>
-                        </details>
-                      )}
                     </div>
 
                   </div>
@@ -541,8 +548,17 @@ export default function BeachesWizard() {
                           swatch: beach.image,
                           pieceImage: d.piece ? './panorama/piece-' + beach.printId + '.webp' : null,
                           stamp: t.home.beaches.postcard.stamp,
+                          printName: (t.home.prints.printMeta[beach.printId] || {}).subtitle || '',
                           title: w.total.requestedTitle,
-                          body: d.beachDayChoice === 'add' && w.total.requestedBodyDay ? w.total.requestedBodyDay : w.total.requestedBody,
+                          body: d.beachDay || d.fitting ? w.total.requestedBodyDay : w.total.requestedBody,
+                          piece: d.piece ? pieceName(d.piece) : '',
+                          size: d.size && d.piece !== 'canga' ? d.size : '',
+                          embroidery: (d.embroidery || '').trim(),
+                          addons: [
+                            d.beachDay ? t.home.beaches.postcard.beachDay + ' · ' + beach.name + (guests > 1 ? ' · ' + format(w.beachDayStep.guestCount, { count: guests }) : '') : null,
+                            d.fitting ? fx.line + (d.fittingDate ? ' · ' + d.fittingDate : '') + (d.fittingSlot ? ' · ' + (fx.slots?.[d.fittingSlot] || d.fittingSlot) : '') : null,
+                          ].filter(Boolean),
+                          total: price(totalBrl),
                           lines: [
                             d.piece ? t.home.beaches.postcard.piece + ' · ' + pieceName(d.piece) + (d.size && d.piece !== 'canga' ? ' · ' + d.size : '') : null,
                             (d.embroidery || '').trim() ? t.home.beaches.postcard.embroidery + ' · ' + d.embroidery.trim() : null,
@@ -593,37 +609,76 @@ export default function BeachesWizard() {
                       </div>
                     </div>
 
-                    <div className="bw-day-choices" role="radiogroup" aria-label={w.beachDayStep.choicesAria}>
+                    <div className="bw-addons">
                       <button
                         type="button"
-                        role="radio"
-                        aria-checked={d.beachDayChoice === 'add'}
-                        className={'bw-day-choice' + (d.beachDayChoice === 'add' ? ' is-selected' : '')}
-                        onClick={() => set({ beachDayChoice: 'add', beachDay: true })}
+                        role="switch"
+                        aria-checked={!!d.beachDay}
+                        className={'bw-addon-card' + (d.beachDay ? ' is-selected' : '')}
+                        onClick={() => set({ beachDay: !d.beachDay, beachDayChoice: !d.beachDay ? 'add' : 'skip' })}
                       >
-                        <strong>{w.beachDayStep.add}</strong>
-                        <span>{format(w.beachDayStep.addNote, { price: price(BEACH_DAY_BRL * guests) })}</span>
+                        <span className="bw-addon-check" aria-hidden="true">{d.beachDay ? '✓' : '+'}</span>
+                        <span className="bw-addon-text">
+                          <strong>{w.beachDayStep.add}</strong>
+                          <span>{format(w.addon.perPerson, { price: price(BEACH_DAY_BRL) })}</span>
+                        </span>
                       </button>
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={d.beachDayChoice === 'skip'}
-                        className={'bw-day-choice' + (d.beachDayChoice === 'skip' ? ' is-selected' : '')}
-                        onClick={() => set({ beachDayChoice: 'skip', beachDay: false })}
-                      >
-                        <strong>{w.beachDayStep.skip}</strong>
-                        <span>{w.beachDayStep.skipNote}</span>
-                      </button>
+
+                      <div className={'bw-addon-block' + (d.fitting ? ' is-selected' : '')}>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={!!d.fitting}
+                          className={'bw-addon-card bw-fitting-card' + (d.fitting ? ' is-selected' : '')}
+                          onClick={() => set({ fitting: !d.fitting })}
+                        >
+                          <span className="bw-addon-check" aria-hidden="true">{d.fitting ? '✓' : '+'}</span>
+                          <span className="bw-addon-text">
+                            <span className="eyebrow">{fx.eyebrow}</span>
+                            <strong>{fx.title}</strong>
+                            <span>{fx.text}</span>
+                            <span className="bw-addon-price">{fx.price ? format(fx.price, { price: price(FITTING_BRL) }) : price(FITTING_BRL)}</span>
+                          </span>
+                        </button>
+                        {d.fitting && (
+                          <div className="bw-fitting-picker">
+                            <p className="bw-fitting-note">{fx.requestedNote}</p>
+                            <div className="bw-fitting-fields">
+                              <label>
+                                <span>{fx.dateLabel}</span>
+                                <input type="date" value={d.fittingDate || ''} min={todayIso} onChange={(e) => set({ fittingDate: e.target.value })} />
+                              </label>
+                              <label>
+                                <span>{fx.areaLabel}</span>
+                                <input type="text" value={d.fittingArea || ''} placeholder={fx.areaPlaceholder} maxLength={60} onChange={(e) => set({ fittingArea: e.target.value })} />
+                              </label>
+                            </div>
+                            <div className="bw-fitting-slots" role="radiogroup" aria-label={fx.slotLabel}>
+                              <span className="bw-fitting-slots-label">{fx.slotLabel}</span>
+                              {['morning', 'afternoon', 'evening'].map((slot) => (
+                                <button
+                                  key={slot}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={d.fittingSlot === slot}
+                                  className={'bw-slot' + (d.fittingSlot === slot ? ' is-selected' : '')}
+                                  onClick={() => set({ fittingSlot: slot })}
+                                >
+                                  {fx.slots?.[slot] || slot}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    {d.beachDayChoice && (
-                      <div className="bw-total-card">
-                        {totalBlock}
-                        <button type="button" className="btn btn-terracotta bw-request" onClick={() => set({ requested: true })} disabled={!d.piece}>
-                          {d.beachDayChoice === 'add' ? w.total.requestDay : w.total.request}
-                        </button>
-                      </div>
-                    )}
+                    <div className="bw-total-card">
+                      {totalBlock}
+                      <button type="button" className="btn btn-terracotta bw-request" onClick={() => set({ requested: true })} disabled={!d.piece}>
+                        {w.total.request}
+                      </button>
+                    </div>
                   </div>
                 )}
               </section>
@@ -680,14 +735,14 @@ export default function BeachesWizard() {
         </div>
       </div>
 
-      {step === 'beachday' && !d.requested && d.beachDayChoice && (
+      {step === 'beachday' && !d.requested && (
         <div className="bw-mobile-bar" aria-live="polite">
           <span>
             <span className="bw-mobile-bar-label">{w.total.label}</span>
             <strong>{d.piece || d.beachDay ? price(totalBrl) : '—'}</strong>
           </span>
           <button type="button" className="btn btn-terracotta" onClick={() => set({ requested: true })} disabled={!d.piece}>
-            {d.beachDayChoice === 'add' ? w.total.requestDay : w.total.request}
+            {w.total.request}
           </button>
         </div>
       )}
