@@ -291,7 +291,7 @@ export function DFooter() {
         <span className="footer-label">{c.footerNav}</span>
         <a href="#/order">{c.trackOrder}</a>
         <a href="#/gift">{c.giftLink}</a>
-        <a href="#/beach-day">{dx(lang).beachDays}</a>
+        <a href="#dia-de-praia" onClick={(e) => { const el = document.getElementById('dia-de-praia'); if (!el) return; e.preventDefault(); const header = document.querySelector('.site-header'); const offset = (header ? header.getBoundingClientRect().height : 0) + 12; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: reduce ? 'auto' : 'smooth' }) }}>{dx(lang).beachDays}</a>
         <a href="#/redeem">{dx(lang).redeemLink}</a>
         <BookedElsewhere className="d4-footer-booked" />
         <a href="#/contact">{dx(lang).contact}</a>

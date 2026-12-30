@@ -200,3 +200,28 @@ export function GiftRedeem({ gift }) {
     </section>
   )
 }
+
+export function SizeConfirm({ gift }) {
+  const { lang } = useI18n()
+  const G = d4(lang).giftFlow
+  const GB = d4(lang).giftB || d4('en').giftB
+  const [size, setSize] = useState(gift.size || 'M')
+  const [done, setDone] = useState(!!gift.confirmedSize)
+  const sizes = ['PP', 'P', 'M', 'G', 'GG']
+  const confirm = () => {
+    try { const all = loadGifts(); const i = all.findIndex((g) => g.code === gift.code); if (i >= 0) { all[i] = { ...all[i], confirmedSize: size, redeemed: true }; localStorage.setItem(GIFTS_KEY, JSON.stringify(all)) } } catch { /* ignore */ }
+    setDone(true)
+  }
+  return (
+    <section className="d4-card d4-size-confirm">
+      <p className="eyebrow">{G.sizeOnly} · {gift.code}</p>
+      <h2>{G.sizeTitle}</h2>
+      <p>{G.sizeText.replace('{name}', gift.from || 'Raffa’s')}</p>
+      {gift.message && <p className="d4-gift-redeem-msg">“{gift.message}”</p>}
+      <div className="size-pills" role="radiogroup" aria-label={G.sizeTitle}>
+        {sizes.map((z) => <button key={z} type="button" role="radio" aria-checked={size === z} className={'size-pill' + (size === z ? ' is-selected' : '')} onClick={() => { setSize(z); setDone(false) }}>{z}</button>)}
+      </div>
+      {done ? <p className="d4-paid" role="status">{GB.confirmed} · {size}</p> : <button type="button" className="btn btn-terracotta" onClick={confirm}>{G.confirmSize}</button>}
+    </section>
+  )
+}

@@ -8,6 +8,7 @@ import { computeMood, find, pieceName } from './stepperShared'
 import PhotoCustomizer from './customizer/PhotoCustomizer'
 import InspirationModal, { InspirationCorner } from './InspirationModal'
 import PiecePatternThumb from './PiecePatternThumb'
+import { PieceDetails } from './PiecesSection'
 import PatternBackdrop from './PatternBackdrop'
 import Postcard from './Postcard'
 import { setChosenBeach, shortCoords } from './beachMemory'
@@ -34,6 +35,8 @@ export const freshDraft = (print) => ({
   id: uid(), print, piece: null, size: 'M', details: {}, embroidery: '', embroideryThread: 'offwhite',
   fitting: false, fittingDate: '', fittingSlot: '', fittingArea: '', matchCanga: false, bottleQty: 0,
   gift: false, giftName: '', giftEmail: '', giftMessage: '', hidePrices: false,
+  setStage: false, justSet: false,
+  set: { canga: { qty: 0, initials: '' }, towel: { qty: 0, initials: '' }, hat: { qty: 0, size: 'M', initials: '' }, bottle: { qty: 0, name: '' } },
 })
 
 export function sizeText(item, s) {
@@ -92,7 +95,14 @@ export function scrollBelowStepper(el, focus = true) {
 }
 
 export default function DFlow({ mode = 'shop' }) {
+  const [pieceDetails, setPieceDetails] = useState(null)
+  useEffect(() => {
+    const on = (e) => setPieceDetails(e.detail)
+    window.addEventListener('raffas-piece-details', on)
+    return () => window.removeEventListener('raffas-piece-details', on)
+  }, [])
   const { t, lang } = useI18n()
+  const GB = (d4(lang).giftB || d4('en').giftB)
   const c = d4(lang)
   const x = dx(lang)
   const w = t.beachesWizard
@@ -146,6 +156,7 @@ export default function DFlow({ mode = 'shop' }) {
       updateBag({ ...emptyBag(), redeem: intent.booking, print: intent.booking.print, step: intent.booking.gift && intent.booking.anyBeach ? 0 : intent.booking.pieces === 0 ? 2 : 1, beachDayChoice: intent.booking.gift && !intent.booking.day ? null : 'add', guests: intent.booking.guests, beachDayDate: intent.booking.date, checkout: { ...emptyCheckout(), email: intent.booking.email || '' } })
       return
     }
+    if (q.get('gift') === '1') updateBag((b) => ({ ...b, draft: { ...(b.draft || freshDraft(b.print || 'praia')), gift: true, giftModeB: true } }))
     if (!intent) return
     if (intent.type === 'review') updateBag({ step: 3, requested: false })
     if (intent.type === 'edit') {
@@ -507,6 +518,13 @@ export default function DFlow({ mode = 'shop' }) {
           <label><span>{c.giftEmail}</span><input type="email" value={draft.giftEmail} onChange={(e) => setDraft({ giftEmail: e.target.value })} /></label>
           <label className="d4-span"><span>{c.giftMessage}</span><textarea rows={3} maxLength={240} value={draft.giftMessage} onChange={(e) => setDraft({ giftMessage: e.target.value })} /></label>
           <label className="d4-check d4-span"><input type="checkbox" checked={!!draft.hidePrices} onChange={(e) => setDraft({ hidePrices: e.target.checked })} /><span>{c.hidePrices}</span></label>
+          <fieldset className="d4-span d4-gift-ship"><legend>{GB.shipTo}</legend>
+            <label className="d4-check"><input type="radio" name="giftShip" checked={(draft.giftShipTo || 'recipient') === 'recipient'} onChange={() => setDraft({ giftShipTo: 'recipient' })} /><span>{GB.toRecipient}</span></label>
+            <label className="d4-check"><input type="radio" name="giftShip" checked={draft.giftShipTo === 'giver'} onChange={() => setDraft({ giftShipTo: 'giver' })} /><span>{GB.toMe}</span></label>
+          </fieldset>
+          {(draft.giftShipTo || 'recipient') === 'recipient' && <label className="d4-span"><span>{GB.recipientAddress}</span><input type="text" value={draft.giftAddress || ''} onChange={(e) => setDraft({ giftAddress: e.target.value })} /></label>}
+          <label className="d4-check d4-span"><input type="checkbox" checked={!!draft.giftConfirmSize} onChange={(e) => setDraft({ giftConfirmSize: e.target.checked })} /><span>{GB.confirmSizeOpt}</span></label>
+          {draft.giftConfirmSize && <p className="d4-span d4-gift-size-note">{GB.confirmSizeNote}</p>}
         </div>
       )}
       <p className="d4-gift-link"><a href="#/gift">{c.giftBeach} →</a></p>
@@ -538,6 +556,7 @@ export default function DFlow({ mode = 'shop' }) {
   )
 
   // ---------- Thank-you ----------
+  const detailsModal = pieceDetails ? <PieceDetails info={pieceDetails} lang={lang} onClose={() => setPieceDetails(null)} /> : null
   const order = bag.requested && bag.orderId ? loadOrderSafe(bag.orderId) : null
   if (bag.requested) {
     const items = bag.items
@@ -573,6 +592,7 @@ export default function DFlow({ mode = 'shop' }) {
             <h2>{c.keepTitle}</h2>
             <p>{c.keepNote}</p>
             <SignInForm inline />
+            {bag.giftSizeCode && (() => { const GB = d4(lang).giftB || d4('en').giftB; return <div className="d4-gift-size-code"><p className="eyebrow">{GB.sizeCode}</p><strong>{bag.giftSizeCode}</strong><p>{GB.sizeLink} <a href={'#/redeem?code=' + bag.giftSizeCode}>#/redeem?code={bag.giftSizeCode}</a></p></div> })()}
             <div className="d4-keep-links">
               <a href="#/order">{c.trackOrder}</a>
               <button type="button" className="bw-link-btn" onClick={() => { updateBag({ ...emptyBag(), checkout: bag.checkout }); }}>{c.designAnother}</button>
@@ -694,7 +714,7 @@ export default function DFlow({ mode = 'shop' }) {
                     </p>
                   )}
                 </header>
-                {bag.dayEntry && !bag.items.length && (() => { const bd = d4(lang).beachDaysHome || d4('en').beachDaysHome; return (
+                {bag.dayEntry && !bag.upsellReturn && !bag.items.some((i) => i.kind !== 'gift') && (() => { const bd = d4(lang).beachDaysHome || d4('en').beachDaysHome; return (
                   <div className="d4-day-skip" role="region" aria-label={bd.skipTitle}>
                     <div><strong>{bd.skipTitle.replace('{beach}', beachName)}</strong><p>{bd.skipText}</p></div>
                     <button type="button" className="btn btn-terracotta" onClick={() => { updateBag({ dayOnly: true, beachDayChoice: 'add', step: 2 }); setError('') }}>{bd.skip} →</button>
@@ -706,7 +726,8 @@ export default function DFlow({ mode = 'shop' }) {
                       const selected = draft.piece === p.id
                       const copy = s.pieceStep.pieces[p.id] || {}
                       return (
-                        <button key={p.id} type="button" role="radio" aria-checked={selected} className={'piece-card' + (selected ? ' is-selected' : '')} onClick={() => choosePiece(p.id)}>
+                        <div key={p.id} className="d4-piece-card-wrap">
+                        <button type="button" role="radio" aria-checked={selected} className={'piece-card' + (selected ? ' is-selected' : '')} onClick={() => choosePiece(p.id)}>
                           <div className="piece-card-media">
                             {p.id === 'set' ? <span className="d4-justset-thumb"><PiecePatternThumb pieceId="canga" patternSrc={beach ? beach.image : null} alt="" /><img src={'./towel/cut/' + (bag.print || 'calcadao') + '.webp'} alt="" /><img src={'./hat/cut/' + (bag.print || 'calcadao') + '.webp'} alt="" /></span> : <PiecePatternThumb pieceId={p.id} patternSrc={beach ? beach.image : null} fallbackSrc={p.thumb} alt={p.pt} />}
                             {selected && <span className="card-check" aria-hidden="true">✓</span>}
@@ -718,6 +739,8 @@ export default function DFlow({ mode = 'shop' }) {
                             <span className="piece-card-cut">{p.id === 'set' ? '' : copy.cutNote}</span>
                           </div>
                         </button>
+                        {p.id !== 'set' && <button type="button" className="d4-textlink d4-card-details" onClick={(e) => setPieceDetails({ piece: p.id, print: bag.print || 'praia', trigger: e.currentTarget, onChoose: () => choosePiece(p.id) })}><span aria-hidden="true">ⓘ</span> {d4(lang).set.details}</button>}
+                      </div>
                       )
                     })}
                   </div>
@@ -839,6 +862,7 @@ export default function DFlow({ mode = 'shop' }) {
         </div>
       )}
       {guide && <SizeGuide piece={draft.piece || 'bikini'} onClose={() => setGuide(false)} onFitting={() => { setGuide(false); setOpen('size'); setDraft({ fitting: true }) }} />}
+      {detailsModal}
       <InspirationModal printId={inspirationId} onClose={() => setInspirationId(null)}
         onChoose={(printId) => { chooseBeach(printId); setInspirationId(null); updateBag({ step: 1 }) }}
         onBookDay={(printId) => { setInspirationId(null); window.location.hash = '#/design?day=1&print=' + printId }} />
@@ -892,6 +916,7 @@ function SetBuilder({ draft, setDraft, printId, beach, lang, price, t, c }) {
                 <strong lang={k === 'canga' ? 'pt-BR' : undefined}>{name(k)}</strong>
                 <span className="d4-set-custom">{custom(k)}</span>
                 <span className="d4-set-price">{price(unit(k))}{k === 'canga' && main ? <> <s>{price(CANGA_BRL)}</s></> : null}</span>
+                <button type="button" className="d4-textlink d4-card-details" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: true, print: printId, trigger: e.currentTarget, onChoose: () => { if (!on) upd(k, { qty: 1 }) } } }))}><span aria-hidden="true">ⓘ</span> {L.details}</button>
                 <button type="button" className={'btn d4-set-toggle ' + (on ? 'btn-outline is-on' : 'btn-terracotta')} aria-pressed={on} onClick={() => upd(k, { qty: on ? 0 : 1 })}>{on ? '✓ ' + L.added : '+ ' + L.add}</button>
                 {on && (
                   <div className="d4-set-opts">
@@ -1204,7 +1229,10 @@ export function sendRequest(bag, setError, c, payment = null) {
   const totals = bagTotals(bag, piecePrices)
   saveOrder({ id, email: co.email.trim().toLowerCase(), name: co.name, created: new Date().toISOString(), items: bag.items, print: bag.print, beachDayChoice: bag.beachDayChoice, beachDayDate: bag.beachDayDate, guests: totals.guests, checkout: co, totals, status: 1, payment, postcardLayout: savedLayout(), dayOnly: !!bag.dayOnly && !bag.items.length, redeem: bag.redeem || null })
   if (bag.redeem && bag.redeem.gift) { try { const all = JSON.parse(localStorage.getItem('raffas.d4.gifts.v1') || '[]'); const i = all.findIndex((g) => g.code === bag.redeem.code); if (i >= 0) all[i].redeemed = true; else if (bag.redeem.code === 'GIFT-DEMO-0001') all.push({ code: 'GIFT-DEMO-0001', redeemed: true }); localStorage.setItem('raffas.d4.gifts.v1', JSON.stringify(all)) } catch { /* ignore */ } }
-  updateBag({ requested: true, orderId: id })
+  let giftSizeCode = null
+  { const gi = bag.items.find((i) => i.gift && i.giftConfirmSize)
+    if (gi) { try { const all = JSON.parse(localStorage.getItem('raffas.d4.gifts.v1') || '[]'); const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const rr = () => Array.from({ length: 4 }, () => A[Math.floor(Math.random() * A.length)]).join(''); giftSizeCode = 'SIZE-' + rr() + '-' + rr(); all.push({ code: giftSizeCode, kind: 'size', orderId: id, to: gi.giftName || '', from: co.name || '', message: gi.giftMessage || '', print: gi.print, piece: gi.piece, size: gi.size || null, shipTo: gi.giftShipTo || 'recipient', hidePrices: !!gi.hidePrices, redeemed: false }); localStorage.setItem('raffas.d4.gifts.v1', JSON.stringify(all)) } catch { /* ignore */ } } }
+  updateBag({ requested: true, orderId: id, giftSizeCode })
   setError('')
   window.scrollTo({ top: 0 })
 }

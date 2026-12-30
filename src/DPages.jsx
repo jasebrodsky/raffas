@@ -11,7 +11,7 @@ import { useAccount, setAccount, loadOrders, setIntent, updateBag, loadBag, uid,
 import { SignInForm } from './DChrome'
 import { sizeText } from './DFlow'
 import { ShareButton } from './DSocial'
-import { lookupGift, GiftRedeem } from './DGift'
+import { SizeConfirm, lookupGift, GiftRedeem } from './DGift'
 import './d4.css'
 
 function goDesign(intent, hash = '#/design') {
@@ -240,7 +240,7 @@ export function RedeemPage() {
   return (
     <div className="d4-page d4-redeem">
       <header className="d4-page-head"><p className="eyebrow">Raffa’s</p><h1>{x.redeemTitle}</h1><p>{x.redeemLede}</p></header>
-      {found && found.gift ? <GiftRedeem gift={found.gift} /> : !found ? (
+      {found && found.gift ? (found.gift.kind === 'size' ? <SizeConfirm gift={found.gift} /> : <GiftRedeem gift={found.gift} />) : !found ? (
         <form className="d4-card d4-lookup d4-redeem-form" onSubmit={submit} noValidate>
           <fieldset className="d4-field d4-platforms">
             <legend>{x.platform}</legend>

@@ -262,6 +262,16 @@ export function Layout({ children, page = 'home' }) {
   }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
+  const scrollDays = (e) => {
+    const el = document.getElementById('dia-de-praia')
+    if (!el) return
+    e.preventDefault()
+    const header = document.querySelector('.site-header')
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 12
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: reduce ? 'auto' : 'smooth' })
+    window.history.replaceState(null, '', window.location.pathname + window.location.search + '#dia-de-praia')
+  }
   const sectionHref = (href) => (page === 'design' && href.startsWith('#') ? `#/design/${href.slice(1)}` : href)
 
   return (
@@ -279,7 +289,7 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
-            {version === 'd' && <a className="d4-nav-day" href="#/beach-day">{dx(lang).beachDays}</a>}
+            {version === 'd' && <a className="d4-nav-day" href={sectionHref('#dia-de-praia')} onClick={(e) => scrollDays(e)}>{dx(lang).beachDays}</a>}
             {version === 'd' && <BookedElsewhere className="d4-nav-booked" />}
             <LanguagePicker />
             {version === 'd' && <DHeaderTools />}
@@ -311,7 +321,7 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
-            {version === 'd' && <a href="#/beach-day" onClick={closeMenu}>{dx(lang).beachDays}</a>}
+            {version === 'd' && <a href={sectionHref('#dia-de-praia')} onClick={(e) => { scrollDays(e); closeMenu() }}>{dx(lang).beachDays}</a>}
             {version === 'd' && <BookedElsewhere className="d4-nav-booked" onOpen={closeMenu} />}
             {version === 'd' && <a href="#/contact" onClick={closeMenu}>{dx(lang).contact}</a>}
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>

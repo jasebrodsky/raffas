@@ -46,7 +46,12 @@ export default function App() {
     if (route.anchor) {
       requestAnimationFrame(() => {
         const el = document.getElementById(route.anchor)
-        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' })
+        if (el) {
+          const header = document.querySelector('.site-header')
+          const offset = (header ? header.getBoundingClientRect().height : 0) + 12
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: reduce ? 'auto' : 'smooth' })
+        }
         if (window.location.hash.startsWith('#/design/')) {
           history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${route.anchor}`)
         }

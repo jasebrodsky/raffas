@@ -394,4 +394,17 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
 }
 .d4-day-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 22px; padding: 16px 20px; border-radius: 16px; background: rgba(30,94,102,.08); border: 1px solid rgba(30,94,102,.25); }
 .d4-day-skip p { margin: 0; }
-@media (min-width: 1100px) { .d4-days-row { grid-auto-flow: row; grid-template-columns: repeat(9, minmax(0, 1fr)); overflow: visible; gap: 12px; } .d4-days-name { font-size: 1.15rem; } }
+@media (min-width: 768px) {
+  .d4-days-row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; overflow: visible; max-width: 1680px; }
+  .d4-days-photo { aspect-ratio: 3 / 2; }
+  .d4-days-name { font-size: clamp(1.25rem, 1.7vw, 1.7rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* final polish: mobile review sticky total pill must not cover the upsell card */
+@media (max-width: 767px) { .flow-d .d4-upsell { margin-bottom: 28px; } .flow-d .stepper-body { padding-bottom: calc(var(--d4-bar-h, 72px) + 24px); } }
+.d4-piece-card-wrap { display: flex; flex-direction: column; align-items: stretch; }
+.d4-piece-card-wrap .piece-card { flex: 1 1 auto; width: 100%; }
+.d4-card-details { align-self: flex-start; margin: 8px 4px 0; font-size: .82rem; display: inline-flex; gap: 5px; align-items: center; }
+.d4-set-card .d4-card-details { margin: 2px 0 6px; }
+.d4-gift-ship { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.d4-gift-size-code { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: rgba(192,102,74,.08); }
+.d4-size-confirm { max-width: 560px; margin: 0 auto; padding: 28px; display: grid; gap: 12px; }

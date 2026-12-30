@@ -1,0 +1,136 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useI18n } from './i18n'
+import { formatPrice, piecePrices } from './pricing'
+import { pieceName } from './stepperShared'
+import { composePiece } from './PiecePatternThumb'
+import { d4 } from './d4copy'
+import { TOWEL_BRL, HAT_BRL, BOTTLE_BRL, CANGA_BRL } from './d4Store'
+
+const CYCLE = ['praia', 'calcadao', 'leme', 'arpoador']
+const MAIN = ['bikini', 'sunga', 'shorts']
+const SET = ['canga', 'towel', 'hat', 'bottle']
+
+function PrintImage({ piece, print }) {
+  const [u, setU] = useState(null)
+  useEffect(() => {
+    let alive = true
+    if (['towel', 'hat', 'bottle'].includes(piece)) setU('./' + piece + '/' + print + '.webp')
+    else composePiece(piece, './patterns/' + print + '.webp').then((x) => { if (alive) setU(x) }).catch(() => {})
+    return () => { alive = false }
+  }, [piece, print])
+  return <span className="d4-pieces-media is-static">{u && <img src={u} alt="" className="is-on" />}</span>
+}
+
+function CycleImage({ piece }) {
+  const [urls, setUrls] = useState([])
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    let alive = true
+    if (piece === 'bikini' || piece === 'sunga' || piece === 'shorts' || piece === 'canga') {
+      Promise.all(CYCLE.map((p) => composePiece(piece, './patterns/' + p + '.webp').catch(() => null))).then((u) => { if (alive) setUrls(u) })
+    } else {
+      setUrls(CYCLE.map((p) => './' + piece + '/cut/' + p + '.webp'))
+    }
+    return () => { alive = false }
+  }, [piece])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const t = setInterval(() => setI((x) => (x + 1) % CYCLE.length), 3200)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <span className="d4-pieces-media">
+      {urls.map((u, k) => u && <img key={k} src={u} alt="" aria-hidden="true" className={k === i ? 'is-on' : ''} loading="lazy" />)}
+    </span>
+  )
+}
+
+export function PieceDetails({ info, onClose, lang }) {
+  const P = d4(lang).piecesHome || d4('en').piecesHome
+  const L = d4(lang).set
+  const ref = useRef(null)
+  useEffect(() => {
+    const prev = document.activeElement
+    ref.current?.querySelector('button')?.focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose() }
+      if (e.key === 'Tab' && ref.current) {
+        const f = [...ref.current.querySelectorAll('button, a[href]')]
+        if (!f.length) return
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus() }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus() }
+      }
+    }
+    document.addEventListener('keydown', onKey, true)
+    return () => { document.removeEventListener('keydown', onKey, true); prev?.focus?.({ preventScroll: true }) }
+  }, [onClose])
+  const k = info.piece
+  const light = info.light
+  const price = (v) => formatPrice(v, lang)
+  const from = k === 'towel' ? TOWEL_BRL : k === 'hat' ? HAT_BRL : k === 'bottle' ? BOTTLE_BRL : k === 'canga' ? CANGA_BRL : piecePrices[k]
+  const nm = ['towel', 'hat'].includes(k) ? d4(lang).setNames[k] : k === 'bottle' ? d4(lang).bottle : pieceName(k)
+  const care = k === 'towel' ? L.towelCare : k === 'hat' ? L.hatCare : k === 'bottle' ? L.bottleCare : k === 'canga' ? L.cangaCare : L.care
+  const pr = info.print || 'praia'
+  const img = ['towel', 'hat', 'bottle'].includes(k) ? './' + k + '/' + pr + '.webp' : null
+  return createPortal(
+    <div className="d4-piece-modal-backdrop" onClick={onClose}>
+      <div className={'d4-piece-modal' + (light ? ' is-light' : '')} role="dialog" aria-modal="true" aria-label={nm} ref={ref} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="d4-piece-modal-close" onClick={onClose} aria-label={L.close}>×</button>
+        <div className="d4-piece-modal-media">{info.print ? <PrintImage piece={k} print={pr} /> : img ? <img src={img} alt="" /> : <CycleImage piece={k} />}</div>
+        <div className="d4-piece-modal-copy">
+          <h2 lang={['bikini','sunga','shorts','canga'].includes(k) ? 'pt-BR' : undefined}>{light && d4(lang).setNames[k] ? d4(lang).setNames[k] : nm}</h2>
+          <p className="d4-piece-modal-price">{P.from.replace('{price}', price(from))}</p>
+          <p>{P.lines[k]}</p>
+          {light && d4(lang).setNames[k + 'Custom'] && <p>{d4(lang).setNames[k + 'Custom']}</p>}
+          {!light && <><h3>{L.makeYours}</h3><p>{L.mkMain}</p></>}
+          <h3>{L.fabricCare}</h3><p>{care}</p>
+          {info.onChoose ? <button type="button" className="btn btn-terracotta" onClick={() => { info.onChoose(k); onClose() }}>{light ? L.addToSet : L.choosePiece} →</button> : <a className="btn btn-terracotta" href={'#/design?start=' + k} onClick={onClose}>{light ? L.addToSet : L.choosePiece} →</a>}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
+export default function PiecesSection() {
+  const [details, setDetails] = useState(null)
+  useEffect(() => {
+    const on = (e) => setDetails(e.detail)
+    window.addEventListener('raffas-piece-details', on)
+    return () => window.removeEventListener('raffas-piece-details', on)
+  }, [])
+  const { lang } = useI18n()
+  const P = d4(lang).piecesHome || d4('en').piecesHome
+  const price = (v) => formatPrice(v, lang)
+  const from = (k) => (k === 'towel' ? TOWEL_BRL : k === 'hat' ? HAT_BRL : k === 'bottle' ? BOTTLE_BRL : k === 'canga' ? CANGA_BRL : piecePrices[k])
+  const name = (k) => (k === 'towel' ? d4(lang).setNames?.towel || 'Beach towel' : k === 'hat' ? d4(lang).setNames?.hat || 'Bucket hat' : k === 'bottle' ? d4(lang).bottle : k === 'canga' ? pieceName('canga') : pieceName(k))
+  const card = (k, small) => (
+    <article key={k} className={'d4-pieces-card' + (small ? ' is-small' : '')}>
+      <a className="d4-pieces-link" href={'#/design?start=' + k} aria-label={P.start + ' · ' + name(k)}>
+        <CycleImage piece={k} />
+      </a>
+      <div className="d4-pieces-body">
+        <div className="d4-pieces-title"><strong lang={MAIN.includes(k) || k === 'canga' ? 'pt-BR' : undefined}>{name(k)}</strong><span>{P.from.replace('{price}', price(from(k)))}</span></div>
+        <p>{P.lines[k]}</p>
+        <div className="d4-pieces-actions">
+          <button type="button" className="d4-textlink" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: SET.includes(k), trigger: e.currentTarget } }))}>{P.details}</button>
+          <a className="d4-textlink" href={'#/design?start=' + k}>{P.start} →</a>
+        </div>
+      </div>
+    </article>
+  )
+  return (
+    <section className="d4-pieces" id="pecas" aria-labelledby="d4-pieces-title">
+      <div className="d4-pieces-inner">
+        <p className="eyebrow">{P.eyebrow}</p>
+        <h2 id="d4-pieces-title" className="headline-pair">{P.title}</h2>
+        <h3 className="d4-pieces-row-title">{P.mainRow}</h3>
+        <div className="d4-pieces-row is-main">{MAIN.map((k) => card(k, false))}</div>
+        <h3 className="d4-pieces-row-title">{P.setRow}</h3>
+        <div className="d4-pieces-row is-set">{SET.map((k) => card(k, true))}</div>
+      </div>
+      {details && <PieceDetails info={details} lang={lang} onClose={() => setDetails(null)} />}
+    </section>
+  )
+}
