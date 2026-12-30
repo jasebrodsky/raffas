@@ -639,7 +639,7 @@ export default {
       },
       "addon": {
         "eyebrow": "Opcional",
-        "title": "Um dia em {beach}, com tudo resolvido",
+        "title": "Um dia em {beach}, com tudo resolvido",
         "text": "Seu anfitrião local acomoda você na barraca favorita dele, com cadeiras, guarda-sol e um lugar perto da água. Ele pede a comida e as bebidas e acerta tudo com os vendedores, então só resta a você nadar, comer e ver a luz mudar.",
         "price": "{price} / pessoa",
         "cta": "Adicione no último passo →",
@@ -1283,8 +1283,8 @@ export default {
       "title": "Vista na sua praia",
       "lede": "Quer o dia de praia local completo? Adicione, ou fique só com a sua peça.",
       "eyebrow": "Opcional",
-      "cardTitle": "Um dia em {beach}, com tudo resolvido",
-      "cardTitleNoBeach": "Um dia na sua praia, com tudo resolvido",
+      "cardTitle": "Um dia em {beach}, com tudo resolvido",
+      "cardTitleNoBeach": "Um dia na sua praia, com tudo resolvido",
       "text": "Seu anfitrião local acomoda você na barraca favorita dele, com cadeiras, guarda-sol e um lugar perto da água. Ele pede a comida e as bebidas e acerta tudo com os vendedores, então só resta a você nadar, comer e ver a luz mudar.",
       "guestsLabel": "Pessoas",
       "guestsAria": "Número de pessoas",
@@ -1299,8 +1299,8 @@ export default {
       "skipNote": "Sua moda praia, no seu tamanho"
     },
     "addon": {
-      "title": "Um dia em {beach}, com tudo resolvido",
-      "titleNoBeach": "Um dia na sua praia, com tudo resolvido",
+      "title": "Um dia em {beach}, com tudo resolvido",
+      "titleNoBeach": "Um dia na sua praia, com tudo resolvido",
       "text": "Seu anfitrião local acomoda você na barraca favorita dele, com cadeiras, guarda-sol e um lugar perto da água. Ele pede a comida e as bebidas e acerta tudo com os vendedores, então só resta a você nadar, comer e ver a luz mudar.",
       "perPerson": "{price} / pessoa"
     },

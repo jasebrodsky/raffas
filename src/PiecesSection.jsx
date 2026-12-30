@@ -22,7 +22,7 @@ function PrintImage({ piece, print }) {
   return <span className="d4-pieces-media is-static">{u && <img src={u} alt="" className="is-on" />}</span>
 }
 
-function CycleImage({ piece }) {
+function CycleImage({ piece, onIndex }) {
   const [urls, setUrls] = useState([])
   const [i, setI] = useState(0)
   useEffect(() => {
@@ -36,7 +36,7 @@ function CycleImage({ piece }) {
   }, [piece])
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const t = setInterval(() => setI((x) => (x + 1) % CYCLE.length), 3200)
+    const t = setInterval(() => setI((x) => { const n = (x + 1) % CYCLE.length; onIndex?.(n); return n }), 3200)
     return () => clearInterval(t)
   }, [])
   return (
@@ -104,22 +104,37 @@ export default function PiecesSection() {
   const P = d4(lang).piecesHome || d4('en').piecesHome
   const price = (v) => formatPrice(v, lang)
   const from = (k) => (k === 'towel' ? TOWEL_BRL : k === 'hat' ? HAT_BRL : k === 'bottle' ? BOTTLE_BRL : k === 'canga' ? CANGA_BRL : piecePrices[k])
-  const name = (k) => (k === 'towel' ? d4(lang).setNames?.towel || 'Beach towel' : k === 'hat' ? d4(lang).setNames?.hat || 'Bucket hat' : k === 'bottle' ? d4(lang).bottle : k === 'canga' ? pieceName('canga') : pieceName(k))
-  const card = (k, small) => (
-    <article key={k} className={'d4-pieces-card' + (small ? ' is-small' : '')}>
-      <a className="d4-pieces-link" href={'#/design?start=' + k} aria-label={P.start + ' · ' + name(k)}>
-        <CycleImage piece={k} />
-      </a>
+  const name = (k) => (k === 'towel' ? d4(lang).setNames?.towel || 'Beach towel' : k === 'hat' ? d4(lang).setNames?.hat || 'Trucker hat' : k === 'bottle' ? d4(lang).bottle : k === 'canga' ? pieceName('canga') : pieceName(k))
+  const [selected, setSelected] = useState(null)
+  const shown = useRef({})
+  const chooseLabel = P.choosePiece || d4('en').piecesHome.choosePiece || 'Choose {piece} →'
+  const detailsLabel = d4(lang).set?.details || P.details
+  const card = (k, small) => {
+    const on = selected === k
+    const go = () => { window.location.hash = '#/design?start=' + k + '&print=' + CYCLE[shown.current[k] || 0] }
+    return (
+    <article key={k} className={'d4-pieces-card' + (small ? ' is-small' : '') + (on ? ' is-selected' : '')}>
+      <div className="d4-pieces-media-wrap">
+        <button type="button" className="d4-pieces-link" aria-pressed={on} aria-label={name(k)} onClick={() => setSelected(on ? null : k)}>
+          <CycleImage piece={k} onIndex={(n) => { shown.current[k] = n }} />
+        </button>
+        <button type="button" className="d4-pieces-info" aria-haspopup="dialog" aria-label={detailsLabel + ' · ' + name(k)} title={detailsLabel} onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: SET.includes(k), trigger: e.currentTarget } })) }}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="12" cy="7.8" r="1.2" fill="currentColor" /><path d="M12 11v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+        </button>
+        {on && <span className="card-check" aria-hidden="true">✓</span>}
+        {on && (
+          <div className="d4-tile-choose-wrap d4-pieces-choose-wrap">
+            <button type="button" className="btn btn-terracotta d4-tile-choose" onClick={(e) => { e.stopPropagation(); go() }}>{chooseLabel.replace('{piece}', name(k))}</button>
+          </div>
+        )}
+      </div>
       <div className="d4-pieces-body">
         <div className="d4-pieces-title"><strong lang={MAIN.includes(k) || k === 'canga' ? 'pt-BR' : undefined}>{name(k)}</strong><span>{P.from.replace('{price}', price(from(k)))}</span></div>
         <p>{P.lines[k]}</p>
-        <div className="d4-pieces-actions">
-          <button type="button" className="d4-textlink" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: SET.includes(k), trigger: e.currentTarget } }))}>{P.details}</button>
-          <a className="d4-textlink" href={'#/design?start=' + k}>{P.start} →</a>
-        </div>
       </div>
     </article>
-  )
+    )
+  }
   return (
     <section className="d4-pieces" id="pecas" aria-labelledby="d4-pieces-title">
       <div className="d4-pieces-inner">

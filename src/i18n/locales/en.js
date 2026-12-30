@@ -639,7 +639,7 @@ export default {
       },
       "addon": {
         "eyebrow": "Optional",
-        "title": "A day at {beach}, taken care of",
+        "title": "A day at {beach}, taken care of",
         "text": "Your local host sets you up at their favorite barraca, with chairs, an umbrella and a spot by the water. They order the food and drinks and settle everything with the vendors, so all that's left for you is to swim, eat and watch the light change.",
         "price": "{price} / person",
         "cta": "Add it in the last step →",
@@ -1283,8 +1283,8 @@ export default {
       "title": "Wear it at your beach",
       "lede": "Want the full local beach day? Add it, or keep just your piece.",
       "eyebrow": "Optional",
-      "cardTitle": "A day at {beach}, taken care of",
-      "cardTitleNoBeach": "A day at your beach, taken care of",
+      "cardTitle": "A day at {beach}, taken care of",
+      "cardTitleNoBeach": "A day at your beach, taken care of",
       "text": "Your local host sets you up at their favorite barraca, with chairs, an umbrella and a spot by the water. They order the food and drinks and settle everything with the vendors, so all that's left for you is to swim, eat and watch the light change.",
       "guestsLabel": "Guests",
       "guestsAria": "Number of guests",
@@ -1299,8 +1299,8 @@ export default {
       "skipNote": "Your beachwear, in your size"
     },
     "addon": {
-      "title": "A day at {beach}, taken care of",
-      "titleNoBeach": "A day at your beach, taken care of",
+      "title": "A day at {beach}, taken care of",
+      "titleNoBeach": "A day at your beach, taken care of",
       "text": "Your local host sets you up at their favorite barraca, with chairs, an umbrella and a spot by the water. They order the food and drinks and settle everything with the vendors, so all that's left for you is to swim, eat and watch the light change.",
       "perPerson": "{price} / person"
     },

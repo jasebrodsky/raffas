@@ -51,6 +51,8 @@ export default function BeachStory() {
                 <div className="beach-story-media">
                   {s.insp ? (
                     <img src={'./inspiration/' + s.photo + '-800.webp'} srcSet={'./inspiration/' + s.photo + '-800.webp 800w, ./inspiration/' + s.photo + '-1400.webp 1400w'} sizes="(min-width: 900px) 30vw, 92vw" alt={c.alt} loading="lazy" style={{ objectPosition: s.pos }} />
+                  ) : version === 'd' && s.id === 'wear' ? (
+                    <img src="./images/hiw-fabric-pattern-800.webp" srcSet="./images/hiw-fabric-pattern-800.webp 800w, ./images/hiw-fabric-pattern-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 92vw" alt={c.alt} loading="lazy" style={{ objectPosition: 'center 45%' }} />
                   ) : (
                     <Photo name={s.photo} alt={c.alt} sizes="(min-width: 900px) 30vw, 92vw" widths={[800, 1400]} objectPos={s.pos} />
                   )}

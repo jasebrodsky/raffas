@@ -408,3 +408,39 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
 .d4-gift-ship { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
 .d4-gift-size-code { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: rgba(192,102,74,.08); }
 .d4-size-confirm { max-width: 560px; margin: 0 auto; padding: 28px; display: grid; gap: 12px; }
+
+/* d7: zoom pattern strips (same height, larger motif) */
+.d4-strip-track { align-items: center; }
+.d4-strip-track img { height: 185%; }
+
+/* d7: piece door hero preview */
+.flow-d .d4-piece-door-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px; margin-bottom: 14px; border-radius: 18px; background: rgba(251,247,239,.8); border: 1px solid rgba(30,26,24,.08); }
+.flow-d .d4-piece-door-hero > :first-child { width: min(100%, 420px); }
+.flow-d .d4-piece-door-hero-note { font-size: .8rem; color: rgba(30,26,24,.65); text-align: center; }
+.flow-d .d4-piece-door-hero.is-mobile-only { display: none; }
+@media (max-width: 900px) { .flow-d .d4-piece-door-hero.is-mobile-only { display: flex; } }
+@media (min-width: 901px) { .flow-d .d4-piece-door-hero:not(.is-mobile-only) { display: none; } }
+/* d7: piece door step 2 keeps the live preview beside the beach grid */
+@media (min-width: 901px) {
+  .flow-d .stepper-body.d4-body-beach.d4-body-preview { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+  .flow-d .stepper-body.d4-body-preview .bw-beach-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+
+/* d7: balanced beach-day headline, no orphan last word */
+.bw-day-copy h2, .d4-day-headline, .d4-days-head h2 { text-wrap: balance; }
+.bw-day-copy h2 { max-width: 22ch; }
+
+/* d7: pieces cards select like beach tiles */
+.d4-pieces-media-wrap { position: relative; }
+.d4-pieces-link { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.d4-pieces-card { transition: transform 220ms ease, box-shadow 220ms ease; }
+.d4-pieces-card.is-selected { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--selected, #C0664A), 0 14px 32px var(--selected-shadow, rgba(192,102,74,.22)); border-color: transparent; }
+.d4-pieces-info { position: absolute; top: 10px; right: 10px; z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(30,26,24,.12); background: rgba(245,239,228,.92); color: #1E1A18; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); }
+.d4-pieces-info:hover { border-color: #D9C7AE; }
+.d4-pieces-info:focus-visible, .d4-pieces-link:focus-visible { outline: 2px solid #1E5E66; outline-offset: 2px; }
+.d4-pieces-card .card-check { z-index: 5; }
+.d4-pieces-choose-wrap { border-radius: 18px 18px 0 0; }
+.d4-pieces-card.is-selected .d4-pieces-info { top: 10px; right: 10px; }
+.d4-pieces-choose-wrap { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 12px; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(30,26,24,.42) 0%, rgba(30,26,24,.18) 60%, rgba(30,26,24,0) 100%); animation: d4-fade-in 260ms ease both; }
+.d4-pieces-card .card-check { background: var(--selected, #C0664A); color: #F5EFE4; }
+.d4-pieces-card.is-selected .d4-pieces-info { right: auto; left: 10px; }

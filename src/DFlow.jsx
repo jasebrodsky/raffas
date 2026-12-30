@@ -131,17 +131,28 @@ export default function DFlow({ mode = 'shop' }) {
     const qPiece = q.get('piece')
     const qStart = q.get('start')
     if (mode !== 'day' && qStart && ['bikini', 'sunga', 'shorts', 'canga', 'towel', 'hat', 'bottle'].includes(qStart)) {
-      updateBag({ ...emptyBag(), step: 0, startPiece: qStart })
+      const pv = qPrint && beachByPrintId[qPrint] ? qPrint : 'praia'
+      const main = ['bikini', 'sunga', 'shorts'].includes(qStart)
+      const base = freshDraft(pv)
+      const d = main ? { ...base, piece: qStart, details: standardDetails(qStart) } : { ...base, piece: 'set', justSet: true, setStage: true, set: { ...base.set, [qStart]: { ...base.set[qStart], qty: 1 } } }
+      updateBag({ ...emptyBag(), door: 'piece', step: 1, startPiece: qStart, previewPrint: pv, print: null, revealed: true, draft: d })
     }
     const qDay = mode === 'day' || q.get('day') === '1'
     if (qDay && !intent) {
       // Beach-day door: beach preset (if any) -> step 2 with the day prefilled and a skip option.
       const hasP = qPrint && beachByPrintId[qPrint]
-      updateBag({ ...emptyBag(), dayEntry: true, dayOnly: false, requested: false, print: hasP ? qPrint : null, step: hasP ? 1 : 0, beachDayChoice: 'add', draft: hasP ? freshDraft(qPrint) : null, revealed: false })
+      updateBag({ ...emptyBag(), door: 'day', dayEntry: true, dayOnly: false, requested: false, print: hasP ? qPrint : null, step: 2, beachDayChoice: 'add', draft: hasP ? freshDraft(qPrint) : null, revealed: false })
     } else if (b.dayOnly && !b.upsellReturn && !intent && !b.dayEntry) {
       updateBag({ dayOnly: false, step: b.requested ? b.step : 0 })
     }
-    if (!qDay && mode !== 'day' && !intent && qPrint && beachByPrintId[qPrint]) {
+    if (!qDay && mode !== 'day' && !intent && !qStart && qPiece && ['bikini', 'sunga', 'shorts', 'canga', 'towel', 'hat', 'bottle'].includes(qPiece) && !(qPrint && beachByPrintId[qPrint])) {
+      const pv = 'praia'
+      const main = ['bikini', 'sunga', 'shorts'].includes(qPiece)
+      const base = freshDraft(pv)
+      const d = main ? { ...base, piece: qPiece, details: standardDetails(qPiece) } : { ...base, piece: 'set', justSet: true, setStage: true, set: { ...base.set, [qPiece]: { ...base.set[qPiece], qty: 1 } } }
+      updateBag({ ...emptyBag(), door: 'piece', step: 1, startPiece: qPiece, previewPrint: pv, print: null, revealed: true, draft: d })
+    }
+    if (!qDay && mode !== 'day' && !intent && !qStart && qPrint && beachByPrintId[qPrint]) {
       const pc = ['bikini', 'sunga', 'shorts'].includes(qPiece) ? qPiece : null
       const sk = ['canga', 'towel', 'hat', 'bottle'].includes(qPiece) ? qPiece : null
       const d = { ...freshDraft(qPrint), ...(sk ? { piece: 'set', justSet: true, setStage: true, set: { ...freshDraft(qPrint).set, [sk]: { ...freshDraft(qPrint).set[sk], qty: 1 } } } : {}), ...(pc ? { piece: pc, details: standardDetails(pc), bottleQty: pc === 'bottle' ? 1 : 0 } : {}) }
@@ -176,6 +187,19 @@ export default function DFlow({ mode = 'shop' }) {
 
   const dayFlow = false // d6: one flow, one 4-step stepper
   const step = STEPS[bag.step] || 'beach'
+  const door = bag.door === 'piece' || bag.door === 'day' ? bag.door : 'beach'
+  const ORDER = door === 'piece' ? [1, 0, 2, 3] : door === 'day' ? [2, 0, 1, 3] : [0, 1, 2, 3]
+  const pos = Math.max(0, ORDER.indexOf(bag.step))
+  const previewPrint = bag.print || bag.previewPrint || 'praia'
+  const goPos = (k) => {
+    const kk = Math.max(0, Math.min(ORDER.length - 1, k))
+    const target = ORDER[kk]
+    if (door === 'beach') { go(target); return }
+    if (target >= 1 && target !== 2 && !bag.print && door === 'day') { updateBag({ step: 0 }); setError(''); return }
+    if (target === 3 && !bag.items.length && !bag.draft?.piece && bag.beachDayChoice !== 'add') { updateBag({ step: door === 'day' ? 2 : 1 }); return }
+    updateBag({ step: target })
+    setError('')
+  }
   const redeem = bag.redeem && !bag.redeem.gift ? bag.redeem : null
   const giftR = bag.redeem && bag.redeem.gift ? bag.redeem : null
   useEffect(() => {
@@ -238,7 +262,7 @@ export default function DFlow({ mode = 'shop' }) {
     const bb = beachByPrintId[printId]
     if (bb) setChosenBeach(bb.id)
     updateBag((b) => {
-      let d = b.draft && !b.draft.piece ? { ...b.draft, print: printId } : b.draft || freshDraft(printId)
+      let d = b.draft && !b.draft.piece ? { ...b.draft, print: printId } : b.draft ? { ...b.draft, print: printId } : freshDraft(printId)
       const sp = b.startPiece
       let revealed = b.revealed
       if (sp && !d.piece) {
@@ -295,7 +319,7 @@ export default function DFlow({ mode = 'shop' }) {
     if (!draft.piece) return
     if (!editing && !bag.redeem) flyToBag()
     updateBag((b) => {
-      const item = { ...draft, print: b.print, kind: 'piece', prepaid: !!b.redeem }
+      const item = { ...draft, print: b.print || b.previewPrint || 'praia', kind: 'piece', prepaid: !!b.redeem }
       const items = b.editingId ? b.items.map((x) => (x.id === b.editingId ? item : x)) : [...b.items, item]
       return { ...b, items, editingId: null }
     })
@@ -321,7 +345,7 @@ export default function DFlow({ mode = 'shop' }) {
       window.location.hash = '#/design'
       return
     }
-    updateBag((b) => ({ ...b, draft: null, step: b.beachDayChoice ? 3 : 2 }))
+    updateBag((b) => ({ ...b, draft: null, step: b.door === 'piece' && !b.print ? 0 : b.beachDayChoice ? 3 : 2 }))
   }
 
   const detailSummary = (accessoryGroups[draft.piece] || [])
@@ -535,7 +559,7 @@ export default function DFlow({ mode = 'shop' }) {
     <dl className="d4-lines">
       {step === 'piece' && draft.piece && (
         <>
-          <div><dt><span lang="pt-BR">{pieceName(draft.piece)}</span></dt><dd>{redeem ? x.included : price(draftPrice.base)}</dd></div>
+          {draft.piece !== 'set' && <div><dt><span lang="pt-BR">{pieceName(draft.piece)}</span></dt><dd>{redeem ? x.included : price(draftPrice.base)}</dd></div>}
           {draftPrice.premium > 0 && <div><dt>{c.secDetails} · {c.premiumNote}</dt><dd>+ {price(draftPrice.premium)}</dd></div>}
           {draftPrice.embroidery > 0 && <div><dt>{isBottle ? c.engraveTitle : c.embCustom}</dt><dd>+ {price(draftPrice.embroidery)}</dd></div>}
           {draftPrice.canga > 0 && <div><dt>{w.flow.cangaTitle}</dt><dd>+ {price(draftPrice.canga)}</dd></div>}
@@ -619,9 +643,10 @@ export default function DFlow({ mode = 'shop' }) {
           </div>
           <nav className="progress-wrap d4-steps" aria-label={s.stepsAria}>
             {(() => {
-              const ids = dayFlow ? ['beach', 'day', 'review'] : STEPS
-              const labels = dayFlow ? x.daySteps : c.steps
-              const curK = dayFlow ? [0, 0, 1, 2][bag.step] : bag.step
+              const ids = ORDER.map((i) => STEPS[i])
+              const doorCopy = (d4(lang).doorSteps || d4('en').doorSteps || {})
+              const labels = ids.map((id) => (id === 'beach' && door === 'piece' ? (doorCopy.print || 'Beach print') : id === 'piece' && door === 'piece' ? (doorCopy.piece || 'Your piece') : c.steps[STEPS.indexOf(id)]))
+              const curK = pos
               const total = ids.length
               const sub = (id) => {
                 if (id === 'beach') return beach ? beach.name : ''
@@ -638,14 +663,14 @@ export default function DFlow({ mode = 'shop' }) {
                 <>
                   <ol className="d4-steps-list" style={{ '--n': total }}>
                     {ids.map((id, k) => {
-                      const i = dayFlow ? [0, 2, 3][k] : k
-                      const done = i < bag.step
+                      const i = ORDER[k]
+                      const done = k < pos
                       const current = k === curK
-                      const canJump = done && (redeem ? (i === 1 || bag.items.length > 0) : i === 0 || !!bag.print)
+                      const canJump = done && (redeem ? (i === 1 || bag.items.length > 0) : door !== 'beach' || i === 0 || !!bag.print)
                       const sb = done ? sub(id) : ''
                       return (
                         <li key={id} className={'d4-steps-item' + (current ? ' is-current' : '') + (done ? ' is-done' : '') + (done || current ? ' is-filled' : '')}>
-                          <button type="button" disabled={!canJump} aria-current={current ? 'step' : undefined} onClick={() => canJump && go(i)}>
+                          <button type="button" disabled={!canJump} aria-current={current ? 'step' : undefined} onClick={() => canJump && goPos(k)}>
                             <span className="d4-steps-seg" aria-hidden="true" />
                             <span className="d4-steps-label">{labels[k]}</span>
                             {sb && <span className="d4-steps-sub" lang="pt-BR">{sb}</span>}
@@ -661,15 +686,15 @@ export default function DFlow({ mode = 'shop' }) {
           </nav>
         </div>
 
-        <div className={'stepper-body' + (step === 'beach' ? ' d4-body-beach' : '')}>
+        <div className={'stepper-body' + (step === 'beach' ? ' d4-body-beach' : '') + (step === 'beach' && door === 'piece' && draft.piece ? ' d4-body-preview' : '')}>
           <div className={"stepper-main d4-step-anim d4-dir-" + dir} key={step + (step === "piece" ? (bag.revealed ? (draft.setStage || draft.piece === "set" ? "-2b" : "-2a") : "-pick") : "")}>
             {step === 'beach' && (
               <section className="step">
-                {bag.startPiece && <p className="d4-start-chip" role="status"><span>{d4(lang).piecesHome.startingWith.replace('{piece}', ['towel','hat'].includes(bag.startPiece) ? d4(lang).setNames[bag.startPiece] : bag.startPiece === 'bottle' ? c.bottle : pieceName(bag.startPiece))}</span> · <button type="button" className="bw-link-btn" onClick={() => updateBag({ startPiece: null })}>{d4(lang).piecesHome.change}</button></p>
+                {bag.startPiece && door !== 'piece' && <p className="d4-start-chip" role="status"><span>{d4(lang).piecesHome.startingWith.replace('{piece}', ['towel','hat'].includes(bag.startPiece) ? d4(lang).setNames[bag.startPiece] : bag.startPiece === 'bottle' ? c.bottle : pieceName(bag.startPiece))}</span> · <button type="button" className="bw-link-btn" onClick={() => updateBag({ startPiece: null })}>{d4(lang).piecesHome.change}</button></p>
                 }
                 <header className="step-head">
-                  <h1 ref={headingRef} tabIndex={-1}>{w.beachStep.title}</h1>
-                  <p className="step-lede">{w.beachStep.lede}</p>
+                  <h1 ref={headingRef} tabIndex={-1}>{door === 'piece' ? (d4(lang).doorSteps || d4('en').doorSteps).printTitle : w.beachStep.title}</h1>
+                  <p className="step-lede">{door === 'piece' ? (d4(lang).doorSteps || d4('en').doorSteps).printLede : w.beachStep.lede}</p>
                 </header>
                 <div className="bw-beach-grid" role="radiogroup" aria-label={w.beachStep.radiogroupAria}>
                   {beaches.map((bch, idx) => {
@@ -685,7 +710,7 @@ export default function DFlow({ mode = 'shop' }) {
                           {selected && <span className="card-check" aria-hidden="true">✓</span>}
                           {selected && (
                             <div className="d4-tile-choose-wrap">
-                              <button type="button" className="btn btn-terracotta d4-tile-choose" onClick={(e) => { e.stopPropagation(); updateBag({ step: 1 }) }}>{(t.home.beaches.choose?.chooseCta || 'Choose {beach} →').replace('{beach}', bch.name)}</button>
+                              <button type="button" className="btn btn-terracotta d4-tile-choose" onClick={(e) => { e.stopPropagation(); updateBag({ step: door === 'day' ? (bag.beachDayChoice === 'skip' ? 3 : 1) : door === 'piece' ? (bag.beachDayChoice ? 3 : 2) : 1 }) }}>{(t.home.beaches.choose?.chooseCta || 'Choose {beach} →').replace('{beach}', bch.name)}</button>
                             </div>
                           )}
                         </div>
@@ -745,11 +770,13 @@ export default function DFlow({ mode = 'shop' }) {
                     })}
                   </div>
                 ) : draft.setStage || draft.piece === 'set' ? (
-                  <SetBuilder draft={draft} setDraft={setDraft} printId={bag.print} beach={beach} lang={lang} price={price} t={t} c={c} />
+                  <SetBuilder draft={draft} setDraft={setDraft} printId={previewPrint} beach={beach || beachByPrintId[previewPrint]} lang={lang} price={price} t={t} c={c} />
                 ) : (
                   <div className="d4-customize">
+                      {door === 'piece' && !beach && <div className="d4-piece-door-hero"><PhotoCustomizer d={{ piece: draft.piece, print: previewPrint, details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} /><span className="d4-piece-door-hero-note">{(d4(lang).doorSteps || d4('en').doorSteps).previewNote.replace('{beach}', beachByPrintId[previewPrint]?.name || 'Ipanema')}</span></div>}
+                      {door === 'piece' && beach && <div className="d4-piece-door-hero is-mobile-only"><PhotoCustomizer d={{ piece: draft.piece, print: previewPrint, details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} /></div>}
                     <div className="d4-chosen">
-                      <span className="d4-chosen-thumb">{isBottle ? <BottleThumb printId={bag.print} alt="" /> : <PiecePatternThumb pieceId={draft.piece} patternSrc={beach ? beach.image : null} alt="" />}</span>
+                      <span className="d4-chosen-thumb">{isBottle ? <BottleThumb printId={previewPrint} alt="" /> : <PiecePatternThumb pieceId={draft.piece} patternSrc={(beach || beachByPrintId[previewPrint])?.image || null} alt="" />}</span>
                       <span className="d4-chosen-text"><span className="eyebrow">{c.choosePiece}</span><strong lang="pt-BR">{isBottle ? c.bottle : pieceName(draft.piece)}</strong><span>{redeem ? x.included : price(isBottle ? BOTTLE_BRL : piecePrices[draft.piece])}</span></span>
                       <button type="button" className="bw-link-btn" onClick={() => updateBag({ revealed: false })}>{c.changePiece}</button>
                     </div>
@@ -806,31 +833,31 @@ export default function DFlow({ mode = 'shop' }) {
               {step !== 'beach' && (
                 <span className="bw-actions-total" aria-live="polite"><span className="bw-mobile-bar-label">{c.total}</span><strong>{redeem ? x.included : price(Math.max(0, liveTotal))}</strong></span>
               )}
-              {bag.step > 0 ? (
-                <button type="button" className="btn btn-outline" onClick={() => { if (step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') setDraft({ setStage: false }); else if (step === 'piece' && bag.revealed) updateBag({ revealed: false }); else if (step === 'piece' && bag.upsellReturn) { updateBag({ upsellReturn: false, step: 3 }); window.location.hash = '#/design' } else if (redeem && step === 'piece') return; else go(bag.step - 1) }}>{w.back}</button>
+              {pos > 0 || (door === 'piece' && step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') ? (
+                <button type="button" className="btn btn-outline" onClick={() => { if (step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') setDraft({ setStage: false }); else if (door === 'piece' && step === 'piece') { window.location.hash = '#pecas'; return } else if (door !== 'piece' && step === 'piece' && bag.revealed) updateBag({ revealed: false }); else if (door !== 'beach' && pos > 0) { goPos(pos - 1); return } else if (step === 'piece' && bag.upsellReturn) { updateBag({ upsellReturn: false, step: 3 }); window.location.hash = '#/design' } else if (redeem && step === 'piece') return; else go(bag.step - 1) }}>{w.back}</button>
               ) : <span className="step-actions-spacer" aria-hidden="true" />}
-              {step === 'beach' && <button type="button" className="btn btn-terracotta" disabled={!canContinueBeach} onClick={() => go(1)}>{ beach ? d4(lang).continueWith.replace('{beach}', beach.name) : w.continue}</button>}
+              {step === 'beach' && <button type="button" className="btn btn-terracotta" disabled={!canContinueBeach} onClick={() => (door === 'beach' ? go(1) : updateBag({ step: door === 'day' ? (bag.beachDayChoice === 'skip' ? 3 : 1) : (bag.beachDayChoice ? 3 : 2) }))}>{ beach ? d4(lang).continueWith.replace('{beach}', beach.name) : w.continue}</button>}
               {step === 'piece' && !bag.revealed && <button type="button" className="btn btn-terracotta" disabled={!draft.piece} onClick={() => { updateBag((b) => ({ ...b, revealed: true, draft: { ...(b.draft || freshDraft(b.print)), setStage: (b.draft || {}).piece === 'set' } })); setOpen('size') }}>{draft.piece === 'set' ? d4(lang).set.continueSet : c.continueCustomize}</button>}
               {step === 'piece' && bag.revealed && !draft.setStage && draft.piece !== 'set' && !redeem && <button type="button" className="btn btn-terracotta" onClick={() => setDraft({ setStage: true })}>{d4(lang).set.continueSet} →</button>}
               {step === 'piece' && bag.revealed && (draft.setStage || draft.piece === 'set' || redeem) && <button type="button" className="btn btn-terracotta" disabled={draft.piece === 'set' && !setLines(draft).length} onClick={addToBag}>{redeem ? c.continueReview : editing ? c.updateBag : c.addToBag}</button>}
               {step === 'day' && (
-                <button type="button" className="btn btn-terracotta" onClick={() => { if (!bag.beachDayChoice && mode !== 'day') { setError(c.needDay); return } go(3) }}>{w.continue}</button>
+                <button type="button" className="btn btn-terracotta" onClick={() => { if (!bag.beachDayChoice && mode !== 'day') { setError(c.needDay); return } if (door === 'day' && !bag.print) { updateBag({ step: 0 }); setError(''); return } if (door === 'day' && bag.dayEntry && !bag.items.some((i) => i.kind !== 'gift')) { updateBag({ step: 1 }); setError(''); return } go(3) }}>{w.continue}</button>
               )}
               {step === 'review' && <button type="button" className="btn btn-terracotta bw-actions-send" onClick={() => window.dispatchEvent(new Event('raffas-d4-pay'))}>{bag.redeem && !bag.redeem.gift ? x.confirmDesign : format(payCopy(lang).pay, { total: price(bagTotals(bag, piecePrices).total) })}</button>}
             </div>
           </div>
 
-          {step !== 'beach' && (
+          {(step !== 'beach' || (door === 'piece' && !!draft.piece)) && (
             <aside className="stepper-preview d4-side" aria-label={s.preview.asideAria}>
               <div className="preview-card">
-                {step === 'piece' && draft.piece && (
+                {(step === 'piece' || (step === 'beach' && door === 'piece')) && draft.piece && (
                   <>
                     <div className="preview-card-head"><span className="eyebrow">{s.preview.liveEyebrow}</span><span className="preview-piece-tag" lang="pt-BR">{draft.piece === 'bottle' ? c.bottle : pieceName(draft.piece)}</span></div>
-                    {draft.piece === 'bottle' ? <div className="d4-bottle-preview"><BottleThumb studio printId={bag.print} alt={c.bottle} />{(draft.embroidery || '').trim() && <span className="d4-bottle-engrave">{draft.embroidery.trim()}</span>}</div> : <div className="d4-zoom-host"><PhotoCustomizer zoomed={!previewFull && ['details', 'embroidery'].includes(open)} focusGroup={open === 'embroidery' ? 'embroidery' : open === 'details' ? 'hardware' : null} d={{ piece: draft.piece, print: bag.print || 'calcadao', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} />{!previewFull && ['details', 'embroidery'].includes(open) && <button type="button" className="d4-zoom-reset" onClick={() => setPreviewFull(true)}>{d4(lang).viewFull}</button>}</div>}
-                    {draft.piece !== 'bottle' && draft.bottleQty > 0 && <div className="d4-bottle-side"><BottleThumb printId={bag.print} alt="" /><span>{c.bottleAddon}{draft.bottleQty > 1 ? ' × ' + draft.bottleQty : ''}</span></div>}
+                    {draft.piece === 'bottle' ? <div className="d4-bottle-preview"><BottleThumb studio printId={previewPrint} alt={c.bottle} />{(draft.embroidery || '').trim() && <span className="d4-bottle-engrave">{draft.embroidery.trim()}</span>}</div> : <div className="d4-zoom-host"><PhotoCustomizer zoomed={!previewFull && ['details', 'embroidery'].includes(open)} focusGroup={open === 'embroidery' ? 'embroidery' : open === 'details' ? 'hardware' : null} d={{ piece: draft.piece, print: previewPrint, details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} />{!previewFull && ['details', 'embroidery'].includes(open) && <button type="button" className="d4-zoom-reset" onClick={() => setPreviewFull(true)}>{d4(lang).viewFull}</button>}</div>}
+                    {draft.piece !== 'bottle' && draft.bottleQty > 0 && <div className="d4-bottle-side"><BottleThumb printId={previewPrint} alt="" /><span>{c.bottleAddon}{draft.bottleQty > 1 ? ' × ' + draft.bottleQty : ''}</span></div>}
                   </>
                 )}
-                {step === 'piece' && draft.piece && bag.revealed && <div className="d4-side-share"><ShareButton design={{ ...draft, print: bag.print }} /></div>}
+                {(step === 'piece' || (step === 'beach' && door === 'piece')) && draft.piece && bag.revealed && <div className="d4-side-share"><ShareButton design={{ ...draft, print: bag.print }} /></div>}
                 <div className="d4-side-total">
                   <span className="eyebrow">{c.yourTotal}</span>
                   {totalLines}
@@ -974,7 +1001,7 @@ function DayStep({ bag, beach, guests, todayIso, price, c, standalone = false, l
       {beach && <div className="bw-day-photo"><img src={cPhoto(beach.printId)} alt="" /><span className="bw-day-photo-name" lang="pt-BR">{beach.name}</span></div>}
       <div className="bw-day-copy">
         <p className="eyebrow">{standalone ? x.dayEyebrow : locked ? x.includedBooking : fl.optional + ' · ' + fl.dayTitle}</p>
-        <h2>{beach ? format(fl.hook || '{spot}', { spot }) : bs.cardTitleNoBeach}</h2>
+        <h2 className="d4-day-headline">{beach ? format(bs.cardTitle, { beach: beach.name }) : bs.cardTitleNoBeach}</h2>
         <p>{bs.text}</p>
         <p className="bw-day-price">{locked ? x.included : format(t.beachesWizard.addon.perPerson, { price: price(BEACH_DAY_BRL) })}</p>
         {!standalone && !locked && <div className="bw-daystep-choices" role="radiogroup" aria-label={bs.choicesAria}>
