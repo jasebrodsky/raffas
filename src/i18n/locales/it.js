@@ -370,7 +370,7 @@ export default {
       "fullSaveNote": "Include capo + prova + momento tutto incluso (~10% in meno rispetto ai singoli).",
       "fairGuideTitle": "Prezzi reali sulla sabbia della Zona Sul (perché un locale si ripaga da solo)",
       "fairGuideHint": "Vedi guida in BRL",
-      "fairGuideLede": "Prezzi locali 2025–26 a Ipanema e Arpoador. Il tuo host paga tutto a queste tariffe senza sorprese.",
+      "fairGuideLede": "Prezzi locali 2025–26 a Ipanema e Arpoador. Il tuo host paga tutto a queste tariffe.",
       "designCta": "Crea il tuo capo →",
       "giftCta": "Regala questo momento",
       "giftNoteTitle": "Regala questo momento:",
@@ -424,7 +424,7 @@ export default {
           "pieceDesc": "Beachwear su misura in qualsiasi stampa di Rio. Aggiungi una Canga opzionale.",
           "expDesc": "Giornata in spiaggia tutto incluso con host locale — senza mai aprire il portafoglio.",
           "fullDesc": "Il tuo beachwear su misura, prova con Raffa e giornata in spiaggia tutto incluso.",
-          "hostCoversNote": "L’host copre sedie, ombrellone, mate, Biscoito Globo, queijo coalho, acqua di cocco, açaí, panino e caipirinha o birra ai prezzi locali.",
+          "hostCoversNote": "L’host copre sedie, ombrellone, mate, Biscoito Globo, queijo coalho, acqua di cocco, açaí, panino e caipirinha o birra.",
           "addonLabel": "Extra opzionale: Canga",
           "pieceNames": {
             "sunga": "Sunga",
@@ -444,7 +444,7 @@ export default {
           "pieceDesc": "Un capo da sera su misura — abito o camicia — in qualsiasi stampa di Rio.",
           "expDesc": "Serata samba tutto incluso con host locale.",
           "fullDesc": "Il tuo abito o camicia su misura, prova con Raffa e serata samba tutto incluso.",
-          "hostCoversNote": "L’host copre birre fredde, caipirinha di strada e snack ai prezzi locali.",
+          "hostCoversNote": "L’host copre birre fredde, caipirinha di strada e snack.",
           "pieceNames": {
             "samba-shirt": "Camicia in lino",
             "samba-dress": "Abito midi fluido"
@@ -462,7 +462,7 @@ export default {
           "pieceDesc": "Un capo da sera su misura — abito sottoveste o camicia — in qualsiasi stampa di Rio.",
           "expDesc": "Notte a Lapa tutto incluso con host locale: ingressi, drink e piatti da boteco.",
           "fullDesc": "Il tuo abito o camicia su misura, prova con Raffa e notte a Lapa tutto incluso.",
-          "hostCoversNote": "L’host copre ingresso alla casa di samba, caipirinha o chopp e piatti da boteco ai prezzi locali.",
+          "hostCoversNote": "L’host copre ingresso alla casa di samba, caipirinha o chopp e piatti da boteco.",
           "pieceNames": {
             "lapa-shirt": "Camicia colletto camp",
             "lapa-dress": "Abito sottoveste"
@@ -474,7 +474,7 @@ export default {
       "eyebrow": "Come funziona",
       "titleLine1": "Quattro passi dallo schermo",
       "titleLine2": "alla sabbia e alla samba.",
-      "lede": "Nessun negozio da cercare, nessuna trappola turistica. Scegli il tuo momento, crea il capo online e Raffa viene da te a Rio.",
+      "lede": "Nessun negozio da cercare. Scegli il tuo momento, crea il capo online e Raffa viene da te a Rio.",
       "steps": [
         {
           "title": "Scegli il tuo momento",
@@ -639,14 +639,14 @@ export default {
       },
       "addon": {
         "eyebrow": "Facoltativo",
-        "title": "Passa la giornata sulla tua spiaggia",
-        "text": "Un host locale ti tiene il posto con sedie e ombrellone e porta mate, Biscoito Globo e bibite fresche, tutto ai veri prezzi locali. Tu devi solo arrivare.",
+        "title": "Una giornata a {beach}, con tutto organizzato",
+        "text": "Il tuo host locale ti sistema nella sua barraca preferita, con sedie, ombrellone e un posto vicino all’acqua. Ordina cibo e bibite e salda tutto con i venditori, così a te resta solo nuotare, mangiare e guardare la luce che cambia.",
         "price": "{price} / persona",
         "cta": "Aggiungila nell’ultimo passaggio →",
         "details": "Cosa include",
         "included": [
           "Circa 4 ore sulla tua spiaggia con un local, fino a 8 persone",
-          "Il tuo host pensa a tutto con le barracas e i venditori che conosce, dalle sedie e dall’ombrellone agli snack e alle bibite fresche, così non ci sono prezzi da turista né nulla da contrattare. Tu ti sistemi e ti godi la spiaggia in tutta tranquillità.",
+          "Il tuo host locale pensa a tutto, dalle sedie e dall’ombrellone al cibo e alle bibite, così a te resta solo rilassarti e goderti la spiaggia.",
           "{price} a persona; se piove, puoi riprogrammare gratis"
         ]
       },
@@ -817,7 +817,7 @@ export default {
           {
             "id": "beachday",
             "q": "Com’è la giornata in spiaggia?",
-            "a": "Una giornata facoltativa sulla tua spiaggia con un local, di circa 4 ore, fino a 8 persone, a {price} a persona. Il tuo host pensa a tutto con le barracas e i venditori che conosce, dalle sedie e dall’ombrellone agli snack e alle bibite fresche, così non ci sono prezzi da turista né nulla da contrattare. Tu ti sistemi e ti godi la spiaggia in tutta tranquillità. Se piove, puoi riprogrammare gratis."
+            "a": "Una giornata facoltativa sulla tua spiaggia con un local, di circa 4 ore, fino a 8 persone, a {price} a persona. Il tuo host locale pensa a tutto, dalle sedie e dall’ombrellone al cibo e alle bibite, così a te resta solo rilassarti e goderti la spiaggia. Se piove, puoi riprogrammare gratis."
           },
           {
             "id": "postcard",
@@ -1283,9 +1283,9 @@ export default {
       "title": "Indossalo sulla tua spiaggia",
       "lede": "Vuoi la giornata in spiaggia locale completa? Aggiungila, o tieni solo il tuo capo.",
       "eyebrow": "Facoltativo",
-      "cardTitle": "Una giornata in spiaggia con host a {beach}",
-      "cardTitleNoBeach": "Una giornata in spiaggia con host sulla tua spiaggia",
-      "text": "Il tuo host locale ti tiene il posto con sedie e ombrellone e porta mate, Biscoito Globo e bibite fresche, tutto ai prezzi reali.",
+      "cardTitle": "Una giornata a {beach}, con tutto organizzato",
+      "cardTitleNoBeach": "Una giornata sulla tua spiaggia, con tutto organizzato",
+      "text": "Il tuo host locale ti sistema nella sua barraca preferita, con sedie, ombrellone e un posto vicino all’acqua. Ordina cibo e bibite e salda tutto con i venditori, così a te resta solo nuotare, mangiare e guardare la luce che cambia.",
       "guestsLabel": "Persone",
       "guestsAria": "Numero di persone",
       "fewerGuests": "Meno persone",
@@ -1299,9 +1299,9 @@ export default {
       "skipNote": "Il tuo costume, nella tua taglia"
     },
     "addon": {
-      "title": "Aggiungi una giornata in spiaggia con host a {beach}",
-      "titleNoBeach": "Aggiungi una giornata in spiaggia con host sulla tua spiaggia",
-      "text": "Il tuo host locale sistema sedie e ombrellone e compra cibo e bevande al prezzo reale.",
+      "title": "Una giornata a {beach}, con tutto organizzato",
+      "titleNoBeach": "Una giornata sulla tua spiaggia, con tutto organizzato",
+      "text": "Il tuo host locale ti sistema nella sua barraca preferita, con sedie, ombrellone e un posto vicino all’acqua. Ordina cibo e bibite e salda tutto con i venditori, così a te resta solo nuotare, mangiare e guardare la luce che cambia.",
       "perPerson": "{price} / persona"
     },
     "total": {

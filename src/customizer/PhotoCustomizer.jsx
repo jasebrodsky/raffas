@@ -245,6 +245,16 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           <stop offset="65%" stopColor="#EFE7D8" />
           <stop offset="100%" stopColor="#D4C7B0" />
         </radialGradient>
+        <pattern id={`stitch-${uid}`} patternUnits="userSpaceOnUse" width="3.2" height="3.2" patternTransform="rotate(38)">
+          <rect width="3.2" height="3.2" fill={threadObj.hex} />
+          <line x1="0" y1="0" x2="0" y2="3.2" stroke="rgba(255,255,255,0.55)" strokeWidth="0.9" />
+          <line x1="1.6" y1="0" x2="1.6" y2="3.2" stroke="rgba(0,0,0,0.28)" strokeWidth="0.7" />
+        </pattern>
+        <filter id={`emb-${uid}`} x="-20%" y="-40%" width="140%" height="180%">
+          <feDropShadow dx="0.4" dy="1.1" stdDeviation="0.7" floodColor="#1E1A18" floodOpacity="0.45" result="sh" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="sh" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
         <filter id={shadowId} x="-35%" y="-35%" width="170%" height="170%">
           <feDropShadow dx="0" dy="3" stdDeviation="3.2" floodColor="#2B211C" floodOpacity="0.34" />
         </filter>
@@ -642,24 +652,16 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
 
       {/* ==================== LIVE EMBROIDERY STITCH ==================== */}
       {stitchText && (
-        <g filter={`url(#${shadowId})`}>
+        <g filter={`url(#emb-${uid})`}>
           {piece === 'bikini' && (
             <g transform="translate(312, 706) rotate(11)">
-              <rect
-                x="-68"
-                y="-15"
-                width="136"
-                height="28"
-                rx="14"
-                fill="rgba(30, 26, 24,0.34)"
-              />
               <text
                 x="0"
                 y="4"
                 textAnchor="middle"
-                fill={threadObj.hex}
-                fontFamily="'Cormorant Garamond', Georgia, serif"
-                fontStyle="italic"
+                fill={`url(#stitch-${uid})`} stroke={threadObj.hex} strokeWidth="0.6" strokeOpacity="0.9" paintOrder="stroke" style={{ mixBlendMode: threadObj.id === 'offwhite' || threadObj.id === 'gold' ? 'normal' : 'multiply' }}
+                fontFamily={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? "'Cormorant Garamond', Georgia, serif" : "'Pinyon Script', 'Snell Roundhand', 'Cormorant Garamond', cursive"}
+                fontStyle={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? 'normal' : 'normal'}
                 fontWeight="700"
                 fontSize="20"
                 letterSpacing="0.8"
@@ -670,21 +672,13 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           )}
           {piece === 'sunga' && (
             <g transform="translate(646, 444) rotate(-4)">
-              <rect
-                x="-70"
-                y="-15"
-                width="140"
-                height="28"
-                rx="14"
-                fill="rgba(30, 26, 24,0.36)"
-              />
               <text
                 x="0"
                 y="4"
                 textAnchor="middle"
-                fill={threadObj.hex}
-                fontFamily="'Cormorant Garamond', Georgia, serif"
-                fontStyle="italic"
+                fill={`url(#stitch-${uid})`} stroke={threadObj.hex} strokeWidth="0.6" strokeOpacity="0.9" paintOrder="stroke" style={{ mixBlendMode: threadObj.id === 'offwhite' || threadObj.id === 'gold' ? 'normal' : 'multiply' }}
+                fontFamily={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? "'Cormorant Garamond', Georgia, serif" : "'Pinyon Script', 'Snell Roundhand', 'Cormorant Garamond', cursive"}
+                fontStyle={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? 'normal' : 'normal'}
                 fontWeight="700"
                 fontSize="20"
                 letterSpacing="0.8"
@@ -695,21 +689,13 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           )}
           {piece === 'shorts' && (
             <g transform="translate(606, 442)">
-              <rect
-                x="-72"
-                y="-15"
-                width="144"
-                height="28"
-                rx="14"
-                fill="rgba(30, 26, 24,0.36)"
-              />
               <text
                 x="0"
                 y="4"
                 textAnchor="middle"
-                fill={threadObj.hex}
-                fontFamily="'Cormorant Garamond', Georgia, serif"
-                fontStyle="italic"
+                fill={`url(#stitch-${uid})`} stroke={threadObj.hex} strokeWidth="0.6" strokeOpacity="0.9" paintOrder="stroke" style={{ mixBlendMode: threadObj.id === 'offwhite' || threadObj.id === 'gold' ? 'normal' : 'multiply' }}
+                fontFamily={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? "'Cormorant Garamond', Georgia, serif" : "'Pinyon Script', 'Snell Roundhand', 'Cormorant Garamond', cursive"}
+                fontStyle={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? 'normal' : 'normal'}
                 fontWeight="700"
                 fontSize="20"
                 letterSpacing="0.8"
@@ -720,21 +706,13 @@ function AccessoryOverlay({ piece, details = {}, embroidery = '', embroideryThre
           )}
           {piece === 'canga' && (
             <g transform="translate(602, 976)">
-              <rect
-                x="-76"
-                y="-16"
-                width="152"
-                height="30"
-                rx="15"
-                fill="rgba(30, 26, 24,0.38)"
-              />
               <text
                 x="0"
                 y="4"
                 textAnchor="middle"
-                fill={threadObj.hex}
-                fontFamily="'Cormorant Garamond', Georgia, serif"
-                fontStyle="italic"
+                fill={`url(#stitch-${uid})`} stroke={threadObj.hex} strokeWidth="0.6" strokeOpacity="0.9" paintOrder="stroke" style={{ mixBlendMode: threadObj.id === 'offwhite' || threadObj.id === 'gold' ? 'normal' : 'multiply' }}
+                fontFamily={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? "'Cormorant Garamond', Georgia, serif" : "'Pinyon Script', 'Snell Roundhand', 'Cormorant Garamond', cursive"}
+                fontStyle={/[°′″]/.test(stitchText) || /^[A-ZÀ-Ý.\s]{1,5}$/.test(stitchText) ? 'normal' : 'normal'}
                 fontWeight="700"
                 fontSize="22"
                 letterSpacing="0.8"

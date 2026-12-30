@@ -342,7 +342,7 @@ export default {
         "wayPieceTitle": "01 · The piece",
         "wayPieceText": "Made to measure in any Rio print, with Raffa’s fitting where you’re staying always included.",
         "wayExpTitle": "02 · The experience",
-        "wayExpText": "An all-inclusive day or night with a local host who buys everything at real local prices.",
+        "wayExpText": "An all-inclusive day or night with a local host who buys everything.",
         "wayFullTitle": "03 · The full moment",
         "wayFullText": "Your made-to-measure piece, fitting, and hosted day or night together — about 10% off.",
         "guestsLabel": "Guests",
@@ -368,9 +368,9 @@ export default {
       "groupTotal": "Total for {count} guests",
       "groupTotalPlus": "Total for {count}+ guests",
       "fullSaveNote": "Includes piece + fitting + all-inclusive hosted moment (~10% off buying separately).",
-      "fairGuideTitle": "Real Zona Sul beach prices (why a local pays for itself)",
+      "fairGuideTitle": "Real Zona Sul beach prices (what your host takes care of)",
       "fairGuideHint": "View BRL guide",
-      "fairGuideLede": "Typical 2025–26 prices on Ipanema and Arpoador sand. Your host buys everything at these local rates so you never deal with inflated tourist menus or card-machine surprises.",
+      "fairGuideLede": "Typical 2025–26 prices on Ipanema and Arpoador sand. Your host buys everything at these local rates and takes care of every order for you.",
       "designCta": "Design your piece →",
       "giftCta": "Gift this moment",
       "giftNoteTitle": "Gift this moment:",
@@ -416,7 +416,7 @@ export default {
           "place": "Ipanema & Arpoador",
           "title": "Beach day",
           "hook": "Swimwear made to measure, and a hosted day on the best stretch of sand.",
-          "summary": "Our signature moment. Made-to-measure swimwear in any Rio print, plus a half-day on the best stretch of sand with a local who handles chairs, umbrella, and a full spread of Rio beach classics at real prices.",
+          "summary": "Our signature moment. Made-to-measure swimwear in any Rio print, plus a half-day on the best stretch of sand with a local who handles chairs, umbrella, and a full spread of Rio beach classics.",
           "heroAlt": "Beach chairs and an umbrella set up on Ipanema sand with Dois Irmãos in the distance.",
           "heroCaption": "Ipanema & Arpoador — chairs, shade, and the best stretch of sand waiting for you.",
           "secondaryAlt": "Made-to-measure Rio swimwear photographed on pale sand beside driftwood.",
@@ -424,7 +424,7 @@ export default {
           "pieceDesc": "Swimwear made to measure in any Rio print. Add a matching Canga for the sand.",
           "expDesc": "All-inclusive beach day with a local host — never pull out your wallet on the sand.",
           "fullDesc": "Your custom swimwear, Raffa’s fitting, and the all-inclusive hosted beach day.",
-          "hostCoversNote": "Host buys chairs, umbrella, mate, Biscoito Globo, queijo coalho, coconut water, açaí, sandwich, and caipirinha or beer at real local prices.",
+          "hostCoversNote": "Host buys chairs, umbrella, mate, Biscoito Globo, queijo coalho, coconut water, açaí, sandwich, and caipirinha or beer.",
           "addonLabel": "Optional add-on: Canga",
           "pieceNames": {
             "sunga": "Sunga",
@@ -436,7 +436,7 @@ export default {
           "place": "Pedra do Sal, Saúde · Evenings",
           "title": "Samba at Pedra do Sal",
           "hook": "A dress or shirt made to measure, and an open-air samba night with a local.",
-          "summary": "Rio’s historic open-air roda de samba at the foot of Morro da Conceição. A breezy made-to-measure dress or shirt in any Rio print, paired with an insider who navigates the crowd, grabs the best spot, and orders rounds at real prices.",
+          "summary": "Rio’s historic open-air roda de samba at the foot of Morro da Conceição. A breezy made-to-measure dress or shirt in any Rio print, paired with an insider who navigates the crowd, grabs the best spot, and orders rounds.",
           "heroAlt": "Friends enjoying an evening roda de samba in Rio de Janeiro wearing printed resort pieces.",
           "heroCaption": "Pedra do Sal — open-air samba where Rio gathers under the lights.",
           "secondaryAlt": "Made-to-measure dress and linen shirt capsule for Pedra do Sal samba night.",
@@ -444,7 +444,7 @@ export default {
           "pieceDesc": "One made-to-measure night piece — a dress or a shirt — tailored in any Rio print.",
           "expDesc": "All-inclusive samba night with a local host who knows the rhythm, alleys, and vendors.",
           "fullDesc": "Your custom dress or shirt, Raffa’s fitting, and the all-inclusive Pedra do Sal samba night.",
-          "hostCoversNote": "Host covers cold beers, street caipirinhas, and classic samba snacks at real local prices.",
+          "hostCoversNote": "Host covers cold beers, street caipirinhas, and classic samba snacks.",
           "pieceNames": {
             "samba-shirt": "Linen shirt",
             "samba-dress": "Flowy midi dress"
@@ -462,7 +462,7 @@ export default {
           "pieceDesc": "One made-to-measure night piece — a slip dress or camp-collar shirt — in any Rio print.",
           "expDesc": "All-inclusive Lapa night with a local host handling live music entry, drinks, and boteco plates.",
           "fullDesc": "Your custom dress or shirt, Raffa’s fitting, and the all-inclusive hosted Lapa night.",
-          "hostCoversNote": "Host covers live samba house entry, caipirinhas or chopp, and boteco plates at real local prices.",
+          "hostCoversNote": "Host covers live samba house entry, caipirinhas or chopp, and boteco plates.",
           "pieceNames": {
             "lapa-shirt": "Camp-collar shirt",
             "lapa-dress": "Slip dress"
@@ -474,7 +474,7 @@ export default {
       "eyebrow": "How it works",
       "titleLine1": "Four steps from screen",
       "titleLine2": "to sand and samba.",
-      "lede": "No store visit, no tourist guesswork. Start with the moment you want, design your piece online, and Raffa comes to you in Rio.",
+      "lede": "No store visit, no guesswork. Start with the moment you want, design your piece online, and Raffa comes to you in Rio.",
       "steps": [
         {
           "title": "Pick your moment",
@@ -490,7 +490,7 @@ export default {
         },
         {
           "title": "Live it with a local",
-          "text": "Wear your piece to the place that inspired it. Your host handles chairs, entry, food, and drinks at real local prices."
+          "text": "Wear your piece to the place that inspired it. Your host handles chairs, entry, food, and drinks."
         }
       ],
       "fittingPhotoAlt": "Hands holding fabric swatches, measuring tape, and shears during an in-Rio fitting.",
@@ -639,14 +639,14 @@ export default {
       },
       "addon": {
         "eyebrow": "Optional",
-        "title": "Make a day of it at your beach",
-        "text": "A local host saves your spot with chairs and an umbrella, and brings mate, Biscoito Globo and cold drinks, all bought at real local prices. You just show up.",
+        "title": "A day at {beach}, taken care of",
+        "text": "Your local host sets you up at their favorite barraca, with chairs, an umbrella and a spot by the water. They order the food and drinks and settle everything with the vendors, so all that's left for you is to swim, eat and watch the light change.",
         "price": "{price} / person",
         "cta": "Add it in the last step →",
         "details": "What’s included",
         "included": [
           "About 4 hours at your beach with a local, for up to 8 guests",
-          "Your host handles everything with the barracas and vendors they know, from your chairs and umbrella to snacks and cold drinks, so there's no tourist pricing and nothing to negotiate. You just settle in and enjoy the beach.",
+          "Your local host takes care of everything, from your chairs and umbrella to the food and drinks, so all that's left for you is to relax and enjoy the beach.",
           "{price} per person; if it rains, you can reschedule for free"
         ]
       },
@@ -689,7 +689,7 @@ export default {
           "choose": {
             "title": "Choose your beach",
             "text": "Nine beaches, nine prints. Swipe through the views and pick the one that feels like you.",
-            "cta": "See the beaches ↑",
+            "cta": "See the beaches ↓",
             "alt": "Ipanema at Posto 9, with Dois Irmãos at the end of the beach."
           },
           "wear": {
@@ -817,7 +817,7 @@ export default {
           {
             "id": "beachday",
             "q": "What is the beach day?",
-            "a": "An optional day at your beach with a local, about 4 hours, for up to 8 guests, at {price} per person. Your host handles everything with the barracas and vendors they know, from your chairs and umbrella to snacks and cold drinks, so there's no tourist pricing and nothing to negotiate. You just settle in and enjoy the beach. If it rains, you can reschedule for free."
+            "a": "An optional day at your beach with a local, about 4 hours, for up to 8 guests, at {price} per person. Your local host takes care of everything, from your chairs and umbrella to the food and drinks, so all that's left for you is to relax and enjoy the beach. If it rains, you can reschedule for free."
           },
           {
             "id": "postcard",
@@ -1283,9 +1283,9 @@ export default {
       "title": "Wear it at your beach",
       "lede": "Want the full local beach day? Add it, or keep just your piece.",
       "eyebrow": "Optional",
-      "cardTitle": "A hosted beach day at {beach}",
-      "cardTitleNoBeach": "A hosted beach day at your beach",
-      "text": "Your local host saves your spot with chairs and an umbrella and brings mate, Biscoito Globo and cold drinks, all at real local prices.",
+      "cardTitle": "A day at {beach}, taken care of",
+      "cardTitleNoBeach": "A day at your beach, taken care of",
+      "text": "Your local host sets you up at their favorite barraca, with chairs, an umbrella and a spot by the water. They order the food and drinks and settle everything with the vendors, so all that's left for you is to swim, eat and watch the light change.",
       "guestsLabel": "Guests",
       "guestsAria": "Number of guests",
       "fewerGuests": "Fewer guests",
@@ -1299,9 +1299,9 @@ export default {
       "skipNote": "Your beachwear, in your size"
     },
     "addon": {
-      "title": "Add a hosted beach day at {beach}",
-      "titleNoBeach": "Add a hosted beach day at your beach",
-      "text": "Your local host sets up chairs and umbrella and buys food and drinks at real local prices.",
+      "title": "A day at {beach}, taken care of",
+      "titleNoBeach": "A day at your beach, taken care of",
+      "text": "Your local host sets you up at their favorite barraca, with chairs, an umbrella and a spot by the water. They order the food and drinks and settle everything with the vendors, so all that's left for you is to swim, eat and watch the light change.",
       "perPerson": "{price} / person"
     },
     "total": {

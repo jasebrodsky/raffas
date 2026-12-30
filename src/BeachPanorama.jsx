@@ -40,8 +40,8 @@ const HERO_SHIFT = {
 
 
 // Version D hero card: cycles the pieces in this beach's print with a gentle crossfade.
-const HERO_PIECES = ['bikini', 'sunga', 'shorts', 'canga', 'bottle']
-function HeroPieceCycle({ beach, fallback, heroLang = 'en' }) {
+const HERO_PIECES = ['bikini', 'sunga', 'shorts', 'canga', 'towel', 'hat', 'bottle']
+function HeroPieceCycle({ beach, fallback, heroLang = 'en', onPiece }) {
   const [imgs, setImgs] = useState({})
   const [idx, setIdx] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -49,7 +49,7 @@ function HeroPieceCycle({ beach, fallback, heroLang = 'en' }) {
     let alive = true
     setIdx(0)
     HERO_PIECES.forEach((id) => {
-      if (id === 'bottle') { setImgs((m) => ({ ...m, [beach.printId + id]: './bottle/cut/' + beach.printId + '.webp' })); return }
+      if (id === 'bottle' || id === 'towel' || id === 'hat') { setImgs((m) => ({ ...m, [beach.printId + id]: './' + id + '/cut/' + beach.printId + '.webp' })); return }
       composePiece(id, './patterns/' + beach.printId + '.webp').then((url) => { if (alive) setImgs((m) => ({ ...m, [beach.printId + id]: url })) }).catch(() => {})
     })
     return () => { alive = false }
@@ -60,13 +60,27 @@ function HeroPieceCycle({ beach, fallback, heroLang = 'en' }) {
     return () => clearInterval(t)
   }, [paused, beach.printId])
   const cur = HERO_PIECES[idx]
-  return (
-    <div className="pano-piece d4-hero-pieces" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
+  const label = cur === 'bottle' ? d4(heroLang).bottle : cur === 'towel' ? d4(heroLang).set.towel : cur === 'hat' ? d4(heroLang).set.hat : pieceName(cur)
+  const inner = (
+    <>
       {HERO_PIECES.map((id, i) => {
         const url = imgs[beach.printId + id]
-        return <img key={id} src={url || (id === 'bikini' ? fallback : undefined)} alt={i === idx ? pieceName(id) + ' · ' + beach.name : ''} aria-hidden={i !== idx} className={'d4-hero-piece' + (i === idx ? ' is-on' : '')} style={url || id === 'bikini' ? undefined : { display: 'none' }} />
+        return <img key={id} src={url || (id === 'bikini' ? fallback : undefined)} alt="" aria-hidden="true" className={'d4-hero-piece' + (i === idx ? ' is-on' : '')} style={url || id === 'bikini' ? undefined : { display: 'none' }} />
       })}
-      <span className="d4-hero-piece-name" lang="pt-BR" key={cur}>{cur === 'bottle' ? d4(heroLang).bottle : pieceName(cur)}</span>
+      <span className="d4-hero-piece-name" lang="pt-BR" key={cur}>{label}</span>
+    </>
+  )
+  const pause = { onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), onTouchStart: () => setPaused(true), onTouchEnd: () => setPaused(false) }
+  if (onPiece) {
+    return (
+      <a className="pano-piece d4-hero-pieces d4-hc-piece" href={'#/design?print=' + beach.printId + '&piece=' + cur} onClick={() => onPiece(cur)} aria-label={label + ' · ' + beach.name} {...pause} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+        {inner}
+      </a>
+    )
+  }
+  return (
+    <div className="pano-piece d4-hero-pieces" {...pause}>
+      {inner}
     </div>
   )
 }
@@ -494,7 +508,6 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
         {hero && (
           <>
             <div className="pano-hero-shade" aria-hidden="true" />
-            {dVersion && <a className="d4-scroll-cue" href="#momentos" aria-label={t.home.beaches.nav || 'Scroll'}><span aria-hidden="true" /></a>}
             <div className="pano-hero-copy hero-enter">
               <p className="pano-hero-eyebrow">{t.home.beaches.hero.eyebrow}</p>
               <h1 className="pano-hero-title">
@@ -512,6 +525,32 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
 
+        {hero && dVersion ? (
+        <aside className="pano-card d4-hc" aria-live="polite">
+          <div className="d4-hc-progress" aria-hidden="true">
+            {beaches.map((x, i) => (
+              <i key={x.id} className={i < shown ? 'is-done' : i === shown ? 'is-active' : ''}>
+                {i === shown && <b key={shown + '-' + (autoplayOn && !autoPaused ? 'run' : 'idle')} className={autoplayOn && !autoPaused ? 'is-running' : ''} style={{ animationDuration: AUTOPLAY_MS + 'ms' }} />}
+              </i>
+            ))}
+          </div>
+          <div className="d4-hc-grid" key={beach.id}>
+            <button type="button" className="d4-hc-tile d4-hc-swatch" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-open-inspiration', { detail: { printId: beach.printId, trigger: e.currentTarget } }))} aria-haspopup="dialog" aria-label={beach.name + ' — ' + t.inspiration.see}>
+              <img src={'./fabric/' + beach.printId + '.webp'} alt="" loading="lazy" />
+              <span className="d4-hc-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg></span>
+            </button>
+            <div className="d4-hc-info">
+              <button type="button" className="d4-hc-name" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-open-inspiration', { detail: { printId: beach.printId, trigger: e.currentTarget } }))} aria-haspopup="dialog" aria-label={beach.name + ' — ' + t.inspiration.see}>
+                <span lang="pt-BR">{beach.name}</span>
+              </button>
+              <p className="d4-hc-vibe">{item.vibe}</p>
+              <button type="button" className="d4-hc-coords d4-textlink" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-open-inspiration', { detail: { printId: beach.printId, trigger: e.currentTarget } }))} aria-haspopup="dialog">{d4(heroLang).seeInspiration}</button>
+            </div>
+            <HeroPieceCycle heroLang={heroLang} beach={beach} fallback={'./panorama/piece-' + beach.printId + '.webp'} onPiece={() => onPick && onPick(beach.id)} />
+          </div>
+          <a className="pano-cta d4-hc-cta" href={'#/design?print=' + beach.printId} onClick={() => onPick && onPick(beach.id)}>{(b.choose.chooseCta || 'Choose {beach} →').replace('{beach}', beach.name)}</a>
+        </aside>
+        ) : (
         <aside className="pano-card" aria-live="polite">
           <div className="pano-pane" key={beach.id}>
             <div className="pano-swatch">
@@ -543,6 +582,7 @@ export default function BeachPanorama({ focusId = null, onActiveChange, onPick, 
             </div>
           </div>
         </aside>
+        )}
       </div>
     </div>
   )

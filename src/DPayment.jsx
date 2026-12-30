@@ -63,10 +63,10 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
   const p = payCopy(lang)
   const pixFirst = lang === 'pt'
   const methods = pixFirst ? ['pix', 'card', 'apple'] : ['card', 'apple', 'pix']
-  const [num, setNum] = useState('')
-  const [exp, setExp] = useState('')
-  const [cvc, setCvc] = useState('')
-  const [holder, setHolder] = useState('')
+  const [num, setNum] = useState('4242 4242 4242 4242')
+  const [exp, setExp] = useState('12/30')
+  const [cvc, setCvc] = useState('123')
+  const [holder, setHolder] = useState('Alex Rivera')
   const [errs, setErrs] = useState({})
   const [busy, setBusy] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -86,7 +86,7 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
   const finish = (info) => {
     clearCard()
     setSuccess(true)
-    setTimeout(() => onPaid(info), 1100)
+    later(() => { setSuccess(false); onPaid(info) }, 1100)
   }
 
   const payCard = () => {
@@ -122,10 +122,19 @@ export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, re
   const mm = String(Math.floor(left / 60)).padStart(2, '0')
   const ss = String(left % 60).padStart(2, '0')
 
+  // Safety net: if this payment UI unmounts while a sheet/success overlay is open, make sure no
+  // portaled backdrop or scroll lock is left behind on the confirmation page.
+  useEffect(() => () => {
+    if (document.body.style.overflow === 'hidden') document.body.style.overflow = ''
+  }, [])
+  const timers = useRef([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)) }
+
   const appleConfirm = () => {
     setSheet('face')
-    setTimeout(() => setSheet('done'), 1800)
-    setTimeout(() => { setSheet(null); finish({ method: 'apple' }) }, 2900)
+    later(() => setSheet('done'), 1800)
+    later(() => { setSheet(null); finish({ method: 'apple' }) }, 2900)
   }
 
   return (

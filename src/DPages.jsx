@@ -11,6 +11,7 @@ import { useAccount, setAccount, loadOrders, setIntent, updateBag, loadBag, uid,
 import { SignInForm } from './DChrome'
 import { sizeText } from './DFlow'
 import { ShareButton } from './DSocial'
+import { lookupGift, GiftRedeem } from './DGift'
 import './d4.css'
 
 function goDesign(intent, hash = '#/design') {
@@ -217,9 +218,12 @@ export function RedeemPage() {
   const [booking, setBooking] = useState(q.get('code') || '')
   const [email, setEmail] = useState(q.get('email') || '')
   const [err, setErr] = useState('')
-  const [found, setFound] = useState(null)
+  const [found, setFound] = useState(() => { const g = lookupGift(new URLSearchParams(window.location.hash.split('?')[1] || '').get('code')); return g ? { gift: g } : null })
+  const giftHit = lookupGift(q.get('code'))
   const submit = (e) => {
     e.preventDefault()
+    const g = lookupGift(booking)
+    if (g) { setErr(''); setFound({ gift: g }); window.scrollTo({ top: 0 }); return }
     const r = lookupBooking(platform, booking)
     if (!r || (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim()))) { setErr(r ? c.needContact : x.bookingBad); return }
     setErr('')
@@ -236,7 +240,7 @@ export function RedeemPage() {
   return (
     <div className="d4-page d4-redeem">
       <header className="d4-page-head"><p className="eyebrow">Raffa’s</p><h1>{x.redeemTitle}</h1><p>{x.redeemLede}</p></header>
-      {!found ? (
+      {found && found.gift ? <GiftRedeem gift={found.gift} /> : !found ? (
         <form className="d4-card d4-lookup d4-redeem-form" onSubmit={submit} noValidate>
           <fieldset className="d4-field d4-platforms">
             <legend>{x.platform}</legend>

@@ -1,6 +1,7 @@
 import { Photo, Reveal } from './ui'
 import RioIcon from './RioIcons'
 import { useI18n } from './i18n'
+import { useVersion } from './version'
 
 // Version C · three-step story: Choose your beach -> Pick your style -> Experience it.
 const LINKS = { choose: '#top', wear: '#/design', live: '#/design' }
@@ -13,6 +14,18 @@ const STEPS = [
 export default function BeachStory() {
   const { t } = useI18n()
   const st = t.home.beaches.story
+  const version = useVersion()
+  const links = version === 'd' ? { choose: '#momentos', wear: '#momentos', live: '#dia-de-praia' } : LINKS
+  const scrollTo = (e, href) => {
+    if (version !== 'd' || !href.startsWith('#') || href.startsWith('#/')) return
+    const el = document.querySelector(href)
+    if (!el) return
+    e.preventDefault()
+    const header = document.querySelector('.site-header')
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 12
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: reduce ? 'auto' : 'smooth' })
+  }
   if (!st) return null
   return (
     <section className="how-moments beach-story" id="como-funciona" aria-labelledby="how-title">
@@ -45,7 +58,7 @@ export default function BeachStory() {
                 </div>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                <a className="beach-story-link" href={LINKS[s.id]}>
+                <a className="beach-story-link" href={links[s.id]} onClick={(e) => scrollTo(e, links[s.id])}>
                   {c.cta}
                 </a>
               </Reveal>

@@ -197,12 +197,12 @@ function MobileLanguagePicker({ onSelect }) {
 
 
 // Segmented control to compare Version A (live moments) and Version B (moment builder).
-function VersionSwitch({ mobile = false }) {
+function VersionSwitch({ mobile = false, footer = false }) {
   const { t } = useI18n()
   const version = useVersion()
   const v = t.header.version
   return (
-    <div className={`version-switch${mobile ? ' is-mobile' : ''}`} role="group" aria-label={v.aria}>
+    <div className={`version-switch${mobile ? ' is-mobile' : ''}${footer ? ' is-footer' : ''}`} role="group" aria-label={v.aria}>
       {mobile && <span className="version-switch-label">{v.label}</span>}
       <div className="version-switch-options">
         {['a', 'b', 'c', 'd', 'e'].map((id) => (
@@ -281,7 +281,6 @@ export function Layout({ children, page = 'home' }) {
             ))}
             {version === 'd' && <a className="d4-nav-day" href="#/beach-day">{dx(lang).beachDays}</a>}
             {version === 'd' && <BookedElsewhere className="d4-nav-booked" />}
-            <VersionSwitch />
             <LanguagePicker />
             {version === 'd' && <DHeaderTools />}
             <a
@@ -318,7 +317,6 @@ export function Layout({ children, page = 'home' }) {
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
               {t.header.designCta}
             </a>
-            <VersionSwitch mobile />
             <MobileLanguagePicker onSelect={closeMenu} />
           </nav>
         </div>
@@ -344,6 +342,7 @@ export function Layout({ children, page = 'home' }) {
         {version === 'd' && <DFooter />}
         <div className="footer-bottom">
           <p className="copyright">{t.footer.copyright}</p>
+          <VersionSwitch footer />
           <details className="credits">
             <summary>{t.footer.photography}</summary>
             <ul>

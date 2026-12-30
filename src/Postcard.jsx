@@ -364,9 +364,9 @@ function useComposed(pieceId, patternSrc) {
   useEffect(() => {
     let alive = true
     if (!pieceId || !patternSrc) return undefined
-    if (pieceId === 'bottle') {
+    if (pieceId === 'bottle' || pieceId === 'towel' || pieceId === 'hat') {
       const pid = (/([a-z]+)\.webp$/.exec(patternSrc) || [])[1] || 'calcadao'
-      setSrc('./bottle/cut/' + pid + '.webp')
+      setSrc('./' + pieceId + '/cut/' + pid + '.webp')
       return undefined
     }
     composePiece(pieceId, patternSrc).then(cutout).then((u) => alive && setSrc(u)).catch(() => {})

@@ -10,6 +10,7 @@ import BeachCoords from './BeachCoords'
 import PatternBackdrop from './PatternBackdrop'
 import { useVersion } from './version'
 import { dx } from './d4x'
+import { d4 } from './d4copy'
 import { WornGallery } from './DSocial'
 import './beaches.css'
 
@@ -107,7 +108,7 @@ export default function BeachesHome() {
               >
                 <div className="beach-card-art">
                   <button type="button" onClick={() => { setSelectedId(beach.id); setInspirationId(beach.printId) }} className="beach-card-swatch" aria-haspopup="dialog" aria-label={beach.name + ' — ' + t.inspiration.see}>
-                    <img src={beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
+                    <img src={version === 'd' ? './fabric/' + beach.printId + '.webp' : beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
                   </button>
                   <InspirationCorner printId={beach.printId} onOpen={setInspirationId} />
                   <span className="beach-card-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
@@ -115,7 +116,9 @@ export default function BeachesHome() {
                 <div className="beach-card-body">
                   <h3 className="beach-card-name" lang="pt-BR">{beach.name}</h3>
                   <p className="beach-card-vibe">{item.vibe}</p>
-                  <BeachCoords id={beach.id} />
+                  {version === 'd' ? (
+                    <a className="d4-textlink d4-choose-link" href={beachDesignHref(beach.printId)} onClick={(e) => { e.stopPropagation(); setChosenBeach(beach.id) }}>{d4(lang).chooseThisBeach}</a>
+                  ) : <BeachCoords id={beach.id} />}
                 </div>
               </Reveal>
             )
@@ -124,9 +127,8 @@ export default function BeachesHome() {
 
       </section>
 
-      {version === 'd' && <PatternStrip print="leblon" dir={-1} />}
       {version === 'd' && (
-        <section className="d4-day-home" aria-labelledby="d4-day-home-title">
+        <section className="d4-day-home" id="dia-de-praia" aria-labelledby="d4-day-home-title">
           <div className="d4-day-home-card">
             <div className="d4-day-home-photo"><img src="./inspiration/c-praia-1400.webp" alt="" loading="eager" onError={(e) => { e.currentTarget.style.display = 'none' }} /></div>
             <div className="d4-day-home-copy">
@@ -142,7 +144,6 @@ export default function BeachesHome() {
         </section>
       )}
 
-      {version === 'd' && <PatternStrip print="praia" dir={1} />}
       {version === 'd' && <WornGallery />}
 
       <InspirationModal

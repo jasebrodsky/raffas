@@ -342,7 +342,7 @@ export default {
         "wayPieceTitle": "01 · La prenda",
         "wayPieceText": "A medida en cualquier estampado de Río, con la prueba de Raffa donde te alojas siempre incluida.",
         "wayExpTitle": "02 · La experiencia",
-        "wayExpText": "Un día o noche todo incluido con un anfitrión local que compra todo a precios reales.",
+        "wayExpText": "Un día o noche todo incluido con un anfitrión local que compra todo.",
         "wayFullTitle": "03 · El momento completo",
         "wayFullText": "Tu prenda a medida, prueba y día o noche con anfitrión — alrededor de 10% menos.",
         "guestsLabel": "Personas",
@@ -416,7 +416,7 @@ export default {
           "place": "Ipanema y Arpoador",
           "title": "Día de playa",
           "hook": "Ropa de baño a medida y un día con anfitrión en el mejor tramo de arena.",
-          "summary": "Nuestro momento insignia. Baño a medida en cualquier estampado de Río, más medio día en la mejor arena con un local que gestiona sillas, sombrilla y clásicos de playa a precios reales.",
+          "summary": "Nuestro momento insignia. Baño a medida en cualquier estampado de Río, más medio día en la mejor arena con un local que gestiona sillas, sombrilla y clásicos de playa.",
           "heroAlt": "Sillas de playa y sombrilla en Ipanema con Dois Irmãos al fondo.",
           "heroCaption": "Ipanema y Arpoador — sillas, sombra y la mejor arena esperándote.",
           "secondaryAlt": "Ropa de baño a medida fotografiada en la arena.",
@@ -424,7 +424,7 @@ export default {
           "pieceDesc": "Ropa de baño a medida en cualquier estampado de Río. Añade una Canga opcional.",
           "expDesc": "Día de playa todo incluido con anfitrión local — sin sacar la cartera en la arena.",
           "fullDesc": "Tu prenda de baño a medida, prueba con Raffa y el día de playa todo incluido.",
-          "hostCoversNote": "El anfitrión cubre sillas, sombrilla, mate, Biscoito Globo, queijo coalho, agua de coco, açaí, sándwich y caipiriña o cerveza a precios reales.",
+          "hostCoversNote": "El anfitrión cubre sillas, sombrilla, mate, Biscoito Globo, queijo coalho, agua de coco, açaí, sándwich y caipiriña o cerveza.",
           "addonLabel": "Extra opcional: Canga",
           "pieceNames": {
             "sunga": "Sunga",
@@ -436,7 +436,7 @@ export default {
           "place": "Pedra do Sal, Saúde · Noches",
           "title": "Samba en Pedra do Sal",
           "hook": "Vestido o camisa a medida y una noche de samba al aire libre con un local.",
-          "summary": "La histórica roda de samba al aire libre. Un vestido fluido o camisa de lino a medida en cualquier estampado de Río, con un local que consigue buen sitio y pide a precios reales.",
+          "summary": "La histórica roda de samba al aire libre. Un vestido fluido o camisa de lino a medida en cualquier estampado de Río, con un local que consigue buen sitio y pide.",
           "heroAlt": "Amigos disfrutando de una roda de samba nocturna en Río.",
           "heroCaption": "Pedra do Sal — samba al aire libre bajo las luces de Río.",
           "secondaryAlt": "Cápsula de vestido y camisa de lino para Pedra do Sal.",
@@ -444,7 +444,7 @@ export default {
           "pieceDesc": "Una prenda nocturna a medida — vestido o camisa — en cualquier estampado de Río.",
           "expDesc": "Noche de samba todo incluido con anfitrión local.",
           "fullDesc": "Tu vestido o camisa a medida, prueba con Raffa y la noche de samba todo incluido.",
-          "hostCoversNote": "El anfitrión cubre cervezas frías, caipiriñas y bocados callejeros a precios reales.",
+          "hostCoversNote": "El anfitrión cubre cervezas frías, caipiriñas y bocados callejeros.",
           "pieceNames": {
             "samba-shirt": "Camisa de lino",
             "samba-dress": "Vestido midi fluido"
@@ -462,7 +462,7 @@ export default {
           "pieceDesc": "Una prenda nocturna a medida — vestido lencero o camisa cuello camp — en cualquier estampado.",
           "expDesc": "Noche en Lapa todo incluido con anfitrión local: entradas, bebidas y tapas de boteco.",
           "fullDesc": "Tu vestido o camisa a medida, prueba con Raffa y la noche en Lapa todo incluido.",
-          "hostCoversNote": "El anfitrión cubre entrada a casa de samba en vivo, caipiriñas o chopp y platos de boteco a precios reales.",
+          "hostCoversNote": "El anfitrión cubre entrada a casa de samba en vivo, caipiriñas o chopp y platos de boteco.",
           "pieceNames": {
             "lapa-shirt": "Camisa cuello camp",
             "lapa-dress": "Vestido lencero"
@@ -474,7 +474,7 @@ export default {
       "eyebrow": "Cómo funciona",
       "titleLine1": "Cuatro pasos de la pantalla",
       "titleLine2": "a la arena y la samba.",
-      "lede": "Sin ir a una tienda ni improvisar como turista. Elige tu momento, diseña tu prenda online y Raffa viene a verte en Río.",
+      "lede": "Sin ir a una tienda. Elige tu momento, diseña tu prenda online y Raffa viene a verte en Río.",
       "steps": [
         {
           "title": "Elige tu momento",
@@ -490,7 +490,7 @@ export default {
         },
         {
           "title": "Vívelo con un local",
-          "text": "Estrena tu prenda en el lugar que la inspiró. Tu anfitrión paga sillas, entradas, comida y bebida a precios reales."
+          "text": "Estrena tu prenda en el lugar que la inspiró. Tu anfitrión paga sillas, entradas, comida y bebida."
         }
       ],
       "fittingPhotoAlt": "Manos con muestras de tela, cinta métrica y tijeras durante una prueba en Río.",
@@ -639,14 +639,14 @@ export default {
       },
       "addon": {
         "eyebrow": "Opcional",
-        "title": "Pasa el día en tu playa",
-        "text": "Un anfitrión local te guarda el sitio con sillas y sombrilla y lleva mate, Biscoito Globo y bebidas frías, todo a precios locales reales. Tú solo llegas.",
+        "title": "Un día en {beach}, con todo resuelto",
+        "text": "Tu anfitrión local te instala en su barraca favorita, con sillas, sombrilla y un sitio junto al agua. Él pide la comida y las bebidas y lo deja todo pagado con los vendedores, así que solo te queda nadar, comer y ver cómo cambia la luz.",
         "price": "{price} / persona",
         "cta": "Añádelo en el último paso →",
         "details": "Qué incluye",
         "included": [
           "Unas 4 horas en tu playa con un local, para hasta 8 personas",
-          "Tu anfitrión se encarga de todo con las barracas y los vendedores que conoce, desde tus sillas y la sombrilla hasta los snacks y las bebidas frías, así que no hay precios para turistas ni nada que negociar. Tú solo te acomodas y disfrutas de la playa con tranquilidad.",
+          "Tu anfitrión local se encarga de todo, desde tus sillas y la sombrilla hasta la comida y las bebidas, así que solo te queda relajarte y disfrutar de la playa.",
           "{price} por persona; si llueve, puedes reprogramar gratis"
         ]
       },
@@ -817,7 +817,7 @@ export default {
           {
             "id": "beachday",
             "q": "¿Cómo es el día de playa?",
-            "a": "Un día opcional en tu playa con un local, de unas 4 horas, para hasta 8 personas, por {price} por persona. Tu anfitrión se encarga de todo con las barracas y los vendedores que conoce, desde tus sillas y la sombrilla hasta los snacks y las bebidas frías, así que no hay precios para turistas ni nada que negociar. Tú solo te acomodas y disfrutas de la playa con tranquilidad. Si llueve, puedes reprogramar gratis."
+            "a": "Un día opcional en tu playa con un local, de unas 4 horas, para hasta 8 personas, por {price} por persona. Tu anfitrión local se encarga de todo, desde tus sillas y la sombrilla hasta la comida y las bebidas, así que solo te queda relajarte y disfrutar de la playa. Si llueve, puedes reprogramar gratis."
           },
           {
             "id": "postcard",
@@ -1283,9 +1283,9 @@ export default {
       "title": "Llévala a tu playa",
       "lede": "¿Quieres el día de playa local completo? Añádelo, o quédate solo con tu pieza.",
       "eyebrow": "Opcional",
-      "cardTitle": "Un día de playa con anfitrión en {beach}",
-      "cardTitleNoBeach": "Un día de playa con anfitrión en tu playa",
-      "text": "Tu anfitrión local te guarda el sitio con sillas y sombrilla y lleva mate, Biscoito Globo y bebidas frías, todo a precios reales.",
+      "cardTitle": "Un día en {beach}, con todo resuelto",
+      "cardTitleNoBeach": "Un día en tu playa, con todo resuelto",
+      "text": "Tu anfitrión local te instala en su barraca favorita, con sillas, sombrilla y un sitio junto al agua. Él pide la comida y las bebidas y lo deja todo pagado con los vendedores, así que solo te queda nadar, comer y ver cómo cambia la luz.",
       "guestsLabel": "Personas",
       "guestsAria": "Número de personas",
       "fewerGuests": "Menos personas",
@@ -1299,9 +1299,9 @@ export default {
       "skipNote": "Tu moda de playa, en tu talla"
     },
     "addon": {
-      "title": "Añadir un día de playa con anfitrión en {beach}",
-      "titleNoBeach": "Añadir un día de playa con anfitrión en tu playa",
-      "text": "Tu anfitrión local monta sillas y sombrilla y compra comida y bebidas al precio real.",
+      "title": "Un día en {beach}, con todo resuelto",
+      "titleNoBeach": "Un día en tu playa, con todo resuelto",
+      "text": "Tu anfitrión local te instala en su barraca favorita, con sillas, sombrilla y un sitio junto al agua. Él pide la comida y las bebidas y lo deja todo pagado con los vendedores, así que solo te queda nadar, comer y ver cómo cambia la luz.",
       "perPerson": "{price} / persona"
     },
     "total": {

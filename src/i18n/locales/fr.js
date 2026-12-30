@@ -342,7 +342,7 @@ export default {
         "wayPieceTitle": "01 · La pièce",
         "wayPieceText": "Sur mesure dans l’imprimé de Rio de votre choix, essayage avec Raffa toujours inclus.",
         "wayExpTitle": "02 · L’expérience",
-        "wayExpText": "Une journée ou soirée tout compris avec un hôte local qui règle tout aux vrais prix.",
+        "wayExpText": "Une journée ou soirée tout compris avec un hôte local qui règle tout.",
         "wayFullTitle": "03 · Le moment complet",
         "wayFullText": "Votre pièce sur mesure, l’essayage et la sortie avec hôte — environ 10 % de réduction.",
         "guestsLabel": "Personnes",
@@ -370,7 +370,7 @@ export default {
       "fullSaveNote": "Inclut pièce + essayage + moment tout compris (~10 % de moins qu’à part).",
       "fairGuideTitle": "Vrais prix sur le sable de Zona Sul (pourquoi un local change tout)",
       "fairGuideHint": "Voir le guide en BRL",
-      "fairGuideLede": "Tarifs locaux 2025–26 à Ipanema et Arpoador. Votre hôte règle tout à ces vrais prix sans mauvaise surprise.",
+      "fairGuideLede": "Tarifs locaux 2025–26 à Ipanema et Arpoador. Votre hôte règle tout à ces vrais prix.",
       "designCta": "Créer ma pièce →",
       "giftCta": "Offrir ce moment",
       "giftNoteTitle": "Offrir ce moment :",
@@ -416,7 +416,7 @@ export default {
           "place": "Ipanema & Arpoador",
           "title": "Journée plage",
           "hook": "Un maillot sur mesure et une journée accompagnée sur la plus belle plage.",
-          "summary": "Notre moment signature. Maillot sur mesure dans l’imprimé de Rio de votre choix, plus une demi-journée sur le meilleur sable avec un local qui s’occupe des chaises, du parasol et des classiques de plage aux vrais prix.",
+          "summary": "Notre moment signature. Maillot sur mesure dans l’imprimé de Rio de votre choix, plus une demi-journée sur le meilleur sable avec un local qui s’occupe des chaises, du parasol et des classiques de plage.",
           "heroAlt": "Chaises de plage et parasol sur le sable d’Ipanema face aux Dois Irmãos.",
           "heroCaption": "Ipanema & Arpoador — chaises, ombre et le meilleur coin de sable.",
           "secondaryAlt": "Maillot de bain sur mesure photographié sur le sable.",
@@ -424,7 +424,7 @@ export default {
           "pieceDesc": "Maillot sur mesure dans l’imprimé de Rio de votre choix. Ajoutez une Canga en option.",
           "expDesc": "Journée plage tout compris avec hôte local — sans sortir votre portefeuille.",
           "fullDesc": "Votre maillot sur mesure, l’essayage avec Raffa et la journée plage tout compris.",
-          "hostCoversNote": "L’hôte couvre chaises, parasol, maté, Biscoito Globo, queijo coalho, eau de coco, açaí, sandwich et caïpirinha ou bière aux vrais prix.",
+          "hostCoversNote": "L’hôte couvre chaises, parasol, maté, Biscoito Globo, queijo coalho, eau de coco, açaí, sandwich et caïpirinha ou bière.",
           "addonLabel": "Option : Canga",
           "pieceNames": {
             "sunga": "Sunga",
@@ -436,7 +436,7 @@ export default {
           "place": "Pedra do Sal, Saúde · Soirées",
           "title": "Samba à Pedra do Sal",
           "hook": "Une robe ou une chemise sur mesure et une soirée samba en plein air avec un local.",
-          "summary": "L’historique roda de samba en plein air. Robe fluide ou chemise en lin sur mesure dans l’imprimé de votre choix, avec un local qui trouve la bonne place et commande aux vrais prix.",
+          "summary": "L’historique roda de samba en plein air. Robe fluide ou chemise en lin sur mesure dans l’imprimé de votre choix, avec un local qui trouve la bonne place et commande.",
           "heroAlt": "Amis profitant d’une roda de samba le soir à Rio.",
           "heroCaption": "Pedra do Sal — samba en plein air sous les lumières de Rio.",
           "secondaryAlt": "Capsule robe et chemise en lin sur mesure pour Pedra do Sal.",
@@ -444,7 +444,7 @@ export default {
           "pieceDesc": "Une pièce du soir sur mesure — robe ou chemise — dans l’imprimé de Rio de votre choix.",
           "expDesc": "Soirée samba tout compris avec un hôte local.",
           "fullDesc": "Votre robe ou chemise sur mesure, l’essayage avec Raffa et la soirée samba tout compris.",
-          "hostCoversNote": "L’hôte couvre bières fraîches, caïpirinhas de rue et encas aux vrais prix.",
+          "hostCoversNote": "L’hôte couvre bières fraîches, caïpirinhas de rue et encas.",
           "pieceNames": {
             "samba-shirt": "Chemise en lin",
             "samba-dress": "Robe midi fluide"
@@ -462,7 +462,7 @@ export default {
           "pieceDesc": "Une pièce du soir sur mesure — robe nuisette ou chemise col cubain — dans tout imprimé.",
           "expDesc": "Nuit à Lapa tout compris avec hôte local : entrées, verres et assiettes de boteco.",
           "fullDesc": "Votre robe ou chemise sur mesure, l’essayage avec Raffa et la nuit à Lapa tout compris.",
-          "hostCoversNote": "L’hôte couvre l’entrée en maison de samba, caïpirinhas ou chopp et plats de boteco aux vrais prix.",
+          "hostCoversNote": "L’hôte couvre l’entrée en maison de samba, caïpirinhas ou chopp et plats de boteco.",
           "pieceNames": {
             "lapa-shirt": "Chemise col cubain",
             "lapa-dress": "Robe nuisette"
@@ -474,7 +474,7 @@ export default {
       "eyebrow": "Comment ça marche",
       "titleLine1": "Quatre étapes de l’écran",
       "titleLine2": "au sable et à la samba.",
-      "lede": "Pas de boutique à chercher, pas de pièges à touristes. Choisissez votre moment, créez votre pièce en ligne et Raffa vient à vous à Rio.",
+      "lede": "Pas de boutique à chercher. Choisissez votre moment, créez votre pièce en ligne et Raffa vient à vous à Rio.",
       "steps": [
         {
           "title": "Choisissez votre moment",
@@ -490,7 +490,7 @@ export default {
         },
         {
           "title": "Vivez-le avec un local",
-          "text": "Portez votre pièce sur le lieu qui l’a inspirée. Votre hôte gère chaises, entrées, plats et verres aux vrais prix."
+          "text": "Portez votre pièce sur le lieu qui l’a inspirée. Votre hôte gère chaises, entrées, plats et verres."
         }
       ],
       "fittingPhotoAlt": "Mains tenant des échantillons de tissu, un mètre ruban et des ciseaux lors d’un essayage à Rio.",
@@ -639,14 +639,14 @@ export default {
       },
       "addon": {
         "eyebrow": "En option",
-        "title": "Passez la journée sur votre plage",
-        "text": "Un hôte local vous garde une place avec chaises et parasol, et apporte maté, Biscoito Globo et boissons fraîches, le tout aux vrais prix locaux. Vous n’avez qu’à arriver.",
+        "title": "Une journée à {beach}, sans rien à gérer",
+        "text": "Votre hôte local vous installe dans sa barraca préférée, avec chaises, parasol et une place au bord de l’eau. Il commande les plats et les boissons et règle tout avec les vendeurs : il ne vous reste qu’à nager, manger et regarder la lumière changer.",
         "price": "{price} / personne",
         "cta": "Ajoutez-la à la dernière étape →",
         "details": "Ce qui est inclus",
         "included": [
           "Environ 4 heures sur votre plage avec un local, jusqu’à 8 personnes",
-          "Votre hôte s’occupe de tout avec les barracas et les vendeurs qu’il connaît, de vos chaises et du parasol aux snacks et aux boissons fraîches : pas de prix touristiques, rien à négocier. Vous n’avez qu’à vous installer et profiter de la plage l’esprit tranquille.",
+          "Votre hôte local s’occupe de tout, de vos chaises et du parasol aux plats et aux boissons : il ne vous reste qu’à vous détendre et profiter de la plage.",
           "{price} par personne ; s’il pleut, vous pouvez reporter gratuitement"
         ]
       },
@@ -817,7 +817,7 @@ export default {
           {
             "id": "beachday",
             "q": "En quoi consiste la journée plage ?",
-            "a": "Une journée en option sur votre plage avec un local, d’environ 4 heures, jusqu’à 8 personnes, à {price} par personne. Votre hôte s’occupe de tout avec les barracas et les vendeurs qu’il connaît, de vos chaises et du parasol aux snacks et aux boissons fraîches : pas de prix touristiques, rien à négocier. Vous n’avez qu’à vous installer et profiter de la plage l’esprit tranquille. S’il pleut, vous pouvez reporter gratuitement."
+            "a": "Une journée en option sur votre plage avec un local, d’environ 4 heures, jusqu’à 8 personnes, à {price} par personne. Votre hôte local s’occupe de tout, de vos chaises et du parasol aux plats et aux boissons : il ne vous reste qu’à vous détendre et profiter de la plage. S’il pleut, vous pouvez reporter gratuitement."
           },
           {
             "id": "postcard",
@@ -1283,9 +1283,9 @@ export default {
       "title": "Portez-la sur votre plage",
       "lede": "Envie de la journée plage locale complète ? Ajoutez-la, ou gardez seulement votre pièce.",
       "eyebrow": "En option",
-      "cardTitle": "Une journée plage avec hôte à {beach}",
-      "cardTitleNoBeach": "Une journée plage avec hôte sur votre plage",
-      "text": "Votre hôte local vous garde une place avec chaises et parasol et apporte maté, Biscoito Globo et boissons fraîches, aux vrais prix.",
+      "cardTitle": "Une journée à {beach}, sans rien à gérer",
+      "cardTitleNoBeach": "Une journée sur votre plage, sans rien à gérer",
+      "text": "Votre hôte local vous installe dans sa barraca préférée, avec chaises, parasol et une place au bord de l’eau. Il commande les plats et les boissons et règle tout avec les vendeurs : il ne vous reste qu’à nager, manger et regarder la lumière changer.",
       "guestsLabel": "Personnes",
       "guestsAria": "Nombre de personnes",
       "fewerGuests": "Moins de personnes",
@@ -1299,9 +1299,9 @@ export default {
       "skipNote": "Votre maillot, à votre taille"
     },
     "addon": {
-      "title": "Ajouter une journée de plage avec hôte à {beach}",
-      "titleNoBeach": "Ajouter une journée de plage avec hôte sur votre plage",
-      "text": "Votre hôte local installe chaises et parasol et achète nourriture et boissons au vrai prix.",
+      "title": "Une journée à {beach}, sans rien à gérer",
+      "titleNoBeach": "Une journée sur votre plage, sans rien à gérer",
+      "text": "Votre hôte local vous installe dans sa barraca préférée, avec chaises, parasol et une place au bord de l’eau. Il commande les plats et les boissons et règle tout avec les vendeurs : il ne vous reste qu’à nager, manger et regarder la lumière changer.",
       "perPerson": "{price} / personne"
     },
     "total": {

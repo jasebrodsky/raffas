@@ -1,3 +1,4 @@
+import { GiftPage as GiftFlowPage } from './DGift'
 import { useEffect, useState } from 'react'
 import Home from './Home'
 import Stepper from './Stepper'
@@ -64,7 +65,7 @@ export default function App() {
     <IntroAnimation />
     <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
       {route.page === 'dpage' && version === 'd' ? (
-        route.dpage === 'account' ? <AccountPage /> : route.dpage === 'order' ? <OrderPage /> : route.dpage === 'gift' ? <GiftPage /> : route.dpage === 'platform' ? <PlatformPage platform={route.platform} /> : route.dpage === 'redeem' ? <RedeemPage /> : route.dpage === 'contact' ? <ContactPage /> : route.dpage === 'shared' ? <SharedDesignPage code={route.code} /> : <PolicyPage kind={route.dpage} />
+        route.dpage === 'account' ? <AccountPage /> : route.dpage === 'order' ? <OrderPage /> : route.dpage === 'gift' ? <GiftFlowPage /> : route.dpage === 'platform' ? <PlatformPage platform={route.platform} /> : route.dpage === 'redeem' ? <RedeemPage /> : route.dpage === 'contact' ? <ContactPage /> : route.dpage === 'shared' ? <SharedDesignPage code={route.code} /> : <PolicyPage kind={route.dpage} />
       ) : onDesign ? (
         version === 'd' ? <DFlow key={window.location.hash} mode={route.day ? 'day' : 'shop'} /> : isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />
       ) : onMoment ? (

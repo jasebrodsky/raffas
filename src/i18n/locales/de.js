@@ -342,7 +342,7 @@ export default {
         "wayPieceTitle": "01 · Das Stück",
         "wayPieceText": "Nach Maß in jedem Rio-Print, inklusive Raffas Anprobe direkt bei deiner Unterkunft.",
         "wayExpTitle": "02 · Das Erlebnis",
-        "wayExpText": "Ein All-inclusive-Tag oder -Abend mit einem Local, der alles zu echten Preisen bezahlt.",
+        "wayExpText": "Ein All-inclusive-Tag oder -Abend mit einem Local, der alles bezahlt.",
         "wayFullTitle": "03 · Der volle Moment",
         "wayFullText": "Dein Maßstück, Anprobe und gehosteter Tag oder Abend zusammen — rund 10 % günstiger.",
         "guestsLabel": "Gäste",
@@ -370,7 +370,7 @@ export default {
       "fullSaveNote": "Enthält Stück + Anprobe + All-inclusive-Moment (~10 % günstiger als einzeln).",
       "fairGuideTitle": "Echte Strandpreise in der Zona Sul (warum sich ein Local lohnt)",
       "fairGuideHint": "BRL-Guide öffnen",
-      "fairGuideLede": "Typische lokale Preise 2025–26 in Ipanema und Arpoador. Dein Host bezahlt alles zu diesen echten Sätzen ohne Touristenaufschläge.",
+      "fairGuideLede": "Typische lokale Preise 2025–26 in Ipanema und Arpoador. Dein Host bezahlt alles zu diesen echten Sätzen.",
       "designCta": "Mein Stück gestalten →",
       "giftCta": "Diesen Moment verschenken",
       "giftNoteTitle": "Diesen Moment verschenken:",
@@ -416,7 +416,7 @@ export default {
           "place": "Ipanema & Arpoador",
           "title": "Strandtag",
           "hook": "Bademode nach Maß und ein begleiteter Tag am schönsten Strandabschnitt.",
-          "summary": "Unser Signatur-Moment. Maßgeschneiderte Bademode in jedem Rio-Print, plus ein halber Tag am besten Strandabschnitt mit einem Local für Stühle, Schirm und Strandklassiker zu echten Preisen.",
+          "summary": "Unser Signatur-Moment. Maßgeschneiderte Bademode in jedem Rio-Print, plus ein halber Tag am besten Strandabschnitt mit einem Local für Stühle, Schirm und Strandklassiker.",
           "heroAlt": "Strandstühle und Sonnenschirm am Strand von Ipanema mit den Dois Irmãos im Hintergrund.",
           "heroCaption": "Ipanema & Arpoador — Stühle, Schatten und der beste Strandabschnitt.",
           "secondaryAlt": "Maßgeschneiderte Rio-Bademode am hellen Sandstrand.",
@@ -424,7 +424,7 @@ export default {
           "pieceDesc": "Maßgeschneiderte Bademode in jedem Rio-Print. Optionale Canga für den Sand.",
           "expDesc": "All-inclusive-Strandtag mit Local-Host — am Strand musst du kein Geld zücken.",
           "fullDesc": "Deine Maß-Bademode, Raffas Anprobe und der All-inclusive-Strandtag.",
-          "hostCoversNote": "Der Host übernimmt Stühle, Schirm, Mate, Biscoito Globo, Queijo coalho, Kokoswasser, Açaí, Sandwich und Caipirinha oder Bier zu echten Preisen.",
+          "hostCoversNote": "Der Host übernimmt Stühle, Schirm, Mate, Biscoito Globo, Queijo coalho, Kokoswasser, Açaí, Sandwich und Caipirinha oder Bier.",
           "addonLabel": "Optionales Extra: Canga",
           "pieceNames": {
             "sunga": "Sunga",
@@ -444,7 +444,7 @@ export default {
           "pieceDesc": "Ein Abendstück nach Maß — Kleid oder Hemd — in jedem Rio-Print.",
           "expDesc": "All-inclusive-Sambaabend mit einem Local-Host.",
           "fullDesc": "Dein Maßkleid oder -hemd, Raffas Anprobe und der All-inclusive-Sambaabend.",
-          "hostCoversNote": "Der Host übernimmt kalte Biere, Straßen-Caipirinhas und Snacks zu echten lokalen Preisen.",
+          "hostCoversNote": "Der Host übernimmt kalte Biere, Straßen-Caipirinhas und Snacks.",
           "pieceNames": {
             "samba-shirt": "Leinenhemd",
             "samba-dress": "Fließendes Midi-Kleid"
@@ -462,7 +462,7 @@ export default {
           "pieceDesc": "Ein Abendstück nach Maß — Slip-Kleid oder Camp-Kragen-Hemd — in jedem Rio-Print.",
           "expDesc": "All-inclusive-Lapa-Nacht mit Local-Host für Eintritt, Drinks und Boteco-Teller.",
           "fullDesc": "Dein Maßkleid oder -hemd, Raffas Anprobe und die All-inclusive-Lapa-Nacht.",
-          "hostCoversNote": "Der Host übernimmt Eintritt im Live-Sambahaus, Caipirinhas oder Chopp und Boteco-Teller zu echten Preisen.",
+          "hostCoversNote": "Der Host übernimmt Eintritt im Live-Sambahaus, Caipirinhas oder Chopp und Boteco-Teller.",
           "pieceNames": {
             "lapa-shirt": "Camp-Kragen-Hemd",
             "lapa-dress": "Slip-Kleid"
@@ -490,7 +490,7 @@ export default {
         },
         {
           "title": "Erlebe es mit einem Local",
-          "text": "Trage dein Stück am Ort seiner Inspiration. Dein Host regelt Stühle, Eintritt, Essen und Drinks zu echten Preisen."
+          "text": "Trage dein Stück am Ort seiner Inspiration. Dein Host regelt Stühle, Eintritt, Essen und Drinks."
         }
       ],
       "fittingPhotoAlt": "Hände mit Stoffmustern, Maßband und Schere bei einer Anprobe in Rio.",
@@ -639,14 +639,14 @@ export default {
       },
       "addon": {
         "eyebrow": "Optional",
-        "title": "Mach einen ganzen Tag an deinem Strand daraus",
-        "text": "Ein lokaler Host hält dir mit Stühlen und Schirm einen Platz frei und bringt Mate, Biscoito Globo und kalte Getränke, alles zu echten lokalen Preisen. Du musst nur kommen.",
+        "title": "Ein Tag an {beach}, um den sich jemand kümmert",
+        "text": "Dein lokaler Host richtet dir an seiner Lieblings-Barraca einen Platz ein, mit Stühlen, Schirm und einem Platz am Wasser. Er bestellt Essen und Getränke und regelt alles mit den Verkäufern, sodass dir nur bleibt zu schwimmen, zu essen und dem Licht beim Wechseln zuzuschauen.",
         "price": "{price} / Person",
         "cta": "Im letzten Schritt hinzufügen →",
         "details": "Was enthalten ist",
         "included": [
           "Etwa 4 Stunden an deinem Strand mit einem Local, für bis zu 8 Gäste",
-          "Dein Host kümmert sich mit den Barracas und Verkäufern, die er kennt, um alles – von deinen Stühlen und dem Schirm bis zu Snacks und kalten Getränken. So gibt es keine Touristenpreise und nichts zu verhandeln. Du machst es dir einfach bequem und genießt den Strand ganz entspannt.",
+          "Dein lokaler Host kümmert sich um alles, von deinen Stühlen und dem Schirm bis zu Essen und Getränken, sodass dir nur bleibt, dich zu entspannen und den Strand zu genießen.",
           "{price} pro Person; bei Regen kannst du kostenlos umbuchen"
         ]
       },
@@ -817,7 +817,7 @@ export default {
           {
             "id": "beachday",
             "q": "Was ist der Strandtag?",
-            "a": "Ein optionaler Tag an deinem Strand mit einem Local, etwa 4 Stunden, für bis zu 8 Gäste, für {price} pro Person. Dein Host kümmert sich mit den Barracas und Verkäufern, die er kennt, um alles – von deinen Stühlen und dem Schirm bis zu Snacks und kalten Getränken. So gibt es keine Touristenpreise und nichts zu verhandeln. Du machst es dir einfach bequem und genießt den Strand ganz entspannt. Bei Regen kannst du kostenlos umbuchen."
+            "a": "Ein optionaler Tag an deinem Strand mit einem Local, etwa 4 Stunden, für bis zu 8 Gäste, für {price} pro Person. Dein lokaler Host kümmert sich um alles, von deinen Stühlen und dem Schirm bis zu Essen und Getränken, sodass dir nur bleibt, dich zu entspannen und den Strand zu genießen."
           },
           {
             "id": "postcard",
@@ -1283,9 +1283,9 @@ export default {
       "title": "Trag es an deinem Strand",
       "lede": "Lust auf den vollen lokalen Strandtag? Füg ihn hinzu oder bleib nur bei deinem Teil.",
       "eyebrow": "Optional",
-      "cardTitle": "Ein betreuter Strandtag in {beach}",
-      "cardTitleNoBeach": "Ein betreuter Strandtag an deinem Strand",
-      "text": "Dein lokaler Host hält dir mit Stühlen und Schirm einen Platz frei und bringt Mate, Biscoito Globo und kalte Getränke, alles zu echten Preisen.",
+      "cardTitle": "Ein Tag an {beach}, um den sich jemand kümmert",
+      "cardTitleNoBeach": "Ein Tag an deinem Strand, um den sich jemand kümmert",
+      "text": "Dein lokaler Host richtet dir an seiner Lieblings-Barraca einen Platz ein, mit Stühlen, Schirm und einem Platz am Wasser. Er bestellt Essen und Getränke und regelt alles mit den Verkäufern, sodass dir nur bleibt zu schwimmen, zu essen und dem Licht beim Wechseln zuzuschauen.",
       "guestsLabel": "Personen",
       "guestsAria": "Anzahl der Personen",
       "fewerGuests": "Weniger Personen",
@@ -1299,9 +1299,9 @@ export default {
       "skipNote": "Deine Bademode, in deiner Größe"
     },
     "addon": {
-      "title": "Betreuten Strandtag in {beach} hinzufügen",
-      "titleNoBeach": "Betreuten Strandtag an deinem Strand hinzufügen",
-      "text": "Dein lokaler Gastgeber stellt Stühle und Schirm auf und kauft Essen und Getränke zum echten Preis.",
+      "title": "Ein Tag an {beach}, um den sich jemand kümmert",
+      "titleNoBeach": "Ein Tag an deinem Strand, um den sich jemand kümmert",
+      "text": "Dein lokaler Host richtet dir an seiner Lieblings-Barraca einen Platz ein, mit Stühlen, Schirm und einem Platz am Wasser. Er bestellt Essen und Getränke und regelt alles mit den Verkäufern, sodass dir nur bleibt zu schwimmen, zu essen und dem Licht beim Wechseln zuzuschauen.",
       "perPerson": "{price} / Person"
     },
     "total": {

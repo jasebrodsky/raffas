@@ -11,7 +11,7 @@ export const GALLERY = [
   { src: './worn/calcadao.webp', print: 'calcadao', piece: 'canga', name: 'Emma' },
   { src: './worn/arpoador.webp', print: 'arpoador', piece: 'canga', name: 'Luiza' },
   { src: './worn/praia.webp', print: 'praia', piece: 'shorts', name: 'Jason' },
-  { src: './worn/leblon.webp', print: 'leblon', piece: 'canga', name: 'Marina' },
+  { src: './worn/leblon.webp', print: 'leblon', piece: 'shorts', name: 'Marina' },
   { src: './worn/barra.webp', print: 'barra', piece: 'shorts', name: 'Thiago' },
   { src: './worn/recreio.webp', print: 'recreio', piece: 'canga', name: 'Camila' },
 ]
@@ -54,12 +54,12 @@ export const REVIEWS = [
   {
     name: 'Marina', country: 'PT', beach: 'leblon', piece: 'canga', stars: 4,
     text: {
-      en: 'The canga is light and the colors are beautiful. Took it home and it still feels like Leblon.',
-      pt: 'A canga é leve e as cores são lindas. Levei para casa e ainda parece Leblon.',
-      es: 'La canga es ligera y los colores son preciosos. Me la llevé a casa y sigue sabiendo a Leblon.',
-      fr: 'La canga est légère et les couleurs sont superbes. Je l’ai ramenée et elle sent encore Leblon.',
-      it: 'La canga è leggera e i colori sono bellissimi. L’ho portata a casa e sa ancora di Leblon.',
-      de: 'Die Canga ist leicht und die Farben sind wunderschön. Zu Hause fühlt sie sich immer noch nach Leblon an.',
+      en: 'The shorts are light and the colors are beautiful. Took them home and they still feel like Leblon.',
+      pt: 'O shorts é leve e as cores são lindas. Levei para casa e ainda parece Leblon.',
+      es: 'El shorts es ligero y los colores son preciosos. Me lo llevé a casa y sigue sabiendo a Leblon.',
+      fr: 'Le shorts est léger et les couleurs sont superbes. Je l’ai ramené et il sent encore Leblon.',
+      it: 'Gli shorts sono leggeri e i colori sono bellissimi. Li ho portati a casa e sanno ancora di Leblon.',
+      de: 'Die Shorts sind leicht und die Farben sind wunderschön. Zu Hause fühlen sie sich immer noch nach Leblon an.',
     },
   },
   {

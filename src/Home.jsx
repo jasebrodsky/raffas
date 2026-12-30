@@ -28,6 +28,15 @@ export default function Home() {
     setInspirationId(id)
   }, [])
   const closeInspiration = useCallback(() => setInspirationId(null), [])
+  useEffect(() => {
+    const onOpen = (e) => {
+      const d = e.detail || {}
+      if (d.trigger) inspirationReturnRef.current = d.trigger
+      if (d.printId) setInspirationId(d.printId)
+    }
+    window.addEventListener('raffas-open-inspiration', onOpen)
+    return () => window.removeEventListener('raffas-open-inspiration', onOpen)
+  }, [])
   const isC = isBeachVersion(version)
   const h = isC
     ? {
@@ -174,7 +183,6 @@ export default function Home() {
       </section>
       )}
 
-      {version === 'd' && <PatternStrip print="praia" dir={-1} />}
       {/* Meet Raffa (version C: short, photo plus a few lines) */}
       {isC ? (
         <section className="founder founder-rio founder-short" id="raffa">

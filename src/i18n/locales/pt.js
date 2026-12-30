@@ -342,7 +342,7 @@ export default {
         "wayPieceTitle": "01 · A peça",
         "wayPieceText": "Feita sob medida em qualquer estampa do Rio, com a prova da Raffa onde você estiver sempre incluída.",
         "wayExpTitle": "02 · A experiência",
-        "wayExpText": "Um dia ou noite all-inclusive com um anfitrião local que compra tudo a preços reais.",
+        "wayExpText": "Um dia ou noite all-inclusive com um anfitrião local que compra tudo.",
         "wayFullTitle": "03 · O momento completo",
         "wayFullText": "Sua peça sob medida, prova com a Raffa e o dia ou noite com anfitrião — cerca de 10% a menos.",
         "guestsLabel": "Pessoas",
@@ -370,7 +370,7 @@ export default {
       "fullSaveNote": "Inclui peça + prova + momento com anfitrião all-inclusive (~10% a menos do que comprar separado).",
       "fairGuideTitle": "Preços reais na areia da Zona Sul (por que um local vale a pena)",
       "fairGuideHint": "Ver guia de preços",
-      "fairGuideLede": "Preços reais praticados em 2025–26 nas areias de Ipanema e Arpoador. Seu anfitrião paga tudo nesses valores locais para você relaxar sem surpresas.",
+      "fairGuideLede": "Preços reais praticados em 2025–26 nas areias de Ipanema e Arpoador. Seu anfitrião paga tudo para você relaxar sem surpresas.",
       "designCta": "Criar minha peça →",
       "giftCta": "Presentear este momento",
       "giftNoteTitle": "Presenteie este momento:",
@@ -416,7 +416,7 @@ export default {
           "place": "Ipanema & Arpoador",
           "title": "Dia de praia",
           "hook": "Moda praia sob medida e um dia com anfitrião no melhor trecho de areia.",
-          "summary": "Nosso momento assinatura. Moda praia sob medida em qualquer estampa do Rio, mais meio dia no melhor trecho da areia com um local que resolve cadeiras, guarda-sol e clássicos da praia a preços reais.",
+          "summary": "Nosso momento assinatura. Moda praia sob medida em qualquer estampa do Rio, mais meio dia no melhor trecho da areia com um local que resolve cadeiras, guarda-sol e clássicos da praia.",
           "heroAlt": "Cadeiras de praia e guarda-sol montados na areia de Ipanema com o Morro Dois Irmãos ao fundo.",
           "heroCaption": "Ipanema & Arpoador — cadeiras, sombra e o melhor ponto da areia esperando por você.",
           "secondaryAlt": "Moda praia sob medida do Rio fotografada na areia clara.",
@@ -424,7 +424,7 @@ export default {
           "pieceDesc": "Moda praia sob medida em qualquer estampa do Rio. Adicione uma Canga para a areia.",
           "expDesc": "Dia de praia all-inclusive com anfitrião local — sem abrir a carteira na areia.",
           "fullDesc": "Sua moda praia sob medida, prova com a Raffa e o dia de praia com anfitrião.",
-          "hostCoversNote": "O anfitrião paga cadeiras, guarda-sol, mate, Biscoito Globo, queijo coalho, água de coco, açaí, sanduíche natural e caipirinha ou cerveja a preços reais.",
+          "hostCoversNote": "O anfitrião paga cadeiras, guarda-sol, mate, Biscoito Globo, queijo coalho, água de coco, açaí, sanduíche natural e caipirinha ou cerveja.",
           "addonLabel": "Adicional opcional: Canga",
           "pieceNames": {
             "sunga": "Sunga",
@@ -436,7 +436,7 @@ export default {
           "place": "Pedra do Sal, Saúde · Noites",
           "title": "Samba na Pedra do Sal",
           "hook": "Vestido ou camisa sob medida e uma noite de samba a céu aberto com um local.",
-          "summary": "A histórica roda de samba ao ar livre aos pés do Morro da Conceição. Um vestido fluido ou camisa de linho sob medida em qualquer estampa do Rio, com um local que garante o melhor lugar e pede tudo a preços reais.",
+          "summary": "A histórica roda de samba ao ar livre aos pés do Morro da Conceição. Um vestido fluido ou camisa de linho sob medida em qualquer estampa do Rio, com um local que garante o melhor lugar e pede tudo.",
           "heroAlt": "Amigos curtindo uma roda de samba à noite no Rio com peças estampadas.",
           "heroCaption": "Pedra do Sal — samba ao ar livre onde o Rio se encontra sob as luzes.",
           "secondaryAlt": "Cápsula sob medida de vestido e camisa de linho para o samba na Pedra do Sal.",
@@ -444,7 +444,7 @@ export default {
           "pieceDesc": "Uma peça sob medida para a noite — vestido ou camisa — em qualquer estampa do Rio.",
           "expDesc": "Noite de samba all-inclusive com anfitrião local que conhece o ritmo e as melhores barracas.",
           "fullDesc": "Seu vestido ou camisa sob medida, prova com a Raffa e o samba na Pedra do Sal all-inclusive.",
-          "hostCoversNote": "O anfitrião cobre cervejas geladas, caipirinhas de rua e petiscos clássicos a preços reais.",
+          "hostCoversNote": "O anfitrião cobre cervejas geladas, caipirinhas de rua e petiscos clássicos.",
           "pieceNames": {
             "samba-shirt": "Camisa de linho",
             "samba-dress": "Vestido midi fluido"
@@ -462,7 +462,7 @@ export default {
           "pieceDesc": "Uma peça sob medida para a noite — slip dress ou camisa gola camp — em qualquer estampa do Rio.",
           "expDesc": "Noite na Lapa all-inclusive com anfitrião local cuidando de entradas, drinks e petiscos de boteco.",
           "fullDesc": "Seu vestido ou camisa sob medida, prova com a Raffa e a noite na Lapa all-inclusive.",
-          "hostCoversNote": "O anfitrião cobre entrada em casa de samba ao vivo, caipirinhas ou chope e petiscos a preços reais.",
+          "hostCoversNote": "O anfitrião cobre entrada em casa de samba ao vivo, caipirinhas ou chope e petiscos.",
           "pieceNames": {
             "lapa-shirt": "Camisa gola camp",
             "lapa-dress": "Slip dress"
@@ -474,7 +474,7 @@ export default {
       "eyebrow": "Como funciona",
       "titleLine1": "Quatro passos da tela",
       "titleLine2": "até a areia e o samba.",
-      "lede": "Sem precisar ir a uma loja, sem cair em armadilhas de turista. Escolha seu momento, crie sua peça online e a Raffa vai até você no Rio.",
+      "lede": "Sem precisar ir a uma loja. Escolha seu momento, crie sua peça online e a Raffa vai até você no Rio.",
       "steps": [
         {
           "title": "Escolha seu momento",
@@ -490,7 +490,7 @@ export default {
         },
         {
           "title": "Viva com um local",
-          "text": "Use sua peça no lugar que a inspirou. Seu anfitrião resolve cadeiras, entradas, comida e drinks a preços reais."
+          "text": "Use sua peça no lugar que a inspirou. Seu anfitrião resolve cadeiras, entradas, comida e drinks."
         }
       ],
       "fittingPhotoAlt": "Mãos segurando amostras de tecido, fita métrica e tesoura durante uma prova no Rio.",
@@ -639,14 +639,14 @@ export default {
       },
       "addon": {
         "eyebrow": "Opcional",
-        "title": "Passe o dia na sua praia",
-        "text": "Um anfitrião local guarda seu lugar com cadeiras e guarda-sol e leva mate, Biscoito Globo e bebida gelada, tudo pelo preço real da praia. Você só chega.",
+        "title": "Um dia em {beach}, com tudo resolvido",
+        "text": "Seu anfitrião local acomoda você na barraca favorita dele, com cadeiras, guarda-sol e um lugar perto da água. Ele pede a comida e as bebidas e acerta tudo com os vendedores, então só resta a você nadar, comer e ver a luz mudar.",
         "price": "{price} / pessoa",
         "cta": "Adicione no último passo →",
         "details": "O que está incluído",
         "included": [
           "Cerca de 4 horas na sua praia com um local, para até 8 pessoas",
-          "Seu anfitrião cuida de tudo com as barracas e os vendedores que conhece, das cadeiras e do guarda-sol aos petiscos e às bebidas geladas, então não tem preço de turista nem nada pra negociar. É só se acomodar e curtir a praia com tranquilidade.",
+          "Seu anfitrião local cuida de tudo, das cadeiras e do guarda-sol à comida e às bebidas, então só resta a você relaxar e curtir a praia.",
           "{price} por pessoa; se chover, você pode remarcar de graça"
         ]
       },
@@ -689,7 +689,7 @@ export default {
           "choose": {
             "title": "Escolha sua praia",
             "text": "Nove praias, nove estampas. Passe pelas vistas e escolha a que tem a sua cara.",
-            "cta": "Ver as praias ↑",
+            "cta": "Ver as praias ↓",
             "alt": "Ipanema no Posto 9, com o Dois Irmãos no fim da praia."
           },
           "wear": {
@@ -817,7 +817,7 @@ export default {
           {
             "id": "beachday",
             "q": "Como é o dia de praia?",
-            "a": "Um dia opcional na sua praia com um local, de cerca de 4 horas, para até 8 pessoas, por {price} por pessoa. Seu anfitrião cuida de tudo com as barracas e os vendedores que conhece, das cadeiras e do guarda-sol aos petiscos e às bebidas geladas, então não tem preço de turista nem nada pra negociar. É só se acomodar e curtir a praia com tranquilidade. Se chover, você pode remarcar de graça."
+            "a": "Um dia opcional na sua praia com um local, de cerca de 4 horas, para até 8 pessoas, por {price} por pessoa. Seu anfitrião local cuida de tudo, das cadeiras e do guarda-sol à comida e às bebidas, então só resta a você relaxar e curtir a praia. Se chover, você pode remarcar de graça."
           },
           {
             "id": "postcard",
@@ -1283,9 +1283,9 @@ export default {
       "title": "Vista na sua praia",
       "lede": "Quer o dia de praia local completo? Adicione, ou fique só com a sua peça.",
       "eyebrow": "Opcional",
-      "cardTitle": "Um dia de praia com anfitrião em {beach}",
-      "cardTitleNoBeach": "Um dia de praia com anfitrião na sua praia",
-      "text": "Seu anfitrião local guarda seu lugar com cadeiras e guarda-sol e leva mate, Biscoito Globo e bebida gelada, tudo pelo preço real.",
+      "cardTitle": "Um dia em {beach}, com tudo resolvido",
+      "cardTitleNoBeach": "Um dia na sua praia, com tudo resolvido",
+      "text": "Seu anfitrião local acomoda você na barraca favorita dele, com cadeiras, guarda-sol e um lugar perto da água. Ele pede a comida e as bebidas e acerta tudo com os vendedores, então só resta a você nadar, comer e ver a luz mudar.",
       "guestsLabel": "Pessoas",
       "guestsAria": "Número de pessoas",
       "fewerGuests": "Menos pessoas",
@@ -1299,9 +1299,9 @@ export default {
       "skipNote": "Sua moda praia, no seu tamanho"
     },
     "addon": {
-      "title": "Adicionar um dia de praia com anfitrião em {beach}",
-      "titleNoBeach": "Adicionar um dia de praia com anfitrião na sua praia",
-      "text": "Seu anfitrião local monta cadeiras e guarda-sol e compra comida e bebidas pelo preço real.",
+      "title": "Um dia em {beach}, com tudo resolvido",
+      "titleNoBeach": "Um dia na sua praia, com tudo resolvido",
+      "text": "Seu anfitrião local acomoda você na barraca favorita dele, com cadeiras, guarda-sol e um lugar perto da água. Ele pede a comida e as bebidas e acerta tudo com os vendedores, então só resta a você nadar, comer e ver a luz mudar.",
       "perPerson": "{price} / pessoa"
     },
     "total": {

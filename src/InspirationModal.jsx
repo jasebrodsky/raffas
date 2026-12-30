@@ -211,7 +211,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef, onC
             <p className="inspiration-story-place" lang="pt-BR">
               {story.place}
             </p>
-            {isC && beachByPrintId[print.id] && <BeachCoords printId={print.id} className="inspiration-coords" />}
+            {isC && version !== 'd' && beachByPrintId[print.id] && <BeachCoords printId={print.id} className="inspiration-coords" />}
             {isC && beachByPrintId[print.id] && t.home.beaches.items[beachByPrintId[print.id].id]?.local && (
               <p className="inspiration-local">{t.home.beaches.items[beachByPrintId[print.id].id].local}</p>
             )}

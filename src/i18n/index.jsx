@@ -19,7 +19,9 @@ export const LANGUAGES = [
 ]
 
 const TRANSLATIONS = applyContentToTranslations({ en, pt, es, fr, it, de })
-const SUPPORTED = new Set(LANGUAGES.map((l) => l.code))
+// Only English and Portuguese are exposed for now; es/fr/it/de data stays but is hidden.
+export const VISIBLE_LANGUAGES = LANGUAGES.filter((l) => l.code === 'en' || l.code === 'pt')
+const SUPPORTED = new Set(VISIBLE_LANGUAGES.map((l) => l.code))
 
 export function detectInitialLang() {
   try {
@@ -51,7 +53,7 @@ const I18nContext = createContext({
   lang: 'en',
   setLang: () => {},
   t: en,
-  languages: LANGUAGES,
+  languages: VISIBLE_LANGUAGES,
   activeLanguage: LANGUAGES[0],
 })
 
@@ -82,7 +84,7 @@ export function I18nProvider({ children }) {
       lang,
       setLang,
       t: TRANSLATIONS[lang] || en,
-      languages: LANGUAGES,
+      languages: VISIBLE_LANGUAGES,
       activeLanguage,
     }),
     [lang, activeLanguage],
