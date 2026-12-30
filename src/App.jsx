@@ -18,7 +18,7 @@ import IntroAnimation from './IntroAnimation'
 //   #/moment/<id>       -> the builder for one Rio moment (beach, samba, lapa)
 export function parseRoute(hash = window.location.hash) {
   if (hash === '#/design' || hash === '#/design/' || hash.startsWith('#/design?')) return { page: 'design' }
-  if (hash === '#/beach-day' || hash.startsWith('#/beach-day?') || hash.startsWith('#/beach-day/')) return { page: 'design', day: true }
+  if (hash === '#/beach-day' || hash.startsWith('#/beach-day?') || hash.startsWith('#/beach-day/')) return { page: 'design', day: true, legacyDay: hash }
   if (hash.startsWith('#/design/')) return { page: 'home', anchor: hash.slice('#/design/'.length) }
   const dpage = hash.replace(/^#\//, '').split('?')[0].replace(/\/$/, '')
   if (['account', 'order', 'gift', 'shipping', 'exchanges', 'privacy', 'terms', 'redeem', 'contact'].includes(dpage)) return { page: 'dpage', dpage }
@@ -57,6 +57,16 @@ export default function App() {
   const onDesign = route.page === 'design'
   const version = useVersion()
   const isC = isBeachVersion(version)
+
+  // d6: the standalone beach-day flow is merged into the single wizard.
+  useEffect(() => {
+    if (!route.legacyDay || version !== 'd') return
+    const q = route.legacyDay.split('?')[1] || ''
+    const next = '#/design?day=1' + (q ? '&' + q : '')
+    window.history.replaceState(null, '', next)
+    setRoute(parseRoute(next))
+  }, [route, version])
+
   // Version C has no moment builder (beachwear only): moment links fall back to the home.
   const onMoment = route.page === 'moment' && !isC
 

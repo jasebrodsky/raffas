@@ -335,3 +335,63 @@ html.d-pattern .d4-page::before, html.d-pattern .d4-platform::before, html.d-pat
   .flow-d .d4-body-beach .bw-beach-grid, html.d-pattern .beach-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .flow-d .d4-body-beach .bw-beach-art, html.d-pattern .beach-card-art { aspect-ratio: 16 / 9; }
 }
+.d4-pieces { position: relative; isolation: isolate; padding: clamp(48px, 7vw, 96px) var(--pad, 24px); background: #F5EFE4; }
+html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(./patterns/arpoador.webp) repeat center; background-size: 420px auto; opacity: .14; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); }
+.d4-pieces-inner { max-width: 1720px; margin: 0 auto; }
+.d4-pieces-row-title { margin: 28px 0 14px; font: 500 .78rem var(--sans, 'Manrope', sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #1E5E66; }
+.d4-pieces-row { display: grid; gap: 18px; }
+.d4-pieces-row.is-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.d4-pieces-row.is-set { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.d4-pieces-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgba(251,247,239,.86); border: 1px solid rgba(30,26,24,.08); }
+.d4-pieces-link { display: block; }
+.d4-pieces-media { position: relative; display: block; aspect-ratio: 4 / 3; background: #F5EFE4; }
+.d4-pieces-row.is-set .d4-pieces-media { aspect-ratio: 1 / 1; }
+.d4-pieces-media img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; opacity: 0; transition: opacity 900ms ease; }
+.d4-pieces-media img.is-on { opacity: 1; }
+.d4-pieces-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.d4-pieces-title { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.d4-pieces-body p { margin: 0; font-size: .88rem; color: rgba(30,26,24,.72); }
+.d4-pieces-actions { display: flex; gap: 16px; margin-top: 4px; }
+.d4-start-chip { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: #F5EFE4; border: 1px solid #C0664A; font-size: .84rem; }
+.d4-piece-modal-backdrop { position: fixed; inset: 0; z-index: 1400; display: grid; place-items: center; padding: 20px; background: rgba(30,26,24,.45); }
+.d4-piece-modal { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; width: min(920px, 100%); max-height: 90vh; overflow: auto; padding: 22px; border-radius: 20px; background: #FBF7EF; }
+.d4-piece-modal.is-light { grid-template-columns: .8fr 1fr; width: min(720px, 100%); }
+.d4-piece-modal-media { position: relative; min-height: 280px; border-radius: 14px; background: #F5EFE4; }
+.d4-piece-modal-media > img { width: 100%; height: 100%; object-fit: contain; }
+.d4-piece-modal-media .d4-pieces-media { height: 100%; aspect-ratio: auto; }
+.d4-piece-modal-copy h2 { font: 500 2rem 'Cormorant Garamond', serif; margin: 0 0 4px; }
+.d4-piece-modal-copy h3 { font: 600 .74rem var(--sans, 'Manrope', sans-serif); letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 4px; color: #1E5E66; }
+.d4-piece-modal-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.6rem; cursor: pointer; }
+@media (max-width: 767px) {
+  .d4-pieces-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; }
+  .d4-pieces-card { flex: 0 0 78%; scroll-snap-align: start; }
+  .d4-pieces-row.is-set .d4-pieces-card { flex-basis: 62%; }
+  .d4-piece-modal-backdrop { align-items: end; padding: 0; }
+  .d4-piece-modal, .d4-piece-modal.is-light { grid-template-columns: 1fr; width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; }
+}
+
+/* d6: homepage Beach days section */
+.d4-days { position: relative; padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 56px); scroll-margin-top: 96px; }
+.d4-days-head { max-width: 720px; margin: 0 auto 22px; text-align: center; }
+.d4-days-head h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 6px 0 12px; }
+.d4-days-intro { color: #4a463f; line-height: 1.6; margin: 0; }
+.d4-days .d4-days-included { max-width: 980px; margin: 0 auto 30px; }
+.d4-days .d4-days-included ul { margin-top: 0; }
+.d4-days-row { list-style: none; margin: 0 auto; padding: 4px 0 10px; max-width: 1680px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.d4-days-card { scroll-snap-align: start; }
+.d4-days-card a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; border-radius: 14px; overflow: hidden; background: rgba(251,247,239,.8); border: 1px solid rgba(217,199,174,.7); transition: transform .25s ease, box-shadow .25s ease; height: 100%; }
+.d4-days-card a:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(60,40,20,.12); }
+.d4-days-card a:focus-visible { outline: 2px solid var(--focus-ring, #1E5E66); outline-offset: 3px; }
+.d4-days-photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.d4-days-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.d4-days-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; padding: 10px 14px 0; }
+.d4-days-price { font-size: .85rem; color: #6b655c; padding: 0 14px; }
+.d4-days-card .d4-textlink { padding: 4px 14px 14px; font-size: .82rem; }
+.d4-days-redeem { text-align: center; margin: 22px 0 0; }
+@media (max-width: 767px) {
+  .d4-days-row { grid-auto-columns: 76vw; margin-right: calc(-1 * clamp(16px, 4vw, 56px)); padding-right: 16px; }
+  .d4-days .d4-days-included ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+.d4-day-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 22px; padding: 16px 20px; border-radius: 16px; background: rgba(30,94,102,.08); border: 1px solid rgba(30,94,102,.25); }
+.d4-day-skip p { margin: 0; }
+@media (min-width: 1100px) { .d4-days-row { grid-auto-flow: row; grid-template-columns: repeat(9, minmax(0, 1fr)); overflow: visible; gap: 12px; } .d4-days-name { font-size: 1.15rem; } }

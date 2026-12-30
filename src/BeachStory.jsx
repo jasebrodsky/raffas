@@ -15,7 +15,7 @@ export default function BeachStory() {
   const { t } = useI18n()
   const st = t.home.beaches.story
   const version = useVersion()
-  const links = version === 'd' ? { choose: '#momentos', wear: '#momentos', live: '#dia-de-praia' } : LINKS
+  const links = version === 'd' ? { choose: '#momentos', wear: '#pecas', live: '#dia-de-praia' } : LINKS
   const scrollTo = (e, href) => {
     if (version !== 'd' || !href.startsWith('#') || href.startsWith('#/')) return
     const el = document.querySelector(href)

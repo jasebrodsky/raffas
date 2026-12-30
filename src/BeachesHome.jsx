@@ -1,4 +1,7 @@
 import { PatternStrip } from './DPattern'
+import PiecesSection from './PiecesSection'
+import { formatPrice } from './pricing'
+import { BEACH_DAY_BRL } from './d4Store'
 import { useEffect, useRef, useState } from 'react'
 import { Reveal } from './ui'
 import RioIcon from './RioIcons'
@@ -16,6 +19,7 @@ import './beaches.css'
 
 
 
+const dayStem = (id) => (['arpoador', 'calcadao', 'praia'].includes(id) ? 'c-' + id : id)
 const beachDesignHref = (printId, piece) =>
   '#/design?print=' + printId + (piece ? '&piece=' + piece : '')
 
@@ -127,22 +131,41 @@ export default function BeachesHome() {
 
       </section>
 
-      {version === 'd' && (
-        <section className="d4-day-home" id="dia-de-praia" aria-labelledby="d4-day-home-title">
-          <div className="d4-day-home-card">
-            <div className="d4-day-home-photo"><img src="./inspiration/c-praia-1400.webp" alt="" loading="eager" onError={(e) => { e.currentTarget.style.display = 'none' }} /></div>
-            <div className="d4-day-home-copy">
-              <p className="eyebrow">{x.dayEyebrow}</p>
-              <h2 id="d4-day-home-title">{x.dayCardTitle}</h2>
-              <p>{x.dayCardText}</p>
-              <div className="d4-day-home-actions">
-                <a className="btn btn-terracotta" href="#/beach-day">{x.dayCardCta}</a>
-                <a className="bw-link-btn" href="#/redeem">{x.redeemLink} →</a>
-              </div>
-            </div>
+      {version === 'd' && <PiecesSection />}
+
+      {version === 'd' && (() => {
+        const bd = d4(lang).beachDaysHome || d4('en').beachDaysHome
+        const inc = d4(lang).dayIncluded || d4('en').dayIncluded
+        return (
+        <section className="d4-days" id="dia-de-praia" aria-labelledby="d4-days-title">
+          <div className="d4-days-head">
+            <p className="eyebrow">{bd.eyebrow}</p>
+            <h2 id="d4-days-title">{bd.title}</h2>
+            <p className="d4-days-intro">{bd.intro}</p>
           </div>
+          <div className="d4-day-included d4-days-included">
+            <ul>
+              {inc.items.map((label, i) => (
+                <li key={label}><span className="d4-day-included-icon" aria-hidden="true">{['⛱', '🥥', '☀', '☂'][i]}</span><span>{label}</span></li>
+              ))}
+            </ul>
+          </div>
+          <ul className="d4-days-row">
+            {beaches.map((beach) => (
+              <li key={beach.printId} className="d4-days-card">
+                <a href={'#/design?day=1&print=' + beach.printId} onClick={() => setChosenBeach(beach.id)}>
+                  <span className="d4-days-photo"><img src={'./inspiration/' + dayStem(beach.printId) + '-800.webp'} srcSet={'./inspiration/' + dayStem(beach.printId) + '-800.webp 800w, ./inspiration/' + dayStem(beach.printId) + '-1400.webp 1400w'} sizes="(max-width: 767px) 78vw, 300px" alt={beach.name} loading="lazy" /></span>
+                  <span className="d4-days-name">{bd.dayAt.replace('{beach}', beach.name)}</span>
+                  <span className="d4-days-price">{bd.from.replace('{price}', formatPrice(BEACH_DAY_BRL))}</span>
+                  <span className="d4-textlink">{bd.book} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="d4-days-redeem"><a className="bw-link-btn" href="#/redeem">{x.redeemLink} →</a></p>
         </section>
-      )}
+        )
+      })()}
 
       {version === 'd' && <WornGallery />}
 
@@ -153,7 +176,7 @@ export default function BeachesHome() {
           const bb = beaches.find((y) => y.printId === printId)
           if (bb) setChosenBeach(bb.id)
           setInspirationId(null)
-          window.location.hash = '#/beach-day?print=' + printId
+          window.location.hash = '#/design?day=1&print=' + printId
         } : undefined}
         onChoose={(printId) => {
           const bb = beaches.find((x) => x.printId === printId)
