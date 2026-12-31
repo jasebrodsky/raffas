@@ -6,6 +6,7 @@ import BeachCoords from './BeachCoords'
 import { accessoryGroups, embroideryPresets, embroideryThreads, pieces, standardSizes } from './stepperData'
 import { computeMood, find, pieceName } from './stepperShared'
 import PhotoCustomizer from './customizer/PhotoCustomizer'
+import PreviewLightbox from './PreviewLightbox'
 import InspirationModal, { InspirationCorner } from './InspirationModal'
 import PiecePatternThumb from './PiecePatternThumb'
 import { PieceDetails } from './PiecesSection'
@@ -116,6 +117,7 @@ export default function DFlow({ mode = 'shop' }) {
   const [sheet, setSheet] = useState(false)
   const [guide, setGuide] = useState(false)
   const [previewFull, setPreviewFull] = useState(false)
+  const [lightbox, setLightbox] = useState(false)
   useEffect(() => { setPreviewFull(false) }, [open])
   const [error, setError] = useState('')
   const [todayIso] = useState(() => new Date().toISOString().slice(0, 10))
@@ -575,7 +577,7 @@ export default function DFlow({ mode = 'shop' }) {
       {totals.setDiscount > 0 && <div><dt>{d4(lang).set.setDiscount}</dt><dd>− {price(totals.setDiscount)}</dd></div>}
           {totals.giftCredit > 0 && <div><dt>{d4(lang).giftFlow.giftFrom.replace('{name}', bag.redeem?.from || 'Raffa’s')} · {d4(lang).giftFlow.included}</dt><dd>− {price(totals.giftCredit)}</dd></div>}
           {totals.discount > 0 && <div><dt>{c.discount} · RIO10</dt><dd>− {price(totals.discount)}</dd></div>}
-      <div className="d4-lines-sum"><dt>{c.total}</dt><dd>{redeem ? x.included : price(Math.max(0, liveTotal))}</dd></div>
+      {step === 'beach' && pieceSaved && !liveTotal && draft.piece ? <div className="d4-lines-sum"><dt>{(d4(lang).piecesHome || d4('en').piecesHome).from.replace('{price}', '').trim()}</dt><dd>{price(draft.piece === 'set' ? setFromPrice(bag.startPiece) : piecePrices[draft.piece] || 0)}</dd></div> : <div className="d4-lines-sum"><dt>{c.total}</dt><dd>{redeem ? x.included : price(Math.max(0, liveTotal))}</dd></div>}
     </dl>
   )
 
@@ -692,7 +694,7 @@ export default function DFlow({ mode = 'shop' }) {
             {step === 'beach' && (
               <section className="step">
                 {pieceSaved && draft.piece && step === 'beach' && (() => { const pb = previewPrint ? beachByPrintId[previewPrint] : null; const D = d4(lang).doors || d4('en').doors; const sp = bag.startPiece; return (
-                  <div className="d4-door-preview-m" aria-live="polite">
+                  <div className="d4-door-preview-m d4-zoomable" aria-live="polite" onClick={() => setLightbox(true)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightbox(true) } }}>
                     <span className="d4-door-preview-m-img"><DoorPieceVisual draft={draft} sp={sp} printId={previewPrint} /></span>
                     <span className="d4-door-preview-m-text"><span className="eyebrow">{s.preview.liveEyebrow}</span><strong lang="pt-BR">{doorPieceName(draft, sp, lang)}</strong><span>{pb ? pb.name : D.neutralNote}</span></span>
                   </div>
@@ -780,6 +782,7 @@ export default function DFlow({ mode = 'shop' }) {
                   <SetBuilder draft={draft} setDraft={setDraft} printId={previewPrint} beach={beach || beachByPrintId[previewPrint]} lang={lang} price={price} t={t} c={c} />
                 ) : (
                   <div className="d4-customize">
+                    <div className="d4-m-preview d4-zoomable" role="button" tabIndex={0} aria-label={lang === 'pt' ? 'Ampliar a prévia' : 'Zoom the preview'} onClick={() => setLightbox(true)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightbox(true) } }}><PhotoCustomizer d={{ piece: draft.piece, print: previewPrint || bag.print || 'praia', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} /><span className="d4-zoom-hint">{lang === 'pt' ? 'Toque para ampliar' : 'Tap to zoom'}</span></div>
                     <div className="d4-chosen">
                       <span className="d4-chosen-thumb">{isBottle ? <BottleThumb printId={previewPrint} alt="" /> : <PiecePatternThumb pieceId={draft.piece} patternSrc={(beach || beachByPrintId[previewPrint])?.image || null} alt="" />}</span>
                       <span className="d4-chosen-text"><span className="eyebrow">{c.choosePiece}</span><strong lang="pt-BR">{isBottle ? c.bottle : pieceName(draft.piece)}</strong><span>{redeem ? x.included : price(isBottle ? BOTTLE_BRL : piecePrices[draft.piece])}</span></span>
@@ -839,7 +842,7 @@ export default function DFlow({ mode = 'shop' }) {
                 <span className="bw-actions-total" aria-live="polite"><span className="bw-mobile-bar-label">{c.total}</span><strong>{redeem ? x.included : price(Math.max(0, liveTotal))}</strong></span>
               )}
               {pos > 0 || (door === 'piece' && step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') ? (
-                <button type="button" className="btn btn-outline" onClick={() => { if (step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') setDraft({ setStage: false }); else if (step === 'piece' && bag.revealed) updateBag({ revealed: false });  else if (step === 'piece' && bag.upsellReturn) { updateBag({ upsellReturn: false, step: 3 }); window.location.hash = '#/design' } else if (redeem && step === 'piece') return; else go(bag.step - 1) }}>{w.back}</button>
+                <button type="button" className="btn btn-outline" onClick={() => { if (step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') setDraft({ setStage: false }); else if (step === 'piece' && bag.revealed && !(door === 'piece' && bag.startPiece)) updateBag({ revealed: false });  else if (step === 'piece' && bag.upsellReturn) { updateBag({ upsellReturn: false, step: 3 }); window.location.hash = '#/design' } else if (redeem && step === 'piece') return; else go(bag.step - 1) }}>{w.back}</button>
               ) : <span className="step-actions-spacer" aria-hidden="true" />}
               {step === 'beach' && <button type="button" className="btn btn-terracotta" disabled={!canContinueBeach} onClick={() => go(1)}>{ beach ? d4(lang).continueWith.replace('{beach}', beach.name) : w.continue}</button>}
               {step === 'piece' && !bag.revealed && <button type="button" className="btn btn-terracotta" disabled={!draft.piece} onClick={() => { updateBag((b) => ({ ...b, revealed: true, draft: { ...(b.draft || freshDraft(b.print)), setStage: (b.draft || {}).piece === 'set' } })); setOpen('size') }}>{draft.piece === 'set' ? d4(lang).set.continueSet : c.continueCustomize}</button>}
@@ -854,7 +857,8 @@ export default function DFlow({ mode = 'shop' }) {
 
           {(step !== 'beach' || (pieceSaved && !!draft.piece)) && (
             <aside className="stepper-preview d4-side" aria-label={s.preview.asideAria}>
-              <div className="preview-card">
+              <div className="preview-card d4-zoomable" onClick={(e) => { if (e.target.closest('button, a')) return; if ((step === 'piece' || (step === 'beach' && pieceSaved)) && draft.piece) setLightbox(true) }}>
+                {(step === 'piece' || (step === 'beach' && pieceSaved)) && draft.piece && <><button type="button" className="d4-zoom-open" aria-label={lang === 'pt' ? 'Ampliar a prévia' : 'Zoom the preview'} onClick={() => setLightbox(true)}>⤢</button><span className="d4-zoom-hint">{lang === 'pt' ? 'Toque para ampliar' : 'Tap to zoom'}</span></>}
                 {(step === 'piece' || (step === 'beach' && pieceSaved)) && draft.piece && (
                   <>
                     <div className="preview-card-head"><span className="eyebrow">{s.preview.liveEyebrow}</span><span className="preview-piece-tag" lang="pt-BR">{draft.piece === 'set' ? doorPieceName(draft, bag.startPiece, lang) : draft.piece === 'bottle' ? c.bottle : pieceName(draft.piece)}</span></div>
@@ -895,6 +899,9 @@ export default function DFlow({ mode = 'shop' }) {
       )}
       {guide && <SizeGuide piece={draft.piece || 'bikini'} onClose={() => setGuide(false)} onFitting={() => { setGuide(false); setOpen('size'); setDraft({ fitting: true }) }} />}
       {detailsModal}
+      <PreviewLightbox open={lightbox} onClose={() => setLightbox(false)} lang={lang}>
+        {step === 'beach' && pieceSaved && !previewPrint ? <div className="d4-neutral-preview"><DoorPieceVisual draft={draft} sp={bag.startPiece} printId={null} /></div> : draft.piece === 'set' ? <SetComposition draft={draft} printId={previewPrint || bag.print || 'praia'} /> : draft.piece === 'bottle' ? <div className="d4-bottle-preview"><BottleThumb studio printId={previewPrint || 'praia'} alt={c.bottle} /></div> : <div className="d4-zoom-host"><PhotoCustomizer d={{ piece: draft.piece || 'bikini', print: previewPrint || bag.print || 'praia', details: draft.details, embroidery: draft.embroidery || '', embroideryThread: draft.embroideryThread || 'offwhite' }} /></div>}
+      </PreviewLightbox>
       <InspirationModal printId={inspirationId} onClose={() => setInspirationId(null)}
         onChoose={(printId) => { chooseBeach(printId); setInspirationId(null); updateBag({ step: 1 }) }}
         onBookDay={(printId) => { setInspirationId(null); window.location.hash = '#/design?day=1&print=' + printId }} />
@@ -904,6 +911,9 @@ export default function DFlow({ mode = 'shop' }) {
 
 
 // d7 doors: piece visuals for the piece door (neutral, unprinted state before any beach is hovered or tapped)
+function setFromPrice(sp) {
+  return sp === 'towel' ? TOWEL_BRL : sp === 'hat' ? HAT_BRL : sp === 'bottle' ? BOTTLE_BRL : CANGA_BRL
+}
 function doorPieceName(draft, sp, lang = 'en') {
   const c = d4(lang)
   if (draft.piece === 'set') return ['towel', 'hat'].includes(sp) ? c.setNames[sp] : sp === 'bottle' ? c.bottle : sp === 'canga' ? pieceName('canga') : c.set.justSet

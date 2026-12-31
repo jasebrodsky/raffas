@@ -482,3 +482,29 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
 .d4-set-comp-item { overflow: hidden; }
 .d4-set-comp-item > *, .d4-set-comp-item img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .d4-set-comp-item .d4-bottle-img { height: 100%; }
+
+/* programmatic focus on step headings: no visible box (keyboard focus-visible stays) */
+.flow-d [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+.flow-d h1:focus:not(:focus-visible), .flow-d h2:focus:not(:focus-visible) { outline: none; }
+
+/* preview zoom lightbox */
+.d4-lb { position: fixed; inset: 0; z-index: 200; background: rgba(30,26,24,.82); display: flex; align-items: center; justify-content: center; animation: d4-lb-in 220ms ease both; }
+@keyframes d4-lb-in { from { opacity: 0 } to { opacity: 1 } }
+.d4-lb-stage { position: relative; width: min(92vw, 760px); height: min(78vh, 820px); display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: grab; border-radius: 18px; background: #F5EFE4; }
+.d4-lb-content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 120ms ease-out; }
+.d4-lb-content > * { max-width: 100%; max-height: 100%; }
+.d4-lb-content .d4-zoom-host, .d4-lb-content .d4-set-comp, .d4-lb-content .d4-neutral-preview, .d4-lb-content .d4-bottle-preview { width: 100%; height: 100%; }
+.d4-lb-content .d4-set-comp { height: 100% !important; }
+.d4-lb-close { position: absolute; top: 16px; right: 18px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(245,239,228,.92); color: #1E1A18; font-size: 26px; line-height: 1; cursor: pointer; }
+.d4-lb-controls { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 999px; background: rgba(245,239,228,.94); color: #1E1A18; }
+.d4-lb-controls button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(30,26,24,.15); background: transparent; font-size: 20px; cursor: pointer; }
+.d4-lb-controls span { min-width: 44px; text-align: center; font-size: .85rem; }
+.d4-lb-hint { position: absolute; bottom: 76px; left: 0; right: 0; text-align: center; color: rgba(245,239,228,.8); font-size: .8rem; margin: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .d4-lb { animation: none } .d4-lb-content { transition: none } }
+.d4-zoom-open { position: absolute; top: 10px; right: 10px; z-index: 6; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(30,26,24,.12); background: rgba(245,239,228,.92); cursor: pointer; font-size: 16px; }
+.d4-zoomable { position: relative; cursor: zoom-in; }
+.d4-zoom-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 6; padding: 4px 10px; border-radius: 999px; background: rgba(245,239,228,.88); font-size: .72rem; color: rgba(30,26,24,.7); pointer-events: none; white-space: nowrap; }
+.flow-d [tabindex="-1"]:focus { outline: none; }
+.flow-d .d4-m-preview { display: none; }
+@media (max-width: 900px) { .flow-d .d4-m-preview { display: flex; position: relative; justify-content: center; height: 260px; margin: 0 0 14px; border-radius: 16px; background: rgba(245,239,228,.7); overflow: hidden; } .flow-d .d4-m-preview > .d4-zoom-host, .flow-d .d4-m-preview > * { height: 100%; } }
+.flow-d [tabindex="-1"]:focus { outline: none !important; }

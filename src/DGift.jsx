@@ -161,7 +161,7 @@ export function GiftPage() {
             <h2>{G.payTitle}</h2>
             <p>{G.packages[pkg][0]} · <strong>{price(GIFT_PACKAGES[pkg])}</strong></p>
             <div className="d4-choices" role="radiogroup" aria-label={G.payTitle}>
-              {['card', 'pix', 'apple'].map((m) => <button key={m} type="button" role="radio" aria-checked={method === m} className={'d4-choice' + (method === m ? ' is-selected' : '')} onClick={() => setMethod(m)}><strong>{m === 'card' ? 'Card' : m === 'pix' ? 'Pix' : 'Apple Pay'}</strong></button>)}
+              {(lang === 'pt' ? ['pix', 'card', 'apple'] : ['card', 'apple']).map((m) => <button key={m} type="button" role="radio" aria-checked={method === m} className={'d4-choice' + (method === m ? ' is-selected' : '')} onClick={() => setMethod(m)}><strong>{m === 'card' ? 'Card' : m === 'pix' ? 'Pix' : 'Apple Pay'}</strong></button>)}
             </div>
             <p className="d4-gift-demo">{G.demoNote}</p>
           </div>

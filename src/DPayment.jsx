@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { qrMatrix, qrSvgPath } from './qr'
+import { currencyForLang } from './pricing'
 
 export const PAY = {
   en: { confirmed: 'Payment confirmed', title: 'Payment', card: 'Card', apple: 'Apple Pay', pix: 'Pix', number: 'Card number', expiry: 'Expiry (MM/YY)', cvc: 'CVC', holder: 'Name on card', secure: 'Encrypted & secure', cardBad: 'Check the card number.', expBad: 'Check the expiry date.', cvcBad: 'Check the CVC.', holderBad: 'Enter the name on the card.', pay: 'Pay {total}', processing: 'Processing…', applePay: 'Pay', appleHint: 'Confirm with Face ID or double-click the side button', appleDone: 'Done', pixScan: 'Scan the QR code with your bank app, or copy the Pix code.', pixCopy: 'Pix copia e cola', copy: 'Copy', copied: 'Copied', expires: 'This code expires in {time}', paid: "I've paid", confirming: 'Confirming your Pix…', pixDone: 'Pix received', featured: 'Instant' },
@@ -61,8 +62,9 @@ function BrandBadge({ brand }) {
 
 export function PaymentSection({ lang, method, setMethod, totalLabel, onPaid, register }) {
   const p = payCopy(lang)
-  const pixFirst = lang === 'pt'
-  const methods = pixFirst ? ['pix', 'card', 'apple'] : ['card', 'apple', 'pix']
+  const pixFirst = lang === 'pt' && currencyForLang(lang) === 'BRL'
+  const methods = pixFirst ? ['pix', 'card', 'apple'] : ['card', 'apple']
+  useEffect(() => { if (!pixFirst && method === 'pix') setMethod('card') }, [pixFirst, method])
   const [num, setNum] = useState('4242 4242 4242 4242')
   const [exp, setExp] = useState('12/30')
   const [cvc, setCvc] = useState('123')
