@@ -90,15 +90,17 @@ function useDetails() {
 
 // ---------- Homepage sections ----------
 const cardBand = (() => { try { const q = new URLSearchParams(window.location.search); const h = new URLSearchParams((window.location.hash.split('?')[1] || '')); return q.get('cards') === 'band' || h.get('cards') === 'band' } catch { return false } })()
+const flipOn = (() => { try { const q = new URLSearchParams(window.location.search); const h = new URLSearchParams((window.location.hash.split('?')[1] || '')); return q.get('flip') === '1' || h.get('flip') === '1' } catch { return false } })()
 
 export function GHomeSections() {
   const { t, lang } = useI18n()
+  const [flipped, setFlipped] = useState(null)
   const L = g(lang)
   const price = (v) => formatPrice(v, lang)
   const minMain = Math.min(...MAIN.map((k) => piecePrices[k]))
   return (
     <>
-      <section className={"g-collections" + (cardBand ? " is-band" : "")} id="momentos" aria-labelledby="g-collections-title">
+      <section className={"g-collections" + (cardBand ? " is-band" : "") + (flipOn ? " is-flip" : "")} id="momentos" aria-labelledby="g-collections-title">
         <div className="g-inner">
           <div className="g-head">
             <Reveal as="p" className="eyebrow">{L.collectionsEyebrow}</Reveal>
@@ -109,22 +111,50 @@ export function GHomeSections() {
             {beaches.map((b, i) => {
               const meta = t.home.prints.printMeta[b.printId] || {}
               return (
-                <Reveal as="li" key={b.id} delay={(i % 3) * 80} className="g-card">
-                  <a href={'#/beach/' + b.id} style={{ '--g-accent': ACCENT[b.printId] }}>
-                    <span className="g-card-photo">
-                      <img src={'./lookbook/' + b.printId + '-m-780.webp'} srcSet={'./lookbook/' + b.printId + '-m-780.webp 780w, ./lookbook/' + b.printId + '-d-1100.webp 1100w'} sizes="(max-width: 767px) 92vw, 30vw" alt={shortName(b)} loading="lazy" />
-                      <span className="g-card-cut" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
-                    </span>
-                    <span className="g-card-band" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
-                    <span className="g-card-body">
-                      <span className="g-card-top">
-                        <strong className="g-card-name" lang="pt-BR">{shortName(b)}</strong>
-                      </span>
-                      <span className="g-card-line">{(L.personality || {})[b.id]}</span>
-                      <span className="g-card-print">{meta.subtitle}</span>
-                      <span className="g-card-foot"><span className="g-card-link">{fill(L.shopBeach, { beach: shortName(b) })} →</span></span>
-                    </span>
-                  </a>
+                <Reveal as="li" key={b.id} delay={(i % 3) * 80} className={'g-card' + (flipped === b.id ? ' is-flipped' : '')}>
+                  <div className="g-flip">
+                    <div className="g-flip-face g-flip-front" aria-hidden={flipped === b.id}>
+                      <div className="g-card-media">
+                      <a href={'#/beach/' + b.id} style={{ '--g-accent': ACCENT[b.printId] }} tabIndex={flipped === b.id ? -1 : undefined}>
+                        <span className="g-card-photo">
+                          <img src={'./lookbook/' + b.printId + '-m-780.webp'} srcSet={'./lookbook/' + b.printId + '-m-780.webp 780w, ./lookbook/' + b.printId + '-d-1100.webp 1100w'} sizes="(max-width: 767px) 92vw, 30vw" alt={shortName(b)} loading="lazy" />
+                          <span className="g-card-cut" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }}>
+                            <svg className="g-card-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                              <line x1="0" y1="100" x2="100" y2="0" stroke="#F5EFE4" strokeWidth="7" vectorEffect="non-scaling-stroke" />
+                              <line x1="0" y1="100" x2="100" y2="0" stroke="#B08D57" strokeWidth="2" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
+                            </svg>
+                          </span>
+                        </span>
+                      </a>
+                      {flipOn && !cardBand && (
+                        <button type="button" className="g-card-corner" aria-label={fill(L.seePrintAria, { beach: shortName(b) })} onClick={() => setFlipped(b.id)} tabIndex={flipped === b.id ? -1 : undefined}>
+                          <span className="g-card-corner-label" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M20 3v5h-5M4 21v-5h5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>{L.seePrint}</span>
+                        </button>
+                      )}
+                      </div>
+                      <a className="g-card-bodylink" href={'#/beach/' + b.id} tabIndex={flipped === b.id ? -1 : undefined}>
+                        <span className="g-card-band" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
+                        <span className="g-card-body">
+                          <span className="g-card-top">
+                            <strong className="g-card-name" lang="pt-BR">{shortName(b)}</strong>
+                          </span>
+                          <span className="g-card-line">{(L.personality || {})[b.id]}</span>
+                          <span className="g-card-print">{meta.subtitle}</span>
+                          <span className="g-card-foot"><span className="g-card-link">{fill(L.shopBeach, { beach: shortName(b) })} →</span></span>
+                        </span>
+                      </a>
+                    </div>
+                    {flipOn && !cardBand && (
+                      <div className="g-flip-face g-flip-back" aria-hidden={flipped !== b.id} style={{ '--g-accent': ACCENT[b.printId], backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }}>
+                        <div className="g-flip-back-inner">
+                          <p className="g-flip-print">{meta.subtitle}</p>
+                          <strong className="g-flip-beach" lang="pt-BR">{shortName(b)}</strong>
+                          <a className="btn btn-terracotta g-flip-shop" href={'#/beach/' + b.id} tabIndex={flipped === b.id ? undefined : -1}>{fill(L.shopBeach, { beach: shortName(b) })} →</a>
+                          <button type="button" className="g-flip-back-btn" onClick={() => setFlipped(null)} aria-label={fill(L.flipBackAria, { beach: shortName(b) })} tabIndex={flipped === b.id ? undefined : -1}>↩ {L.flipBack}</button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </Reveal>
               )
             })}

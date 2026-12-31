@@ -48,6 +48,10 @@ const G = {
     collectionsLede: 'Each beach has its own print, drawn from its calçadão, its light and its crowd. Pick one to see every piece.',
     from: 'from {price}',
     shopBeach: 'Shop {beach}',
+    seePrint: 'See print',
+    seePrintAria: 'See the {beach} print',
+    flipBack: 'Flip back',
+    flipBackAria: 'Flip back to the {beach} photo',
     howEyebrow: 'How it works',
     howTitle: 'From your beach to the sand',
     steps: [
@@ -161,6 +165,10 @@ const G = {
     collectionsLede: 'Cada praia tem a sua estampa, inspirada no calçadão, na luz e na turma dela. Escolha uma para ver todas as peças.',
     from: 'a partir de {price}',
     shopBeach: 'Comprar {beach}',
+    seePrint: 'Ver estampa',
+    seePrintAria: 'Ver a estampa {beach}',
+    flipBack: 'Virar de volta',
+    flipBackAria: 'Voltar para a foto de {beach}',
     howEyebrow: 'Como funciona',
     howTitle: 'Da sua praia até a areia',
     steps: [
