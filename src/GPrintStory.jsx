@@ -8,7 +8,8 @@ export default function GPrintStory({ beach, printName, photoSrc, photoSrcSet, l
   const closeRef = useRef(null)
   const sheetRef = useRef(null)
   const startY = useRef(null)
-  const motifs = (L.printStories && L.printStories[beach.id]) || []
+  const story = (L.printStories && L.printStories[beach.id]) || {}
+  const motifs = story.motifs || []
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -59,14 +60,12 @@ export default function GPrintStory({ beach, printName, photoSrc, photoSrcSet, l
           <div className="g-print-pair">
             <figure>
               <img src={photoSrc} srcSet={photoSrcSet} sizes="(max-width: 767px) 92vw, 40vw" alt={beach.name} />
-              <figcaption>{L.printStoryPhoto}</figcaption>
             </figure>
             <figure>
               <div className="g-print-detail" style={{ backgroundImage: 'url(./fabric-seamless/' + beach.printId + '.webp)' }} role="img" aria-label={printName} />
-              <figcaption>{L.printStoryDetail}</figcaption>
             </figure>
           </div>
-          <p className="eyebrow g-print-motifs-label">{L.printStoryMotifs}</p>
+          {story.intro && <p className="g-print-intro">{story.intro}</p>}
           <ul className="g-print-motifs">
             {motifs.map((m) => (
               <li key={m.title}>
@@ -76,7 +75,7 @@ export default function GPrintStory({ beach, printName, photoSrc, photoSrcSet, l
             ))}
           </ul>
           <div className="g-print-close">
-            <p>{L.printStoryCloseLine}</p>
+            <p>{story.close || L.printStoryCloseLine}</p>
             <button type="button" className="btn btn-terracotta" onClick={onWear}>{L.printStoryCta}</button>
           </div>
         </div>

@@ -57,50 +57,86 @@ const G = {
     printStoryCloseLine: 'Wear your beach',
     printStoryCta: 'Wear this print',
     printStories: {
-      flamengo: [
-        { title: 'Garden leaves', text: 'Broad leaves and palm fronds fill the print, the same greens as the palms over Flamengo and the botanical cloth in the photo.' },
-        { title: 'Palms above the sand', text: 'Tall palms stand over the beach, and palm fronds repeat through the print.' },
-        { title: 'Cream ground', text: 'The leaves sit on a cream ground, close to the pale sand and the light path by the water.' },
-      ],
-      botafogo: [
-        { title: 'Sailboats', text: 'Small sailboats repeat across the print, like the boats sitting in the cove.' },
-        { title: 'Navy sails', text: 'Navy and white sails stand on a cream ground, like boats on the water in front of the shore.' },
-        { title: 'Sugarloaf behind the cove', text: 'The print is named for the sailboats and Sugarloaf. In the photo, Sugarloaf rises behind the boats.' },
-      ],
-      leme: [
-        { title: 'Rainbow umbrellas', text: 'Round umbrellas in red, yellow, blue and green fill the print, like the umbrellas spread across the sand.' },
-        { title: 'Beach flags', text: 'Small flags sit between the umbrellas in the print, like the flags planted on the beach.' },
-        { title: 'A crowded, colorful shore', text: 'The photo shows a full stretch of sand under bright umbrellas, and the print keeps that color.' },
-      ],
-      copacabana: [
-        { title: 'Calçadão waves', text: 'Black and cream waves run across the print, the same wave pattern as the Copacabana sidewalk.' },
-        { title: 'Stone colors', text: 'The print stays in black, cream and sand, the colors of the mosaic beside the beach.' },
-      ],
-      arpoador: [
-        { title: 'Striped umbrellas', text: 'Round umbrellas in coral, teal and cream repeat across the print, like beach umbrellas in the sun.' },
-        { title: 'Sunset color', text: 'Warm coral and gold in the print match the sunset sky over the rock.' },
-        { title: 'Waves under the umbrellas', text: 'Teal wave bands run between the umbrellas, like the water along the shore.' },
-      ],
-      ipanema: [
-        { title: 'Tide lines', text: 'Turquoise waves run across the print, like the tide along Ipanema.' },
-        { title: 'Golden sand', text: 'Gold bands sit between the waves, close to the color of the sand.' },
-        { title: 'Palms on the shore', text: 'Small palms appear in the print, like the palms along the beach.' },
-      ],
-      leblon: [
-        { title: 'Mountain triangles', text: 'Rows of triangles repeat across the print, a simple geometry of the Dois Irmãos peaks.' },
-        { title: 'Olive and sand', text: 'Olive, sand and gold keep the print quiet, like the hills at the end of the beach.' },
-        { title: 'The peaks in view', text: 'In the photo, the two peaks stand behind the sand, the shape the triangles echo.' },
-      ],
-      barra: [
-        { title: 'Wind lines', text: 'Long diagonal lines in turquoise and lime sweep across the print, like wind over open sand.' },
-        { title: 'Small kites', text: 'Small bright marks sit along the lines, like kites in the sky above Barra.' },
-        { title: 'Open shore', text: 'The photo shows a long, open beach, and the print keeps that sense of wind and space.' },
-      ],
-      recreio: [
-        { title: 'Retro stripes', text: 'Wavy stripes in orange, cream and blue run across the print, like a retro surf towel.' },
-        { title: 'Warm bands', text: 'The warm bands match the late light on the coast in the photo.' },
-        { title: 'Surf stripes on the sand', text: 'The cloth in the photo carries the same wavy stripes as the print.' },
-      ],
+      flamengo: {
+        intro: 'Early morning, you walk under the Aterro palms, and the garden greens stay cool beside the water.',
+        close: 'Carry that shade with you, and wear Flamengo to the sand.',
+        motifs: [
+          { title: 'Under the palms', text: 'You step into the shade of tall palms, and their fronds open across the print in deep garden green.' },
+          { title: 'Broad leaves', text: 'Broad leaves overlap on a cream ground, the same quiet greens you pass along the Aterro.' },
+          { title: 'Pale path', text: 'The path by the water stays pale and warm, and the print keeps that cream behind the leaves.' },
+        ],
+      },
+      botafogo: {
+        intro: 'You stand at the edge of the cove, where sailboats rest on still water and Sugarloaf rises behind them.',
+        close: 'Stay with the cove a little longer, then wear Botafogo.',
+        motifs: [
+          { title: 'Sailboats at rest', text: 'Small sails, navy and white, sit close together on the water, and they repeat across the print.' },
+          { title: 'Sugarloaf behind', text: 'You look past the boats and Sugarloaf stands in the clear light, calm above the cove.' },
+          { title: 'Still water', text: 'The cove stays deep blue against the pale shore, and the sails keep that quiet contrast.' },
+        ],
+      },
+      leme: {
+        intro: 'By noon the sand disappears under umbrellas, red, yellow, blue. We drew them as they look from the calçadão.',
+        close: 'Wear your beach, bright with color and company.',
+        motifs: [
+          { title: 'Umbrellas from above', text: 'From the calçadão you see the umbrellas as bright circles, red, yellow, blue and green, crowded across the sand.' },
+          { title: 'Rainbow flags', text: 'Rainbow flags lift over Leme, the gay beach, and that color moves through the print between the umbrellas.' },
+          { title: 'A proud afternoon', text: 'You feel the beach before you reach the water: music, friends, and an easy, colorful afternoon.' },
+        ],
+      },
+      copacabana: {
+        intro: 'You walk the Copacabana calçadão, and the black-and-cream waves run beside you all the way along the beach.',
+        close: 'Take the wave with you, and wear Copacabana.',
+        motifs: [
+          { title: 'Waves underfoot', text: 'The mosaic waves curve under your feet, black and cream, and the print follows that same rolling line.' },
+          { title: 'Stone and sand', text: 'You look from the patterned sidewalk to the sand and the ocean, and the print stays in those stone colors.' },
+        ],
+      },
+      arpoador: {
+        intro: 'At sunset you sit on the rock, and the sky turns coral and gold while umbrellas stay open on the sand.',
+        close: 'Keep the last light with you, and wear Arpoador.',
+        motifs: [
+          { title: 'Sunset on the rock', text: 'You watch the sun drop behind the rock, and the print holds that coral, gold and warm cream.' },
+          { title: 'Umbrellas in the glow', text: 'Round umbrellas in coral, teal and cream repeat across the print, open in the late sun.' },
+          { title: 'Applause at dusk', text: 'As the sun goes down, the crowd on the rock breaks into applause, and the color stays bright.' },
+        ],
+      },
+      ipanema: {
+        intro: 'At Posto 9 you settle into the sand with a mate, and the tide comes in turquoise over golden sand.',
+        close: 'Stay where you are, and wear Ipanema.',
+        motifs: [
+          { title: 'The tide coming in', text: 'You watch turquoise water fold onto the shore, and those tide lines run across the print.' },
+          { title: 'Golden sand', text: 'The sand stays warm and gold between the waves, and gold bands sit between the turquoise lines.' },
+          { title: 'Nowhere to be', text: 'You have a mate, the tide, and nowhere to be, and the print keeps that easy afternoon.' },
+        ],
+      },
+      leblon: {
+        intro: 'At the end of Leblon you look up, and Dois Irmãos stands behind the sand in two quiet peaks.',
+        close: 'Keep the peaks in view, and wear Leblon.',
+        motifs: [
+          { title: 'Two peaks', text: 'You see the two peaks of Dois Irmãos against the sky, and the print turns them into rows of simple triangles.' },
+          { title: 'Olive and sand', text: 'Olive, sand and gold keep the print quiet, the colors of the hills at the end of the beach.' },
+          { title: 'A slower end of day', text: 'Leblon feels unhurried here, and the geometry stays calm, like the mountains behind you.' },
+        ],
+      },
+      barra: {
+        intro: 'You walk a long, open stretch of sand, and the wind comes off the water with room to spare.',
+        close: 'Take the open shore with you, and wear Barra.',
+        motifs: [
+          { title: 'Wind across the sand', text: 'Long diagonal lines in turquoise and lime sweep across the print, the way wind moves over open sand.' },
+          { title: 'Kites overhead', text: 'You look up and kites pull across the sky, small and bright above the long beach.' },
+          { title: 'Room to breathe', text: 'The shore runs long and open in front of you, and the print keeps that sense of wind and space.' },
+        ],
+      },
+      recreio: {
+        intro: 'You reach the quieter surf at Recreio, where the light goes warm and the Pontal rock sits at the end of the sand.',
+        close: 'Take the easy surf with you, and wear Recreio.',
+        motifs: [
+          { title: 'Wavy surf stripes', text: 'Wavy stripes in orange, cream and blue run across the print, like a retro towel opened on the sand.' },
+          { title: 'Late light', text: 'The coast takes on warm bands of color as the day softens, and the stripes hold that light.' },
+          { title: 'Pontal at the end', text: 'You look down the beach toward the Pontal rock, and the surf stays laid-back around you.' },
+        ],
+      },
     },
     flipBack: 'Flip back',
     flipBackAria: 'Flip back to the {beach} photo',
@@ -226,50 +262,86 @@ const G = {
     printStoryCloseLine: 'Vista a sua praia',
     printStoryCta: 'Vista esta estampa',
     printStories: {
-      flamengo: [
-        { title: 'Folhas do jardim', text: 'Folhas largas e palmeiras preenchem a estampa, os mesmos verdes das palmeiras sobre o Flamengo e do tecido botânico na foto.' },
-        { title: 'Palmeiras sobre a areia', text: 'Palmeiras altas ficam sobre a praia, e as folhas de palmeira se repetem na estampa.' },
-        { title: 'Fundo creme', text: 'As folhas ficam sobre um fundo creme, perto da areia clara e do caminho claro junto à água.' },
-      ],
-      botafogo: [
-        { title: 'Veleiros', text: 'Pequenos veleiros se repetem na estampa, como os barcos parados na enseada.' },
-        { title: 'Velas azul-marinho', text: 'Velas azul-marinho e brancas ficam sobre um fundo creme, como barcos na água diante da orla.' },
-        { title: 'Pão de Açúcar atrás da enseada', text: 'A estampa leva o nome dos veleiros e do Pão de Açúcar. Na foto, o Pão de Açúcar aparece atrás dos barcos.' },
-      ],
-      leme: [
-        { title: 'Guarda-sóis arco-íris', text: 'Guarda-sóis redondos em vermelho, amarelo, azul e verde preenchem a estampa, como os guarda-sóis espalhados na areia.' },
-        { title: 'Bandeiras da praia', text: 'Pequenas bandeiras ficam entre os guarda-sóis na estampa, como as bandeiras fincadas na praia.' },
-        { title: 'Uma orla cheia e colorida', text: 'A foto mostra um trecho cheio de areia sob guarda-sóis claros, e a estampa guarda essa cor.' },
-      ],
-      copacabana: [
-        { title: 'Ondas do calçadão', text: 'Ondas pretas e creme atravessam a estampa, o mesmo desenho de ondas do calçadão de Copacabana.' },
-        { title: 'Cores da pedra', text: 'A estampa fica no preto, no creme e na areia, as cores do mosaico ao lado da praia.' },
-      ],
-      arpoador: [
-        { title: 'Guarda-sóis listrados', text: 'Guarda-sóis redondos em coral, verde-água e creme se repetem na estampa, como guarda-sóis de praia ao sol.' },
-        { title: 'Cor do pôr do sol', text: 'O coral e o dourado da estampa acompanham o céu do pôr do sol sobre a pedra.' },
-        { title: 'Ondas sob os guarda-sóis', text: 'Faixas de onda verde-água passam entre os guarda-sóis, como a água ao longo da orla.' },
-      ],
-      ipanema: [
-        { title: 'Linhas da maré', text: 'Ondas turquesa atravessam a estampa, como a maré ao longo de Ipanema.' },
-        { title: 'Areia dourada', text: 'Faixas douradas ficam entre as ondas, perto da cor da areia.' },
-        { title: 'Palmeiras na orla', text: 'Pequenas palmeiras aparecem na estampa, como as palmeiras ao longo da praia.' },
-      ],
-      leblon: [
-        { title: 'Triângulos das montanhas', text: 'Fileiras de triângulos se repetem na estampa, uma geometria simples dos picos do Dois Irmãos.' },
-        { title: 'Oliva e areia', text: 'Oliva, areia e dourado deixam a estampa quieta, como os morros no fim da praia.' },
-        { title: 'Os picos à vista', text: 'Na foto, os dois picos ficam atrás da areia, a forma que os triângulos lembram.' },
-      ],
-      barra: [
-        { title: 'Linhas de vento', text: 'Linhas diagonais longas em turquesa e lima atravessam a estampa, como vento sobre a areia aberta.' },
-        { title: 'Pipas pequenas', text: 'Pequenas marcas claras acompanham as linhas, como pipas no céu da Barra.' },
-        { title: 'Orla aberta', text: 'A foto mostra uma praia longa e aberta, e a estampa guarda essa sensação de vento e espaço.' },
-      ],
-      recreio: [
-        { title: 'Listras retrô', text: 'Listras onduladas em laranja, creme e azul atravessam a estampa, como uma toalha de surf retrô.' },
-        { title: 'Faixas quentes', text: 'As faixas quentes acompanham a luz baixa na costa, na foto.' },
-        { title: 'Listras de surf na areia', text: 'O tecido na foto traz as mesmas listras onduladas da estampa.' },
-      ],
+      flamengo: {
+        intro: 'De manhã cedo, você caminha sob as palmeiras do Aterro, e os verdes do jardim ficam frescos junto à água.',
+        close: 'Leve essa sombra com você, e vista o Flamengo na areia.',
+        motifs: [
+          { title: 'Sob as palmeiras', text: 'Você entra na sombra das palmeiras altas, e as folhas se abrem na estampa em verde de jardim.' },
+          { title: 'Folhas largas', text: 'Folhas largas se sobrepõem sobre um fundo creme, os mesmos verdes quietos do Aterro.' },
+          { title: 'Caminho claro', text: 'O caminho junto à água fica claro e morno, e a estampa guarda esse creme atrás das folhas.' },
+        ],
+      },
+      botafogo: {
+        intro: 'Você para na beira da enseada, onde os veleiros descansam na água parada e o Pão de Açúcar sobe atrás deles.',
+        close: 'Fique mais um pouco na enseada, e vista Botafogo.',
+        motifs: [
+          { title: 'Veleiros parados', text: 'Velas pequenas, azul-marinho e brancas, ficam juntas na água, e se repetem pela estampa.' },
+          { title: 'Pão de Açúcar atrás', text: 'Você olha além dos barcos e o Pão de Açúcar aparece na luz clara, calmo acima da enseada.' },
+          { title: 'Água parada', text: 'A enseada fica azul profunda contra a orla clara, e as velas guardam esse contraste quieto.' },
+        ],
+      },
+      leme: {
+        intro: 'Ao meio-dia a areia some sob os guarda-sóis, vermelhos, amarelos, azuis. Desenhamos como eles aparecem do calçadão.',
+        close: 'Vista a sua praia, cheia de cor e de companhia.',
+        motifs: [
+          { title: 'Guarda-sóis vistos de cima', text: 'Do calçadão você vê os guarda-sóis como círculos claros, vermelhos, amarelos, azuis e verdes, juntos na areia.' },
+          { title: 'Bandeiras arco-íris', text: 'Bandeiras arco-íris sobem sobre o Leme, a praia gay, e essa cor passa pela estampa entre os guarda-sóis.' },
+          { title: 'Uma tarde orgulhosa', text: 'Você sente a praia antes de chegar à água: música, amigos e uma tarde leve e colorida.' },
+        ],
+      },
+      copacabana: {
+        intro: 'Você caminha pelo calçadão de Copacabana, e as ondas pretas e creme seguem ao seu lado por toda a praia.',
+        close: 'Leve a onda com você, e vista Copacabana.',
+        motifs: [
+          { title: 'Ondas sob os pés', text: 'As ondas do mosaico curvam sob seus pés, pretas e creme, e a estampa segue essa mesma linha.' },
+          { title: 'Pedra e areia', text: 'Você olha do calçadão para a areia e o mar, e a estampa fica nessas cores de pedra.' },
+        ],
+      },
+      arpoador: {
+        intro: 'No pôr do sol você senta na pedra, e o céu fica coral e dourado enquanto os guarda-sóis seguem abertos na areia.',
+        close: 'Guarde a última luz com você, e vista o Arpoador.',
+        motifs: [
+          { title: 'Pôr do sol na pedra', text: 'Você vê o sol descer atrás da pedra, e a estampa guarda esse coral, esse dourado e esse creme quente.' },
+          { title: 'Guarda-sóis no brilho', text: 'Guarda-sóis redondos em coral, verde-água e creme se repetem na estampa, abertos no sol baixo.' },
+          { title: 'Aplausos no fim da tarde', text: 'Quando o sol desce, a turma na pedra aplaude, e a cor continua viva.' },
+        ],
+      },
+      ipanema: {
+        intro: 'No Posto 9 você se acomoda na areia com um mate, e a maré chega turquesa sobre a areia dourada.',
+        close: 'Fique onde está, e vista Ipanema.',
+        motifs: [
+          { title: 'A maré chegando', text: 'Você vê a água turquesa dobrar na orla, e essas linhas de maré atravessam a estampa.' },
+          { title: 'Areia dourada', text: 'A areia fica morna e dourada entre as ondas, e faixas douradas ficam entre as linhas turquesa.' },
+          { title: 'Nenhum lugar pra ir', text: 'Você tem um mate, a maré e nenhum lugar pra ir, e a estampa guarda essa tarde leve.' },
+        ],
+      },
+      leblon: {
+        intro: 'No fim do Leblon você olha para cima, e o Dois Irmãos aparece atrás da areia em dois picos quietos.',
+        close: 'Guarde os picos à vista, e vista o Leblon.',
+        motifs: [
+          { title: 'Dois picos', text: 'Você vê os dois picos do Dois Irmãos contra o céu, e a estampa os transforma em fileiras de triângulos simples.' },
+          { title: 'Oliva e areia', text: 'Oliva, areia e dourado deixam a estampa quieta, as cores dos morros no fim da praia.' },
+          { title: 'Um fim de dia mais lento', text: 'O Leblon fica sem pressa aqui, e a geometria segue calma, como as montanhas atrás de você.' },
+        ],
+      },
+      barra: {
+        intro: 'Você caminha por um trecho longo e aberto de areia, e o vento vem da água com espaço de sobra.',
+        close: 'Leve a orla aberta com você, e vista a Barra.',
+        motifs: [
+          { title: 'Vento sobre a areia', text: 'Linhas diagonais longas em turquesa e lima atravessam a estampa, como o vento sobre a areia aberta.' },
+          { title: 'Pipas no céu', text: 'Você olha para cima e as pipas cruzam o céu, pequenas e claras sobre a praia longa.' },
+          { title: 'Espaço para respirar', text: 'A orla segue longa e aberta diante de você, e a estampa guarda essa sensação de vento e espaço.' },
+        ],
+      },
+      recreio: {
+        intro: 'Você chega ao surf mais quieto do Recreio, onde a luz fica quente e a Pedra do Pontal fica no fim da areia.',
+        close: 'Leve o surf tranquilo com você, e vista o Recreio.',
+        motifs: [
+          { title: 'Listras de surf', text: 'Listras onduladas em laranja, creme e azul atravessam a estampa, como uma toalha retrô aberta na areia.' },
+          { title: 'Luz baixa', text: 'A costa ganha faixas quentes de cor quando o dia amacia, e as listras guardam essa luz.' },
+          { title: 'Pontal no fim', text: 'Você olha a praia até a Pedra do Pontal, e o surf segue tranquilo ao seu redor.' },
+        ],
+      },
     },
     flipBack: 'Virar de volta',
     flipBackAria: 'Voltar para a foto de {beach}',
