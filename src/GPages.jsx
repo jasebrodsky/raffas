@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from './i18n'
 import { beaches, beachByPrintId } from './content'
 import { formatPrice, piecePrices } from './pricing'
@@ -19,6 +19,7 @@ import { WornGallery } from './DSocial'
 import { SizeGuide } from './DChrome'
 import { Reveal } from './ui'
 import { g, fill } from './gCopy'
+import GPrintStory from './GPrintStory'
 import './g.css'
 
 const freshDraft = (print) => ({ id: uid(), print, piece: null, size: 'M', details: {}, embroidery: '', embroideryThread: 'offwhite', fitting: false, fittingDate: '', fittingSlot: '', fittingArea: '', matchCanga: false, bottleQty: 0, gift: false, giftName: '', giftEmail: '', giftMessage: '', hidePrices: false, setStage: false, justSet: false, set: { canga: { qty: 0, initials: '' }, towel: { qty: 0, initials: '' }, hat: { qty: 0, size: 'M', initials: '' }, bottle: { qty: 0, name: '' } } })
@@ -111,19 +112,18 @@ export function GHomeSections() {
             {beaches.map((b, i) => {
               const meta = t.home.prints.printMeta[b.printId] || {}
               return (
-                <Reveal as="li" key={b.id} delay={(i % 3) * 80} className={'g-card' + (flipped === b.id ? ' is-flipped' : '')}>
+                <Reveal as="li" key={b.id} delay={(i % 3) * 80} className={'g-card' + (flipped === b.id ? ' is-flipped' : '')} style={{ '--delay': (i % 3) * 80 + 'ms', '--g-accent': ACCENT[b.printId] }}>
                   <div className="g-flip">
                     <div className="g-flip-face g-flip-front" aria-hidden={flipped === b.id}>
                       <div className="g-card-media">
                       <a href={'#/beach/' + b.id} style={{ '--g-accent': ACCENT[b.printId] }} tabIndex={flipped === b.id ? -1 : undefined}>
                         <span className="g-card-photo">
                           <img src={'./lookbook/' + b.printId + '-m-780.webp'} srcSet={'./lookbook/' + b.printId + '-m-780.webp 780w, ./lookbook/' + b.printId + '-d-1100.webp 1100w'} sizes="(max-width: 767px) 92vw, 30vw" alt={shortName(b)} loading="lazy" />
-                          <span className="g-card-cut" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }}>
-                            <svg className="g-card-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                              <line x1="0" y1="100" x2="100" y2="0" stroke="#F5EFE4" strokeWidth="7" vectorEffect="non-scaling-stroke" />
-                              <line x1="0" y1="100" x2="100" y2="0" stroke="#B08D57" strokeWidth="2" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
-                            </svg>
-                          </span>
+                          <span className="g-card-cut" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
+                          <svg className="g-card-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <line x1="0" y1="100" x2="100" y2="0" stroke="#F5EFE4" strokeWidth="9" vectorEffect="non-scaling-stroke" />
+                            <line x1="0" y1="100" x2="100" y2="0" stroke="#B08D57" strokeWidth="2.4" strokeDasharray="7 5" vectorEffect="non-scaling-stroke" />
+                          </svg>
                         </span>
                       </a>
                       {flipOn && !cardBand && (
@@ -231,6 +231,8 @@ export function GBeachPage({ slug }) {
   const [selected, setSelected] = useState(null)
   const [details, setDetails] = useDetails()
   const [toast, setToast] = useState(null)
+  const [printStory, setPrintStory] = useState(false)
+  const printTrigger = useRef(null)
   useEffect(() => { window.scrollTo(0, 0); setSelected(null) }, [slug])
   useEffect(() => {
     let pending = null
@@ -245,7 +247,7 @@ export function GBeachPage({ slug }) {
   const openPiece = (k) => go('#/beach/' + beach.id + '/' + k)
   return (
     <main className="g-beach" style={{ '--g-accent': ACCENT[beach.printId] }}>
-      <LookbookHero fixedBeachId={beach.id} hideCollection ctaToCollection onSeePrint={(printId) => window.dispatchEvent(new CustomEvent('raffas-open-inspiration', { detail: { printId } }))} />
+      <LookbookHero fixedBeachId={beach.id} hideCollection ctaToCollection onSeePrint={(printId, trigger) => { printTrigger.current = trigger || null; setPrintStory(true) }} />
       <section className="g-story">
         <div className="g-inner">
           <p className="eyebrow">{fill(L.storyEyebrow, { beach: shortName(beach) })} · {meta.subtitle}</p>
@@ -293,6 +295,21 @@ export function GBeachPage({ slug }) {
         </div>
       )}
       {details && <PieceDetails info={details} lang={lang} onClose={() => setDetails(null)} />}
+      {printStory && (
+        <GPrintStory
+          beach={beach}
+          printName={meta.subtitle || shortName(beach)}
+          photoSrc={'./lookbook/' + beach.printId + '-m-780.webp'}
+          photoSrcSet={'./lookbook/' + beach.printId + '-m-780.webp 780w, ./lookbook/' + beach.printId + '-d-1100.webp 1100w'}
+          lang={lang}
+          onClose={() => { setPrintStory(false); printTrigger.current?.focus?.() }}
+          onWear={() => {
+            setPrintStory(false)
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            requestAnimationFrame(() => document.getElementById('pecas')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }))
+          }}
+        />
+      )}
     </main>
   )
 }
