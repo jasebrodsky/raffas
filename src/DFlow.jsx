@@ -231,7 +231,7 @@ export default function DFlow({ mode = 'shop' }) {
     return () => clearTimeout(t)
   }, [subKey])
 
-  const draft = bag.draft || freshDraft(bag.print)
+  const draft = bag.draft || (bag.door === 'piece' && bag.items.find((i) => i.kind !== 'gift')) || freshDraft(bag.print)
   const advanceSection = (id) => {
     const order = ['size', 'details', 'embroidery', 'gift']
     const next = order[order.indexOf(id) + 1]
@@ -690,6 +690,12 @@ export default function DFlow({ mode = 'shop' }) {
           <div className={"stepper-main d4-step-anim d4-dir-" + dir} key={step + (step === "piece" ? (bag.revealed ? (draft.setStage || draft.piece === "set" ? "-2b" : "-2a") : "-pick") : "")}>
             {step === 'beach' && (
               <section className="step">
+                {door === 'piece' && draft.piece && (() => { const pb = beach || beachByPrintId[previewPrint]; const D = d4(lang).doorSteps || d4('en').doorSteps; const sp = bag.startPiece; return (
+                  <div className="d4-door-preview-m" aria-live="polite">
+                    <span className="d4-door-preview-m-img">{draft.piece === 'set' && ['towel','hat','bottle'].includes(sp) ? <img src={'./' + sp + '/cut/' + previewPrint + '.webp'} alt="" /> : draft.piece === 'set' ? <PiecePatternThumb pieceId="canga" patternSrc={pb ? pb.image : null} alt="" /> : draft.piece === 'bottle' ? <BottleThumb printId={previewPrint} alt="" /> : <PiecePatternThumb pieceId={draft.piece} patternSrc={pb ? pb.image : null} alt="" />}</span>
+                    <span className="d4-door-preview-m-text"><span className="eyebrow">{s.preview.liveEyebrow}</span><strong lang="pt-BR">{draft.piece === 'set' ? (['towel','hat'].includes(sp) ? d4(lang).setNames[sp] : sp === 'bottle' ? c.bottle : d4(lang).set.justSet) : pieceName(draft.piece)}</strong><span>{beach ? pb.name : D.previewNote.replace('{beach}', pb?.name || 'Ipanema')}</span></span>
+                  </div>
+                ) })()}
                 {bag.startPiece && door !== 'piece' && <p className="d4-start-chip" role="status"><span>{d4(lang).piecesHome.startingWith.replace('{piece}', ['towel','hat'].includes(bag.startPiece) ? d4(lang).setNames[bag.startPiece] : bag.startPiece === 'bottle' ? c.bottle : pieceName(bag.startPiece))}</span> · <button type="button" className="bw-link-btn" onClick={() => updateBag({ startPiece: null })}>{d4(lang).piecesHome.change}</button></p>
                 }
                 <header className="step-head">
@@ -938,12 +944,12 @@ function SetBuilder({ draft, setDraft, printId, beach, lang, price, t, c }) {
           const on = it.qty > 0
           return (
             <div key={k} className={'d4-set-card' + (on ? ' is-selected' : '')}>
-              <div className="d4-set-media"><SetItemThumb kind={k} printId={printId} beach={beach} />{on && <span className="card-check" aria-hidden="true">✓</span>}</div>
+              <div className="d4-set-media"><button type="button" className="d4-pieces-info d4-set-info" aria-haspopup="dialog" aria-label={L.details + ' · ' + name(k)} title={L.details} onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: true, print: printId, trigger: e.currentTarget, onChoose: () => { if (!on) upd(k, { qty: 1 }) } } })) }}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="12" cy="7.8" r="1.2" fill="currentColor" /><path d="M12 11v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button><SetItemThumb kind={k} printId={printId} beach={beach} />{on && <span className="card-check" aria-hidden="true">✓</span>}</div>
               <div className="d4-set-body">
                 <strong lang={k === 'canga' ? 'pt-BR' : undefined}>{name(k)}</strong>
                 <span className="d4-set-custom">{custom(k)}</span>
                 <span className="d4-set-price">{price(unit(k))}{k === 'canga' && main ? <> <s>{price(CANGA_BRL)}</s></> : null}</span>
-                <button type="button" className="d4-textlink d4-card-details" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: true, print: printId, trigger: e.currentTarget, onChoose: () => { if (!on) upd(k, { qty: 1 }) } } }))}><span aria-hidden="true">ⓘ</span> {L.details}</button>
+                
                 <button type="button" className={'btn d4-set-toggle ' + (on ? 'btn-outline is-on' : 'btn-terracotta')} aria-pressed={on} onClick={() => upd(k, { qty: on ? 0 : 1 })}>{on ? '✓ ' + L.added : '+ ' + L.add}</button>
                 {on && (
                   <div className="d4-set-opts">
@@ -964,7 +970,6 @@ function SetBuilder({ draft, setDraft, printId, beach, lang, price, t, c }) {
                     )}
                   </div>
                 )}
-                <button type="button" className="d4-textlink d4-set-details" onClick={(e) => window.dispatchEvent(new CustomEvent('raffas-piece-details', { detail: { piece: k, light: true, trigger: e.currentTarget } }))}>ⓘ {L.details}</button>
               </div>
             </div>
           )

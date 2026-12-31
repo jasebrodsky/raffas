@@ -82,7 +82,7 @@ export function PieceDetails({ info, onClose, lang }) {
           <h2 lang={['bikini','sunga','shorts','canga'].includes(k) ? 'pt-BR' : undefined}>{light && d4(lang).setNames[k] ? d4(lang).setNames[k] : nm}</h2>
           <p className="d4-piece-modal-price">{P.from.replace('{price}', price(from))}</p>
           <p>{P.lines[k]}</p>
-          {light && d4(lang).setNames[k + 'Custom'] && <p>{d4(lang).setNames[k + 'Custom']}</p>}
+          {light && d4(lang).setNames[k + 'Custom'] && d4(lang).setNames[k + 'Custom'].replace(/[.\s]+$/, '') !== String(P.lines[k] || '').replace(/[.\s]+$/, '') && <p>{d4(lang).setNames[k + 'Custom']}</p>}
           {!light && <><h3>{L.makeYours}</h3><p>{L.mkMain}</p></>}
           <h3>{L.fabricCare}</h3><p>{care}</p>
           {info.onChoose ? <button type="button" className="btn btn-terracotta" onClick={() => { info.onChoose(k); onClose() }}>{light ? L.addToSet : L.choosePiece} →</button> : <a className="btn btn-terracotta" href={'#/design?start=' + k} onClick={onClose}>{light ? L.addToSet : L.choosePiece} →</a>}

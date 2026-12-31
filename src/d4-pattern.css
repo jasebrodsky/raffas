@@ -444,3 +444,23 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
 .d4-pieces-choose-wrap { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 12px; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(30,26,24,.42) 0%, rgba(30,26,24,.18) 60%, rgba(30,26,24,0) 100%); animation: d4-fade-in 260ms ease both; }
 .d4-pieces-card .card-check { background: var(--selected, #C0664A); color: #F5EFE4; }
 .d4-pieces-card.is-selected .d4-pieces-info { right: auto; left: 10px; }
+
+/* d7 fix: modal title clears the close button */
+.d4-piece-modal-copy h2 { padding-right: 36px; text-wrap: balance; }
+/* d7 fix: set cards use the single corner info button */
+.d4-set-media { position: relative; }
+.d4-set-media .d4-set-info { z-index: 4; }
+.d4-set-media .card-check { z-index: 5; }
+.d4-set-card.is-selected .d4-set-info { right: auto; left: 10px; }
+
+/* d7 fix: mobile bottom bar already shows the total; drop the floating pill that covered content */
+@media (max-width: 900px) { .flow-d .d4-sticky { display: none !important; } }
+/* d7 fix: mobile live preview on piece-door step 2 */
+.flow-d .d4-door-preview-m { display: none; }
+@media (max-width: 900px) {
+  .flow-d .d4-door-preview-m { position: sticky; top: calc(var(--d4-header-h, 64px) + 4px); z-index: 20; display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 12px; border-radius: 14px; background: rgba(251,247,239,.94); border: 1px solid rgba(30,26,24,.08); box-shadow: 0 6px 18px rgba(30,26,24,.08); backdrop-filter: blur(8px); }
+  .flow-d .d4-door-preview-m-img { flex: none; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden; background: #F5EFE4; }
+  .flow-d .d4-door-preview-m-img > *, .flow-d .d4-door-preview-m-img img { width: 100%; height: 100%; object-fit: contain; }
+  .flow-d .d4-door-preview-m-text { display: flex; flex-direction: column; gap: 2px; font-size: .82rem; color: rgba(30,26,24,.7); }
+  .flow-d .d4-door-preview-m-text strong { font: 500 1.15rem 'Cormorant Garamond', serif; color: #1E1A18; }
+}

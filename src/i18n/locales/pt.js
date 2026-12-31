@@ -96,7 +96,7 @@ export default {
         }
       },
       "onlineEyebrow": "Estúdio interativo",
-      "onlineText": "Três passos rápidos: escolha a peça, selecione uma das sete estampas originais do Rio e personalize os acessórios ao vivo na prévia ampliada — depois escolha seu tamanho padrão e como prefere receber.",
+      "onlineText": "Três passos rápidos: escolha a peça, selecione uma das sete estampas originais do Rio e personalize os acessórios ao vivo na prévia ampliada — depois escolha seu tamanho e como prefere receber.",
       "onlineCta": "Desenhe o seu →",
       "attributesTitle": "O que você personaliza",
       "attributes": [
@@ -113,8 +113,8 @@ export default {
           "text": "Personalize com suas iniciais, nome, data da viagem ou o bordado assinatura \"Made in Rio\"."
         },
         {
-          "title": "Tamanhos padrão",
-          "text": "Cinco tamanhos padrão (PP–GG), com guia de medidas online para ajudar na escolha."
+          "title": "Do seu jeito",
+          "text": "Iniciais ou as coordenadas da sua praia bordadas, ferragens e amarrações à sua escolha, uma canga combinando e um nome gravado na garrafa."
         }
       ],
       "designNote": "Cada peça é Feito no Rio e acompanha cartão de cuidados, embalagem assinatura e bordado opcional."
@@ -136,7 +136,7 @@ export default {
         },
         {
           "title": "Os acessórios",
-          "text": "Personalize metais, pontas, detalhe do bolso ou borda da Canga ao vivo na prévia ampliada — além de bordado opcional e tamanho padrão.",
+          "text": "Personalize metais, pontas, detalhe do bolso ou borda da Canga ao vivo na prévia ampliada — além de bordado opcional.",
           "cta": "Abrir etapa dos acessórios →"
         }
       ],
@@ -628,7 +628,7 @@ export default {
         "eyebrow": "A moda praia",
         "titleLine1": "Quatro peças,",
         "titleLine2": "sua praia em todas.",
-        "lede": "Quatro peças de moda praia em tamanhos padrão, finalizadas no Rio, com bordado incluso.",
+        "lede": "Quatro peças de moda praia, finalizadas no Rio, com bordado incluso.",
         "cta": "Crie esta peça →",
         "items": {
           "bikini": "O biquíni cortininha clássico do Rio, com calcinha de lacinho. Pequeno na bolsa, gigante na areia.",
@@ -694,7 +694,7 @@ export default {
           },
           "wear": {
             "title": "Escolha seu estilo",
-            "text": "Quatro peças de moda praia na estampa da sua praia, em tamanhos padrão, finalizadas no Rio.",
+            "text": "Quatro peças de moda praia na estampa da sua praia, finalizadas no Rio, com bordado, ferragens e amarrações à sua escolha.",
             "alt": "Mãos bordando uma peça ao lado de um bastidor com folhas.",
             "cta": "Escolher sua peça →"
           },
@@ -787,7 +787,7 @@ export default {
           {
             "id": "fitting",
             "q": "Dá pra fazer uma prova?",
-            "a": "As peças vêm em tamanhos padrão. Se você estiver no Rio, pode adicionar uma prova privada opcional com a Raffa: cerca de 45 minutos onde você estiver hospedado na Zona Sul ou no ateliê dela, ajustada às suas medidas."
+            "a": "Deixe cada peça do seu jeito com iniciais ou as coordenadas da sua praia bordadas, ferragens e amarrações à sua escolha e uma canga combinando. Se você estiver no Rio, pode adicionar uma prova privada opcional com a Raffa: cerca de 45 minutos onde você estiver hospedado na Zona Sul ou no ateliê dela, ajustada às suas medidas."
           },
           {
             "id": "fabric",
@@ -860,7 +860,7 @@ export default {
       "choosePiece": "Escolha uma peça para continuar.",
       "choosePattern": "Escolha uma estampa do Rio para continuar.",
       "chooseMoment": "Escolha seu momento no Rio para continuar.",
-      "chooseSize": "Escolha um tamanho padrão (PP–GG) para continuar."
+      "chooseSize": "Escolha seu tamanho (PP–GG) para continuar."
     },
     "vibeStep": {
       "title": "Qual é a sua vibe do Rio?",
@@ -939,8 +939,8 @@ export default {
     },
     "accessoriesStep": {
       "title": "Acessórios & acabamento",
-      "lede": "Veja a prévia ampliada atualizar em tempo real enquanto escolhe acessórios, bordado opcional e tamanho padrão.",
-      "ledeTailored": "Escolha os acabamentos, o bordado opcional e um tamanho padrão. Vestido e camisa são ajustados às suas medidas na prova com a Raffa.",
+      "lede": "Veja a prévia ampliada atualizar em tempo real enquanto escolhe acessórios, bordado opcional e seu tamanho.",
+      "ledeTailored": "Escolha os acabamentos, o bordado opcional e seu tamanho. Vestido e camisa são ajustados às suas medidas na prova com a Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Metal",
@@ -1033,10 +1033,10 @@ export default {
       "oneSizeSubtitle": "1,15 × 1,75 m",
       "oneSizeBadge": "Tamanho único",
       "oneSizeDetail": "1,15 × 1,75 m · Clássica canga carioca de praia",
-      "standardTitle": "Tamanho padrão",
+      "standardTitle": "Seu tamanho",
       "standardSubtitle": "PP–GG",
-      "standardHint": "Escolha um tamanho padrão com a ajuda do guia de medidas online.",
-      "radiogroupAria": "Tamanho padrão",
+      "standardHint": "Escolha seu tamanho com a ajuda do guia de medidas online.",
+      "radiogroupAria": "Tamanho",
       "guideSummary": "Ver guia de medidas (PP–GG)",
       "tableSizeCol": "Tam.",
       "columns": {
@@ -1271,7 +1271,7 @@ export default {
     },
     "pieceStep": {
       "title": "Escolha sua peça",
-      "lede": "Quatro peças de moda praia, cada uma na estampa da sua praia, em tamanhos padrão.",
+      "lede": "Quatro peças de moda praia, cada uma na estampa da sua praia, finalizada no Rio.",
       "arrival": "{beach}, então. Agora escolha sua peça.",
       "radiogroupAria": "Escolha sua peça de moda praia"
     },

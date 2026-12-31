@@ -96,7 +96,7 @@ export default {
         }
       },
       "onlineEyebrow": "Interactive Studio",
-      "onlineText": "Three quick steps: pick your piece, choose one of seven original Rio prints, and customize accessories live on a zoomed-in preview — then choose your standard size and how to receive it.",
+      "onlineText": "Three quick steps: pick your piece, choose one of seven original Rio prints, and customize accessories live on a zoomed-in preview — then choose your size and how to receive it.",
       "onlineCta": "Design yours →",
       "attributesTitle": "What you customize",
       "attributes": [
@@ -113,8 +113,8 @@ export default {
           "text": "Personalize with your initials, name, trip date, or a signature \"Made in Rio\" stitch."
         },
         {
-          "title": "Standard Sizes",
-          "text": "Five common standard sizes (XS–XL), with an online size guide to help you choose."
+          "title": "Made Yours",
+          "text": "Embroidered initials or your beach’s coordinates, your choice of hardware and ties, a matching canga, and an engraved name on the bottle."
         }
       ],
       "designNote": "Every piece is Feito no Rio and comes with a care card, signature packaging, and optional custom embroidery."
@@ -136,7 +136,7 @@ export default {
         },
         {
           "title": "Accessories & finishing",
-          "text": "Customize hardware, tie ends, pocket detail or Canga trim live on a zoomed preview — plus optional embroidery and your standard size.",
+          "text": "Customize hardware, tie ends, pocket detail or Canga trim live on a zoomed preview — plus optional embroidery.",
           "cta": "Open the accessories step →"
         }
       ],
@@ -628,7 +628,7 @@ export default {
         "eyebrow": "The beachwear",
         "titleLine1": "Four pieces,",
         "titleLine2": "your beach on every one.",
-        "lede": "Four beachwear pieces in standard sizes, finished in Rio, with embroidery included.",
+        "lede": "Four beachwear pieces, finished in Rio, with embroidery included.",
         "cta": "Design this piece →",
         "items": {
           "bikini": "The classic Rio triangle with tie-side bottoms. Small in the bag, big on the sand.",
@@ -694,7 +694,7 @@ export default {
           },
           "wear": {
             "title": "Pick your style",
-            "text": "Four beachwear pieces in your beach print, in standard sizes, finished in Rio.",
+            "text": "Four beachwear pieces in your beach print, finished in Rio, with embroidery, hardware and ties you choose.",
             "alt": "Hands embroidering a piece beside a hoop with a leaf motif.",
             "cta": "Pick your piece →"
           },
@@ -787,7 +787,7 @@ export default {
           {
             "id": "fitting",
             "q": "Can I get a fitting?",
-            "a": "Pieces come in standard sizes. If you’re staying in Rio, you can add an optional private fitting with Raffa: about 45 minutes at your stay in Zona Sul or at her atelier, adjusted to your exact measurements."
+            "a": "Make each piece yours with embroidered initials or your beach’s coordinates, your choice of hardware and ties, and a matching canga. If you’re staying in Rio, you can add an optional private fitting with Raffa: about 45 minutes at your stay in Zona Sul or at her atelier, adjusted to your exact measurements."
           },
           {
             "id": "fabric",
@@ -860,7 +860,7 @@ export default {
       "choosePiece": "Choose a piece to continue.",
       "choosePattern": "Choose a Rio pattern to continue.",
       "chooseMoment": "Choose your Rio moment to continue.",
-      "chooseSize": "Pick a standard size to continue."
+      "chooseSize": "Pick your size to continue."
     },
     "vibeStep": {
       "title": "What's your Rio vibe?",
@@ -939,8 +939,8 @@ export default {
     },
     "accessoriesStep": {
       "title": "Accessories & finishing",
-      "lede": "Watch the zoomed preview update in real time as you pick your accessories, optional embroidery, and standard size.",
-      "ledeTailored": "Pick your finishing details, optional embroidery, and a standard size. Dress and shirt are tailored to your measurements at your fitting with Raffa.",
+      "lede": "Watch the zoomed preview update in real time as you pick your accessories, optional embroidery, and your size.",
+      "ledeTailored": "Pick your finishing details, optional embroidery, and your size. Dress and shirt are tailored to your measurements at your fitting with Raffa.",
       "groups": {
         "bikini_hardware": {
           "title": "Hardware finish",
@@ -1033,10 +1033,10 @@ export default {
       "oneSizeSubtitle": "1.15 × 1.75 m",
       "oneSizeBadge": "One size",
       "oneSizeDetail": "1.15 × 1.75 m · Classic Rio beach wrap & towel",
-      "standardTitle": "Standard size",
+      "standardTitle": "Your size",
       "standardSubtitle": "XS–XL",
-      "standardHint": "Choose a standard size with the online size guide.",
-      "radiogroupAria": "Standard size",
+      "standardHint": "Choose your size with the online size guide.",
+      "radiogroupAria": "Size",
       "guideSummary": "View size chart",
       "tableSizeCol": "Size",
       "columns": {
@@ -1271,7 +1271,7 @@ export default {
     },
     "pieceStep": {
       "title": "Pick your piece",
-      "lede": "Four beachwear pieces, each in your beach print, in standard sizes.",
+      "lede": "Four beachwear pieces, each in your beach print, finished in Rio.",
       "arrival": "{beach} it is. Now pick your piece.",
       "radiogroupAria": "Choose your beachwear piece"
     },
