@@ -121,3 +121,99 @@
   .lb-fabric.is-current { clip-path: none; }
   .lb-kicker, .lb-name, .lb-line, .lb-actions, .lb-selv, .lb-collection-head h2 { animation: lb-photo-in 400ms ease both; animation-delay: 0ms; }
 }
+
+/* ===== F feedback round 2 ===== */
+/* 1 · seamless fabric: true seamless tiles, integer tile size so repeats align */
+.lb-fabric { background-size: 512px 512px; background-position: 0 0; background-repeat: repeat; }
+@keyframes lb-roll {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* 7 · gold seam more visible */
+.lb-seam { border-left: 3px dashed #C9A35F; filter: drop-shadow(0 0 1px rgba(30,26,24,.55)) drop-shadow(0 0 3px rgba(30,26,24,.25)); }
+
+/* 6 · head framing: photo starts below the fixed header; per-beach focal points */
+.lb-photo-layer { top: var(--header-h, 4.5rem); }
+.lb-photo-layer img { object-position: var(--fx, 60%) var(--fy, 0%); transform-origin: 50% 0%; }
+@keyframes lb-ken { from { transform: scale(1.05); } to { transform: scale(1); } }
+.lb-photo-layer[data-print="flamengo"] img { --fx: 40%; }
+.lb-photo-layer[data-print="botafogo"] img { --fx: 62%; }
+.lb-photo-layer[data-print="leme"] img { --fx: 90%; }
+.lb-photo-layer[data-print="calcadao"] img { --fx: 76%; }
+.lb-photo-layer[data-print="arpoador"] img { --fx: 60%; }
+.lb-photo-layer[data-print="praia"] img { --fx: 90%; }
+.lb-photo-layer[data-print="leblon"] img { --fx: 76%; }
+.lb-photo-layer[data-print="barra"] img { --fx: 58%; }
+.lb-photo-layer[data-print="recreio"] img { --fx: 76%; }
+.lb-photo { background: #E9E2D4; }
+
+/* 7 · scrims */
+.lb-shade { background:
+  linear-gradient(90deg, rgba(30,26,24,.58) 0%, rgba(30,26,24,.40) 28%, rgba(30,26,24,.16) 46%, rgba(30,26,24,0) 60%),
+  linear-gradient(0deg, rgba(30,26,24,.58) 0%, rgba(30,26,24,.30) 14%, rgba(30,26,24,0) 32%); }
+.lb-name, .lb-line { text-shadow: 0 1px 18px rgba(30,26,24,.35), 0 1px 2px rgba(30,26,24,.25); }
+.lb-see { color: #FBF7EF; text-shadow: 0 1px 10px rgba(30,26,24,.6), 0 0 2px rgba(30,26,24,.5); text-decoration-color: rgba(251,247,239,.85); }
+.lb-see:hover { text-decoration-thickness: 2px; }
+
+/* 3 · accents */
+.lb-kicker { color: color-mix(in srgb, var(--lb-accent, #FBF7EF) 45%, #FBF7EF); text-shadow: 0 1px 2px rgba(30,26,24,.7), 0 0 14px rgba(30,26,24,.5); }
+.lb-kicker span { color: inherit; }
+.lb-rail-btn.is-active { border-bottom-color: var(--lb-accent, #FBF7EF); }
+
+/* 2 · autoplay progress line */
+.lb-rail-btn { position: relative; }
+.lb-rail-btn.is-active { border-bottom-color: transparent; }
+.lb-rail-btn.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: color-mix(in srgb, var(--lb-accent, #FBF7EF) 45%, transparent); }
+.lb-rail-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lb-accent, #FBF7EF); transform-origin: 0 50%; transform: scaleX(0); z-index: 1; box-shadow: 0 0 6px color-mix(in srgb, var(--lb-accent, #FBF7EF) 60%, transparent); }
+.lb-rail-btn.is-next { color: #FBF7EF; text-shadow: 0 0 10px rgba(251,247,239,.55); }
+
+/* 4 · explore link */
+button.lb-shopall { background: none; border: 0; cursor: pointer; }
+
+/* 5 · collection band wash */
+.lb-collection { transition: background-color 900ms ease; background-color: color-mix(in srgb, var(--lb-accent, #F5EFE4) 7%, #F5EFE4); }
+
+@media (max-width: 767px) {
+  .lb-photo { top: var(--header-h, 4.5rem); }
+  .lb-photo-layer { top: 0; }
+  .lb-photo-layer img { object-position: var(--fxm, 50%) var(--fym, 0%); }
+  .lb-photo-layer[data-print="flamengo"] img { --fxm: 26%; }
+  .lb-photo-layer[data-print="botafogo"] img { --fxm: 68%; }
+  .lb-photo-layer[data-print="leme"] img { --fxm: 80%; }
+  .lb-photo-layer[data-print="calcadao"] img { --fxm: 62%; }
+  .lb-photo-layer[data-print="arpoador"] img { --fxm: 55%; }
+  .lb-photo-layer[data-print="praia"] img { --fxm: 80%; }
+  .lb-photo-layer[data-print="leblon"] img { --fxm: 62%; }
+  .lb-photo-layer[data-print="barra"] img { --fxm: 50%; }
+  .lb-photo-layer[data-print="recreio"] img { --fxm: 62%; }
+  .lb-fabric { background-size: 300px 300px; background-position: 0 0; }
+  .lb-seam { border-top: 3px dashed #C9A35F; }
+  .lb-shade { background:
+    linear-gradient(0deg, rgba(30,26,24,.74) 0%, rgba(30,26,24,.52) 30%, rgba(30,26,24,.18) 52%, rgba(30,26,24,0) 66%),
+    linear-gradient(180deg, rgba(30,26,24,.22) 0%, rgba(30,26,24,0) 18%); }
+  .lb-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .lb-see { align-self: center; padding: 10px 18px; border: 1px solid rgba(251,247,239,.7); border-radius: 2px; background: rgba(30,26,24,.28); font-style: normal; font: 600 .74rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-rail-progress { display: none; }
+  .lb-collection { transition: none; }
+}
+
+/* framing fixes: portrait tablets crop the sides; short phones need tighter copy */
+@media (min-width: 768px) and (max-width: 900px) {
+  .lb-photo-layer[data-print="flamengo"] img { --fx: 62%; }
+  .lb-photo-layer[data-print="botafogo"] img { --fx: 100%; }
+  .lb-photo-layer[data-print="leblon"] img { --fx: 100%; }
+  .lb-photo-layer[data-print="barra"] img { --fx: 100%; }
+  .lb-photo-layer[data-print="recreio"] img { --fx: 88%; }
+  .lb-photo-layer[data-print="calcadao"] img { --fx: 84%; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .lb-name { font-size: 56px; }
+  .lb-line { font-size: 18px; margin-top: 6px; }
+  .lb-kicker { margin-bottom: 6px; }
+  .lb-actions { margin-top: 12px; gap: 8px; }
+  .lb-cta { padding: 14px 20px; }
+  .lb-see { padding: 8px 16px; }
+  .lb-copy { bottom: calc(18% + 96px); }
+}

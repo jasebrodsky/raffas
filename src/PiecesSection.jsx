@@ -6,6 +6,7 @@ import { pieceName } from './stepperShared'
 import { composePiece } from './PiecePatternThumb'
 import { d4 } from './d4copy'
 import { TOWEL_BRL, HAT_BRL, BOTTLE_BRL, CANGA_BRL } from './d4Store'
+import PreviewLightbox from './PreviewLightbox'
 
 const CYCLE = ['praia', 'calcadao', 'leme', 'arpoador']
 const MAIN = ['bikini', 'sunga', 'shorts']
@@ -46,15 +47,29 @@ function CycleImage({ piece, onIndex }) {
   )
 }
 
+const SIZE_LABEL = { en: 'Sizes', pt: 'Tamanhos', es: 'Tallas', fr: 'Tailles', it: 'Taglie', de: 'Größen' }
+const SIZE_INFO = {
+  bikini: { en: 'PP · P · M · G · GG, with a size guide on the piece step.', pt: 'PP · P · M · G · GG, com guia de medidas na etapa da peça.' },
+  sunga: { en: 'PP · P · M · G · GG, with a size guide on the piece step.', pt: 'PP · P · M · G · GG, com guia de medidas na etapa da peça.' },
+  shorts: { en: 'PP · P · M · G · GG, with a size guide on the piece step.', pt: 'PP · P · M · G · GG, com guia de medidas na etapa da peça.' },
+  canga: { en: 'One size.', pt: 'Tamanho único.' },
+  towel: { en: 'One size, about 90 × 170 cm.', pt: 'Tamanho único, cerca de 90 × 170 cm.' },
+  hat: { en: 'S/M · L.', pt: 'P/M · G.' },
+  bottle: { en: 'One size, 750 ml.', pt: 'Tamanho único, 750 ml.' },
+}
+
 export function PieceDetails({ info, onClose, lang }) {
   const P = d4(lang).piecesHome || d4('en').piecesHome
   const L = d4(lang).set
   const ref = useRef(null)
+  const [zoom, setZoom] = useState(false)
+  const zoomRef = useRef(false)
+  zoomRef.current = zoom
   useEffect(() => {
     const prev = document.activeElement
-    ref.current?.querySelector('button')?.focus()
+    ref.current?.querySelector('.d4-piece-modal-close')?.focus()
     const onKey = (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); onClose() }
+      if (e.key === 'Escape') { if (zoomRef.current) return; e.preventDefault(); onClose() }
       if (e.key === 'Tab' && ref.current) {
         const f = [...ref.current.querySelectorAll('button, a[href]')]
         if (!f.length) return
@@ -73,21 +88,39 @@ export function PieceDetails({ info, onClose, lang }) {
   const care = k === 'towel' ? L.towelCare : k === 'hat' ? L.hatCare : k === 'bottle' ? L.bottleCare : k === 'canga' ? L.cangaCare : L.care
   const pr = info.print || 'praia'
   const img = ['towel', 'hat', 'bottle'].includes(k) ? './' + k + '/' + pr + '.webp' : null
+  const media = info.print ? <PrintImage piece={k} print={pr} /> : img ? <img src={img} alt="" /> : <CycleImage piece={k} />
+  const pt = lang === 'pt'
+  const zoomText = pt ? 'Ampliar' : 'Zoom'
+  const zoomLabel = (pt ? 'Ampliar foto · ' : 'Zoom photo · ') + nm
+  const sizeInfo = SIZE_INFO[k]?.[pt ? 'pt' : 'en'] || SIZE_INFO[k]?.en || ''
   return createPortal(
     <div className="d4-piece-modal-backdrop" onClick={onClose}>
       <div className={'d4-piece-modal' + (light ? ' is-light' : '')} role="dialog" aria-modal="true" aria-label={nm} ref={ref} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="d4-piece-modal-close" onClick={onClose} aria-label={L.close}>×</button>
-        <div className="d4-piece-modal-media">{info.print ? <PrintImage piece={k} print={pr} /> : img ? <img src={img} alt="" /> : <CycleImage piece={k} />}</div>
+        <div className="d4-piece-modal-media">
+          <button type="button" className="d4-piece-modal-zoom" onClick={() => setZoom(true)} aria-label={zoomLabel}>
+            {media}
+            <span className="d4-piece-modal-zoomhint" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>{zoomText}</span>
+          </button>
+        </div>
         <div className="d4-piece-modal-copy">
           <h2 lang={['bikini','sunga','shorts','canga'].includes(k) ? 'pt-BR' : undefined}>{light && d4(lang).setNames[k] ? d4(lang).setNames[k] : nm}</h2>
           <p className="d4-piece-modal-price">{P.from.replace('{price}', price(from))}</p>
-          <p>{P.lines[k]}</p>
-          {light && d4(lang).setNames[k + 'Custom'] && d4(lang).setNames[k + 'Custom'].replace(/[.\s]+$/, '') !== String(P.lines[k] || '').replace(/[.\s]+$/, '') && <p>{d4(lang).setNames[k + 'Custom']}</p>}
-          {!light && <><h3>{L.makeYours}</h3><p>{L.mkMain}</p></>}
-          <h3>{L.fabricCare}</h3><p>{care}</p>
-          {info.onChoose ? <button type="button" className="btn btn-terracotta" onClick={() => { info.onChoose(k); onClose() }}>{light ? L.addToSet : L.choosePiece} →</button> : <a className="btn btn-terracotta" href={'#/design?start=' + k} onClick={onClose}>{light ? L.addToSet : L.choosePiece} →</a>}
+          <p className="d4-piece-modal-desc">{P.lines[k]}</p>
+          {light && d4(lang).setNames[k + 'Custom'] && d4(lang).setNames[k + 'Custom'].replace(/[.\s]+$/, '') !== String(P.lines[k] || '').replace(/[.\s]+$/, '') && <p className="d4-piece-modal-desc">{d4(lang).setNames[k + 'Custom']}</p>}
+          <dl className="d4-piece-modal-specs">
+            {!light && <><dt>{L.makeYours}</dt><dd>{L.mkMain}</dd></>}
+            <dt>{SIZE_LABEL[lang] || SIZE_LABEL.en}</dt><dd>{sizeInfo}</dd>
+            <dt>{L.fabricCare}</dt><dd>{care}</dd>
+          </dl>
+          <div className="d4-piece-modal-cta">
+            {info.onChoose ? <button type="button" className="btn btn-terracotta" onClick={() => { info.onChoose(k); onClose() }}>{light ? L.addToSet : L.choosePiece} →</button> : <a className="btn btn-terracotta" href={'#/design?start=' + k} onClick={onClose}>{light ? L.addToSet : L.choosePiece} →</a>}
+          </div>
         </div>
       </div>
+      <PreviewLightbox open={zoom} onClose={() => setZoom(false)} lang={lang}>
+        <div className="d4-piece-modal-media d4-piece-zoom-media">{media}</div>
+      </PreviewLightbox>
     </div>,
     document.body,
   )

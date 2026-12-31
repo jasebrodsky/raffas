@@ -14,8 +14,8 @@ const MAIN = ['bikini', 'sunga', 'shorts']
 const SET = ['canga', 'towel', 'hat', 'bottle']
 
 const COPY = {
-  en: { kicker: 'Rio beachwear · The {beach} print', wear: 'Wear {beach}', see: 'See the {beach} print', rail: 'Choose a beach', original: 'Original Rio print', eyebrow: 'Wear your beach', collection: 'The {beach} collection', shopAll: 'Shop all {beach} pieces' },
-  pt: { kicker: 'Moda praia do Rio · A estampa {beach}', wear: 'Vestir {beach}', see: 'Ver a estampa {beach}', rail: 'Escolha uma praia', original: 'Estampa original do Rio', eyebrow: 'Vista a sua praia', collection: 'A coleção {beach}', shopAll: 'Ver todas as peças {beach}' },
+  en: { kicker: 'Rio beachwear · The {beach} print', wear: 'Wear {beach}', see: 'See the {beach} print', rail: 'Choose a beach', original: 'Original Rio print', eyebrow: 'Wear your beach', collection: 'The {beach} collection', shopAll: 'Shop all {beach} pieces', explore: 'Explore all 9 beaches ↓' },
+  pt: { kicker: 'Moda praia do Rio · A estampa {beach}', wear: 'Vestir {beach}', see: 'Ver a estampa {beach}', rail: 'Escolha uma praia', original: 'Estampa original do Rio', eyebrow: 'Vista a sua praia', collection: 'A coleção {beach}', shopAll: 'Ver todas as peças {beach}', explore: 'Conheça as 9 praias ↓' },
   es: { kicker: 'Moda de playa de Río · El estampado {beach}', wear: 'Llevar {beach}', see: 'Ver el estampado {beach}', rail: 'Elige una playa', original: 'Estampado original de Río', eyebrow: 'Viste tu playa', collection: 'La colección {beach}', shopAll: 'Ver todas las piezas {beach}' },
   fr: { kicker: 'Mode plage de Rio · L’imprimé {beach}', wear: 'Porter {beach}', see: 'Voir l’imprimé {beach}', rail: 'Choisissez une plage', original: 'Imprimé original de Rio', eyebrow: 'Portez votre plage', collection: 'La collection {beach}', shopAll: 'Voir toutes les pièces {beach}' },
   it: { kicker: 'Moda mare di Rio · La stampa {beach}', wear: 'Indossa {beach}', see: 'Vedi la stampa {beach}', rail: 'Scegli una spiaggia', original: 'Stampa originale di Rio', eyebrow: 'Indossa la tua spiaggia', collection: 'La collezione {beach}', shopAll: 'Vedi tutti i capi {beach}' },
@@ -27,7 +27,12 @@ const railName = (b) => (b.id === 'ipanema' ? 'Ipanema · Posto 9' : b.id === 'b
 
 const look = (printId, mobile) => (mobile ? './lookbook/' + printId + '-m-780.webp' : './lookbook/' + printId + '-d-1800.webp')
 const lookSrcSet = (printId) => './lookbook/' + printId + '-d-1100.webp 1100w, ./lookbook/' + printId + '-d-1800.webp 1800w'
-const fabric = (printId) => './fabric/' + printId + '.webp'
+const fabric = (printId) => './fabric-seamless/' + printId + '.webp'
+
+// Per-beach accent, sampled from each print and muted toward the brand palette.
+const ACCENT = { flamengo: '#8A8A4E', botafogo: '#4A5A78', leme: '#C98A66', calcadao: '#6B6356', arpoador: '#C27A4E', praia: '#3E8C8A', leblon: '#8C8358', barra: '#5E9E8C', recreio: '#B8703E' }
+const accent = (b) => ACCENT[b.printId] || '#B08D57'
+const AUTOPLAY_MS = 6000
 
 function preload(printId) {
   const mobile = window.matchMedia('(max-width: 767px)').matches
@@ -107,6 +112,10 @@ export default function LookbookHero({ onSeePrint }) {
   const [prev, setPrev] = useState(null)
   const [tick, setTick] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [progress, setProgress] = useState(0)
+  const elapsed = useRef(0)
+  const holds = useRef(new Set())
   const [selected, setSelected] = useState(null)
   const [details, setDetails] = useState(null)
   const touch = useRef(null)
@@ -144,12 +153,34 @@ export default function LookbookHero({ onSeePrint }) {
   }, [])
 
   useEffect(() => {
-    if (paused) return undefined
-    const id = setInterval(() => { if (!document.hidden) go(idx + 1) }, 6000)
-    return () => clearInterval(id)
-  }, [paused, idx, go])
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const on = () => setReduced(mq.matches)
+    mq.addEventListener?.('change', on)
+    return () => mq.removeEventListener?.('change', on)
+  }, [])
 
-  const onTouchStart = (e) => { const p = e.touches[0]; touch.current = { x: p.clientX, y: p.clientY }; setPaused(true) }
+  // Autoplay clock: counts elapsed time so a pause (hover, focus, touch) resumes where it stopped.
+  useEffect(() => { elapsed.current = 0; setProgress(0) }, [idx, tick])
+  useEffect(() => {
+    if (paused || reduced) return undefined
+    let raf = 0
+    let last = performance.now()
+    const step = (now) => {
+      if (!document.hidden) elapsed.current += now - last
+      last = now
+      if (elapsed.current >= AUTOPLAY_MS) { go(idx + 1); return }
+      setProgress(elapsed.current / AUTOPLAY_MS)
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [paused, reduced, idx, go])
+
+  const hold = (k) => { holds.current.add(k); setPaused(true) }
+  const release = (k) => { holds.current.delete(k); if (!holds.current.size) setPaused(false) }
+
+  const onTouchStart = (e) => { const p = e.touches[0]; touch.current = { x: p.clientX, y: p.clientY }; hold('touch') }
+  const onTouchDone = () => { release('touch') }
   const onTouchEnd = (e) => {
     if (!touch.current) return
     const p = e.changedTouches[0]
@@ -170,16 +201,21 @@ export default function LookbookHero({ onSeePrint }) {
         id="top"
         aria-roledescription="carousel"
         aria-label={L.rail}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
-        onPointerDown={() => setPaused(true)}
+        onMouseEnter={() => hold('hover')}
+        onMouseLeave={() => release('hover')}
+        onFocusCapture={() => hold('focus')}
+        onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) release('focus') }}
+        onPointerDown={(e) => { if (e.pointerType !== 'mouse') hold('touch') }}
+        onPointerUp={(e) => { if (e.pointerType !== 'mouse') release('touch') }}
+        onPointerCancel={() => release('touch')}
         onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
+        onTouchEnd={(e) => { onTouchEnd(e); onTouchDone() }}
+        onTouchCancel={onTouchDone}
+        style={{ '--lb-accent': accent(beach) }}
       >
         <div className="lb-photo">
           {layers.map((b) => (
-            <div key={key(b)} className={'lb-photo-layer' + (b === beach ? ' is-current' : ' is-prev')} aria-hidden={b !== beach}>
+            <div key={key(b)} data-print={b.printId} className={'lb-photo-layer' + (b === beach ? ' is-current' : ' is-prev')} aria-hidden={b !== beach}>
               <LookImage printId={b.printId} eager={b.id === 'leme'} />
             </div>
           ))}
@@ -195,7 +231,7 @@ export default function LookbookHero({ onSeePrint }) {
           </div>
           <nav className="lb-rail" aria-label={L.rail}>
             {list.map((b, i) => (
-              <button key={b.id} type="button" className={'lb-rail-btn' + (i === idx ? ' is-active' : '')} aria-current={i === idx ? 'true' : undefined} onClick={() => go(i)} lang="pt-BR">{railName(b)}</button>
+              <button key={b.id} type="button" className={'lb-rail-btn' + (i === idx ? ' is-active' : '') + (!reduced && !paused && progress >= 1 - 600 / AUTOPLAY_MS && i === (idx + 1) % list.length ? ' is-next' : '')} aria-current={i === idx ? 'true' : undefined} onClick={() => go(i)} lang="pt-BR">{railName(b)}{i === idx && !reduced && <span className="lb-rail-progress" aria-hidden="true" style={{ transform: 'scaleX(' + progress.toFixed(4) + ')' }} />}</button>
             ))}
           </nav>
         </div>
@@ -208,14 +244,14 @@ export default function LookbookHero({ onSeePrint }) {
         </div>
       </section>
 
-      <section className="lb-collection" id="pecas" aria-labelledby="lb-collection-title">
+      <section className="lb-collection" id="pecas" aria-labelledby="lb-collection-title" style={{ '--lb-accent': accent(beach) }}>
         <div className="lb-collection-inner">
           <div className="lb-collection-head">
             <div>
               <p className="eyebrow">{L.eyebrow}</p>
               <h2 id="lb-collection-title" key={'c' + tick}>{fill(L.collection, shortName(beach))}</h2>
             </div>
-            <a className="lb-shopall" href={'#/design?print=' + beach.printId} onClick={() => setChosenBeach(beach.id)}>{fill(L.shopAll, shortName(beach))} →</a>
+            <button type="button" className="lb-shopall" onClick={() => { const el = document.getElementById('momentos'); if (!el) return; el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }) }}>{L.explore || COPY.en.explore}</button>
           </div>
           <div className="lb-collection-stage">
             {layers.map((b) => (
