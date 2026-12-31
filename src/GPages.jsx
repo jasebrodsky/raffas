@@ -30,6 +30,25 @@ const pieceLabel = (k, lang) => (k === 'towel' ? d4(lang).setNames?.towel || 'Be
 const fromPrice = (k) => (k === 'towel' ? TOWEL_BRL : k === 'hat' ? HAT_BRL : k === 'bottle' ? BOTTLE_BRL : k === 'canga' ? CANGA_BRL : piecePrices[k])
 const go = (hash) => { window.location.hash = hash }
 
+const G_EDIT = 'raffas.g.edit'
+export function gEditTarget(item, kind) {
+  const beach = beachByPrintId[item.print]
+  const slug = beach ? beach.id : item.print
+  let piece = kind
+  if (!piece) {
+    if (item.piece === 'set') piece = setLines(item)[0]?.kind || 'canga'
+    else piece = item.piece
+  }
+  try { sessionStorage.setItem(G_EDIT, JSON.stringify({ id: item.id, kind: piece })) } catch { /* ignore */ }
+  return '#/beach/' + slug + '/' + piece
+}
+function readGEdit() {
+  try { return JSON.parse(sessionStorage.getItem(G_EDIT) || 'null') } catch { return null }
+}
+function clearGEdit() {
+  try { sessionStorage.removeItem(G_EDIT) } catch { /* ignore */ }
+}
+
 // Add a G item to the bag, keeping set items grouped per beach so the set discount
 // and the canga set price apply in the bag.
 export function addGItem(item) {
@@ -233,10 +252,21 @@ export function GPiecePage({ slug, piece }) {
   const bag = useBag()
   const price = (v) => formatPrice(v, lang)
   const light = SET.includes(piece)
-  const [draft, setDraftState] = useState(() => ({ ...freshDraft(beach ? beach.printId : 'leme'), piece: light ? 'set' : piece, details: light ? {} : standardDetails(piece), justSet: light, setStage: light }))
-  const [text, setText] = useState('')
-  const [hatSize, setHatSize] = useState('M')
-  const [qty, setQty] = useState(1)
+  const editRef = useState(() => readGEdit())[0]
+  const editItem = editRef && bag.items.find((it) => it.id === editRef.id)
+  const editing = !!(editItem && editRef.kind === piece)
+  const [draft, setDraftState] = useState(() => {
+    const base = { ...freshDraft(beach ? beach.printId : 'leme'), piece: light ? 'set' : piece, details: light ? {} : standardDetails(piece), justSet: light, setStage: light }
+    if (editing && !light) return { ...base, ...editItem, piece, setStage: false }
+    return base
+  })
+  const [text, setText] = useState(() => {
+    if (!editing || !light) return ''
+    const entry = editItem.set?.[piece] || {}
+    return piece === 'bottle' ? (entry.name || '') : (entry.initials || '')
+  })
+  const [hatSize, setHatSize] = useState(() => (editing && piece === 'hat' && editItem.set?.hat?.size) || 'M')
+  const [qty, setQty] = useState(() => (editing && light && editItem.set?.[piece]?.qty) || 1)
   const [guide, setGuide] = useState(false)
   const [open, setOpen] = useState('size')
   useEffect(() => { window.scrollTo(0, 0) }, [slug, piece])
@@ -257,6 +287,22 @@ export function GPiecePage({ slug, piece }) {
   const total = itemPrice(draftForPrice, piecePrices).total
 
   const add = () => {
+    if (editing) {
+      updateBag((b) => ({
+        ...b,
+        items: b.items.map((it) => {
+          if (it.id !== editItem.id) return it
+          if (light) {
+            const entry = piece === 'bottle' ? { qty, name: text.trim() } : piece === 'hat' ? { qty, size: hatSize, initials: text.trim() } : { qty, initials: text.trim() }
+            return { ...it, set: { ...freshDraft(beach.printId).set, ...(it.set || {}), [piece]: entry } }
+          }
+          return { ...it, ...draft, id: it.id, print: beach.printId, piece, kind: 'piece', set: it.set, setStage: false }
+        }),
+      }))
+      clearGEdit()
+      go('#/design')
+      return
+    }
     addGItem(light ? lightItem() : { ...draft, id: uid(), print: beach.printId, kind: 'piece', setStage: false })
     try { sessionStorage.setItem('raffas.g.added', piece) } catch { /* ignore */ }
     go('#/beach/' + beach.id)
@@ -354,7 +400,7 @@ export function GPiecePage({ slug, piece }) {
 
             <div className="g-add-row">
               <span className="g-add-total"><span>{L.total}</span><strong>{price(total)}</strong></span>
-              <button type="button" className="btn btn-terracotta" onClick={add}>{L.addToBag} →</button>
+              <button type="button" className="btn btn-terracotta" onClick={add}>{editing ? L.updateBag : L.addToBag} →</button>
             </div>
           </div>
         </div>

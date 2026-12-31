@@ -1,6 +1,13 @@
 // Version G · beachwear first. Copy in EN and PT (other languages fall back to EN).
 const G = {
   en: {
+    checkoutLede: 'Your pieces and where to send them.',
+    checkoutSteps: ['Bag', 'Details', 'Payment'],
+    checkoutAria: 'Checkout',
+    backToBeach: 'Back to {beach}',
+    backToBeaches: 'Back to the beaches',
+    updateBag: 'Update bag',
+    bagEmpty: 'Your bag is empty. Pick a beach and choose your pieces.',
     gift: 'Gift',
     beachDays: 'Beach days',
     collectionsEyebrow: 'Nine beaches, nine original prints',
@@ -74,6 +81,13 @@ const G = {
     included: 'Included',
   },
   pt: {
+    checkoutLede: 'Suas peças e para onde enviar.',
+    checkoutSteps: ['Sacola', 'Dados', 'Pagamento'],
+    checkoutAria: 'Finalizar compra',
+    backToBeach: 'Voltar para {beach}',
+    backToBeaches: 'Voltar para as praias',
+    updateBag: 'Atualizar sacola',
+    bagEmpty: 'Sua sacola está vazia. Escolha uma praia e suas peças.',
     gift: 'Presente',
     beachDays: 'Dias de praia',
     collectionsEyebrow: 'Nove praias, nove estampas originais',

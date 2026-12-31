@@ -112,3 +112,8 @@
 .g-canga-thumb img, .g-canga-thumb > * { width: 100%; height: 100%; object-fit: contain; }
 
 .g-day-custom { margin-top: 22px; max-width: 720px; }
+
+.g-checkout-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b6356; }
+.g-checkout-steps li { display: flex; align-items: center; gap: 10px; }
+.g-checkout-steps li + li::before { content: "→"; letter-spacing: 0; color: #b7aa98; }
+.g-checkout-steps li.is-current { color: #1e1a18; }

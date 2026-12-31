@@ -19,7 +19,8 @@ import { priceCopy } from './priceCopy'
 import { d4 } from './d4copy'
 import { useVersion } from './version'
 import { dx } from './d4x'
-import { GBagAddon, GConfirmPrompt } from './GPages'
+import { GBagAddon, GConfirmPrompt, gEditTarget } from './GPages'
+import { g as gCopy, fill as gFill } from './gCopy'
 import { ShareButton, ReviewsRow } from './DSocial'
 import BottleThumb from './Bottle'
 import {
@@ -195,6 +196,10 @@ export default function DFlow({ mode = 'shop' }) {
 
   const dayFlow = false // d6: one flow, one 4-step stepper
   const step = STEPS[bag.step] || 'beach'
+  useEffect(() => {
+    if (version !== 'g' || bag.requested) return
+    if ((STEPS[bag.step] || 'beach') !== 'review') updateBag({ step: 3 })
+  }, [version, bag.step, bag.requested])
   const door = bag.door === 'piece' || bag.door === 'day' ? bag.door : 'beach'
   const pos = Math.max(0, Math.min(3, bag.step))
   const [hoverPrint, setHoverPrint] = useState(null)
@@ -598,7 +603,21 @@ export default function DFlow({ mode = 'shop' }) {
           {draftPrice.setDiscount > 0 && <div><dt>{d4(lang).set.setDiscount}</dt><dd>− {price(draftPrice.setDiscount)}</dd></div>}
         </>
       )}
-      {bag.items.length > 0 && step !== 'piece' && <div><dt>{bag.items.length} {bag.items.length === 1 ? c.piece : c.pieces}</dt><dd>{redeem ? x.included : price(totals.pieces)}</dd></div>}
+      {bag.items.length > 0 && step !== 'piece' && version !== 'g' && <div><dt>{bag.items.length} {bag.items.length === 1 ? c.piece : c.pieces}</dt><dd>{redeem ? x.included : price(totals.pieces)}</dd></div>}
+      {bag.items.length > 0 && step !== 'piece' && version === 'g' && bag.items.flatMap((it) => {
+        const p = itemPrice(it, piecePrices)
+        const rows = []
+        if (it.kind === 'gift') {
+          rows.push(<div key={it.id}><dt>{c.giftCard}</dt><dd>{it.prepaid ? x.included : price(p.total)}</dd></div>)
+          return rows
+        }
+        const sl = setLines(it)
+        const setSub = sl.reduce((a, l) => a + l.total, 0)
+        const mainTotal = it.piece === 'set' ? 0 : Math.max(0, p.total - setSub + (p.setDiscount || 0))
+        if (it.piece && it.piece !== 'set') rows.push(<div key={it.id + '-main'}><dt><span lang="pt-BR">{it.piece === 'bottle' ? c.bottle : pieceName(it.piece)}</span></dt><dd>{it.prepaid || redeem ? x.included : price(mainTotal)}</dd></div>)
+        for (const l of sl) rows.push(<div key={it.id + '-' + l.kind}><dt>{l.kind === 'bottle' ? c.bottle : l.kind === 'towel' ? d4(lang).set.towel : l.kind === 'hat' ? d4(lang).set.hat : d4(lang).set.canga}{l.qty > 1 ? ' × ' + l.qty : ''}</dt><dd>{it.prepaid ? x.included : price(l.total)}</dd></div>)
+        return rows
+      })}
       {bag.items.length > 0 && step === 'piece' && <div><dt>{c.bag} · {bag.items.length}</dt><dd>{redeem ? x.included : price(totals.pieces + (totals.setDiscount || 0) - (editing ? itemPrice(bag.items.find((x) => x.id === bag.editingId), piecePrices).total : 0))}</dd></div>}
       {totals.day > 0 && <div><dt>{c.dayTitle}</dt><dd>{price(totals.day)}</dd></div>}
       {totals.setDiscount > 0 && <div><dt>{d4(lang).set.setDiscount}</dt><dd>− {price(totals.setDiscount)}</dd></div>}
@@ -649,7 +668,7 @@ export default function DFlow({ mode = 'shop' }) {
             {version === 'g' && bag.beachDayChoice !== 'add' && <GConfirmPrompt beach={pb} />}
             <div className="d4-keep-links">
               <a href="#/order">{c.trackOrder}</a>
-              <button type="button" className="bw-link-btn" onClick={() => { updateBag({ ...emptyBag(), checkout: bag.checkout }); }}>{c.designAnother}</button>
+              <button type="button" className="bw-link-btn" onClick={() => { updateBag({ ...emptyBag(), checkout: bag.checkout }); if (version === 'g') window.location.hash = '#momentos' }}>{c.designAnother}</button>
             </div>
           </aside>
         </div>
@@ -671,7 +690,7 @@ export default function DFlow({ mode = 'shop' }) {
               )}
             </div>
           </div>
-          <nav className="progress-wrap d4-steps" aria-label={s.stepsAria}>
+          {!(version === 'g' && step === 'review') && <nav className="progress-wrap d4-steps" aria-label={s.stepsAria}>
             {(() => {
               const ids = STEPS
               const labels = ids.map((id) => c.steps[STEPS.indexOf(id)])
@@ -714,7 +733,12 @@ export default function DFlow({ mode = 'shop' }) {
                 </>
               )
             })()}
-          </nav>
+          </nav>}
+          {version === 'g' && step === 'review' && (
+            <ol className="g-checkout-steps" aria-label={gCopy(lang).checkoutAria}>
+              {gCopy(lang).checkoutSteps.map((label, i) => <li key={label} className={i === 0 ? 'is-current' : ''}><span>{label}</span></li>)}
+            </ol>
+          )}
         </div>
 
         <div className={'stepper-body' + (step === 'beach' ? ' d4-body-beach' : '') + (step === 'beach' && pieceSaved && draft.piece ? ' d4-body-preview' : '')}>
@@ -859,7 +883,7 @@ export default function DFlow({ mode = 'shop' }) {
               <section className="step">
                 <header className="step-head">
                   <h1 ref={headingRef} tabIndex={-1}>{c.reviewTitle}</h1>
-                  <p className="step-lede">{c.reviewLede}</p>
+                  <p className="step-lede">{version === 'g' ? gCopy(lang).checkoutLede : c.reviewLede}</p>
                 </header>
                 <Review bag={bag} c={c} t={t} price={price} totals={totals} error={error} setError={setError} />
               </section>
@@ -869,7 +893,9 @@ export default function DFlow({ mode = 'shop' }) {
               {step !== 'beach' && (
                 <span className="bw-actions-total" aria-live="polite"><span className="bw-mobile-bar-label">{c.total}</span><strong>{redeem ? x.included : price(Math.max(0, liveTotal))}</strong></span>
               )}
-              {pos > 0 || (door === 'piece' && step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') ? (
+              {version === 'g' && step === 'review' ? (
+                <a className="btn btn-outline" href={beach ? '#/beach/' + beach.id : '#momentos'}>{beach ? gFill(gCopy(lang).backToBeach, { beach: beach.name }) : gCopy(lang).backToBeaches}</a>
+              ) : pos > 0 || (door === 'piece' && step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') ? (
                 <button type="button" className="btn btn-outline" onClick={() => { if (step === 'piece' && bag.revealed && draft.setStage && draft.piece !== 'set') setDraft({ setStage: false }); else if (step === 'piece' && bag.revealed && !(door === 'piece' && bag.startPiece)) updateBag({ revealed: false });  else if (step === 'piece' && bag.upsellReturn) { updateBag({ upsellReturn: false, step: 3 }); window.location.hash = '#/design' } else if (redeem && step === 'piece') return; else go(bag.step - 1) }}>{w.back}</button>
               ) : <span className="step-actions-spacer" aria-hidden="true" />}
               {step === 'beach' && <button type="button" className="btn btn-terracotta" disabled={!canContinueBeach} onClick={() => go(1)}>{ beach ? d4(lang).continueWith.replace('{beach}', beach.name) : w.continue}</button>}
@@ -1146,7 +1172,7 @@ export function BagLines({ bag, c, t, price, editable = true, hidePrices = false
         if (sl.length) {
           const L = d4(lg2).set
           const nm = (k) => d4(lg2).setNames[k]
-          const edit = (stage) => { updateBag({ draft: { ...it, setStage: stage }, editingId: it.id, step: 1, revealed: true, print: it.print || bag.print, requested: false }); window.location.hash = '#/design' }
+          const edit = (stage, kind) => { if (version === 'g') { window.location.hash = gEditTarget(it, kind || (stage ? undefined : it.piece === 'set' ? undefined : it.piece)); return } updateBag({ draft: { ...it, setStage: stage }, editingId: it.id, step: 1, revealed: true, print: it.print || bag.print, requested: false }); window.location.hash = '#/design' }
           const dropKind = (k) => updateBag((b) => ({ ...b, items: b.items.map((x) => (x.id === it.id ? { ...x, set: { ...x.set, [k]: { ...x.set[k], qty: 0 } } } : x)) }))
           const isSet = it.piece === 'set'
           return (
@@ -1154,14 +1180,14 @@ export function BagLines({ bag, c, t, price, editable = true, hidePrices = false
               <span className="d4-bag-thumb">{isSet ? <img className="d4-set-img" src={setItemImg(sl[0].kind, it.print)} alt="" /> : <PiecePatternThumb pieceId={it.piece} patternSrc={bch ? bch.image : null} alt="" />}</span>
               <div className="d4-bag-info">
                 <strong>{L.setOf.replace('{beach}', bch ? bch.name : '')}</strong>
-                {!isSet && <span className="d4-bag-sub"><span lang="pt-BR">{pieceName(it.piece)}</span>{sizeText(it, s) ? ' · ' + sizeText(it, s) : ''}{extrasText(it, t, c, price).length ? ' · ' + extrasText(it, t, c, price).join(' · ') : ''}{editable && <> · <button type="button" className="bw-link-btn" onClick={() => edit(false)}>{c.edit}</button></>}</span>}
+                {!isSet && <span className="d4-bag-sub"><span lang="pt-BR">{pieceName(it.piece)}</span>{sizeText(it, s) ? ' · ' + sizeText(it, s) : ''}{extrasText(it, t, c, price).length ? ' · ' + extrasText(it, t, c, price).join(' · ') : ''}{editable && <> · <button type="button" className="bw-link-btn" onClick={() => edit(false, it.piece)}>{c.edit}</button></>}</span>}
                 <ul className="d4-bag-sublines">
                   {sl.map((l) => (
                     <li key={l.kind}>
                       {l.kind === 'canga' && version === 'g' ? <span className="d4-bag-subthumb g-canga-thumb"><PiecePatternThumb pieceId="canga" patternSrc={beachByPrintId[it.print]?.image || null} alt="" /></span> : <img className="d4-bag-subthumb" src={setItemImg(l.kind, it.print)} alt="" />}
                       <span>{nm(l.kind)}{l.qty > 1 ? ' × ' + l.qty : ''}{l.kind === 'hat' && l.size ? ' · ' + l.size : ''}{l.text ? ' · “' + l.text + '”' : ''}</span>
                       {!hidePrices && <span className="d4-bag-subprice">{price(l.total)}</span>}
-                      {editable && <button type="button" className="bw-link-btn" onClick={() => edit(true)}>{c.edit}</button>}
+                      {editable && <button type="button" className="bw-link-btn" onClick={() => edit(true, l.kind)}>{c.edit}</button>}
                       {editable && <button type="button" className="bw-link-btn" onClick={() => dropKind(l.kind)}>{c.remove}</button>}
                     </li>
                   ))}
@@ -1187,7 +1213,7 @@ export function BagLines({ bag, c, t, price, editable = true, hidePrices = false
               <span className="d4-bag-extras">{extrasText(it, t, c, price).join(' · ')}</span>
               {editable && (
                 <span className="d4-bag-actions">
-                  <button type="button" className="bw-link-btn" onClick={() => { updateBag({ draft: { ...it }, editingId: it.id, step: 1, revealed: true, print: it.print || bag.print, requested: false }); window.location.hash = '#/design' }}>{c.edit}</button>
+                  <button type="button" className="bw-link-btn" onClick={() => { if (version === 'g') { window.location.hash = gEditTarget(it, it.piece); return } updateBag({ draft: { ...it }, editingId: it.id, step: 1, revealed: true, print: it.print || bag.print, requested: false }); window.location.hash = '#/design' }}>{c.edit}</button>
                   <ShareButton design={it} />
                   <button type="button" className="bw-link-btn" onClick={() => updateBag((b) => ({ ...b, items: b.items.filter((x) => x.id !== it.id) }))}>{c.remove}</button>
                 </span>
@@ -1243,13 +1269,13 @@ function Review({ bag, c, t, price, totals, error, setError }) {
     <div className="d4-review">
       <div className="d4-review-bag">
         <h2>{c.bag}</h2>
-        {bag.items.length === 0 && !dayOnly && <p>{c.bagEmpty}</p>}
+        {bag.items.length === 0 && !dayOnly && <p>{version === 'g' ? gCopy(lang).bagEmpty : c.bagEmpty}</p>}
         <BagLines bag={bag} c={c} t={t} price={price} />
-        {bag.beachDayChoice && (
+        {bag.beachDayChoice && !(version === 'g' && !bag.dayEntry && !redeem && bag.items.some((i) => i.kind !== 'gift')) && (
           <div className="d4-day-line">
             <span>{c.dayTitle}{day ? ' · ' + format(c.guestsN, { count: totals.guests }) + (bag.beachDayDate ? ' · ' + bag.beachDayDate : '') : ' · ' + c.justPieces}</span>
             <span>{day ? (redeem ? x.included : price(totals.day)) : '—'}</span>
-            <button type="button" className="bw-link-btn" onClick={() => updateBag({ step: 2 })}>{c.edit}</button>
+            {version === 'g' && bag.dayEntry ? <a className="bw-link-btn" href="#/beach-day">{c.edit}</a> : version === 'g' ? null : <button type="button" className="bw-link-btn" onClick={() => updateBag({ step: 2 })}>{c.edit}</button>}
           </div>
         )}
         {version === 'g' && <GBagAddon />}
@@ -1264,7 +1290,7 @@ function Review({ bag, c, t, price, totals, error, setError }) {
           </div>
         )}
         {redeem && <p className="d4-redeem-banner">{format(x.redeemBanner, { platform: redeem.platform, booking: redeem.booking })}</p>}
-        {!redeem && !dayOnly && <button type="button" className="btn btn-outline d4-another" onClick={() => updateBag((b) => ({ ...b, draft: freshDraft(b.print), step: b.print ? 1 : 0, revealed: false }))}>{c.designAnother}</button>}
+        {!redeem && !dayOnly && <button type="button" className="btn btn-outline d4-another" onClick={() => { if (version === 'g') { window.location.hash = '#momentos'; return } updateBag((b) => ({ ...b, draft: freshDraft(b.print), step: b.print ? 1 : 0, revealed: false })) }}>{c.designAnother}</button>}
       </div>
 
       <div className="d4-checkout">

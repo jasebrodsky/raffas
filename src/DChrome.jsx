@@ -188,6 +188,7 @@ export function SizeGuide({ piece, onClose, onFitting }) {
 }
 
 function MiniBag({ onClose }) {
+  const version = useVersion()
   const { t, lang } = useI18n()
   const c = d4(lang)
   const bag = useBag()
@@ -215,7 +216,7 @@ function MiniBag({ onClose }) {
         )}
         <div className="d4-drawer-actions">
           {active.items.length > 0 && <a className="btn btn-terracotta" href="#/design" onClick={(e) => { e.preventDefault(); onClose(); goDesign({ type: 'review' }) }}>{c.reviewBag}</a>}
-          <a className="btn btn-outline" href="#/design" onClick={(e) => { e.preventDefault(); onClose(); goDesign({ type: 'another' }) }}>{active.items.length ? c.designAnother : c.choosePiece}</a>
+          <a className="btn btn-outline" href={version === 'g' ? '#momentos' : '#/design'} onClick={(e) => { if (version === 'g') { onClose(); return } e.preventDefault(); onClose(); goDesign({ type: 'another' }) }}>{active.items.length ? c.designAnother : c.choosePiece}</a>
           <a className="d4-gift-mini" href="#/gift" onClick={onClose}>{c.giftBeach} →</a>
         </div>
       </aside>
