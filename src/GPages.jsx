@@ -89,6 +89,8 @@ function useDetails() {
 }
 
 // ---------- Homepage sections ----------
+const cardBand = (() => { try { const q = new URLSearchParams(window.location.search); const h = new URLSearchParams((window.location.hash.split('?')[1] || '')); return q.get('cards') === 'band' || h.get('cards') === 'band' } catch { return false } })()
+
 export function GHomeSections() {
   const { t, lang } = useI18n()
   const L = g(lang)
@@ -96,7 +98,7 @@ export function GHomeSections() {
   const minMain = Math.min(...MAIN.map((k) => piecePrices[k]))
   return (
     <>
-      <section className="g-collections" id="momentos" aria-labelledby="g-collections-title">
+      <section className={"g-collections" + (cardBand ? " is-band" : "")} id="momentos" aria-labelledby="g-collections-title">
         <div className="g-inner">
           <div className="g-head">
             <Reveal as="p" className="eyebrow">{L.collectionsEyebrow}</Reveal>
@@ -111,15 +113,16 @@ export function GHomeSections() {
                   <a href={'#/beach/' + b.id} style={{ '--g-accent': ACCENT[b.printId] }}>
                     <span className="g-card-photo">
                       <img src={'./lookbook/' + b.printId + '-m-780.webp'} srcSet={'./lookbook/' + b.printId + '-m-780.webp 780w, ./lookbook/' + b.printId + '-d-1100.webp 1100w'} sizes="(max-width: 767px) 92vw, 30vw" alt={shortName(b)} loading="lazy" />
+                      <span className="g-card-cut" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
                     </span>
+                    <span className="g-card-band" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
                     <span className="g-card-body">
                       <span className="g-card-top">
                         <strong className="g-card-name" lang="pt-BR">{shortName(b)}</strong>
-                        <span className="g-card-swatch" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
                       </span>
                       <span className="g-card-line">{(L.personality || {})[b.id]}</span>
                       <span className="g-card-print">{meta.subtitle}</span>
-                      <span className="g-card-foot"><span>{fill(L.from, { price: price(minMain) })}</span><span className="g-card-link">{fill(L.shopBeach, { beach: shortName(b) })} →</span></span>
+                      <span className="g-card-foot"><span className="g-card-link">{fill(L.shopBeach, { beach: shortName(b) })} →</span></span>
                     </span>
                   </a>
                 </Reveal>
@@ -144,6 +147,18 @@ export function GHomeSections() {
               </Reveal>
             ))}
           </ol>
+          <Reveal className="g-maker">
+            <div>
+              <p className="eyebrow">{L.makerEyebrow}</p>
+              <h3>{L.makerTitle}</h3>
+              <p>{L.makerText}</p>
+            </div>
+            <div className="g-maker-fit">
+              <p className="eyebrow">{L.fitEyebrow}</p>
+              <h3>{L.fitTitle}</h3>
+              <p>{L.fitText}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
@@ -154,14 +169,25 @@ export function GComingToRio() {
   const { lang } = useI18n()
   const L = g(lang)
   return (
-    <section className="g-coming" aria-labelledby="g-coming-title">
-      <div className="g-inner g-coming-inner">
-        <div>
-          <p className="eyebrow">{L.comingEyebrow}</p>
-          <h2 id="g-coming-title">{L.comingTitle}</h2>
-          <p>{L.comingText}</p>
+    <section className="g-coming g-dayhome" aria-labelledby="g-coming-title">
+      <div className="g-inner g-dayhome-inner">
+        <div className="g-dayhome-photo">
+          <img src="./images/beach-day-chairs-1400.webp" alt="" loading="lazy" />
         </div>
-        <a className="g-quiet-link" href="#/beach-day">{L.comingCta} →</a>
+        <div className="g-dayhome-copy">
+          <p className="eyebrow">{L.comingEyebrow}</p>
+          <h2 id="g-coming-title">{L.dayHomeTitle}</h2>
+          <p>{L.dayHomeText}</p>
+          <ul className="g-dayhome-facts">
+            <li>{L.dayDuration}</li>
+            <li>{fill(L.dayFrom, { price: formatPrice(BEACH_DAY_BRL, lang) })}</li>
+            <li>{L.dayIncludedPieceShort}</li>
+          </ul>
+          <div className="g-dayhome-actions">
+            <a className="btn btn-terracotta" href="#/beach-day">{L.dayBook} →</a>
+            <a className="g-quiet-link" href="#momentos">{L.dayPair} →</a>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -536,8 +562,18 @@ export function GBeachDayPage() {
           <p className="eyebrow">{L.dayEyebrow}</p>
           <h1>{L.dayTitle}</h1>
           <p className="g-lede">{L.dayLede}</p>
-          <p className="g-day-from">{fill(L.dayFrom, { price: price(BEACH_DAY_BRL) })}</p>
+          <p className="g-day-from">{L.dayDuration} · {fill(L.dayFrom, { price: price(BEACH_DAY_BRL) })}</p>
+          <div className="g-dayhome-actions">
+            <a className="btn btn-terracotta" href="#g-day-pick" onClick={(e) => { e.preventDefault(); document.getElementById('g-day-pick')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>{L.dayBook} →</a>
+            <a className="g-quiet-link g-day-collections" href="#momentos">{L.dayPair} →</a>
+          </div>
           <p className="g-day-booked"><span>{L.dayBooked}</span> <BookedElsewhere className="d4-footer-booked" /></p>
+        </div>
+      </section>
+      <section className="g-day-included" aria-labelledby="g-day-included-title">
+        <div className="g-inner">
+          <h2 id="g-day-included-title">{L.dayProductIncluded}</h2>
+          <ul>{L.dayIncludes.map((it) => <li key={it}>{it}</li>)}</ul>
         </div>
       </section>
       <section className="g-day-step" aria-labelledby="g-day-pick">
