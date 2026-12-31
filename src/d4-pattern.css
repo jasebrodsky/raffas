@@ -508,3 +508,12 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
 .flow-d .d4-m-preview { display: none; }
 @media (max-width: 900px) { .flow-d .d4-m-preview { display: flex; position: relative; justify-content: center; height: 260px; margin: 0 0 14px; border-radius: 16px; background: rgba(245,239,228,.7); overflow: hidden; } .flow-d .d4-m-preview > .d4-zoom-host, .flow-d .d4-m-preview > * { height: 100%; } }
 .flow-d [tabindex="-1"]:focus { outline: none !important; }
+
+/* guided 2a */
+.d4-guided .d4-sec.is-upcoming { display: none; }
+.d4-guided .d4-sec-wrap { transition: grid-template-rows 360ms ease, opacity 300ms ease; }
+.d4-guided .d4-sec { transition: opacity 300ms ease; }
+.d4-guided .d4-sec:not(.is-open) { opacity: .92; }
+.d4-sec-edit { margin-left: auto; font-size: .82rem; text-decoration: underline; color: #1E5E66; }
+.d4-guided .d4-sec-head { gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .d4-guided .d4-sec-wrap, .d4-guided .d4-sec { transition: none; } }

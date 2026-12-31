@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { cloneElement, useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
 import { beaches, beachByPrintId } from './content'
@@ -64,13 +64,13 @@ export function extrasText(item, t, c, price) {
   return out
 }
 
-function Section({ id, title, summary, open, onToggle, children, locked }) {
+function Section({ id, title, summary, open, onToggle, children, locked, guided, done, onEdit, editLabel }) {
   return (
-    <div className={'d4-sec' + (open ? ' is-open' : '') + (locked ? ' is-locked' : '')} data-sec={id}>
+    <div className={'d4-sec' + (open ? ' is-open' : '') + (locked ? ' is-locked' : '') + (guided ? ' is-guided' : '') + (guided && !open && !done ? ' is-upcoming' : '')} data-sec={id}>
       <button type="button" className="d4-sec-head" aria-expanded={open} onClick={() => !locked && onToggle(id)} disabled={locked}>
         <span className="d4-sec-title">{title}</span>
         {!open && summary && <span className="d4-sec-chip">{summary}</span>}
-        <span className="d4-sec-caret" aria-hidden="true">{open ? '−' : '+'}</span>
+        {guided && !open && done ? <span className="d4-sec-edit">{editLabel}</span> : <span className="d4-sec-caret" aria-hidden="true">{open ? '−' : '+'}</span>}
       </button>
       <div className="d4-sec-wrap" aria-hidden={!open} inert={!open ? '' : undefined}>
         <div className="d4-sec-body">{children}</div>
@@ -114,6 +114,7 @@ export default function DFlow({ mode = 'shop' }) {
   const price = (v) => formatPrice(v, lang)
   const [inspirationId, setInspirationId] = useState(null)
   const [open, setOpen] = useState('size')
+  const [reached, setReached] = useState({})
   const [sheet, setSheet] = useState(false)
   const [guide, setGuide] = useState(false)
   const [previewFull, setPreviewFull] = useState(false)
@@ -237,7 +238,8 @@ export default function DFlow({ mode = 'shop' }) {
   const advanceSection = (id) => {
     const order = ['size', 'details', 'embroidery', 'gift']
     const next = order[order.indexOf(id) + 1]
-    if (!next) return
+    setReached((r) => ({ ...r, [id]: true }))
+    if (!next) { setDraft({ setStage: true }); return }
     setOpen(next)
     setTimeout(() => {
       const head = document.querySelector('.d4-sec[data-sec="' + next + '"] .d4-sec-head')
@@ -378,7 +380,7 @@ export default function DFlow({ mode = 'shop' }) {
           ) : (
             <div className="size-pills" role="radiogroup" aria-label={s.size.radiogroupAria}>
               {standardSizes.map((sz) => (
-                <button key={sz.id} type="button" role="radio" aria-checked={draft.size === sz.id} className={'size-pill' + (draft.size === sz.id ? ' is-selected' : '')} onClick={() => { setDraft({ size: sz.id }); advanceSection('size') }}>
+                <button key={sz.id} type="button" role="radio" aria-checked={draft.size === sz.id} className={'size-pill' + (draft.size === sz.id ? ' is-selected' : '')} onClick={() => setDraft({ size: sz.id })}>
                   <strong>{s.size.primaryIsBr ? sz.pt : sz.en}</strong>
                 </button>
               ))}
@@ -467,7 +469,7 @@ export default function DFlow({ mode = 'shop' }) {
                   const selected = draft.details?.[g.key] === o.id
                   const prem = PREMIUM_OPTIONS.has(o.id)
                   return (
-                    <button key={o.id} type="button" role="radio" aria-checked={selected} className={'opt-btn d4-opt' + (selected ? ' is-selected' : '')} onClick={() => { setDraft({ details: { ...draft.details, [g.key]: o.id } }); const gs = accessoryGroups[draft.piece] || []; if (gs.every((gg) => gg.key === g.key || draft.details?.[gg.key])) advanceSection('details') }}>
+                    <button key={o.id} type="button" role="radio" aria-checked={selected} className={'opt-btn d4-opt' + (selected ? ' is-selected' : '')} onClick={() => { setDraft({ details: { ...draft.details, [g.key]: o.id } }); const gs = accessoryGroups[draft.piece] || []; }}>
                       <strong>{s.accessoriesStep.options[o.id] || o.en}</strong>
                       <span className="d4-opt-price">{prem ? '+ ' + price(PREMIUM_BRL) : c.free}</span>
                     </button>
@@ -488,16 +490,16 @@ export default function DFlow({ mode = 'shop' }) {
       summary={embOn ? '“' + draft.embroidery.trim() + '” · + ' + price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL) : isBottle ? c.engraveNone : c.embNone}>
       <p className="opt-group-hint">{isBottle ? c.engraveHint : s.embroidery.hint}</p>
       <div className="preset-row" aria-label={s.embroidery.presetsAria}>
-        <button type="button" className={'preset-chip' + (!embOn ? ' is-selected' : '')} onClick={() => { setDraft({ embroidery: '' }); advanceSection('embroidery') }}>{isBottle ? c.engraveNone : c.embNone} · {c.free}</button>
+        <button type="button" className={'preset-chip' + (!embOn ? ' is-selected' : '')} onClick={() => setDraft({ embroidery: '' })}>{isBottle ? c.engraveNone : c.embNone} · {c.free}</button>
         {beach && (
-          <button type="button" className={'preset-chip preset-chip-coords' + (draft.embroidery.trim() === coordsText ? ' is-selected' : '')} onClick={() => { const was = draft.embroidery.trim() === coordsText; setDraft({ embroidery: was ? '' : coordsText }); if (!was) advanceSection('embroidery') }}>
+          <button type="button" className={'preset-chip preset-chip-coords' + (draft.embroidery.trim() === coordsText ? ' is-selected' : '')} onClick={() => { const was = draft.embroidery.trim() === coordsText; setDraft({ embroidery: was ? '' : coordsText }); }}>
             {t.home.beaches.coordsEmbroidery} · {coordsText} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}
           </button>
         )}
         {embroideryPresets.map((p) => {
           const active = draft.embroidery.trim().toLowerCase() === p.text.toLowerCase()
           return (
-            <button key={p.id} type="button" className={'preset-chip' + (active ? ' is-selected' : '')} onClick={() => { setDraft({ embroidery: active ? '' : p.text }); if (!active) advanceSection('embroidery') }}>
+            <button key={p.id} type="button" className={'preset-chip' + (active ? ' is-selected' : '')} onClick={() => { setDraft({ embroidery: active ? '' : p.text }); }}>
               {p.label} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}
             </button>
           )
@@ -556,6 +558,20 @@ export default function DFlow({ mode = 'shop' }) {
       <p className="d4-gift-link"><a href="#/gift">{c.giftBeach} →</a></p>
     </Section>,
   )
+
+  const G = d4(lang).guided || d4('en').guided
+  const guidedIds = sections.filter((el) => el && el.props && el.props.id).map((el) => el.props.id)
+  const curIdx = Math.max(0, guidedIds.indexOf(open))
+  const guidedSections = sections.map((el) => {
+    if (!el || !el.props || !el.props.id) return el
+    const id = el.props.id
+    const idx = guidedIds.indexOf(id)
+        const done = idx < curIdx || !!reached[id]
+    let summary = el.props.summary
+    if (id === 'embroidery') summary = embOn ? '“' + draft.embroidery.trim() + '”' + (draft.embroideryThread && !isBottle ? ' · ' + (s.embroidery.threads[draft.embroideryThread] || '') : '') : G.noEmbroidery
+    return cloneElement(el, { guided: true, open: id === (guidedIds.includes(open) ? open : guidedIds[0]), done, summary, editLabel: G.edit, onToggle: () => setOpen(id) })
+  })
+  const lastGuided = guidedIds[guidedIds.length - 1]
 
   const totalLines = (
     <dl className="d4-lines">
@@ -788,7 +804,7 @@ export default function DFlow({ mode = 'shop' }) {
                       <span className="d4-chosen-text"><span className="eyebrow">{c.choosePiece}</span><strong lang="pt-BR">{isBottle ? c.bottle : pieceName(draft.piece)}</strong><span>{redeem ? x.included : price(isBottle ? BOTTLE_BRL : piecePrices[draft.piece])}</span></span>
                       <button type="button" className="bw-link-btn" onClick={() => updateBag({ revealed: false })}>{c.changePiece}</button>
                     </div>
-                    <div className="d4-secs">{sections}</div>
+                    <div className="d4-secs d4-guided">{guidedSections}</div>
                     <div className="d4-add-row">
                       <ShareButton design={{ ...draft, print: bag.print }} />
                       {redeem ? <button type="button" className="btn btn-terracotta" onClick={addToBag}>{c.continueReview}</button> : <button type="button" className="btn btn-terracotta" onClick={() => setDraft({ setStage: true })}>{d4(lang).set.continueSet} →</button>}
