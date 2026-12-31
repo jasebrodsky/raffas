@@ -16,6 +16,7 @@ import { setChosenBeach } from './beachMemory'
 import BeachStory from './BeachStory'
 import BeachFaq from './BeachFaq'
 import LookbookHero from './LookbookHero'
+import GBrandHero from './GBrandHero'
 import { GHomeSections, GComingToRio } from './GPages'
 import { WornGallery } from './DSocial'
 
@@ -58,8 +59,10 @@ export default function Home() {
   return (
     <main className="home-rio">
       {/* Hero — brand promise (version C: the beach panorama) */}
-      {version === 'f' || version === 'g' ? (
-        <LookbookHero shopToBeach={version === 'g'} hideCollection={version === 'g'} onSeePrint={(printId) => setInspirationId(printId)} />
+      {version === 'g' ? (
+        <GBrandHero />
+      ) : version === 'f' ? (
+        <LookbookHero onSeePrint={(printId) => setInspirationId(printId)} />
       ) : isC ? (
         <BeachPanorama variant="hero" onActiveChange={setChosenBeach} onPick={setChosenBeach} />
       ) : (
@@ -255,8 +258,8 @@ export default function Home() {
 
       {isDVersion(version) && <PatternStrip print="arpoador" dir={1} />}
       {isC && version !== 'g' && <BeachesHome />}
-      {version === 'g' && <WornGallery />}
       {version === 'g' && <GComingToRio />}
+      {version === 'g' && <WornGallery />}
       {isC && <BeachFaq />}
       {isDVersion(version) && <PatternStrip print="calcadao" dir={-1} />}
 

@@ -6,7 +6,7 @@ import { d4 } from './d4copy'
 import { dx } from './d4x'
 import {
   useBag, updateBag, loadBag, standardDetails, itemPrice, uid,
-  TOWEL_BRL, HAT_BRL, BOTTLE_BRL, CANGA_BRL, CANGA_SET_BRL, BEACH_DAY_BRL, SET_INITIALS_BRL, ENGRAVE_BRL, EMBROIDERY_BRL, PREMIUM_BRL, PREMIUM_OPTIONS, SET_KINDS, setLines,
+  TOWEL_BRL, HAT_BRL, BOTTLE_BRL, CANGA_BRL, CANGA_SET_BRL, BEACH_DAY_BRL, SET_INITIALS_BRL, ENGRAVE_BRL, EMBROIDERY_BRL, FITTING_BRL, PREMIUM_BRL, PREMIUM_OPTIONS, SET_KINDS, setLines,
 } from './d4Store'
 import { accessoryGroups, embroideryPresets, embroideryThreads, standardSizes } from './stepperData'
 import { pieceName } from './stepperShared'
@@ -100,7 +100,7 @@ export function GHomeSections() {
         <div className="g-inner">
           <div className="g-head">
             <Reveal as="p" className="eyebrow">{L.collectionsEyebrow}</Reveal>
-            <Reveal as="h2" id="g-collections-title" delay={60}>{L.collectionsTitle}</Reveal>
+            <Reveal as="h2" id="g-collections-title" delay={60}>{L.findTitle}</Reveal>
             <Reveal as="p" className="g-lede" delay={110}>{L.collectionsLede}</Reveal>
           </div>
           <ul className="g-grid">
@@ -113,7 +113,11 @@ export function GHomeSections() {
                       <img src={'./lookbook/' + b.printId + '-m-780.webp'} srcSet={'./lookbook/' + b.printId + '-m-780.webp 780w, ./lookbook/' + b.printId + '-d-1100.webp 1100w'} sizes="(max-width: 767px) 92vw, 30vw" alt={shortName(b)} loading="lazy" />
                     </span>
                     <span className="g-card-body">
-                      <strong className="g-card-name" lang="pt-BR">{shortName(b)}</strong>
+                      <span className="g-card-top">
+                        <strong className="g-card-name" lang="pt-BR">{shortName(b)}</strong>
+                        <span className="g-card-swatch" aria-hidden="true" style={{ backgroundImage: 'url(./fabric-seamless/' + b.printId + '.webp)' }} />
+                      </span>
+                      <span className="g-card-line">{(L.personality || {})[b.id]}</span>
                       <span className="g-card-print">{meta.subtitle}</span>
                       <span className="g-card-foot"><span>{fill(L.from, { price: price(minMain) })}</span><span className="g-card-link">{fill(L.shopBeach, { beach: shortName(b) })} →</span></span>
                     </span>
@@ -395,6 +399,24 @@ export function GPiecePage({ slug, piece }) {
                   )}
                   <div className="d4-next-row is-guided"><button type="button" className="bw-link-btn d4-skip" onClick={() => { setDraft({ embroidery: '' }); setOpen(null) }}>{L.skipEmbroidery}</button></div>
                 </GSection>
+                <div className={'bw-addon-block bw-fit-inline d4-fit g-fit' + (draft.fitting ? ' is-selected' : '')}>
+                  <label className="d4-fit-where">
+                    <span>{(d4(lang).fit || d4('en').fit).where}</span>
+                    <select value={draft.fittingHood || ''} onChange={(e) => { const v = e.target.value; setDraft({ fittingHood: v, fitting: v && v !== 'other' ? draft.fitting : false }) }}>
+                      <option value="">{(d4(lang).fit || d4('en').fit).pick}</option>
+                      {['Leme', 'Copacabana', 'Ipanema', 'Arpoador', 'Leblon', 'Botafogo', 'Flamengo', 'Barra'].map((z) => <option key={z} value={z}>{z}</option>)}
+                      <option value="atelier">{(d4(lang).fit || d4('en').fit).atelier}</option>
+                      <option value="other">{(d4(lang).fit || d4('en').fit).other}</option>
+                    </select>
+                  </label>
+                  <button type="button" role="switch" aria-checked={!!draft.fitting} disabled={!draft.fittingHood || draft.fittingHood === 'other'} className={'bw-addon-card bw-fitting-card' + (draft.fitting ? ' is-selected' : '') + (!draft.fittingHood || draft.fittingHood === 'other' ? ' is-disabled' : '')} onClick={() => draft.fittingHood && draft.fittingHood !== 'other' && setDraft({ fitting: !draft.fitting })}>
+                    <span className="bw-addon-check" aria-hidden="true">{draft.fitting ? '✓' : '+'}</span>
+                    <span className="bw-addon-text">
+                      <strong>{c.fittingTitle}</strong>
+                      <span className="bw-fit-inline-meta">{c.fittingMeta} · + {price(FITTING_BRL)}</span>
+                    </span>
+                  </button>
+                </div>
               </div>
             )}
 
