@@ -78,7 +78,7 @@
 .lb-collection-head h2 { margin: 0; font: 400 clamp(32px, 3.4vw, 46px)/1.05 var(--serif); color: #1E1A18; animation: lb-text-in 600ms ease 200ms both; }
 .lb-shopall { font: 600 .74rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #C0664A; text-decoration: none; white-space: nowrap; padding-bottom: 6px; }
 .lb-collection-stage { display: grid; }
-.lb-collection-layer { grid-area: 1 / 1; }
+.lb-collection-layer { grid-area: 1 / 1; min-width: 0; }
 .lb-collection-layer .d4-pieces-row + .d4-pieces-row { margin-top: 18px; }
 .lb-collection-layer.is-current { animation: lb-cards-in 700ms ease both; }
 .lb-collection-layer.is-prev { animation: lb-cards-out 500ms ease both; pointer-events: none; }

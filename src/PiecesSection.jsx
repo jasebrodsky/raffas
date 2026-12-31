@@ -6,7 +6,6 @@ import { pieceName } from './stepperShared'
 import { composePiece } from './PiecePatternThumb'
 import { d4 } from './d4copy'
 import { TOWEL_BRL, HAT_BRL, BOTTLE_BRL, CANGA_BRL } from './d4Store'
-import PreviewLightbox from './PreviewLightbox'
 
 const CYCLE = ['praia', 'calcadao', 'leme', 'arpoador']
 const MAIN = ['bikini', 'sunga', 'shorts']
@@ -58,18 +57,174 @@ const SIZE_INFO = {
   bottle: { en: 'One size, 750 ml.', pt: 'Tamanho único, 750 ml.' },
 }
 
+
+const ZOOM_MIN = 1
+const ZOOM_MAX = 4
+const ZOOM_CLICK = 2.5
+
+// In-place zoom inside the piece details photo frame (D and F).
+function PieceZoom({ children, label, hintIn, hintOut }) {
+  const frameRef = useRef(null)
+  const [view, setView] = useState({ s: 1, x: 0, y: 0 })
+  const viewRef = useRef(view)
+  viewRef.current = view
+  const pointers = useRef(new Map())
+  const gesture = useRef(null)
+  const lastTap = useRef({ t: 0, x: 0, y: 0 })
+  const moved = useRef(false)
+
+  const size = () => { const r = frameRef.current.getBoundingClientRect(); return r }
+  const clampView = (v) => {
+    const r = size()
+    const s = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, v.s))
+    const minX = r.width * (1 - s)
+    const minY = r.height * (1 - s)
+    return { s, x: Math.min(0, Math.max(minX, v.x)), y: Math.min(0, Math.max(minY, v.y)) }
+  }
+  // Zoom to scale ns keeping the frame point (px, py) fixed.
+  const zoomAt = (ns, px, py) => {
+    const v = viewRef.current
+    const s = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, ns))
+    if (s <= 1.001) return setView({ s: 1, x: 0, y: 0 })
+    const k = s / v.s
+    setView(clampView({ s, x: px - (px - v.x) * k, y: py - (py - v.y) * k }))
+  }
+  const reset = () => setView({ s: 1, x: 0, y: 0 })
+  const local = (e) => { const r = size(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
+
+  useEffect(() => {
+    const el = frameRef.current
+    const onWheel = (e) => {
+      e.preventDefault()
+      const p = local(e)
+      const v = viewRef.current
+      zoomAt(v.s * Math.exp(-e.deltaY * 0.0022), p.x, p.y)
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    const onReset = () => reset()
+    el.addEventListener('raffas-zoom-reset', onReset)
+    return () => { el.removeEventListener('wheel', onWheel); el.removeEventListener('raffas-zoom-reset', onReset) }
+  }, [])
+
+  const onPointerDown = (e) => {
+    if (e.target.closest('.d4-piece-zoom-ui')) return
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    moved.current = false
+    try { frameRef.current.setPointerCapture(e.pointerId) } catch { /* ignore */ }
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()]
+      gesture.current = { type: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), s: viewRef.current.s }
+    } else {
+      gesture.current = { type: 'drag', x: e.clientX, y: e.clientY, vx: viewRef.current.x, vy: viewRef.current.y, touch: e.pointerType !== 'mouse' }
+    }
+  }
+  const onPointerMove = (e) => {
+    const v = viewRef.current
+    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    const g = gesture.current
+    if (g && g.type === 'pinch' && pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()]
+      const d = Math.hypot(a.x - b.x, a.y - b.y)
+      const r = size()
+      const cx = (a.x + b.x) / 2 - r.left
+      const cy = (a.y + b.y) / 2 - r.top
+      moved.current = true
+      zoomAt(g.s * (d / (g.d || 1)), cx, cy)
+      return
+    }
+    if (g && g.type === 'drag' && pointers.current.size === 1) {
+      const dx = e.clientX - g.x
+      const dy = e.clientY - g.y
+      if (Math.hypot(dx, dy) > 6) moved.current = true
+      if (g.touch && v.s > 1 && moved.current) {
+        setView(clampView({ s: v.s, x: g.vx + dx, y: g.vy + dy }))
+        return
+      }
+    }
+    // Desktop hover-pan while zoomed.
+    if (e.pointerType === 'mouse' && v.s > 1) {
+      const r = size()
+      const p = local(e)
+      const fx = Math.min(1, Math.max(0, p.x / r.width))
+      const fy = Math.min(1, Math.max(0, p.y / r.height))
+      setView(clampView({ s: v.s, x: -fx * r.width * (v.s - 1), y: -fy * r.height * (v.s - 1) }))
+    }
+  }
+  const onPointerUp = (e) => {
+    const wasTouch = e.pointerType !== 'mouse'
+    pointers.current.delete(e.pointerId)
+    const g = gesture.current
+    if (pointers.current.size > 0) { gesture.current = null; return }
+    gesture.current = null
+    if (e.target.closest && e.target.closest('.d4-piece-zoom-ui')) return
+    if (moved.current || (g && g.type === 'pinch')) return
+    const p = local(e)
+    const v = viewRef.current
+    if (wasTouch) {
+      const now = Date.now()
+      const lt = lastTap.current
+      if (now - lt.t < 320 && Math.hypot(p.x - lt.x, p.y - lt.y) < 30) {
+        lastTap.current = { t: 0, x: 0, y: 0 }
+        if (v.s > 1) reset(); else zoomAt(ZOOM_CLICK, p.x, p.y)
+      } else {
+        lastTap.current = { t: now, x: p.x, y: p.y }
+      }
+      return
+    }
+    if (v.s > 1) reset(); else zoomAt(ZOOM_CLICK, p.x, p.y)
+  }
+  const onPointerCancel = (e) => { pointers.current.delete(e.pointerId); gesture.current = null }
+
+  const zoomed = view.s > 1
+  const center = () => { const r = size(); return { x: r.width / 2, y: r.height / 2 } }
+  return (
+    <div
+      ref={frameRef}
+      className={'d4-piece-modal-zoom' + (zoomed ? ' is-zoomed' : '')}
+      data-zoomed={zoomed ? 'true' : 'false'}
+      role="group"
+      aria-label={label}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
+    >
+      <div className="d4-piece-zoom-stage" style={{ transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.s})` }}>
+        {children}
+      </div>
+      <div className="d4-piece-zoom-ui">
+        {zoomed && (
+          <span className="d4-piece-zoom-steps">
+            <button type="button" aria-label="−" onClick={() => { const c = center(); zoomAt(viewRef.current.s / 1.5, c.x, c.y) }}>−</button>
+            <button type="button" aria-label="+" onClick={() => { const c = center(); zoomAt(viewRef.current.s * 1.5, c.x, c.y) }}>+</button>
+          </span>
+        )}
+        <button
+          type="button"
+          className="d4-piece-modal-zoomhint"
+          aria-pressed={zoomed}
+          onClick={() => { if (viewRef.current.s > 1) reset(); else { const c = center(); zoomAt(ZOOM_CLICK, c.x, c.y) } }}
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d={zoomed ? 'M15.5 15.5 21 21M7.5 10.5h6' : 'M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>{zoomed ? hintOut : hintIn}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function PieceDetails({ info, onClose, lang }) {
   const P = d4(lang).piecesHome || d4('en').piecesHome
   const L = d4(lang).set
   const ref = useRef(null)
-  const [zoom, setZoom] = useState(false)
-  const zoomRef = useRef(false)
-  zoomRef.current = zoom
   useEffect(() => {
     const prev = document.activeElement
     ref.current?.querySelector('.d4-piece-modal-close')?.focus()
     const onKey = (e) => {
-      if (e.key === 'Escape') { if (zoomRef.current) return; e.preventDefault(); onClose() }
+      if (e.key === 'Escape') {
+        const z = ref.current?.querySelector('.d4-piece-modal-zoom.is-zoomed')
+        if (z) { e.preventDefault(); e.stopPropagation(); z.dispatchEvent(new Event('raffas-zoom-reset')); return }
+        e.preventDefault(); onClose()
+      }
       if (e.key === 'Tab' && ref.current) {
         const f = [...ref.current.querySelectorAll('button, a[href]')]
         if (!f.length) return
@@ -91,6 +246,7 @@ export function PieceDetails({ info, onClose, lang }) {
   const media = info.print ? <PrintImage piece={k} print={pr} /> : img ? <img src={img} alt="" /> : <CycleImage piece={k} />
   const pt = lang === 'pt'
   const zoomText = pt ? 'Ampliar' : 'Zoom'
+  const zoomOutText = pt ? 'Reduzir' : 'Zoom out'
   const zoomLabel = (pt ? 'Ampliar foto · ' : 'Zoom photo · ') + nm
   const sizeInfo = SIZE_INFO[k]?.[pt ? 'pt' : 'en'] || SIZE_INFO[k]?.en || ''
   return createPortal(
@@ -98,10 +254,7 @@ export function PieceDetails({ info, onClose, lang }) {
       <div className={'d4-piece-modal' + (light ? ' is-light' : '')} role="dialog" aria-modal="true" aria-label={nm} ref={ref} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="d4-piece-modal-close" onClick={onClose} aria-label={L.close}>×</button>
         <div className="d4-piece-modal-media">
-          <button type="button" className="d4-piece-modal-zoom" onClick={() => setZoom(true)} aria-label={zoomLabel}>
-            {media}
-            <span className="d4-piece-modal-zoomhint" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>{zoomText}</span>
-          </button>
+          <PieceZoom label={zoomLabel} hintIn={zoomText} hintOut={zoomOutText}>{media}</PieceZoom>
         </div>
         <div className="d4-piece-modal-copy">
           <h2 lang={['bikini','sunga','shorts','canga'].includes(k) ? 'pt-BR' : undefined}>{light && d4(lang).setNames[k] ? d4(lang).setNames[k] : nm}</h2>
@@ -118,9 +271,6 @@ export function PieceDetails({ info, onClose, lang }) {
           </div>
         </div>
       </div>
-      <PreviewLightbox open={zoom} onClose={() => setZoom(false)} lang={lang}>
-        <div className="d4-piece-modal-media d4-piece-zoom-media">{media}</div>
-      </PreviewLightbox>
     </div>,
     document.body,
   )
