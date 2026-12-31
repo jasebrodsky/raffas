@@ -11,7 +11,8 @@ export default {
       "aria": "Versionen vergleichen",
       "c": "C · Strände",
       "d": "D · 4 Schritte",
-      "e": "E · 3 Schritte"
+      "e": "E · 3 Schritte",
+      "f": "F · Lookbook"
     },
     "wordmarkSub": "Rio-Strandleben · lokal erlebt",
     "wordmarkAria": "Raffa's, nach oben",

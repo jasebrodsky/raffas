@@ -517,3 +517,8 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
 .d4-sec-edit { margin-left: auto; font-size: .82rem; text-decoration: underline; color: #1E5E66; }
 .d4-guided .d4-sec-head { gap: 10px; }
 @media (prefers-reduced-motion: reduce) { .d4-guided .d4-sec-wrap, .d4-guided .d4-sec { transition: none; } }
+
+/* F: guided embroidery skip */
+.d4-next-row.is-guided { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.d4-next-row.is-guided .d4-next { margin-top: 16px; }
+.d4-skip { margin-top: 16px; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; color: #1E5E66; }

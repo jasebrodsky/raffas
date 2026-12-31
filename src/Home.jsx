@@ -7,7 +7,7 @@ import { useHomepageParallax } from './parallax'
 import InspirationModal from './InspirationModal'
 import Moments from './Moments'
 import MomentsClassic from './MomentsClassic'
-import { useVersion, isBeachVersion } from './version'
+import { useVersion, isBeachVersion, isDVersion } from './version'
 import BeachesHome from './BeachesHome'
 import { RioCrestSeal } from './BrandMarks'
 import DesignerVisit from './DesignerVisit'
@@ -15,6 +15,7 @@ import BeachPanorama from './BeachPanorama'
 import { setChosenBeach } from './beachMemory'
 import BeachStory from './BeachStory'
 import BeachFaq from './BeachFaq'
+import LookbookHero from './LookbookHero'
 
 export default function Home() {
   useDPatternSystem()
@@ -55,7 +56,9 @@ export default function Home() {
   return (
     <main className="home-rio">
       {/* Hero — brand promise (version C: the beach panorama) */}
-      {isC ? (
+      {version === 'f' ? (
+        <LookbookHero onSeePrint={(printId) => setInspirationId(printId)} />
+      ) : isC ? (
         <BeachPanorama variant="hero" onActiveChange={setChosenBeach} onPick={setChosenBeach} />
       ) : (
         <section className="hero" id="top" aria-label={h.hero.ariaLabel}>
@@ -111,7 +114,7 @@ export default function Home() {
       </div>}
 
       {/* The three Rio moments (version C: the story comes first, the beach grid follows Meet Raffa) */}
-      {version === 'd' && <PatternStrip print="calcadao" dir={1} />}
+      {isDVersion(version) && <PatternStrip print="calcadao" dir={1} />}
       {isC ? (
         <BeachStory />
       ) : version === 'b' ? (
@@ -247,10 +250,10 @@ export default function Home() {
 
       )}
 
-      {version === 'd' && <PatternStrip print="arpoador" dir={1} />}
+      {isDVersion(version) && <PatternStrip print="arpoador" dir={1} />}
       {isC && <BeachesHome />}
       {isC && <BeachFaq />}
-      {version === 'd' && <PatternStrip print="calcadao" dir={-1} />}
+      {isDVersion(version) && <PatternStrip print="calcadao" dir={-1} />}
 
       {/* Rio Color Palette Bar crowning the footer */}
       <div className="rio-footer-ribbon" aria-hidden="true">

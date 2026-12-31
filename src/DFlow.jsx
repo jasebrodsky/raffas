@@ -17,6 +17,7 @@ import { savedLayout } from './Postcard'
 import { PaymentSection, payCopy } from './DPayment'
 import { priceCopy } from './priceCopy'
 import { d4 } from './d4copy'
+import { useVersion } from './version'
 import { dx } from './d4x'
 import { ShareButton, ReviewsRow } from './DSocial'
 import BottleThumb from './Bottle'
@@ -111,6 +112,9 @@ export default function DFlow({ mode = 'shop' }) {
   const fx = t.home.beaches.fittingAddon || {}
   const pc = t.home.beaches.postcard
   const bag = useBag()
+  const version = useVersion()
+  const guided = version === 'f'
+  const G = d4(lang).guided || d4('en').guided
   const price = (v) => formatPrice(v, lang)
   const [inspirationId, setInspirationId] = useState(null)
   const [open, setOpen] = useState('size')
@@ -238,8 +242,8 @@ export default function DFlow({ mode = 'shop' }) {
   const advanceSection = (id) => {
     const order = ['size', 'details', 'embroidery', 'gift']
     const next = order[order.indexOf(id) + 1]
-    setReached((r) => ({ ...r, [id]: true }))
-    if (!next) { setDraft({ setStage: true }); return }
+    if (guided) setReached((r) => ({ ...r, [id]: true }))
+    if (!next) { if (guided) setDraft({ setStage: true }); return }
     setOpen(next)
     setTimeout(() => {
       const head = document.querySelector('.d4-sec[data-sec="' + next + '"] .d4-sec-head')
@@ -380,7 +384,7 @@ export default function DFlow({ mode = 'shop' }) {
           ) : (
             <div className="size-pills" role="radiogroup" aria-label={s.size.radiogroupAria}>
               {standardSizes.map((sz) => (
-                <button key={sz.id} type="button" role="radio" aria-checked={draft.size === sz.id} className={'size-pill' + (draft.size === sz.id ? ' is-selected' : '')} onClick={() => setDraft({ size: sz.id })}>
+                <button key={sz.id} type="button" role="radio" aria-checked={draft.size === sz.id} className={'size-pill' + (draft.size === sz.id ? ' is-selected' : '')} onClick={() => { setDraft({ size: sz.id }); if (!guided) advanceSection('size') }}>
                   <strong>{s.size.primaryIsBr ? sz.pt : sz.en}</strong>
                 </button>
               ))}
@@ -446,14 +450,14 @@ export default function DFlow({ mode = 'shop' }) {
           )
         })()}
       </div>
-      <button type="button" className="btn btn-outline d4-next" onClick={() => advanceSection('size')}>{c.next}: {redeem ? c.secGift : c.secDetails}</button>
+      <button type="button" className="btn btn-outline d4-next" onClick={() => advanceSection('size')}>{c.next}: {redeem ? c.secGift : guided ? G.finish : c.secDetails}</button>
     </Section>
   )
   if (!isBottle) sections.push(sizeSection)
   if (redeem) sections.push(<p key="rx" className="d4-extras-included">{x.extrasIncluded}</p>)
 
   if (!redeem && !isBottle) sections.push(
-    <Section key="details" id="details" title={c.secDetails} open={open === 'details'} onToggle={(id) => setOpen(open === id ? null : id)}
+    <Section key="details" id="details" title={guided ? G.finish : c.secDetails} open={open === 'details'} onToggle={(id) => setOpen(open === id ? null : id)}
       summary={detailSummary + (premiumDraft ? ' · + ' + price(premiumDraft) : '')}>
       <div className="bw-details-groups">
         {(accessoryGroups[draft.piece] || []).map((g) => {
@@ -469,7 +473,7 @@ export default function DFlow({ mode = 'shop' }) {
                   const selected = draft.details?.[g.key] === o.id
                   const prem = PREMIUM_OPTIONS.has(o.id)
                   return (
-                    <button key={o.id} type="button" role="radio" aria-checked={selected} className={'opt-btn d4-opt' + (selected ? ' is-selected' : '')} onClick={() => { setDraft({ details: { ...draft.details, [g.key]: o.id } }); const gs = accessoryGroups[draft.piece] || []; }}>
+                    <button key={o.id} type="button" role="radio" aria-checked={selected} className={'opt-btn d4-opt' + (selected ? ' is-selected' : '')} onClick={() => { setDraft({ details: { ...draft.details, [g.key]: o.id } }); const gs = accessoryGroups[draft.piece] || []; if (!guided && gs.every((gg) => gg.key === g.key || draft.details?.[gg.key])) advanceSection('details') }}>
                       <strong>{s.accessoriesStep.options[o.id] || o.en}</strong>
                       <span className="d4-opt-price">{prem ? '+ ' + price(PREMIUM_BRL) : c.free}</span>
                     </button>
@@ -490,16 +494,16 @@ export default function DFlow({ mode = 'shop' }) {
       summary={embOn ? '“' + draft.embroidery.trim() + '” · + ' + price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL) : isBottle ? c.engraveNone : c.embNone}>
       <p className="opt-group-hint">{isBottle ? c.engraveHint : s.embroidery.hint}</p>
       <div className="preset-row" aria-label={s.embroidery.presetsAria}>
-        <button type="button" className={'preset-chip' + (!embOn ? ' is-selected' : '')} onClick={() => setDraft({ embroidery: '' })}>{isBottle ? c.engraveNone : c.embNone} · {c.free}</button>
+        <button type="button" className={'preset-chip' + (!embOn ? ' is-selected' : '')} onClick={() => { setDraft({ embroidery: '' }); if (!guided) advanceSection('embroidery') }}>{guided ? (isBottle ? c.engraveNone : G.noEmbroidery) : <>{isBottle ? c.engraveNone : c.embNone} · {c.free}</>}</button>
         {beach && (
-          <button type="button" className={'preset-chip preset-chip-coords' + (draft.embroidery.trim() === coordsText ? ' is-selected' : '')} onClick={() => { const was = draft.embroidery.trim() === coordsText; setDraft({ embroidery: was ? '' : coordsText }); }}>
+          <button type="button" className={'preset-chip preset-chip-coords' + (draft.embroidery.trim() === coordsText ? ' is-selected' : '')} onClick={() => { const was = draft.embroidery.trim() === coordsText; setDraft({ embroidery: was ? '' : coordsText }); if (!was && !guided) advanceSection('embroidery') }}>
             {t.home.beaches.coordsEmbroidery} · {coordsText} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}
           </button>
         )}
         {embroideryPresets.map((p) => {
           const active = draft.embroidery.trim().toLowerCase() === p.text.toLowerCase()
           return (
-            <button key={p.id} type="button" className={'preset-chip' + (active ? ' is-selected' : '')} onClick={() => { setDraft({ embroidery: active ? '' : p.text }); }}>
+            <button key={p.id} type="button" className={'preset-chip' + (active ? ' is-selected' : '')} onClick={() => { setDraft({ embroidery: active ? '' : p.text }); if (!active && !guided) advanceSection('embroidery') }}>
               {p.label} · + {price(isBottle ? ENGRAVE_BRL : EMBROIDERY_BRL)}
             </button>
           )
@@ -530,7 +534,14 @@ export default function DFlow({ mode = 'shop' }) {
           </div>
         </div>
       )}
-      <button type="button" className="btn btn-outline d4-next" onClick={() => advanceSection('embroidery')}>{c.next}: {c.secGift}</button>
+      {guided ? (
+        <div className="d4-next-row is-guided">
+          <button type="button" className="btn btn-outline d4-next" onClick={() => advanceSection('embroidery')}>{c.next}: {c.secGift}</button>
+          <button type="button" className="bw-link-btn d4-skip" onClick={() => { setDraft({ embroidery: '' }); advanceSection('embroidery') }}>{G.skip}</button>
+        </div>
+      ) : (
+        <button type="button" className="btn btn-outline d4-next" onClick={() => advanceSection('embroidery')}>{c.next}: {c.secGift}</button>
+      )}
     </Section>,
   )
 
@@ -559,7 +570,6 @@ export default function DFlow({ mode = 'shop' }) {
     </Section>,
   )
 
-  const G = d4(lang).guided || d4('en').guided
   const guidedIds = sections.filter((el) => el && el.props && el.props.id).map((el) => el.props.id)
   const curIdx = Math.max(0, guidedIds.indexOf(open))
   const guidedSections = sections.map((el) => {
@@ -804,7 +814,7 @@ export default function DFlow({ mode = 'shop' }) {
                       <span className="d4-chosen-text"><span className="eyebrow">{c.choosePiece}</span><strong lang="pt-BR">{isBottle ? c.bottle : pieceName(draft.piece)}</strong><span>{redeem ? x.included : price(isBottle ? BOTTLE_BRL : piecePrices[draft.piece])}</span></span>
                       <button type="button" className="bw-link-btn" onClick={() => updateBag({ revealed: false })}>{c.changePiece}</button>
                     </div>
-                    <div className="d4-secs d4-guided">{guidedSections}</div>
+                    <div className={"d4-secs" + (guided ? " d4-guided" : "")}>{guided ? guidedSections : sections}</div>
                     <div className="d4-add-row">
                       <ShareButton design={{ ...draft, print: bag.print }} />
                       {redeem ? <button type="button" className="btn btn-terracotta" onClick={addToBag}>{c.continueReview}</button> : <button type="button" className="btn btn-terracotta" onClick={() => setDraft({ setStage: true })}>{d4(lang).set.continueSet} →</button>}

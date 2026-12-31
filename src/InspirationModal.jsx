@@ -5,7 +5,7 @@ import { beachPrints, beachByPrintId } from './content'
 import BeachCoords from './BeachCoords'
 import { storyPhotos } from './content'
 import { useI18n } from './i18n'
-import { useVersion, isBeachVersion } from './version'
+import { useVersion, isBeachVersion, isDVersion } from './version'
 import { dx } from './d4x'
 import { InspirationStrip } from './DSocial'
 
@@ -211,7 +211,7 @@ export default function InspirationModal({ printId, onClose, returnFocusRef, onC
             <p className="inspiration-story-place" lang="pt-BR">
               {story.place}
             </p>
-            {isC && version !== 'd' && beachByPrintId[print.id] && <BeachCoords printId={print.id} className="inspiration-coords" />}
+            {isC && !isDVersion(version) && beachByPrintId[print.id] && <BeachCoords printId={print.id} className="inspiration-coords" />}
             {isC && beachByPrintId[print.id] && t.home.beaches.items[beachByPrintId[print.id].id]?.local && (
               <p className="inspiration-local">{t.home.beaches.items[beachByPrintId[print.id].id].local}</p>
             )}
@@ -243,10 +243,10 @@ export default function InspirationModal({ printId, onClose, returnFocusRef, onC
             )}
           </section>
         )}
-        {version === 'd' && <InspirationStrip printId={print.id} />}
-        {isC && (onChoose || (version === 'd' && onBookDay)) && beachByPrintId[print.id] && (
+        {isDVersion(version) && <InspirationStrip printId={print.id} />}
+        {isC && (onChoose || (isDVersion(version) && onBookDay)) && beachByPrintId[print.id] && (
           <div className="inspiration-choose-row">
-            {version === 'd' && onBookDay && (
+            {isDVersion(version) && onBookDay && (
               <button type="button" className="btn btn-outline inspiration-book-day" onClick={() => onBookDay(print.id)}>
                 {dx(lang).bookDay}
               </button>

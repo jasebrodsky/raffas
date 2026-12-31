@@ -3,7 +3,7 @@ import { credits, navLinks } from './data'
 import { useI18n } from './i18n'
 import MarketFlag from './Flags'
 import { currencyForLang } from './pricing'
-import { useVersion, setVersion, isBeachVersion } from './version'
+import { useVersion, setVersion, isBeachVersion, isDVersion } from './version'
 import { ArpoadorR } from './BrandMarks'
 import './version-switch.css'
 import { DHeaderTools, DFooter, DFloating } from './DChrome'
@@ -205,7 +205,7 @@ function VersionSwitch({ mobile = false, footer = false }) {
     <div className={`version-switch${mobile ? ' is-mobile' : ''}${footer ? ' is-footer' : ''}`} role="group" aria-label={v.aria}>
       {mobile && <span className="version-switch-label">{v.label}</span>}
       <div className="version-switch-options">
-        {['a', 'b', 'c', 'd', 'e'].map((id) => (
+        {['a', 'b', 'c', 'd', 'e', 'f'].map((id) => (
           <button
             key={id}
             type="button"
@@ -289,10 +289,10 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
-            {version === 'd' && <a className="d4-nav-day" href={sectionHref('#dia-de-praia')} onClick={(e) => scrollDays(e)}>{dx(lang).beachDays}</a>}
-            {version === 'd' && <BookedElsewhere className="d4-nav-booked" />}
+            {isDVersion(version) && <a className="d4-nav-day" href={sectionHref('#dia-de-praia')} onClick={(e) => scrollDays(e)}>{dx(lang).beachDays}</a>}
+            {isDVersion(version) && <BookedElsewhere className="d4-nav-booked" />}
             <LanguagePicker />
-            {version === 'd' && <DHeaderTools />}
+            {isDVersion(version) && <DHeaderTools />}
             <a
               className={`nav-cta nav-design-cta${page === 'design' ? ' is-current' : ''}`}
               href="#/design"
@@ -301,7 +301,7 @@ export function Layout({ children, page = 'home' }) {
               {t.header.designCta}
             </a>
           </nav>
-          {version === 'd' && <DHeaderTools mobile />}
+          {isDVersion(version) && <DHeaderTools mobile />}
           <button
             type="button"
             className="menu-toggle"
@@ -321,9 +321,9 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
-            {version === 'd' && <a href={sectionHref('#dia-de-praia')} onClick={(e) => { scrollDays(e); closeMenu() }}>{dx(lang).beachDays}</a>}
-            {version === 'd' && <BookedElsewhere className="d4-nav-booked" onOpen={closeMenu} />}
-            {version === 'd' && <a href="#/contact" onClick={closeMenu}>{dx(lang).contact}</a>}
+            {isDVersion(version) && <a href={sectionHref('#dia-de-praia')} onClick={(e) => { scrollDays(e); closeMenu() }}>{dx(lang).beachDays}</a>}
+            {isDVersion(version) && <BookedElsewhere className="d4-nav-booked" onOpen={closeMenu} />}
+            {isDVersion(version) && <a href="#/contact" onClick={closeMenu}>{dx(lang).contact}</a>}
             <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
               {t.header.designCta}
             </a>
@@ -349,7 +349,7 @@ export function Layout({ children, page = 'home' }) {
             <span>{t.footer.whereValue}</span>
           </p>
         </div>
-        {version === 'd' && <DFooter />}
+        {isDVersion(version) && <DFooter />}
         <div className="footer-bottom">
           <p className="copyright">{t.footer.copyright}</p>
           <VersionSwitch footer />
@@ -373,8 +373,8 @@ export function Layout({ children, page = 'home' }) {
           </details>
         </div>
       </footer>
-      {version === 'd' && <DFloating />}
-      {version === 'd' && <CookieNotice />}
+      {isDVersion(version) && <DFloating />}
+      {isDVersion(version) && <CookieNotice />}
     </>
   )
 }

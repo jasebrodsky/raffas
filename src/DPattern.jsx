@@ -1,7 +1,7 @@
 // Version D: "the calçadão thread" — pattern strips between homepage sections and tinted section backgrounds.
 // Strips move with transform only, driven by one rAF-throttled scroll listener that reads layout once per frame.
 import { useEffect } from 'react'
-import { useVersion } from './version'
+import { useVersion, isDVersion } from './version'
 
 export function PatternStrip({ print = 'calcadao', dir = 1 }) {
   return (
@@ -14,7 +14,7 @@ export function PatternStrip({ print = 'calcadao', dir = 1 }) {
 export function useDPatternSystem() {
   const version = useVersion()
   useEffect(() => {
-    if (version !== 'd') return undefined
+    if (!isDVersion(version)) return undefined
     const root = document.documentElement
     root.classList.add('d-pattern')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')

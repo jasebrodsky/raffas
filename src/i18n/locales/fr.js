@@ -11,7 +11,8 @@ export default {
       "aria": "Comparer les versions",
       "c": "C · Plages",
       "d": "D · 4 étapes",
-      "e": "E · 3 étapes"
+      "e": "E · 3 étapes",
+      "f": "F · Lookbook"
     },
     "wordmarkSub": "La vie de plage à Rio · version locale",
     "wordmarkAria": "Raffa's, retour en haut",

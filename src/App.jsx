@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import Home from './Home'
 import Stepper from './Stepper'
 import BeachesWizard from './BeachesWizard'
-import { useVersion, isBeachVersion } from './version'
+import { useVersion, isBeachVersion, isDVersion } from './version'
 import MomentBuilder from './MomentBuilder'
 import DFlow from './DFlow'
 import { AccountPage, OrderPage, PolicyPage, GiftPage, RedeemPage } from './DPages'
@@ -65,7 +65,7 @@ export default function App() {
 
   // d6: the standalone beach-day flow is merged into the single wizard.
   useEffect(() => {
-    if (!route.legacyDay || version !== 'd') return
+    if (!route.legacyDay || !isDVersion(version)) return
     const q = route.legacyDay.split('?')[1] || ''
     const next = '#/design?day=1' + (q ? '&' + q : '')
     window.history.replaceState(null, '', next)
@@ -79,10 +79,10 @@ export default function App() {
     <>
     <IntroAnimation />
     <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
-      {route.page === 'dpage' && version === 'd' ? (
+      {route.page === 'dpage' && isDVersion(version) ? (
         route.dpage === 'account' ? <AccountPage /> : route.dpage === 'order' ? <OrderPage /> : route.dpage === 'gift' ? <GiftFlowPage /> : route.dpage === 'platform' ? <PlatformPage platform={route.platform} /> : route.dpage === 'redeem' ? <RedeemPage /> : route.dpage === 'contact' ? <ContactPage /> : route.dpage === 'shared' ? <SharedDesignPage code={route.code} /> : <PolicyPage kind={route.dpage} />
       ) : onDesign ? (
-        version === 'd' ? <DFlow key={window.location.hash} mode={route.day ? 'day' : 'shop'} /> : isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />
+        isDVersion(version) ? <DFlow key={window.location.hash} mode={route.day ? 'day' : 'shop'} /> : isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />
       ) : onMoment ? (
         <MomentBuilder key={route.momentId} momentId={route.momentId} />
       ) : (

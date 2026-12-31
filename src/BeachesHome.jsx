@@ -11,7 +11,7 @@ import InspirationModal, { InspirationCorner } from './InspirationModal'
 import { setChosenBeach, useChosenBeach } from './beachMemory'
 import BeachCoords from './BeachCoords'
 import PatternBackdrop from './PatternBackdrop'
-import { useVersion } from './version'
+import { useVersion, isDVersion } from './version'
 import { dx } from './d4x'
 import { d4 } from './d4copy'
 import { WornGallery } from './DSocial'
@@ -112,7 +112,7 @@ export default function BeachesHome() {
               >
                 <div className="beach-card-art">
                   <button type="button" onClick={() => { setSelectedId(beach.id); setInspirationId(beach.printId) }} className="beach-card-swatch" aria-haspopup="dialog" aria-label={beach.name + ' — ' + t.inspiration.see}>
-                    <img src={version === 'd' ? './fabric/' + beach.printId + '.webp' : beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
+                    <img src={isDVersion(version) ? './fabric/' + beach.printId + '.webp' : beach.image} alt={beach.name + ' — ' + meta.subtitle} loading="lazy" />
                   </button>
                   <InspirationCorner printId={beach.printId} onOpen={setInspirationId} />
                   <span className="beach-card-num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
@@ -120,7 +120,7 @@ export default function BeachesHome() {
                 <div className="beach-card-body">
                   <h3 className="beach-card-name" lang="pt-BR">{beach.name}</h3>
                   <p className="beach-card-vibe">{item.vibe}</p>
-                  {version === 'd' ? (
+                  {isDVersion(version) ? (
                     <a className="d4-textlink d4-choose-link" href={beachDesignHref(beach.printId)} onClick={(e) => { e.stopPropagation(); setChosenBeach(beach.id) }}>{d4(lang).chooseThisBeach}</a>
                   ) : <BeachCoords id={beach.id} />}
                 </div>
@@ -131,9 +131,9 @@ export default function BeachesHome() {
 
       </section>
 
-      {version === 'd' && <PiecesSection />}
+      {isDVersion(version) && version !== 'f' && <PiecesSection />}
 
-      {version === 'd' && (() => {
+      {isDVersion(version) && (() => {
         const bd = d4(lang).beachDaysHome || d4('en').beachDaysHome
         const inc = d4(lang).dayIncluded || d4('en').dayIncluded
         return (
@@ -167,12 +167,12 @@ export default function BeachesHome() {
         )
       })()}
 
-      {version === 'd' && <WornGallery />}
+      {isDVersion(version) && <WornGallery />}
 
       <InspirationModal
         printId={inspirationId}
         onClose={() => setInspirationId(null)}
-        onBookDay={version === 'd' ? (printId) => {
+        onBookDay={isDVersion(version) ? (printId) => {
           const bb = beaches.find((y) => y.printId === printId)
           if (bb) setChosenBeach(bb.id)
           setInspirationId(null)

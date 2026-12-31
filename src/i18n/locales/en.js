@@ -11,7 +11,8 @@ export default {
       "aria": "Compare versions",
       "c": "C · Beaches",
       "d": "D · 4 steps",
-      "e": "E · 3 steps"
+      "e": "E · 3 steps",
+      "f": "F · Lookbook"
     },
     "wordmarkSub": "Rio beach life · Made local",
     "wordmarkAria": "Raffa's, back to top",

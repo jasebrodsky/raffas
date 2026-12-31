@@ -11,7 +11,8 @@ export default {
       "aria": "Comparar versiones",
       "c": "C · Playas",
       "d": "D · 4 pasos",
-      "e": "E · 3 pasos"
+      "e": "E · 3 pasos",
+      "f": "F · Lookbook"
     },
     "wordmarkSub": "Vida de playa en Río · a lo local",
     "wordmarkAria": "Raffa's, volver arriba",
