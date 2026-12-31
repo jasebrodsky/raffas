@@ -6,11 +6,13 @@ import { useSyncExternalStore } from 'react'
 //   c = beaches: 11 Zona Sul beach prints, beachwear only, beaches wizard
 // Priority: ?v=a|b|c in the URL (before or inside the hash) > localStorage > 'a'.
 const KEY = 'raffas.version'
-const ALL = ['a', 'b', 'c', 'd', 'e', 'f']
+const ALL = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
 // Versions that share the Version C beaches homepage and wizard shell (D and E differ only in the wizard flow).
-export const isBeachVersion = (v) => v === 'c' || v === 'd' || v === 'e' || v === 'f'
+export const isBeachVersion = (v) => v === 'c' || v === 'd' || v === 'e' || v === 'f' || v === 'g'
 // Version F is Version D plus the lookbook hero and the guided piece step.
-export const isDVersion = (v) => v === 'd' || v === 'f'
+// Version G is Version F, beachwear first.
+export const isDVersion = (v) => v === 'd' || v === 'f' || v === 'g'
+export const isLookbookVersion = (v) => v === 'f' || v === 'g'
 const listeners = new Set()
 
 function fromParams(search) {

@@ -12,7 +12,8 @@ export default {
       "c": "C · Beaches",
       "d": "D · 4 steps",
       "e": "E · 3 steps",
-      "f": "F · Lookbook"
+      "f": "F · Lookbook",
+      "g": "G · Beachwear first"
     },
     "wordmarkSub": "Rio beach life · Made local",
     "wordmarkAria": "Raffa's, back to top",

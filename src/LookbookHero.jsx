@@ -14,15 +14,15 @@ const MAIN = ['bikini', 'sunga', 'shorts']
 const SET = ['canga', 'towel', 'hat', 'bottle']
 
 const COPY = {
-  en: { kicker: 'Rio beachwear · The {beach} print', wear: 'Wear {beach}', see: 'See the {beach} print', rail: 'Choose a beach', original: 'Original Rio print', eyebrow: 'Wear your beach', collection: 'The {beach} collection', shopAll: 'Shop all {beach} pieces', explore: 'Explore all 9 beaches ↓' },
-  pt: { kicker: 'Moda praia do Rio · A estampa {beach}', wear: 'Vestir {beach}', see: 'Ver a estampa {beach}', rail: 'Escolha uma praia', original: 'Estampa original do Rio', eyebrow: 'Vista a sua praia', collection: 'A coleção {beach}', shopAll: 'Ver todas as peças {beach}', explore: 'Conheça as 9 praias ↓' },
+  en: { shop: 'Shop {beach}', kicker: 'Rio beachwear · The {beach} print', wear: 'Wear {beach}', see: 'See the {beach} print', rail: 'Choose a beach', original: 'Original Rio print', eyebrow: 'Wear your beach', collection: 'The {beach} collection', shopAll: 'Shop all {beach} pieces', explore: 'Explore all 9 beaches ↓' },
+  pt: { shop: 'Comprar {beach}', kicker: 'Moda praia do Rio · A estampa {beach}', wear: 'Vestir {beach}', see: 'Ver a estampa {beach}', rail: 'Escolha uma praia', original: 'Estampa original do Rio', eyebrow: 'Vista a sua praia', collection: 'A coleção {beach}', shopAll: 'Ver todas as peças {beach}', explore: 'Conheça as 9 praias ↓' },
   es: { kicker: 'Moda de playa de Río · El estampado {beach}', wear: 'Llevar {beach}', see: 'Ver el estampado {beach}', rail: 'Elige una playa', original: 'Estampado original de Río', eyebrow: 'Viste tu playa', collection: 'La colección {beach}', shopAll: 'Ver todas las piezas {beach}' },
   fr: { kicker: 'Mode plage de Rio · L’imprimé {beach}', wear: 'Porter {beach}', see: 'Voir l’imprimé {beach}', rail: 'Choisissez une plage', original: 'Imprimé original de Rio', eyebrow: 'Portez votre plage', collection: 'La collection {beach}', shopAll: 'Voir toutes les pièces {beach}' },
   it: { kicker: 'Moda mare di Rio · La stampa {beach}', wear: 'Indossa {beach}', see: 'Vedi la stampa {beach}', rail: 'Scegli una spiaggia', original: 'Stampa originale di Rio', eyebrow: 'Indossa la tua spiaggia', collection: 'La collezione {beach}', shopAll: 'Vedi tutti i capi {beach}' },
   de: { kicker: 'Rio-Bademode · Der {beach}-Print', wear: '{beach} tragen', see: 'Den {beach}-Print ansehen', rail: 'Strand wählen', original: 'Original Rio Print', eyebrow: 'Trag deinen Strand', collection: 'Die {beach}-Kollektion', shopAll: 'Alle {beach}-Teile ansehen' },
 }
 const fill = (s, b) => (s || '').replace('{beach}', b)
-const shortName = (b) => (b.id === 'ipanema' ? 'Ipanema' : b.id === 'barra' ? 'Barra' : b.name)
+export const shortName = (b) => (b.id === 'ipanema' ? 'Ipanema' : b.id === 'barra' ? 'Barra' : b.name)
 const railName = (b) => (b.id === 'ipanema' ? 'Ipanema · Posto 9' : b.id === 'barra' ? 'Barra' : b.name)
 
 const look = (printId, mobile) => (mobile ? './lookbook/' + printId + '-m-780.webp' : './lookbook/' + printId + '-d-1800.webp')
@@ -30,7 +30,7 @@ const lookSrcSet = (printId) => './lookbook/' + printId + '-d-1100.webp 1100w, .
 const fabric = (printId) => './fabric-seamless/' + printId + '.webp'
 
 // Per-beach accent, sampled from each print and muted toward the brand palette.
-const ACCENT = { flamengo: '#8A8A4E', botafogo: '#4A5A78', leme: '#C98A66', calcadao: '#6B6356', arpoador: '#C27A4E', praia: '#3E8C8A', leblon: '#8C8358', barra: '#5E9E8C', recreio: '#B8703E' }
+export const ACCENT = { flamengo: '#8A8A4E', botafogo: '#4A5A78', leme: '#C98A66', calcadao: '#6B6356', arpoador: '#C27A4E', praia: '#3E8C8A', leblon: '#8C8358', barra: '#5E9E8C', recreio: '#B8703E' }
 const accent = (b) => ACCENT[b.printId] || '#B08D57'
 const AUTOPLAY_MS = 6000
 
@@ -63,7 +63,7 @@ function PieceImg({ piece, print }) {
   return <span className="d4-pieces-media is-static">{u && <img src={u} alt="" className="is-on" loading="lazy" />}</span>
 }
 
-function CollectionCards({ beach, lang, selected, setSelected, small }) {
+export function CollectionCards({ beach, lang, selected, setSelected, small, onChoose }) {
   const P = d4(lang).piecesHome || d4('en').piecesHome
   const price = (v) => formatPrice(v, lang)
   const from = (k) => (k === 'towel' ? TOWEL_BRL : k === 'hat' ? HAT_BRL : k === 'bottle' ? BOTTLE_BRL : k === 'canga' ? CANGA_BRL : piecePrices[k])
@@ -75,7 +75,7 @@ function CollectionCards({ beach, lang, selected, setSelected, small }) {
     <div className={'d4-pieces-row ' + (small ? 'is-set' : 'is-main')}>
       {list.map((k) => {
         const on = selected === k
-        const go = () => { window.location.hash = '#/design?start=' + k + '&print=' + beach.printId }
+        const go = () => { if (onChoose) { onChoose(k); return } window.location.hash = '#/design?start=' + k + '&print=' + beach.printId }
         return (
           <article key={k} className={'d4-pieces-card' + (small ? ' is-small' : '') + (on ? ' is-selected' : '')}>
             <div className="d4-pieces-media-wrap">
@@ -103,11 +103,11 @@ function CollectionCards({ beach, lang, selected, setSelected, small }) {
   )
 }
 
-export default function LookbookHero({ onSeePrint }) {
+export default function LookbookHero({ onSeePrint, fixedBeachId = null, shopToBeach = false, hideCollection = false, ctaToCollection = false }) {
   const { t, lang } = useI18n()
   const L = COPY[lang] || COPY.en
   const list = beaches
-  const startIdx = Math.max(0, list.findIndex((b) => b.id === 'leme'))
+  const startIdx = Math.max(0, list.findIndex((b) => b.id === (fixedBeachId || 'leme')))
   const [idx, setIdx] = useState(startIdx)
   const [prev, setPrev] = useState(null)
   const [tick, setTick] = useState(0)
@@ -162,7 +162,7 @@ export default function LookbookHero({ onSeePrint }) {
   // Autoplay clock: counts elapsed time so a pause (hover, focus, touch) resumes where it stopped.
   useEffect(() => { elapsed.current = 0; setProgress(0) }, [idx, tick])
   useEffect(() => {
-    if (paused || reduced) return undefined
+    if (paused || reduced || fixedBeachId) return undefined
     let raf = 0
     let last = performance.now()
     const step = (now) => {
@@ -174,7 +174,7 @@ export default function LookbookHero({ onSeePrint }) {
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [paused, reduced, idx, go])
+  }, [paused, reduced, idx, go, fixedBeachId])
 
   const hold = (k) => { holds.current.add(k); setPaused(true) }
   const release = (k) => { holds.current.delete(k); if (!holds.current.size) setPaused(false) }
@@ -209,7 +209,7 @@ export default function LookbookHero({ onSeePrint }) {
         onPointerUp={(e) => { if (e.pointerType !== 'mouse') release('touch') }}
         onPointerCancel={() => release('touch')}
         onTouchStart={onTouchStart}
-        onTouchEnd={(e) => { onTouchEnd(e); onTouchDone() }}
+        onTouchEnd={(e) => { if (!fixedBeachId) onTouchEnd(e); onTouchDone() }}
         onTouchCancel={onTouchDone}
         style={{ '--lb-accent': accent(beach) }}
       >
@@ -225,15 +225,15 @@ export default function LookbookHero({ onSeePrint }) {
             <h1 className="lb-name" key={'n' + tick} lang="pt-BR"><span>{shortName(beach)}</span></h1>
             <p className="lb-line" key={'l' + tick}><span>{vibe(beach)}</span></p>
             <div className="lb-actions" key={'a' + tick}>
-              <a className="lb-cta" href={'#/design?print=' + beach.printId} onClick={(e) => { e.preventDefault(); wear() }}>{fill(L.wear, shortName(beach))} <span aria-hidden="true">→</span></a>
+              <a className="lb-cta" href={shopToBeach ? '#/beach/' + beach.id : '#/design?print=' + beach.printId} onClick={(e) => { if (ctaToCollection) { e.preventDefault(); document.getElementById('pecas')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); return } if (shopToBeach) { setChosenBeach(beach.id); return } e.preventDefault(); wear() }}>{fill(shopToBeach || ctaToCollection ? (L.shop || COPY.en.shop) : L.wear, shortName(beach))} <span aria-hidden="true">→</span></a>
               <button type="button" className="lb-see" onClick={(e) => onSeePrint && onSeePrint(beach.printId, e.currentTarget)}>{fill(L.see, shortName(beach))}</button>
             </div>
           </div>
-          <nav className="lb-rail" aria-label={L.rail}>
+          {!fixedBeachId && <nav className="lb-rail" aria-label={L.rail}>
             {list.map((b, i) => (
-              <button key={b.id} type="button" className={'lb-rail-btn' + (i === idx ? ' is-active' : '') + (!reduced && !paused && progress >= 1 - 600 / AUTOPLAY_MS && i === (idx + 1) % list.length ? ' is-next' : '')} aria-current={i === idx ? 'true' : undefined} onClick={() => go(i)} lang="pt-BR">{railName(b)}{i === idx && !reduced && <span className="lb-rail-progress" aria-hidden="true" style={{ transform: 'scaleX(' + progress.toFixed(4) + ')' }} />}</button>
+              <button key={b.id} type="button" className={'lb-rail-btn' + (i === idx ? ' is-active' : '') + (!reduced && !paused && progress >= 1 - 600 / AUTOPLAY_MS && i === (idx + 1) % list.length ? ' is-next' : '')} aria-current={i === idx ? 'true' : undefined} onClick={() => go(i)} lang="pt-BR">{railName(b)}{i === idx && !reduced && !fixedBeachId && <span className="lb-rail-progress" aria-hidden="true" style={{ transform: 'scaleX(' + progress.toFixed(4) + ')' }} />}</button>
             ))}
-          </nav>
+          </nav>}
         </div>
         <div className="lb-seam" aria-hidden="true" />
         <div className="lb-panel">
@@ -244,7 +244,7 @@ export default function LookbookHero({ onSeePrint }) {
         </div>
       </section>
 
-      <section className="lb-collection" id="pecas" aria-labelledby="lb-collection-title" style={{ '--lb-accent': accent(beach) }}>
+      {!hideCollection && <section className="lb-collection" id="pecas" aria-labelledby="lb-collection-title" style={{ '--lb-accent': accent(beach) }}>
         <div className="lb-collection-inner">
           <div className="lb-collection-head">
             <div>
@@ -262,7 +262,7 @@ export default function LookbookHero({ onSeePrint }) {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
       {details && <PieceDetails info={details} lang={lang} onClose={() => setDetails(null)} />}
     </>
   )

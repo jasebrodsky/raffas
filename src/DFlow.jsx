@@ -19,6 +19,7 @@ import { priceCopy } from './priceCopy'
 import { d4 } from './d4copy'
 import { useVersion } from './version'
 import { dx } from './d4x'
+import { GBagAddon, GConfirmPrompt } from './GPages'
 import { ShareButton, ReviewsRow } from './DSocial'
 import BottleThumb from './Bottle'
 import {
@@ -113,7 +114,7 @@ export default function DFlow({ mode = 'shop' }) {
   const pc = t.home.beaches.postcard
   const bag = useBag()
   const version = useVersion()
-  const guided = version === 'f'
+  const guided = version === 'f' || version === 'g'
   const G = d4(lang).guided || d4('en').guided
   const price = (v) => formatPrice(v, lang)
   const [inspirationId, setInspirationId] = useState(null)
@@ -645,6 +646,7 @@ export default function DFlow({ mode = 'shop' }) {
             <p>{c.keepNote}</p>
             <SignInForm inline />
             {bag.giftSizeCode && (() => { const GB = d4(lang).giftB || d4('en').giftB; return <div className="d4-gift-size-code"><p className="eyebrow">{GB.sizeCode}</p><strong>{bag.giftSizeCode}</strong><p>{GB.sizeLink} <a href={'#/redeem?code=' + bag.giftSizeCode}>#/redeem?code={bag.giftSizeCode}</a></p></div> })()}
+            {version === 'g' && bag.beachDayChoice !== 'add' && <GConfirmPrompt beach={pb} />}
             <div className="d4-keep-links">
               <a href="#/order">{c.trackOrder}</a>
               <button type="button" className="bw-link-btn" onClick={() => { updateBag({ ...emptyBag(), checkout: bag.checkout }); }}>{c.designAnother}</button>
@@ -1118,6 +1120,7 @@ function DayStep({ bag, beach, guests, todayIso, price, c, standalone = false, l
 }
 
 export function BagLines({ bag, c, t, price, editable = true, hidePrices = false }) {
+  const version = useVersion()
   const { lang: lg2 } = useI18n()
   const x = dx(lg2)
   const s = t.stepper
@@ -1155,7 +1158,7 @@ export function BagLines({ bag, c, t, price, editable = true, hidePrices = false
                 <ul className="d4-bag-sublines">
                   {sl.map((l) => (
                     <li key={l.kind}>
-                      <img className="d4-bag-subthumb" src={setItemImg(l.kind, it.print)} alt="" />
+                      {l.kind === 'canga' && version === 'g' ? <span className="d4-bag-subthumb g-canga-thumb"><PiecePatternThumb pieceId="canga" patternSrc={beachByPrintId[it.print]?.image || null} alt="" /></span> : <img className="d4-bag-subthumb" src={setItemImg(l.kind, it.print)} alt="" />}
                       <span>{nm(l.kind)}{l.qty > 1 ? ' × ' + l.qty : ''}{l.kind === 'hat' && l.size ? ' · ' + l.size : ''}{l.text ? ' · “' + l.text + '”' : ''}</span>
                       {!hidePrices && <span className="d4-bag-subprice">{price(l.total)}</span>}
                       {editable && <button type="button" className="bw-link-btn" onClick={() => edit(true)}>{c.edit}</button>}
@@ -1199,6 +1202,7 @@ export function BagLines({ bag, c, t, price, editable = true, hidePrices = false
 }
 
 function Review({ bag, c, t, price, totals, error, setError }) {
+  const version = useVersion()
   const { lang } = useI18n()
   const [method, setMethod] = useState(lang === 'pt' ? 'pix' : 'card')
   const payRef = useRef(null)
@@ -1248,6 +1252,7 @@ function Review({ bag, c, t, price, totals, error, setError }) {
             <button type="button" className="bw-link-btn" onClick={() => updateBag({ step: 2 })}>{c.edit}</button>
           </div>
         )}
+        {version === 'g' && <GBagAddon />}
         {dayOnly && !bag.items.some((i) => i.kind !== 'gift') && (
           <div className="d4-upsell">
             <span className="d4-upsell-thumb">{beachR && <PiecePatternThumb pieceId="bikini" patternSrc={beachR.image} alt="" />}</span>

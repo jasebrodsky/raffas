@@ -1,5 +1,5 @@
 .lb-collection { position: relative; isolation: isolate; }
-.lb-collection::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(./patterns/arpoador.webp) repeat center; background-size: 420px auto; opacity: .14; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); }
+.lb-collection::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/raffas/patterns/arpoador.webp) repeat center; background-size: 420px auto; opacity: .14; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); }
 /* Version F · lookbook hero */
 .lb-hero {
   --lb-panel: 20%;

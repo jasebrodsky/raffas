@@ -12,7 +12,8 @@ export default {
       "c": "C · Praias",
       "d": "D · 4 etapas",
       "e": "E · 3 etapas",
-      "f": "F · Lookbook"
+      "f": "F · Lookbook",
+      "g": "G · Moda praia primeiro"
     },
     "wordmarkSub": "Vida de praia no Rio · do jeito local",
     "wordmarkAria": "Raffa's, voltar ao topo",

@@ -10,6 +10,7 @@ import { AccountPage, OrderPage, PolicyPage, GiftPage, RedeemPage } from './DPag
 import { SharedDesignPage, ContactPage } from './DSocial'
 import { PlatformPage } from './DPlatform'
 import { Layout } from './ui'
+import { GBeachPage, GPiecePage, GBeachDayPage, beachBySlug } from './GPages'
 import IntroAnimation from './IntroAnimation'
 
 // Routes (hash-based so deep links work on GitHub Pages without server rewrites):
@@ -18,6 +19,10 @@ import IntroAnimation from './IntroAnimation'
 //   #/moment/<id>       -> the builder for one Rio moment (beach, samba, lapa)
 export function parseRoute(hash = window.location.hash) {
   if (hash === '#/design' || hash === '#/design/' || hash.startsWith('#/design?')) return { page: 'design' }
+  if (hash.startsWith('#/beach/')) {
+    const [slug, piece] = hash.slice('#/beach/'.length).split('?')[0].split('/')
+    return { page: 'gbeach', slug, piece: piece || null }
+  }
   if (hash === '#/beach-day' || hash.startsWith('#/beach-day?') || hash.startsWith('#/beach-day/')) return { page: 'design', day: true, legacyDay: hash }
   if (hash.startsWith('#/design/')) return { page: 'home', anchor: hash.slice('#/design/'.length) }
   const dpage = hash.replace(/^#\//, '').split('?')[0].replace(/\/$/, '')
@@ -38,7 +43,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (route.page === 'dpage') window.scrollTo(0, 0)
+    if (route.page === 'dpage' || route.page === 'gbeach') window.scrollTo(0, 0)
   }, [route])
 
   useEffect(() => {
@@ -65,7 +70,7 @@ export default function App() {
 
   // d6: the standalone beach-day flow is merged into the single wizard.
   useEffect(() => {
-    if (!route.legacyDay || !isDVersion(version)) return
+    if (!route.legacyDay || !isDVersion(version) || version === 'g') return
     const q = route.legacyDay.split('?')[1] || ''
     const next = '#/design?day=1' + (q ? '&' + q : '')
     window.history.replaceState(null, '', next)
@@ -79,7 +84,11 @@ export default function App() {
     <>
     <IntroAnimation />
     <Layout page={onDesign ? 'design' : onMoment ? 'moment' : 'home'}>
-      {route.page === 'dpage' && isDVersion(version) ? (
+      {route.page === 'gbeach' && version === 'g' ? (
+        route.piece ? <GPiecePage key={route.slug + route.piece} slug={route.slug} piece={route.piece} /> : <GBeachPage key={route.slug} slug={route.slug} />
+      ) : route.page === 'design' && route.day && version === 'g' ? (
+        <GBeachDayPage key={window.location.hash} />
+      ) : route.page === 'dpage' && isDVersion(version) ? (
         route.dpage === 'account' ? <AccountPage /> : route.dpage === 'order' ? <OrderPage /> : route.dpage === 'gift' ? <GiftFlowPage /> : route.dpage === 'platform' ? <PlatformPage platform={route.platform} /> : route.dpage === 'redeem' ? <RedeemPage /> : route.dpage === 'contact' ? <ContactPage /> : route.dpage === 'shared' ? <SharedDesignPage code={route.code} /> : <PolicyPage kind={route.dpage} />
       ) : onDesign ? (
         isDVersion(version) ? <DFlow key={window.location.hash} mode={route.day ? 'day' : 'shop'} /> : isC ? <BeachesWizard key={version + window.location.hash} /> : <Stepper key={window.location.hash} />

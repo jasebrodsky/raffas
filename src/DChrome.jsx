@@ -3,6 +3,8 @@ import { dx } from './d4x'
 // footer links + newsletter, first-visit offer, WhatsApp button, and the D-only pages.
 import { useEffect, useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { g as gCopy } from './gCopy'
+import { useVersion } from './version'
 import { useI18n, format } from './i18n'
 import { piecePrices, formatPrice } from './pricing'
 import { beachByPrintId } from './content'
@@ -252,9 +254,11 @@ export function DHeaderTools({ mobile = false }) {
   useEffect(() => {
     const open = () => setSignin(true)
     const closeMini = () => setMini(false)
+    const openBag = () => setMini(true)
+    window.addEventListener('raffas-open-bag', openBag)
     window.addEventListener('raffas-signin', open)
     window.addEventListener('hashchange', closeMini)
-    return () => { window.removeEventListener('raffas-signin', open); window.removeEventListener('hashchange', closeMini) }
+    return () => { window.removeEventListener('raffas-open-bag', openBag); window.removeEventListener('raffas-signin', open); window.removeEventListener('hashchange', closeMini) }
   }, [])
   const count = bag.requested ? 0 : bag.items.length
   return (
@@ -281,6 +285,7 @@ export function DHeaderTools({ mobile = false }) {
 }
 
 export function DFooter() {
+  const version = useVersion()
   const { lang } = useI18n()
   const c = d4(lang)
   const [email, setEmail] = useState('')
@@ -291,7 +296,8 @@ export function DFooter() {
         <span className="footer-label">{c.footerNav}</span>
         <a href="#/order">{c.trackOrder}</a>
         <a href="#/gift">{c.giftLink}</a>
-        <a href="#dia-de-praia" onClick={(e) => { const el = document.getElementById('dia-de-praia'); if (!el) return; e.preventDefault(); const header = document.querySelector('.site-header'); const offset = (header ? header.getBoundingClientRect().height : 0) + 12; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: reduce ? 'auto' : 'smooth' }) }}>{dx(lang).beachDays}</a>
+        {version === 'g' && <a href="#/beach-day">{gCopy(lang).beachDays}</a>}
+        {version !== 'g' && <a href="#dia-de-praia" onClick={(e) => { const el = document.getElementById('dia-de-praia'); if (!el) return; e.preventDefault(); const header = document.querySelector('.site-header'); const offset = (header ? header.getBoundingClientRect().height : 0) + 12; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: reduce ? 'auto' : 'smooth' }) }}>{dx(lang).beachDays}</a>}
         <a href="#/redeem">{dx(lang).redeemLink}</a>
         <BookedElsewhere className="d4-footer-booked" />
         <a href="#/contact">{dx(lang).contact}</a>

@@ -16,18 +16,18 @@ html.d-pattern .beach-story::before, html.d-pattern .founder-short::before, html
   content: ''; position: absolute; inset: -60px 0; z-index: -1; pointer-events: none; background-repeat: repeat; background-size: 360px auto;
   opacity: .05; transform: translate3d(0, var(--d4-par, 0px), 0);
 }
-html.d-pattern .beach-story::before { background-image: url(./patterns/calcadao.webp); }
-html.d-pattern .founder-short::before { background-image: url(./patterns/praia.webp); }
-html.d-pattern .beaches::before { background-image: url(./patterns/calcadao.webp); }
-html.d-pattern .d4-worn::before { background-image: url(./patterns/leblon.webp); }
-html.d-pattern .beach-faq::before { background-image: url(./patterns/arpoador.webp); }
+html.d-pattern .beach-story::before { background-image: url(/raffas/patterns/calcadao.webp); }
+html.d-pattern .founder-short::before { background-image: url(/raffas/patterns/praia.webp); }
+html.d-pattern .beaches::before { background-image: url(/raffas/patterns/calcadao.webp); }
+html.d-pattern .d4-worn::before { background-image: url(/raffas/patterns/leblon.webp); }
+html.d-pattern .beach-faq::before { background-image: url(/raffas/patterns/arpoador.webp); }
 html.d-pattern .d4-day-home { position: relative; isolation: isolate; background: #1E5E66; color: #F5EFE4; padding: clamp(48px, 7vw, 96px) var(--pad, 24px); }
-html.d-pattern .d4-day-home::before { background-image: url(./patterns/calcadao.webp); opacity: .06; filter: brightness(3) grayscale(1); }
+html.d-pattern .d4-day-home::before { background-image: url(/raffas/patterns/calcadao.webp); opacity: .06; filter: brightness(3) grayscale(1); }
 html.d-pattern .d4-day-home .d4-day-home-card { background: transparent; box-shadow: none; }
 html.d-pattern .d4-day-home h2, html.d-pattern .d4-day-home p, html.d-pattern .d4-day-home .eyebrow { color: #F5EFE4; }
 html.d-pattern .d4-day-home .bw-link-btn { color: #F5EFE4; }
 html.d-pattern .site-footer { position: relative; isolation: isolate; background: #1E1A18; color: #F5EFE4; }
-html.d-pattern .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(./patterns/calcadao.webp) repeat; background-size: 360px auto; opacity: .05; filter: brightness(3) grayscale(1); }
+html.d-pattern .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/raffas/patterns/calcadao.webp) repeat; background-size: 360px auto; opacity: .05; filter: brightness(3) grayscale(1); }
 html.d-pattern .site-footer, html.d-pattern .site-footer p, html.d-pattern .site-footer a, html.d-pattern .site-footer h2, html.d-pattern .site-footer h3, html.d-pattern .site-footer span, html.d-pattern .site-footer label { color: #F5EFE4; }
 @media (prefers-reduced-motion: reduce) {
   .d4-strip-track { transform: none !important; }
@@ -151,19 +151,19 @@ html.d-pattern .how-moments::before, html.d-pattern .beach-story::before, html.d
   -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%);
   mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%);
 }
-html.d-pattern .how-moments::before { background-image: url(./patterns/calcadao.webp); }
-html.d-pattern .beach-story::before { background-image: url(./patterns/arpoador.webp); }
-html.d-pattern .founder-short::before { background-image: url(./patterns/praia.webp); }
-html.d-pattern .d4-worn::before { background-image: url(./patterns/leblon.webp); }
-html.d-pattern .beach-faq::before { background-image: url(./patterns/botafogo.webp); }
-html.d-pattern .d4-day-home::before { background-image: url(./patterns/leblon.webp); opacity: .14; }
+html.d-pattern .how-moments::before { background-image: url(/raffas/patterns/calcadao.webp); }
+html.d-pattern .beach-story::before { background-image: url(/raffas/patterns/arpoador.webp); }
+html.d-pattern .founder-short::before { background-image: url(/raffas/patterns/praia.webp); }
+html.d-pattern .d4-worn::before { background-image: url(/raffas/patterns/leblon.webp); }
+html.d-pattern .beach-faq::before { background-image: url(/raffas/patterns/botafogo.webp); }
+html.d-pattern .d4-day-home::before { background-image: url(/raffas/patterns/leblon.webp); opacity: .14; }
 html.d-pattern .beaches::before { display: none; }
 html.d-pattern .d4-day-home h2, html.d-pattern .d4-day-home p, html.d-pattern .d4-day-home .eyebrow { color: #1E1A18; }
 html.d-pattern .d4-day-home .bw-link-btn { color: #1E5E66; }
 /* D pages */
 html.d-pattern .d4-page, html.d-pattern .d4-platform, html.d-pattern .d4-contact { position: relative; isolation: isolate; background-color: #F5EFE4; }
 html.d-pattern .d4-page::before, html.d-pattern .d4-platform::before, html.d-pattern .d4-contact::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(./patterns/calcadao.webp) repeat center; background-size: 420px auto;
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/raffas/patterns/calcadao.webp) repeat center; background-size: 420px auto;
   opacity: .12; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 20%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); mask-image: radial-gradient(ellipse 88% 82% at 75% 20%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%);
 }
 
@@ -336,7 +336,7 @@ html.d-pattern .d4-page::before, html.d-pattern .d4-platform::before, html.d-pat
   .flow-d .d4-body-beach .bw-beach-art, html.d-pattern .beach-card-art { aspect-ratio: 16 / 9; }
 }
 .d4-pieces { position: relative; isolation: isolate; padding: clamp(48px, 7vw, 96px) var(--pad, 24px); background: #F5EFE4; }
-html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(./patterns/arpoador.webp) repeat center; background-size: 420px auto; opacity: .14; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); }
+html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/raffas/patterns/arpoador.webp) repeat center; background-size: 420px auto; opacity: .14; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); mask-image: radial-gradient(ellipse 88% 82% at 75% 32%, rgba(0,0,0,.9) 0%, rgba(0,0,0,.22) 65%, transparent 100%); }
 .d4-pieces-inner { max-width: 1720px; margin: 0 auto; }
 .d4-pieces-row-title { margin: 28px 0 14px; font: 500 .78rem var(--sans, 'Manrope', sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #1E5E66; }
 .d4-pieces-row { display: grid; gap: 18px; }

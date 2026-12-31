@@ -9,6 +9,7 @@ import './version-switch.css'
 import { DHeaderTools, DFooter, DFloating } from './DChrome'
 import { CookieNotice } from './DSocial'
 import { dx } from './d4x'
+import { g as gCopy } from './gCopy'
 import { BookedElsewhere } from './DPlatform'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -205,7 +206,7 @@ function VersionSwitch({ mobile = false, footer = false }) {
     <div className={`version-switch${mobile ? ' is-mobile' : ''}${footer ? ' is-footer' : ''}`} role="group" aria-label={v.aria}>
       {mobile && <span className="version-switch-label">{v.label}</span>}
       <div className="version-switch-options">
-        {['a', 'b', 'c', 'd', 'e', 'f'].map((id) => (
+        {['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => (
           <button
             key={id}
             type="button"
@@ -289,13 +290,14 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
-            {isDVersion(version) && <a className="d4-nav-day" href={sectionHref('#dia-de-praia')} onClick={(e) => scrollDays(e)}>{dx(lang).beachDays}</a>}
-            {isDVersion(version) && <BookedElsewhere className="d4-nav-booked" />}
+            {version === 'g' && <a className="d4-nav-gift" href="#/gift">{gCopy(lang).gift}</a>}
+            {isDVersion(version) && version !== 'g' && <a className="d4-nav-day" href={sectionHref('#dia-de-praia')} onClick={(e) => scrollDays(e)}>{dx(lang).beachDays}</a>}
+            {isDVersion(version) && version !== 'g' && <BookedElsewhere className="d4-nav-booked" />}
             <LanguagePicker />
             {isDVersion(version) && <DHeaderTools />}
             <a
               className={`nav-cta nav-design-cta${page === 'design' ? ' is-current' : ''}`}
-              href="#/design"
+              href={version === 'g' ? '#momentos' : '#/design'}
               aria-current={page === 'design' ? 'page' : undefined}
             >
               {t.header.designCta}
@@ -321,10 +323,11 @@ export function Layout({ children, page = 'home' }) {
                 {link.key === 'moments' && isBeachVersion(version) ? t.home.beaches.nav : t.header.nav[link.key]}
               </a>
             ))}
-            {isDVersion(version) && <a href={sectionHref('#dia-de-praia')} onClick={(e) => { scrollDays(e); closeMenu() }}>{dx(lang).beachDays}</a>}
-            {isDVersion(version) && <BookedElsewhere className="d4-nav-booked" onOpen={closeMenu} />}
+            {version === 'g' && <a href="#/gift" onClick={closeMenu}>{gCopy(lang).gift}</a>}
+            {isDVersion(version) && version !== 'g' && <a href={sectionHref('#dia-de-praia')} onClick={(e) => { scrollDays(e); closeMenu() }}>{dx(lang).beachDays}</a>}
+            {isDVersion(version) && version !== 'g' && <BookedElsewhere className="d4-nav-booked" onOpen={closeMenu} />}
             {isDVersion(version) && <a href="#/contact" onClick={closeMenu}>{dx(lang).contact}</a>}
-            <a className="nav-mobile-design nav-mobile-design-cta" href="#/design" onClick={closeMenu}>
+            <a className="nav-mobile-design nav-mobile-design-cta" href={version === 'g' ? '#momentos' : '#/design'} onClick={closeMenu}>
               {t.header.designCta}
             </a>
             <MobileLanguagePicker onSelect={closeMenu} />
