@@ -464,3 +464,21 @@ html.d-pattern .d4-pieces::before { content: ''; position: absolute; inset: 0; z
   .flow-d .d4-door-preview-m-text { display: flex; flex-direction: column; gap: 2px; font-size: .82rem; color: rgba(30,26,24,.7); }
   .flow-d .d4-door-preview-m-text strong { font: 500 1.15rem 'Cormorant Garamond', serif; color: #1E1A18; }
 }
+
+/* d7 doors v2: neutral piece + set composition */
+.d4-neutral-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; }
+.d4-neutral-preview .d4-neutral-img, .d4-door-preview-m-img .d4-neutral-img { width: 100%; max-height: 420px; object-fit: contain; }
+.d4-neutral-img.is-faded { filter: grayscale(1) contrast(.55) brightness(1.18); opacity: .85; }
+.d4-neutral-note { font-size: .82rem; color: rgba(30,26,24,.6); }
+.d4-set-comp { position: relative; width: 100%; aspect-ratio: 1 / 1; display: grid; gap: 6px; padding: 10px; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.d4-set-comp.n1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.d4-set-comp.n2 { grid-template-rows: 1fr; }
+.d4-set-comp.n3 .d4-set-comp-item:first-child { grid-row: span 2; }
+.d4-set-comp-item { display: flex; align-items: center; justify-content: center; min-height: 0; min-width: 0; }
+.d4-set-comp-item > * , .d4-set-comp-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.d4-set-comp.is-empty { opacity: .55; }
+.flow-d .d4-steps-pin { color: #C0664A; }
+.d4-set-comp { aspect-ratio: auto; height: clamp(320px, 34vw, 480px); grid-auto-rows: minmax(0, 1fr); }
+.d4-set-comp-item { overflow: hidden; }
+.d4-set-comp-item > *, .d4-set-comp-item img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.d4-set-comp-item .d4-bottle-img { height: 100%; }

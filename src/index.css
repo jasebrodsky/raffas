@@ -2057,3 +2057,8 @@ a.btn-primary:focus-visible {
 .visit-media .media-caption {
   color: var(--olive);
 }
+
+/* Line breaks: no single word alone on the last line */
+:is(h1, h2, h3, h4, h5, h6, legend, .btn, button, summary, figcaption, dt, .eyebrow + *) { text-wrap: balance; }
+:is(p, li, dd, blockquote, label, small, .step-lede, td) { text-wrap: pretty; }
+.d4-hero-piece-name { white-space: nowrap; }
